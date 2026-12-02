@@ -1,0 +1,183 @@
+--------- beginning of main
+12-02 15:58:14.866 16900 16900 E talkback: PackageManagerUtils: Could not find package: com.google.android.aicore
+12-02 15:58:14.867 16900 17713 I TextToSpeech: Disconnected from TTS engine
+12-02 15:58:14.867 16900 16900 I Choreographer: Skipped 65 frames!  The application may be doing too much work on its main thread.
+12-02 15:58:14.869 16900 16900 E talkback: EventTypeWindowContentChangedFeedbackRule:     windowContentChanged: error, node is null
+12-02 15:58:14.870 16900 16900 E talkback: EventTypeWindowContentChangedFeedbackRule:     windowContentChanged: error, node is null
+12-02 15:58:14.870 16900 16900 E talkback: EventTypeWindowContentChangedFeedbackRule:     windowContentChanged: error, node is null
+12-02 15:58:14.870 16900 16900 E talkback: EventTypeWindowContentChangedFeedbackRule:     windowContentChanged: error, node is null
+--------- beginning of system
+12-02 15:58:14.871 16900 16900 E ActivityThread: Service com.google.android.marvin.talkback.TalkBackService has leaked IntentReceiver com.google.android.accessibility.talkback.TalkBackService$IpcClientCallbackImpl$1@2453c07 that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-02 15:58:14.871 16900 16900 E ActivityThread: android.app.IntentReceiverLeaked: Service com.google.android.marvin.talkback.TalkBackService has leaked IntentReceiver com.google.android.accessibility.talkback.TalkBackService$IpcClientCallbackImpl$1@2453c07 that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at android.app.LoadedApk$ReceiverDispatcher.<init>(LoadedApk.java:1879)
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at android.app.LoadedApk.getReceiverDispatcher(LoadedApk.java:1621)
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at android.app.ContextImpl.registerReceiverInternal(ContextImpl.java:1912)
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1871)
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at android.content.ContextWrapper.registerReceiver(ContextWrapper.java:797)
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at _COROUTINE._BOUNDARY$$ExternalSyntheticApiModelOutline0.m(D8$$SyntheticClass:18)
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at androidx.core.view.inputmethod.EditorInfoCompat.registerReceiver$ar$ds(PG:134)
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at _COROUTINE._BOUNDARY.requestPostNotificationPermissionIfNeeded(PG:21)
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at com.google.android.accessibility.talkback.TalkBackService$IpcClientCallbackImpl.onTrainingFinish(PG:32)
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at com.google.android.accessibility.talkback.TalkBackService.onServiceConnected(PG:2844)
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at android.accessibilityservice.AccessibilityService.dispatchServiceConnected(AccessibilityService.java:914)
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at android.accessibilityservice.AccessibilityService.-$$Nest$mdispatchServiceConnected(Unknown Source:0)
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$2.onServiceConnected(AccessibilityService.java:2802)
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.lambda$init$0(AccessibilityService.java:2968)
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.$r8$lambda$IXKYfPr3TMC6dAUB0YeaTFDCleg(Unknown Source:0)
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper$$ExternalSyntheticLambda12.run(D8$$SyntheticClass:0)
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at android.os.Handler.handleCallback(Handler.java:995)
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at android.os.Handler.dispatchMessage(Handler.java:103)
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at android.os.Looper.loop(Looper.java:338)
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at java.lang.reflect.Method.invoke(Native Method)
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+12-02 15:58:14.871 16900 16900 E ActivityThread: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+12-02 15:58:14.877 16900 16900 I marvin.talkback: AssetManager2(0x70e04f630258) locale list changing from [] to [en-US]
+12-02 15:58:14.877 16900 16900 I TextToSpeech: Sucessfully bound to com.google.android.tts
+12-02 15:58:14.884 16900 16900 E talkback: PackageManagerUtils: Could not find package: com.google.android.aicore
+12-02 15:58:14.887 16900 16900 W Settings: Setting device_provisioned has moved from android.provider.Settings.Secure to android.provider.Settings.Global.
+12-02 15:58:14.891 16900 16900 W Settings: Setting device_provisioned has moved from android.provider.Settings.Secure to android.provider.Settings.Global.
+12-02 15:58:14.908 16900 16900 E talkback: SpeechControllerImpl: TTS is not ready. Attempted to speak before TTS was initialized. Item: {utteranceId:"", fragments:[{text:TalkBack on, earcons:[], haptics:[], speechParams:Bundle[{pitch=1.0}]nonSpeechParams:Bundle[{}]fragmentStartIndex:0}], uninterruptible:true, isGloballyUninterruptible:false, mCanIgnoreInterrupts:false, flushGlobalTtsQueue:false, flags:62, creationTime:1796227094908}
+12-02 15:58:14.908 16900 16900 W Settings: Setting device_provisioned has moved from android.provider.Settings.Secure to android.provider.Settings.Global.
+12-02 15:58:14.908 16900 16900 W Settings: Setting device_provisioned has moved from android.provider.Settings.Secure to android.provider.Settings.Global.
+12-02 15:58:14.912 16900 16900 V A11yInputMethod: startInput(): editor=android.view.inputmethod.EditorInfo@1768893
+12-02 15:58:14.912 16900 16900 V A11yInputMethod: CALL: onStartInput
+12-02 15:58:14.914 16900 16900 D AutofillManager: Fill dialog is enabled:false, hints=[]
+12-02 15:58:15.219 16900 16921 I TextToSpeech: Connected to TTS engine
+12-02 15:58:15.230 16900 16921 E AccessibilityService: bindInput must be paired with unbindInput.
+12-02 15:58:15.230 16900 16900 V A11yInputMethod: startInput(): editor=android.view.inputmethod.EditorInfo@67da65c
+12-02 15:58:15.230 16900 16900 V A11yInputMethod: CALL: doFinishInput
+12-02 15:58:15.230 16900 16900 V A11yInputMethod: CALL: onFinishInput
+12-02 15:58:15.236 16900 17732 I TextToSpeech: Setting up the connection to TTS engine...
+12-02 15:58:15.324 16900 17984 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+12-02 15:58:15.325 16900 17986 D CCodec  : allocate(c2.android.vorbis.decoder)
+12-02 15:58:15.325 16900 17986 I CCodec  : setting up 'default' as default (vendor) store
+12-02 15:58:15.326 16900 17986 I CCodec  : Created component [c2.android.vorbis.decoder] for [c2.android.vorbis.decoder]
+12-02 15:58:15.326 16900 17986 D CCodecConfig: read media type: audio/vorbis
+12-02 15:58:15.326 16900 17986 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-02 15:58:15.326 16900 17986 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-02 15:58:15.326 16900 17986 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-02 15:58:15.326 16900 17986 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-02 15:58:15.326 16900 17986 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-02 15:58:15.326 16900 17986 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-02 15:58:15.326 16900 17986 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-02 15:58:15.327 16900 17986 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-02 15:58:15.327 16900 17986 D CCodecConfig: c2 config diff is Dict {
+12-02 15:58:15.327 16900 17986 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-02 15:58:15.327 16900 17986 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 32768
+12-02 15:58:15.327 16900 17986 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-02 15:58:15.327 16900 17986 D CCodecConfig:   string input.media-type.value = "audio/vorbis"
+12-02 15:58:15.327 16900 17986 D CCodecConfig:   c2::u32 output.large-frame.max-size = 0
+12-02 15:58:15.327 16900 17986 D CCodecConfig:   c2::u32 output.large-frame.threshold-size = 0
+12-02 15:58:15.327 16900 17986 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-02 15:58:15.327 16900 17986 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-02 15:58:15.327 16900 17986 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+12-02 15:58:15.327 16900 17986 D CCodecConfig: }
+12-02 15:58:15.330 16900 17984 E MediaCodec: Media Quality Service not found.
+12-02 15:58:15.330 16900 17986 D CCodec  : [c2.android.vorbis.decoder] buffers are bound to CCodec for this session
+12-02 15:58:15.330 16900 17986 D CCodecConfig: no c2 equivalents for durationUs
+12-02 15:58:15.330 16900 17986 D CCodecConfig: no c2 equivalents for track-id
+12-02 15:58:15.330 16900 17986 D CCodecConfig: no c2 equivalents for csd-1
+12-02 15:58:15.330 16900 17986 D CCodecConfig: no c2 equivalents for flags
+12-02 15:58:15.330 16900 17986 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 88000
+12-02 15:58:15.330 16900 17986 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-02 15:58:15.330 16900 17986 D CCodecConfig:   c2::u32 raw.sample-rate.value = 22050
+12-02 15:58:15.330 16900 17986 W Codec2Client: query -- param skipped: index = 1107298332.
+12-02 15:58:15.330 16900 17986 D CCodec  : encoding statistics level = 0
+12-02 15:58:15.330 16900 17986 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-02 15:58:15.330 16900 17986 D CCodec  :   int32_t bitrate = 88000
+12-02 15:58:15.330 16900 17986 D CCodec  :   int32_t channel-count = 2
+12-02 15:58:15.330 16900 17986 D CCodec  :   int32_t max-input-size = 32768
+12-02 15:58:15.330 16900 17986 D CCodec  :   string mime = "audio/vorbis"
+12-02 15:58:15.330 16900 17986 D CCodec  :   int32_t sample-rate = 22050
+12-02 15:58:15.330 16900 17986 D CCodec  : }
+12-02 15:58:15.330 16900 17986 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-02 15:58:15.330 16900 17986 D CCodec  :   int32_t buffer-batch-max-output-size = 0
+12-02 15:58:15.330 16900 17986 D CCodec  :   int32_t buffer-batch-threshold-output-size = 0
+12-02 15:58:15.330 16900 17986 D CCodec  :   int32_t channel-count = 2
+12-02 15:58:15.330 16900 17986 D CCodec  :   string mime = "audio/raw"
+12-02 15:58:15.330 16900 17986 D CCodec  :   int32_t sample-rate = 22050
+12-02 15:58:15.330 16900 17986 D CCodec  :   int32_t channel-mask = 3
+12-02 15:58:15.330 16900 17986 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-02 15:58:15.330 16900 17986 D CCodec  : }
+12-02 15:58:15.331 16900 17986 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-02 15:58:15.331 16900 17986 E marvin.talkback: Failed to query component interface for required system resources: 6
+12-02 15:58:15.331 16900 17986 W Codec2Client: query -- param skipped: index = 1342179345.
+12-02 15:58:15.331 16900 17986 W Codec2Client: query -- param skipped: index = 2415921170.
+12-02 15:58:15.331 16900 17986 D CCodecBufferChannel: [c2.android.vorbis.decoder#734] Created input block pool with allocatorID 16 => poolID 19 - OK (0)
+12-02 15:58:15.331 16900 17986 I CCodecBufferChannel: [c2.android.vorbis.decoder#734] Created output block pool with allocatorID 16 => poolID 76 - OK
+12-02 15:58:15.331 16900 17986 D CCodecBufferChannel: [c2.android.vorbis.decoder#734] Configured output block pool ids 76 => OK
+12-02 15:58:15.344 16900 17986 D CCodecBufferChannel: [c2.android.vorbis.decoder#734] MediaCodec discarded an unknown buffer
+12-02 15:58:15.344 16900 17986 D CCodecBufferChannel: [c2.android.vorbis.decoder#734] MediaCodec discarded an unknown buffer
+12-02 15:58:15.344 16900 17986 D CCodecBufferChannel: [c2.android.vorbis.decoder#734] MediaCodec discarded an unknown buffer
+12-02 15:58:15.344 16900 17986 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-02 15:58:15.419 16900 16900 I marvin.talkback: AssetManager2(0x70e04f633a98) locale list changing from [] to [en-US]
+12-02 15:58:18.772 16900 17775 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-02 15:58:19.772 16900 17775 D BufferPoolAccessor2.0: bufferpool2 0x70e13f63d4e8 : 0(0 size) total buffers - 0(0 size) used buffers - 2/7 (recycle/alloc) - 5/98 (fetch/transfer)
+12-02 15:58:19.772 16900 17775 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-02 15:58:20.437 16900 18010 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+12-02 15:58:20.437 16900 18012 D CCodec  : allocate(c2.android.vorbis.decoder)
+12-02 15:58:20.438 16900 18012 I CCodec  : setting up 'default' as default (vendor) store
+12-02 15:58:20.439 16900 17776 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x70e13f63d4e8 cached: 0/0M, 0/0% in use; allocs: 7, 29% recycled; transfers: 98, 95% unfetched
+12-02 15:58:20.439 16900 17776 D BufferPoolAccessor2.0: bufferpool2 0x70e13f639d68 : 0(0 size) total buffers - 0(0 size) used buffers - 2/7 (recycle/alloc) - 5/126 (fetch/transfer)
+12-02 15:58:20.439 16900 17776 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x70e13f639d68 cached: 0/0M, 0/0% in use; allocs: 7, 29% recycled; transfers: 126, 96% unfetched
+12-02 15:58:20.439 16900 18012 I CCodec  : Created component [c2.android.vorbis.decoder] for [c2.android.vorbis.decoder]
+12-02 15:58:20.439 16900 18012 D CCodecConfig: read media type: audio/vorbis
+12-02 15:58:20.439 16900 18012 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-02 15:58:20.440 16900 18012 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-02 15:58:20.440 16900 18012 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-02 15:58:20.440 16900 18012 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-02 15:58:20.440 16900 18012 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-02 15:58:20.440 16900 18012 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-02 15:58:20.440 16900 18012 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-02 15:58:20.440 16900 18012 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-02 15:58:20.440 16900 18012 D CCodecConfig: c2 config diff is Dict {
+12-02 15:58:20.440 16900 18012 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-02 15:58:20.440 16900 18012 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 32768
+12-02 15:58:20.440 16900 18012 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-02 15:58:20.440 16900 18012 D CCodecConfig:   string input.media-type.value = "audio/vorbis"
+12-02 15:58:20.440 16900 18012 D CCodecConfig:   c2::u32 output.large-frame.max-size = 0
+12-02 15:58:20.440 16900 18012 D CCodecConfig:   c2::u32 output.large-frame.threshold-size = 0
+12-02 15:58:20.440 16900 18012 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-02 15:58:20.440 16900 18012 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-02 15:58:20.440 16900 18012 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+12-02 15:58:20.440 16900 18012 D CCodecConfig: }
+12-02 15:58:20.442 16900 18010 E MediaCodec: Media Quality Service not found.
+12-02 15:58:20.442 16900 18012 D CCodec  : [c2.android.vorbis.decoder] buffers are bound to CCodec for this session
+12-02 15:58:20.442 16900 18012 D CCodecConfig: no c2 equivalents for durationUs
+12-02 15:58:20.442 16900 18012 D CCodecConfig: no c2 equivalents for track-id
+12-02 15:58:20.442 16900 18012 D CCodecConfig: no c2 equivalents for csd-1
+12-02 15:58:20.442 16900 18012 D CCodecConfig: no c2 equivalents for flags
+12-02 15:58:20.442 16900 18012 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 88000
+12-02 15:58:20.442 16900 18012 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-02 15:58:20.442 16900 18012 D CCodecConfig:   c2::u32 raw.sample-rate.value = 22050
+12-02 15:58:20.443 16900 18012 W Codec2Client: query -- param skipped: index = 1107298332.
+12-02 15:58:20.443 16900 18012 D CCodec  : encoding statistics level = 0
+12-02 15:58:20.443 16900 18012 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-02 15:58:20.443 16900 18012 D CCodec  :   int32_t bitrate = 88000
+12-02 15:58:20.443 16900 18012 D CCodec  :   int32_t channel-count = 2
+12-02 15:58:20.443 16900 18012 D CCodec  :   int32_t max-input-size = 32768
+12-02 15:58:20.443 16900 18012 D CCodec  :   string mime = "audio/vorbis"
+12-02 15:58:20.443 16900 18012 D CCodec  :   int32_t sample-rate = 22050
+12-02 15:58:20.443 16900 18012 D CCodec  : }
+12-02 15:58:20.443 16900 18012 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-02 15:58:20.443 16900 18012 D CCodec  :   int32_t buffer-batch-max-output-size = 0
+12-02 15:58:20.443 16900 18012 D CCodec  :   int32_t buffer-batch-threshold-output-size = 0
+12-02 15:58:20.443 16900 18012 D CCodec  :   int32_t channel-count = 2
+12-02 15:58:20.443 16900 18012 D CCodec  :   string mime = "audio/raw"
+12-02 15:58:20.443 16900 18012 D CCodec  :   int32_t sample-rate = 22050
+12-02 15:58:20.443 16900 18012 D CCodec  :   int32_t channel-mask = 3
+12-02 15:58:20.443 16900 18012 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-02 15:58:20.443 16900 18012 D CCodec  : }
+12-02 15:58:20.443 16900 18012 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-02 15:58:20.443 16900 18012 E marvin.talkback: Failed to query component interface for required system resources: 6
+12-02 15:58:20.443 16900 18012 W Codec2Client: query -- param skipped: index = 1342179345.
+12-02 15:58:20.443 16900 18012 W Codec2Client: query -- param skipped: index = 2415921170.
+12-02 15:58:20.443 16900 18012 D CCodecBufferChannel: [c2.android.vorbis.decoder#835] Created input block pool with allocatorID 16 => poolID 20 - OK (0)
+12-02 15:58:20.444 16900 18012 I CCodecBufferChannel: [c2.android.vorbis.decoder#835] Created output block pool with allocatorID 16 => poolID 78 - OK
+12-02 15:58:20.444 16900 18012 D CCodecBufferChannel: [c2.android.vorbis.decoder#835] Configured output block pool ids 78 => OK
+12-02 15:58:20.460 16900 18012 D CCodecBufferChannel: [c2.android.vorbis.decoder#835] MediaCodec discarded an unknown buffer
+12-02 15:58:20.460 16900 18012 D CCodecBufferChannel: [c2.android.vorbis.decoder#835] MediaCodec discarded an unknown buffer
+12-02 15:58:20.460 16900 18012 D CCodecBufferChannel: [c2.android.vorbis.decoder#835] MediaCodec discarded an unknown buffer
+12-02 15:58:20.461 16900 18012 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients

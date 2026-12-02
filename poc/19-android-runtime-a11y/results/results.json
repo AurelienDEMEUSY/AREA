@@ -1,0 +1,1457 @@
+{
+ "date": "2026-12-02T15:47:50",
+ "device": {
+  "android_release": "16",
+  "api_level": "36",
+  "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys",
+  "build_type": "userdebug",
+  "model": "sdk_gphone64_x86_64",
+  "abi": "x86_64",
+  "density_dpi": 420,
+  "size": "Physical size: 1080x2400",
+  "sysimg_source_properties": {
+   "Pkg.Desc": "System Image x86_64 with Google APIs.",
+   "Pkg.Revision": "7",
+   "Pkg.Dependencies": "emulator#35.4.9",
+   "AndroidVersion.ApiLevel": "36",
+   "AndroidVersion.ExtensionLevel": "17",
+   "AndroidVersion.IsBaseSdk": "true",
+   "SystemImage.Abi": "x86_64",
+   "SystemImage.TagId": "google_apis",
+   "SystemImage.TagDisplay": "Google APIs",
+   "SystemImage.GpuSupport": "true",
+   "Addon.VendorId": "google",
+   "Addon.VendorDisplay": "Google Inc."
+  },
+  "emulator_version": "Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)",
+  "webview": "com.google.android.webview, 133.0.6943.137",
+  "boot": "boot_s=24"
+ },
+ "locale_switch": {
+  "fr-FR": {
+   "locale": "fr-FR",
+   "ok": true,
+   "seconds": 28.2,
+   "persist.sys.locale": "fr-FR"
+  },
+  "en-US": {
+   "locale": "en-US",
+   "ok": true,
+   "seconds": 28.3,
+   "persist.sys.locale": "en-US"
+  }
+ },
+ "talkback": {
+  "present": true,
+  "accessibility_packages": [
+   "package:com.android.systemui.accessibility.accessibilitymenu",
+   "package:com.google.android.accessibility.switchaccess",
+   "package:com.google.android.apps.accessibility.voiceaccess",
+   "package:com.google.android.marvin.talkbackoverlay",
+   "package:com.google.android.marvin.talkback",
+   "package:com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__"
+  ],
+  "enabled_services": "com.google.android.marvin.talkback/com.google.android.marvin.talkback.TalkBackService",
+  "cold_start_ms_with_talkback": {
+   "expo": [
+    222,
+    184,
+    156
+   ],
+   "rncli": [
+    218,
+    161,
+    156
+   ],
+   "flutter": [
+    613,
+    502,
+    541
+   ],
+   "kotlin": [
+    378,
+    259,
+    237
+   ],
+   "capacitor": [
+    305,
+    315,
+    340
+   ]
+  }
+ },
+ "apps": {
+  "expo": {
+   "pkg": "com.area.poc.expo",
+   "apk_bytes": 66997003,
+   "install": {
+    "ok": true,
+    "seconds": 1.0,
+    "out": "Performing Streamed Install\nSuccess"
+   },
+   "cold_start_median_ms": 290,
+   "pss_median_kb": 49887,
+   "installed_code_kb": 69816,
+   "data_kb": 616,
+   "alive_after_start": true,
+   "error": null,
+   "package_dump": [
+    "minSdk=24",
+    "targetSdk=36",
+    "versionName=1.0.0"
+   ],
+   "cold_start_ms": [
+    664,
+    208,
+    1805,
+    290,
+    252
+   ],
+   "launch_states": [
+    "COLD",
+    "COLD",
+    "COLD",
+    "COLD",
+    "COLD"
+   ],
+   "pss_kb": [
+    57106,
+    49785,
+    49887
+   ],
+   "crashed": false,
+   "a11y": {
+    "main": {
+     "nodes": 19,
+     "interactive_any": 6,
+     "interactive_any_labelled": 6,
+     "actionable": 5,
+     "actionable_own_label": 5,
+     "actionable_labelled": 5,
+     "atf_small_targets": [
+      {
+       "label": "WORKFLOWS",
+       "w_dp": 101.7,
+       "h_dp": 35.4
+      },
+      {
+       "label": "SETTINGS",
+       "w_dp": 82.3,
+       "h_dp": 35.4
+      },
+      {
+       "label": "Enable workflow GitHub → Discord",
+       "w_dp": 46.5,
+       "h_dp": 27.0
+      },
+      {
+       "label": "Enable workflow Gmail → Slack",
+       "w_dp": 46.5,
+       "h_dp": 27.0
+      },
+      {
+       "label": "Enable workflow Timer → Webhook",
+       "w_dp": 46.5,
+       "h_dp": 27.0
+      }
+     ],
+     "atf_missing_label": [],
+     "atf_duplicate_labels": [],
+     "atf_editable_content_desc": 0,
+     "webviews": []
+    },
+    "settings": {
+     "nodes": 15,
+     "interactive_any": 4,
+     "interactive_any_labelled": 3,
+     "actionable": 4,
+     "actionable_own_label": 4,
+     "actionable_labelled": 3,
+     "atf_small_targets": [
+      {
+       "label": "WORKFLOWS",
+       "w_dp": 101.7,
+       "h_dp": 35.4
+      },
+      {
+       "label": "SETTINGS",
+       "w_dp": 82.3,
+       "h_dp": 35.4
+      },
+      {
+       "label": "Save the server address",
+       "w_dp": 379.4,
+       "h_dp": 35.4
+      }
+     ],
+     "atf_missing_label": [
+      {
+       "class": "android.widget.EditText",
+       "bounds": "[42,370][1038,496]"
+      }
+     ],
+     "atf_duplicate_labels": [],
+     "atf_editable_content_desc": 0,
+     "webviews": []
+    },
+    "toggles": [
+     {
+      "class": "android.widget.Switch",
+      "checkable": "true",
+      "checked": "false",
+      "label": "Enable workflow GitHub → Discord",
+      "text": "",
+      "content-desc": "Enable workflow GitHub → Discord",
+      "clickable": "true"
+     },
+     {
+      "class": "android.widget.Switch",
+      "checkable": "true",
+      "checked": "false",
+      "label": "Enable workflow Gmail → Slack",
+      "text": "",
+      "content-desc": "Enable workflow Gmail → Slack",
+      "clickable": "true"
+     },
+     {
+      "class": "android.widget.Switch",
+      "checkable": "true",
+      "checked": "false",
+      "label": "Enable workflow Timer → Webhook",
+      "text": "",
+      "content-desc": "Enable workflow Timer → Webhook",
+      "clickable": "true"
+     }
+    ],
+    "toggle_nodes": 3,
+    "toggles_checkable": 3,
+    "toggle_state_change_exposed": true,
+    "toggle_explicit_label": 3,
+    "settings_checks": {
+     "edit_fields": 1,
+     "url_field": {
+      "class": "android.widget.EditText",
+      "text": "http://10.0.2.2:8080",
+      "hint": "",
+      "content-desc": "",
+      "focusable": "true"
+     },
+     "url_field_label_source": "sibling-text-only",
+     "save_button_explicit_label": true,
+     "save_button": {
+      "class": "android.widget.Button",
+      "text": "",
+      "content-desc": "Save the server address",
+      "clickable": "true"
+     },
+     "save_button_actionable": true
+    },
+    "talkback_main": {
+     "nodes": 19,
+     "interactive_any": 6,
+     "interactive_any_labelled": 6,
+     "actionable": 5,
+     "actionable_own_label": 5,
+     "actionable_labelled": 5,
+     "atf_small_targets": [
+      {
+       "label": "WORKFLOWS",
+       "w_dp": 101.7,
+       "h_dp": 35.4
+      },
+      {
+       "label": "SETTINGS",
+       "w_dp": 82.3,
+       "h_dp": 35.4
+      },
+      {
+       "label": "Enable workflow GitHub → Discord",
+       "w_dp": 46.5,
+       "h_dp": 27.0
+      },
+      {
+       "label": "Enable workflow Gmail → Slack",
+       "w_dp": 46.5,
+       "h_dp": 27.0
+      },
+      {
+       "label": "Enable workflow Timer → Webhook",
+       "w_dp": 46.5,
+       "h_dp": 27.0
+      }
+     ],
+     "atf_missing_label": [],
+     "atf_duplicate_labels": [],
+     "atf_editable_content_desc": 0,
+     "webviews": []
+    }
+   },
+   "locale": {
+    "en": {
+     "main": {
+      "Settings": true,
+      "Enable workflow": true
+     },
+     "settings": {
+      "Server URL": true,
+      "Save the server address": true
+     }
+    },
+    "fr": {
+     "main": {
+      "Réglages": true,
+      "Activer le workflow": true
+     },
+     "settings": {
+      "Adresse du serveur": true,
+      "Enregistrer l'adresse du serveur": true
+     }
+    },
+    "en2": {
+     "main": {
+      "Settings": true,
+      "Enable workflow": true
+     },
+     "settings": {
+      "Server URL": true,
+      "Save the server address": true
+     }
+    }
+   },
+   "locale_ok": {
+    "en": true,
+    "fr": true,
+    "en2": true
+   },
+   "keyboard": {
+    "DPAD_DOWN": {
+     "focus_sequence": [
+      "(aucun)",
+      "WORKFLOWS",
+      "Enable workflow GitHub → Discord",
+      "Enable workflow Gmail → Slack",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook"
+     ],
+     "targets": 5,
+     "reached": 4,
+     "reached_in_visual_order": true,
+     "target_labels": [
+      "WORKFLOWS",
+      "SETTINGS",
+      "Enable workflow GitHub → Discord",
+      "Enable workflow Gmail → Slack",
+      "Enable workflow Timer → Webhook"
+     ]
+    },
+    "TAB": {
+     "focus_sequence": [
+      "(aucun)",
+      "WORKFLOWS",
+      "SETTINGS",
+      "Enable workflow GitHub → Discord",
+      "Enable workflow Gmail → Slack",
+      "Enable workflow Timer → Webhook",
+      "WORKFLOWS",
+      "SETTINGS",
+      "Enable workflow GitHub → Discord",
+      "Enable workflow Gmail → Slack",
+      "Enable workflow Timer → Webhook"
+     ],
+     "targets": 5,
+     "reached": 5,
+     "reached_in_visual_order": true,
+     "target_labels": [
+      "WORKFLOWS",
+      "SETTINGS",
+      "Enable workflow GitHub → Discord",
+      "Enable workflow Gmail → Slack",
+      "Enable workflow Timer → Webhook"
+     ]
+    }
+   },
+   "talkback_log_lines": 181,
+   "talkback_tts_not_ready": true
+  },
+  "rncli": {
+   "pkg": "com.area.poc.rncli",
+   "apk_bytes": 60400769,
+   "install": {
+    "ok": true,
+    "seconds": 0.5,
+    "out": "Performing Streamed Install\nSuccess"
+   },
+   "cold_start_median_ms": 169,
+   "pss_median_kb": 52334,
+   "installed_code_kb": 71348,
+   "data_kb": 844,
+   "alive_after_start": true,
+   "error": null,
+   "package_dump": [
+    "minSdk=24",
+    "targetSdk=36",
+    "versionName=1.0"
+   ],
+   "cold_start_ms": [
+    174,
+    152,
+    163,
+    169,
+    169
+   ],
+   "launch_states": [
+    "COLD",
+    "COLD",
+    "COLD",
+    "COLD",
+    "COLD"
+   ],
+   "pss_kb": [
+    61949,
+    52318,
+    52334
+   ],
+   "crashed": false,
+   "a11y": {
+    "main": {
+     "nodes": 19,
+     "interactive_any": 6,
+     "interactive_any_labelled": 6,
+     "actionable": 5,
+     "actionable_own_label": 5,
+     "actionable_labelled": 5,
+     "atf_small_targets": [
+      {
+       "label": "WORKFLOWS",
+       "w_dp": 101.7,
+       "h_dp": 35.4
+      },
+      {
+       "label": "SETTINGS",
+       "w_dp": 82.3,
+       "h_dp": 35.4
+      },
+      {
+       "label": "Enable workflow GitHub → Discord",
+       "w_dp": 46.5,
+       "h_dp": 27.0
+      },
+      {
+       "label": "Enable workflow Gmail → Slack",
+       "w_dp": 46.5,
+       "h_dp": 27.0
+      },
+      {
+       "label": "Enable workflow Timer → Webhook",
+       "w_dp": 46.5,
+       "h_dp": 27.0
+      }
+     ],
+     "atf_missing_label": [],
+     "atf_duplicate_labels": [],
+     "atf_editable_content_desc": 0,
+     "webviews": []
+    },
+    "settings": {
+     "nodes": 15,
+     "interactive_any": 4,
+     "interactive_any_labelled": 3,
+     "actionable": 4,
+     "actionable_own_label": 4,
+     "actionable_labelled": 3,
+     "atf_small_targets": [
+      {
+       "label": "WORKFLOWS",
+       "w_dp": 101.7,
+       "h_dp": 35.4
+      },
+      {
+       "label": "SETTINGS",
+       "w_dp": 82.3,
+       "h_dp": 35.4
+      },
+      {
+       "label": "Save the server address",
+       "w_dp": 379.4,
+       "h_dp": 35.4
+      }
+     ],
+     "atf_missing_label": [
+      {
+       "class": "android.widget.EditText",
+       "bounds": "[42,370][1038,496]"
+      }
+     ],
+     "atf_duplicate_labels": [],
+     "atf_editable_content_desc": 0,
+     "webviews": []
+    },
+    "toggles": [
+     {
+      "class": "android.widget.Switch",
+      "checkable": "true",
+      "checked": "false",
+      "label": "Enable workflow GitHub → Discord",
+      "text": "",
+      "content-desc": "Enable workflow GitHub → Discord",
+      "clickable": "true"
+     },
+     {
+      "class": "android.widget.Switch",
+      "checkable": "true",
+      "checked": "false",
+      "label": "Enable workflow Gmail → Slack",
+      "text": "",
+      "content-desc": "Enable workflow Gmail → Slack",
+      "clickable": "true"
+     },
+     {
+      "class": "android.widget.Switch",
+      "checkable": "true",
+      "checked": "false",
+      "label": "Enable workflow Timer → Webhook",
+      "text": "",
+      "content-desc": "Enable workflow Timer → Webhook",
+      "clickable": "true"
+     }
+    ],
+    "toggle_nodes": 3,
+    "toggles_checkable": 3,
+    "toggle_state_change_exposed": true,
+    "toggle_explicit_label": 3,
+    "settings_checks": {
+     "edit_fields": 1,
+     "url_field": {
+      "class": "android.widget.EditText",
+      "text": "http://10.0.2.2:8080",
+      "hint": "",
+      "content-desc": "",
+      "focusable": "true"
+     },
+     "url_field_label_source": "sibling-text-only",
+     "save_button_explicit_label": true,
+     "save_button": {
+      "class": "android.widget.Button",
+      "text": "",
+      "content-desc": "Save the server address",
+      "clickable": "true"
+     },
+     "save_button_actionable": true
+    },
+    "talkback_main": {
+     "nodes": 19,
+     "interactive_any": 6,
+     "interactive_any_labelled": 6,
+     "actionable": 5,
+     "actionable_own_label": 5,
+     "actionable_labelled": 5,
+     "atf_small_targets": [
+      {
+       "label": "WORKFLOWS",
+       "w_dp": 101.7,
+       "h_dp": 35.4
+      },
+      {
+       "label": "SETTINGS",
+       "w_dp": 82.3,
+       "h_dp": 35.4
+      },
+      {
+       "label": "Enable workflow GitHub → Discord",
+       "w_dp": 46.5,
+       "h_dp": 27.0
+      },
+      {
+       "label": "Enable workflow Gmail → Slack",
+       "w_dp": 46.5,
+       "h_dp": 27.0
+      },
+      {
+       "label": "Enable workflow Timer → Webhook",
+       "w_dp": 46.5,
+       "h_dp": 27.0
+      }
+     ],
+     "atf_missing_label": [],
+     "atf_duplicate_labels": [],
+     "atf_editable_content_desc": 0,
+     "webviews": []
+    }
+   },
+   "locale": {
+    "en": {
+     "main": {
+      "Settings": true,
+      "Enable workflow": true
+     },
+     "settings": {
+      "Server URL": true,
+      "Save the server address": true
+     }
+    },
+    "fr": {
+     "main": {
+      "Réglages": true,
+      "Activer le workflow": true
+     },
+     "settings": {
+      "Adresse du serveur": true,
+      "Enregistrer l'adresse du serveur": true
+     }
+    },
+    "en2": {
+     "main": {
+      "Settings": true,
+      "Enable workflow": true
+     },
+     "settings": {
+      "Server URL": true,
+      "Save the server address": true
+     }
+    }
+   },
+   "locale_ok": {
+    "en": true,
+    "fr": true,
+    "en2": true
+   },
+   "keyboard": {
+    "DPAD_DOWN": {
+     "focus_sequence": [
+      "(aucun)",
+      "WORKFLOWS",
+      "Enable workflow GitHub → Discord",
+      "Enable workflow Gmail → Slack",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook"
+     ],
+     "targets": 5,
+     "reached": 4,
+     "reached_in_visual_order": true,
+     "target_labels": [
+      "WORKFLOWS",
+      "SETTINGS",
+      "Enable workflow GitHub → Discord",
+      "Enable workflow Gmail → Slack",
+      "Enable workflow Timer → Webhook"
+     ]
+    },
+    "TAB": {
+     "focus_sequence": [
+      "(aucun)",
+      "WORKFLOWS",
+      "SETTINGS",
+      "Enable workflow GitHub → Discord",
+      "Enable workflow Gmail → Slack",
+      "Enable workflow Timer → Webhook",
+      "WORKFLOWS",
+      "SETTINGS",
+      "Enable workflow GitHub → Discord",
+      "Enable workflow Gmail → Slack",
+      "Enable workflow Timer → Webhook"
+     ],
+     "targets": 5,
+     "reached": 5,
+     "reached_in_visual_order": true,
+     "target_labels": [
+      "WORKFLOWS",
+      "SETTINGS",
+      "Enable workflow GitHub → Discord",
+      "Enable workflow Gmail → Slack",
+      "Enable workflow Timer → Webhook"
+     ]
+    }
+   },
+   "talkback_log_lines": 156,
+   "talkback_tts_not_ready": true
+  },
+  "flutter": {
+   "pkg": "com.area.poc.area_poc_flutter",
+   "apk_bytes": 48226433,
+   "install": {
+    "ok": true,
+    "seconds": 0.3,
+    "out": "Performing Streamed Install\nSuccess"
+   },
+   "cold_start_median_ms": 402,
+   "pss_median_kb": 58559,
+   "installed_code_kb": 47956,
+   "data_kb": 216,
+   "alive_after_start": true,
+   "error": null,
+   "package_dump": [
+    "minSdk=24",
+    "targetSdk=36",
+    "versionName=1.0.0"
+   ],
+   "cold_start_ms": [
+    463,
+    404,
+    402,
+    401,
+    389
+   ],
+   "launch_states": [
+    "COLD",
+    "COLD",
+    "COLD",
+    "COLD",
+    "COLD"
+   ],
+   "pss_kb": [
+    58546,
+    58559,
+    58753
+   ],
+   "crashed": false,
+   "a11y": {
+    "main": {
+     "nodes": 16,
+     "interactive_any": 9,
+     "interactive_any_labelled": 9,
+     "actionable": 5,
+     "actionable_own_label": 5,
+     "actionable_labelled": 5,
+     "atf_small_targets": [],
+     "atf_missing_label": [],
+     "atf_duplicate_labels": [],
+     "atf_editable_content_desc": 0,
+     "webviews": []
+    },
+    "settings": {
+     "nodes": 12,
+     "interactive_any": 5,
+     "interactive_any_labelled": 5,
+     "actionable": 3,
+     "actionable_own_label": 3,
+     "actionable_labelled": 3,
+     "atf_small_targets": [],
+     "atf_missing_label": [],
+     "atf_duplicate_labels": [],
+     "atf_editable_content_desc": 0,
+     "webviews": []
+    },
+    "toggles": [
+     {
+      "class": "android.widget.Switch",
+      "checkable": "true",
+      "checked": "false",
+      "label": "GitHub → Discord",
+      "text": "",
+      "content-desc": "GitHub → Discord",
+      "clickable": "true"
+     },
+     {
+      "class": "android.widget.Switch",
+      "checkable": "true",
+      "checked": "false",
+      "label": "Gmail → Slack",
+      "text": "",
+      "content-desc": "Gmail → Slack",
+      "clickable": "true"
+     },
+     {
+      "class": "android.widget.Switch",
+      "checkable": "true",
+      "checked": "false",
+      "label": "Timer → Webhook",
+      "text": "",
+      "content-desc": "Timer → Webhook",
+      "clickable": "true"
+     }
+    ],
+    "toggle_nodes": 3,
+    "toggles_checkable": 3,
+    "toggle_state_change_exposed": true,
+    "toggle_explicit_label": 0,
+    "settings_checks": {
+     "edit_fields": 1,
+     "url_field": {
+      "class": "android.widget.EditText",
+      "text": "http://10.0.2.2:8080",
+      "hint": "Server URL",
+      "content-desc": "",
+      "focusable": "true"
+     },
+     "url_field_label_source": "hint",
+     "save_button_explicit_label": true,
+     "save_button": {
+      "class": "android.widget.Button",
+      "text": "",
+      "content-desc": "Save the server address",
+      "clickable": "false"
+     },
+     "save_button_actionable": false
+    },
+    "talkback_main": {
+     "nodes": 16,
+     "interactive_any": 9,
+     "interactive_any_labelled": 9,
+     "actionable": 5,
+     "actionable_own_label": 5,
+     "actionable_labelled": 5,
+     "atf_small_targets": [],
+     "atf_missing_label": [],
+     "atf_duplicate_labels": [],
+     "atf_editable_content_desc": 0,
+     "webviews": []
+    }
+   },
+   "locale": {
+    "en": {
+     "main": {
+      "Settings": true,
+      "Enable workflow": true
+     },
+     "settings": {
+      "Server URL": true,
+      "Save the server address": true
+     }
+    },
+    "fr": {
+     "main": {
+      "Réglages": true,
+      "Activer le workflow": true
+     },
+     "settings": {
+      "Adresse du serveur": true,
+      "Enregistrer l'adresse du serveur": true
+     }
+    },
+    "en2": {
+     "main": {
+      "Settings": true,
+      "Enable workflow": true
+     },
+     "settings": {
+      "Server URL": true,
+      "Save the server address": true
+     }
+    }
+   },
+   "locale_ok": {
+    "en": true,
+    "fr": true,
+    "en2": true
+   },
+   "keyboard": {
+    "DPAD_DOWN": {
+     "focus_sequence": [
+      "(aucun)",
+      "Workflows Settings Enable workflow GitHub → Discord GitHub → Discord Enable workflow Gmail → Slack Gmail → Slack Enable workflow Timer → Webhook Timer → Webhook",
+      "Workflows",
+      "GitHub → Discord",
+      "Gmail → Slack",
+      "Timer → Webhook",
+      "Timer → Webhook",
+      "Timer → Webhook",
+      "Timer → Webhook",
+      "Timer → Webhook",
+      "Timer → Webhook"
+     ],
+     "targets": 5,
+     "reached": 4,
+     "reached_in_visual_order": true,
+     "target_labels": [
+      "Workflows",
+      "Settings",
+      "GitHub → Discord",
+      "Gmail → Slack",
+      "Timer → Webhook"
+     ]
+    },
+    "TAB": {
+     "focus_sequence": [
+      "[initial] Workflows Settings Enable workflow GitHub → Discord GitHub → Discord Enable workflow Gmail → Slack Gmail → Slack Enable workflow Timer → Webhook Timer → Webhook",
+      "Workflows",
+      "Settings",
+      "GitHub → Discord",
+      "Gmail → Slack",
+      "Timer → Webhook",
+      "Workflows",
+      "Settings",
+      "GitHub → Discord",
+      "Gmail → Slack",
+      "Timer → Webhook"
+     ],
+     "targets": 5,
+     "reached": 5,
+     "reached_in_visual_order": true,
+     "target_labels": [
+      "Workflows",
+      "Settings",
+      "GitHub → Discord",
+      "Gmail → Slack",
+      "Timer → Webhook"
+     ]
+    }
+   },
+   "talkback_log_lines": 156,
+   "talkback_tts_not_ready": true
+  },
+  "kotlin": {
+   "pkg": "com.area.poc.kotlin",
+   "apk_bytes": 1607170,
+   "install": {
+    "ok": true,
+    "seconds": 0.2,
+    "out": "Performing Streamed Install\nSuccess"
+   },
+   "cold_start_median_ms": 251,
+   "pss_median_kb": 18987,
+   "installed_code_kb": 3536,
+   "data_kb": 352,
+   "alive_after_start": true,
+   "error": null,
+   "package_dump": [
+    "minSdk=24",
+    "targetSdk=36",
+    "versionName=1.0"
+   ],
+   "cold_start_ms": [
+    296,
+    251,
+    235,
+    252,
+    243
+   ],
+   "launch_states": [
+    "COLD",
+    "COLD",
+    "COLD",
+    "COLD",
+    "COLD"
+   ],
+   "pss_kb": [
+    25153,
+    18963,
+    18987
+   ],
+   "crashed": false,
+   "a11y": {
+    "main": {
+     "nodes": 27,
+     "interactive_any": 5,
+     "interactive_any_labelled": 5,
+     "actionable": 5,
+     "actionable_own_label": 0,
+     "actionable_labelled": 5,
+     "atf_small_targets": [],
+     "atf_missing_label": [],
+     "atf_duplicate_labels": [],
+     "atf_editable_content_desc": 0,
+     "webviews": []
+    },
+    "settings": {
+     "nodes": 20,
+     "interactive_any": 4,
+     "interactive_any_labelled": 4,
+     "actionable": 4,
+     "actionable_own_label": 1,
+     "actionable_labelled": 4,
+     "atf_small_targets": [],
+     "atf_missing_label": [],
+     "atf_duplicate_labels": [],
+     "atf_editable_content_desc": 0,
+     "webviews": []
+    },
+    "toggles": [
+     {
+      "class": "android.view.View",
+      "checkable": "true",
+      "checked": "false",
+      "label": "Enable workflow GitHub → Discord",
+      "text": "",
+      "content-desc": "",
+      "clickable": "true"
+     },
+     {
+      "class": "android.view.View",
+      "checkable": "true",
+      "checked": "false",
+      "label": "Enable workflow Gmail → Slack",
+      "text": "",
+      "content-desc": "",
+      "clickable": "true"
+     },
+     {
+      "class": "android.view.View",
+      "checkable": "true",
+      "checked": "false",
+      "label": "Enable workflow Timer → Webhook",
+      "text": "",
+      "content-desc": "",
+      "clickable": "true"
+     }
+    ],
+    "toggle_nodes": 3,
+    "toggles_checkable": 3,
+    "toggle_state_change_exposed": true,
+    "toggle_explicit_label": 3,
+    "settings_checks": {
+     "edit_fields": 1,
+     "url_field": {
+      "class": "android.widget.EditText",
+      "text": "http://10.0.2.2:8080",
+      "hint": "",
+      "content-desc": "",
+      "focusable": "true"
+     },
+     "url_field_label_source": "child-text",
+     "save_button_explicit_label": true,
+     "save_button": {
+      "class": "android.view.View",
+      "text": "",
+      "content-desc": "Save the server address",
+      "clickable": "false"
+     },
+     "save_button_actionable": true
+    },
+    "talkback_main": {
+     "nodes": 27,
+     "interactive_any": 5,
+     "interactive_any_labelled": 5,
+     "actionable": 5,
+     "actionable_own_label": 0,
+     "actionable_labelled": 5,
+     "atf_small_targets": [],
+     "atf_missing_label": [],
+     "atf_duplicate_labels": [],
+     "atf_editable_content_desc": 0,
+     "webviews": []
+    }
+   },
+   "locale": {
+    "en": {
+     "main": {
+      "Settings": true,
+      "Enable workflow": true
+     },
+     "settings": {
+      "Server URL": true,
+      "Save the server address": true
+     }
+    },
+    "fr": {
+     "main": {
+      "Réglages": true,
+      "Activer le workflow": true
+     },
+     "settings": {
+      "Adresse du serveur": true,
+      "Enregistrer l'adresse du serveur": true
+     }
+    },
+    "en2": {
+     "main": {
+      "Settings": true,
+      "Enable workflow": true
+     },
+     "settings": {
+      "Server URL": true,
+      "Save the server address": true
+     }
+    }
+   },
+   "locale_ok": {
+    "en": true,
+    "fr": true,
+    "en2": true
+   },
+   "keyboard": {
+    "DPAD_DOWN": {
+     "focus_sequence": [
+      "(aucun)",
+      "Workflows",
+      "Enable workflow GitHub → Discord",
+      "Enable workflow Gmail → Slack",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook"
+     ],
+     "targets": 5,
+     "reached": 4,
+     "reached_in_visual_order": true,
+     "target_labels": [
+      "Workflows",
+      "Settings",
+      "Enable workflow GitHub → Discord",
+      "Enable workflow Gmail → Slack",
+      "Enable workflow Timer → Webhook"
+     ]
+    },
+    "TAB": {
+     "focus_sequence": [
+      "(aucun)",
+      "Workflows",
+      "Settings",
+      "Enable workflow GitHub → Discord",
+      "Enable workflow Gmail → Slack",
+      "Enable workflow Timer → Webhook",
+      "Workflows",
+      "Settings",
+      "Enable workflow GitHub → Discord",
+      "Enable workflow Gmail → Slack",
+      "Enable workflow Timer → Webhook"
+     ],
+     "targets": 5,
+     "reached": 5,
+     "reached_in_visual_order": true,
+     "target_labels": [
+      "Workflows",
+      "Settings",
+      "Enable workflow GitHub → Discord",
+      "Enable workflow Gmail → Slack",
+      "Enable workflow Timer → Webhook"
+     ]
+    }
+   },
+   "talkback_log_lines": 176,
+   "talkback_tts_not_ready": true
+  },
+  "capacitor": {
+   "pkg": "com.area.poc.capacitor",
+   "apk_bytes": 1171509,
+   "install": {
+    "ok": true,
+    "seconds": 0.2,
+    "out": "Performing Streamed Install\nSuccess"
+   },
+   "cold_start_median_ms": 236,
+   "pss_median_kb": 64557,
+   "installed_code_kb": 1956,
+   "data_kb": 920,
+   "alive_after_start": true,
+   "error": null,
+   "package_dump": [
+    "minSdk=26",
+    "targetSdk=37",
+    "versionName=1.0"
+   ],
+   "cold_start_ms": [
+    306,
+    236,
+    217,
+    234,
+    237
+   ],
+   "launch_states": [
+    "COLD",
+    "COLD",
+    "COLD",
+    "COLD",
+    "COLD"
+   ],
+   "pss_kb": [
+    66431,
+    64532,
+    64557
+   ],
+   "crashed": false,
+   "a11y": {
+    "main": {
+     "nodes": 23,
+     "interactive_any": 6,
+     "interactive_any_labelled": 6,
+     "actionable": 5,
+     "actionable_own_label": 5,
+     "actionable_labelled": 5,
+     "atf_small_targets": [
+      {
+       "label": "Workflows",
+       "w_dp": 80.0,
+       "h_dp": 21.7
+      },
+      {
+       "label": "Settings",
+       "w_dp": 65.1,
+       "h_dp": 21.7
+      },
+      {
+       "label": "Enable workflow GitHub → Discord",
+       "w_dp": 33.1,
+       "h_dp": 32.8
+      },
+      {
+       "label": "Enable workflow Gmail → Slack",
+       "w_dp": 33.1,
+       "h_dp": 32.8
+      },
+      {
+       "label": "Enable workflow Timer → Webhook",
+       "w_dp": 33.1,
+       "h_dp": 32.8
+      }
+     ],
+     "atf_missing_label": [],
+     "atf_duplicate_labels": [],
+     "atf_editable_content_desc": 0,
+     "webviews": [
+      {
+       "text": "",
+       "content-desc": "",
+       "children_nodes": 16
+      },
+      {
+       "text": "AREA PoC Capacitor",
+       "content-desc": "",
+       "children_nodes": 15
+      }
+     ]
+    },
+    "settings": {
+     "nodes": 18,
+     "interactive_any": 5,
+     "interactive_any_labelled": 5,
+     "actionable": 4,
+     "actionable_own_label": 4,
+     "actionable_labelled": 4,
+     "atf_small_targets": [
+      {
+       "label": "Workflows",
+       "w_dp": 80.0,
+       "h_dp": 21.7
+      },
+      {
+       "label": "Settings",
+       "w_dp": 65.1,
+       "h_dp": 21.7
+      },
+      {
+       "label": "Server URL",
+       "w_dp": 365.0,
+       "h_dp": 45.3
+      },
+      {
+       "label": "Save the server address",
+       "w_dp": 365.0,
+       "h_dp": 23.2
+      }
+     ],
+     "atf_missing_label": [],
+     "atf_duplicate_labels": [],
+     "atf_editable_content_desc": 0,
+     "webviews": [
+      {
+       "text": "",
+       "content-desc": "",
+       "children_nodes": 11
+      },
+      {
+       "text": "AREA PoC Capacitor",
+       "content-desc": "",
+       "children_nodes": 10
+      }
+     ]
+    },
+    "toggles": [
+     {
+      "class": "android.widget.ToggleButton",
+      "checkable": "false",
+      "checked": "false",
+      "label": "Enable workflow GitHub → Discord",
+      "text": "Enable workflow GitHub → Discord",
+      "content-desc": "",
+      "clickable": "true"
+     },
+     {
+      "class": "android.widget.ToggleButton",
+      "checkable": "false",
+      "checked": "false",
+      "label": "Enable workflow Gmail → Slack",
+      "text": "Enable workflow Gmail → Slack",
+      "content-desc": "",
+      "clickable": "true"
+     },
+     {
+      "class": "android.widget.ToggleButton",
+      "checkable": "false",
+      "checked": "false",
+      "label": "Enable workflow Timer → Webhook",
+      "text": "Enable workflow Timer → Webhook",
+      "content-desc": "",
+      "clickable": "true"
+     }
+    ],
+    "toggle_nodes": 3,
+    "toggles_checkable": 0,
+    "toggle_state_change_exposed": false,
+    "toggle_explicit_label": 3,
+    "settings_checks": {
+     "edit_fields": 1,
+     "url_field": {
+      "class": "android.widget.EditText",
+      "text": "http://10.0.2.2:8080",
+      "hint": "Server URL",
+      "content-desc": "",
+      "focusable": "true"
+     },
+     "url_field_label_source": "hint",
+     "save_button_explicit_label": true,
+     "save_button": {
+      "class": "android.widget.Button",
+      "text": "Save the server address",
+      "content-desc": "",
+      "clickable": "true"
+     },
+     "save_button_actionable": true
+    },
+    "talkback_main": {
+     "nodes": 23,
+     "interactive_any": 7,
+     "interactive_any_labelled": 7,
+     "actionable": 6,
+     "actionable_own_label": 5,
+     "actionable_labelled": 6,
+     "atf_small_targets": [
+      {
+       "label": "Workflows",
+       "w_dp": 80.0,
+       "h_dp": 21.7
+      },
+      {
+       "label": "Settings",
+       "w_dp": 65.1,
+       "h_dp": 21.7
+      },
+      {
+       "label": "Enable workflow GitHub → Discord",
+       "w_dp": 33.1,
+       "h_dp": 32.8
+      },
+      {
+       "label": "Enable workflow Gmail → Slack",
+       "w_dp": 33.1,
+       "h_dp": 32.8
+      },
+      {
+       "label": "Enable workflow Timer → Webhook",
+       "w_dp": 33.1,
+       "h_dp": 32.8
+      }
+     ],
+     "atf_missing_label": [],
+     "atf_duplicate_labels": [],
+     "atf_editable_content_desc": 0,
+     "webviews": [
+      {
+       "text": "",
+       "content-desc": "",
+       "children_nodes": 16
+      },
+      {
+       "text": "AREA PoC Capacitor",
+       "content-desc": "",
+       "children_nodes": 15
+      }
+     ]
+    }
+   },
+   "locale": {
+    "en": {
+     "main": {
+      "Settings": true,
+      "Enable workflow": true
+     },
+     "settings": {
+      "Server URL": true,
+      "Save the server address": true
+     }
+    },
+    "fr": {
+     "main": {
+      "Réglages": true,
+      "Activer le workflow": true
+     },
+     "settings": {
+      "Adresse du serveur": true,
+      "Enregistrer l'adresse du serveur": true
+     }
+    },
+    "en2": {
+     "main": {
+      "Settings": true,
+      "Enable workflow": true
+     },
+     "settings": {
+      "Server URL": true,
+      "Save the server address": true
+     }
+    }
+   },
+   "locale_ok": {
+    "en": true,
+    "fr": true,
+    "en2": true
+   },
+   "keyboard": {
+    "DPAD_DOWN": {
+     "focus_sequence": [
+      "[initial] AREA PoC Capacitor",
+      "Workflows",
+      "Enable workflow GitHub → Discord",
+      "Enable workflow Gmail → Slack",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook",
+      "Enable workflow Timer → Webhook"
+     ],
+     "targets": 5,
+     "reached": 4,
+     "reached_in_visual_order": true,
+     "target_labels": [
+      "Workflows",
+      "Settings",
+      "Enable workflow GitHub → Discord",
+      "Enable workflow Gmail → Slack",
+      "Enable workflow Timer → Webhook"
+     ]
+    },
+    "TAB": {
+     "focus_sequence": [
+      "[initial] AREA PoC Capacitor",
+      "Workflows",
+      "Settings",
+      "Enable workflow GitHub → Discord",
+      "Enable workflow Gmail → Slack",
+      "Enable workflow Timer → Webhook",
+      null,
+      "Workflows",
+      "Settings",
+      "Enable workflow GitHub → Discord",
+      "Enable workflow Gmail → Slack"
+     ],
+     "targets": 5,
+     "reached": 5,
+     "reached_in_visual_order": true,
+     "target_labels": [
+      "Workflows",
+      "Settings",
+      "Enable workflow GitHub → Discord",
+      "Enable workflow Gmail → Slack",
+      "Enable workflow Timer → Webhook"
+     ]
+    }
+   },
+   "talkback_log_lines": 65,
+   "talkback_tts_not_ready": false
+  }
+ }
+}

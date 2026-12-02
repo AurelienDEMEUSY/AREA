@@ -1,0 +1,35 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from emulator.Dockerfile
+#1 transferring dockerfile: 1.75kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:25.0.5.1_2-jre
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/eclipse-temurin:25.0.5.1_2-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa
+#4 resolve docker.io/library/eclipse-temurin:25.0.5.1_2-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa done
+#4 DONE 0.0s
+
+#5 [3/4] RUN curl -fsSLo /tmp/clt.zip https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip  && echo "e025545c62a8e64c7559119566a569fb1dec5f60  /tmp/clt.zip" | sha1sum -c -  && mkdir -p /opt/android-sdk/cmdline-tools && unzip -q /tmp/clt.zip -d /opt/android-sdk/cmdline-tools  && mv /opt/android-sdk/cmdline-tools/cmdline-tools /opt/android-sdk/cmdline-tools/latest && rm /tmp/clt.zip  && yes | sdkmanager --licenses > /dev/null  && sdkmanager --install "platform-tools" "emulator" "system-images;android-36;google_apis;x86_64" > /dev/null
+#5 CACHED
+
+#6 [2/4] RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates unzip python3       libpulse0 libnss3 libxcomposite1 libxcursor1 libxi6 libxtst6 libxdamage1 libxrandr2 libgl1 libegl1       libasound2t64 libdbus-1-3 libfontconfig1 libxkbfile1 libxkbcommon0 libxkbcommon-x11-0 libx11-xcb1 libbsd0     && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [4/4] RUN mkdir -p /opt/android-user/avd && echo no | avdmanager create avd -n poc19 -k "system-images;android-36;google_apis;x86_64" -d pixel_6  && cfg=$(find / -xdev -path '*poc19.avd/config.ini' 2>/dev/null | head -1) && echo "AVD config: $cfg"  && printf 'hw.ramSize=3072\nhw.cpu.ncore=4\ndisk.dataPartition.size=6G\nhw.keyboard=yes\n' >> "$cfg"  && emulator -list-avds | grep -x poc19
+#7 CACHED
+
+#8 exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:f22fb09290a8bd0a3e32533c620acb794d68f25fa969e187e2a8c68c901029b6 done
+#8 exporting config sha256:a7e50c93b3450bb68d9119cd4e9278476c16f6f6ff1e6260215b9ea6c21787c2 done
+#8 exporting attestation manifest sha256:9f599a0fdbc39bd7a29548d9553ec0490bd563ec1553ec45739f8068923b265b done
+#8 exporting manifest list sha256:9d304d0538e8fbf8c9e8cf79c799eb2b59c349bdbbcd1e60eb3e2711880ce391 done
+#8 naming to docker.io/library/poc-19-emulator:latest done
+#8 unpacking to docker.io/library/poc-19-emulator:latest done
+#8 DONE 0.0s

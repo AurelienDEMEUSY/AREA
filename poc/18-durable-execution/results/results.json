@@ -1,0 +1,284 @@
+{
+  "date": "2026-12-02T19:17:15.623Z",
+  "node": "v24.22.3",
+  "nG": 2000,
+  "nC": 200,
+  "workerConcurrency": 20,
+  "reviewTimeoutS": 60,
+  "candidates": {
+    "pgboss": {
+      "info": {
+        "name": "pgboss",
+        "label": "pg-boss + mini-moteur maison",
+        "versions": "pg-boss 12.40.1, pg 8.23.1, PostgreSQL 18.7",
+        "license": "MIT",
+        "profile": null,
+        "services": [
+          "poc-18-postgres"
+        ],
+        "restartContainer": "poc-18-postgres",
+        "engineFiles": [
+          "src/pgboss/engine.js"
+        ]
+      },
+      "tests": {
+        "a": {
+          "transactional": true,
+          "orphanAfterRollback": false,
+          "committedRan": true,
+          "pass": true,
+          "seconds": 5
+        },
+        "b": {
+          "run": "mx6ic5cs-b",
+          "tKill": 1796239052138,
+          "resumedByOtherWorker": true,
+          "resumeMs": 13734,
+          "recoveredBySameIdentityMs": null,
+          "step1Executions": 1,
+          "step2Starts": 2,
+          "step2Completions": 1,
+          "pass": true,
+          "seconds": 18
+        },
+        "c": {
+          "started": 200,
+          "ranWhileStopped": 0,
+          "completed": 200,
+          "missing": 0,
+          "duplicateSteps": 0,
+          "drainMsIncludingWorkerStart": 3161,
+          "pass": true,
+          "seconds": 9
+        },
+        "d": {
+          "flakyOk": true,
+          "flakyAttempts": 3,
+          "observedDelaysMs": [
+            2037,
+            3479
+          ],
+          "terminalFailureDetected": true,
+          "failureStatus": {
+            "raw": "job en dead-letter (wf-dlq)",
+            "error": "bug not fixed yet"
+          },
+          "attemptsBeforeFailure": 3,
+          "replayMethod": "boss.redrive(dead-letter, ids) : 1 job(s) remis en file",
+          "replayOk": true,
+          "pass": true,
+          "seconds": 6
+        },
+        "h": {
+          "conditionTrue": {
+            "status": "completed",
+            "counts": {
+              "trigger": 1,
+              "condition": 1,
+              "reactionA": 1,
+              "reactionB": 1
+            }
+          },
+          "conditionFalse": {
+            "status": "completed",
+            "counts": {
+              "trigger": 1,
+              "condition": 1,
+              "reactionA": 0,
+              "reactionB": 0
+            }
+          },
+          "areaLoc": 13,
+          "engineLoc": 80,
+          "pass": true,
+          "seconds": 0
+        },
+        "e": {
+          "restartWorkerAndEngineMs": 3208,
+          "signalAccepted": true,
+          "signalToResumeMs": 194,
+          "receivedValue": "edited-by-human",
+          "expiredAfterS": 60.2,
+          "statusSignalled": {
+            "status": "completed",
+            "output": "completed"
+          },
+          "statusExpired": {
+            "status": "completed",
+            "output": "expired"
+          },
+          "applyExecutions": 1,
+          "expiredExecutions": 1,
+          "wrongBranch": 0,
+          "pass": true,
+          "seconds": 60
+        },
+        "g": {
+          "workflows": 2000,
+          "completed": 2000,
+          "startMode": "1 appel par workflow, 50 en parallèle",
+          "enqueuePerS": 49,
+          "workflowsPerS": 48,
+          "p50Ms": 1111,
+          "p99Ms": 2515,
+          "latencyOfCompletedOnly": false,
+          "peakMemMiB": {
+            "postgres": 248,
+            "worker": 155
+          },
+          "pass": true,
+          "seconds": 45
+        }
+      },
+      "footprint": {
+        "extraContainers": 0,
+        "images": {
+          "postgres:18.7": 666
+        },
+        "engineReadyMs": 710,
+        "workerReadyMs": 1073,
+        "idleMemMiB": {
+          "postgres": 110,
+          "worker": 80
+        }
+      }
+    },
+    "dbos": {
+      "info": {
+        "name": "dbos",
+        "label": "DBOS Transact",
+        "versions": "@dbos-inc/dbos-sdk 5.7.0, PostgreSQL 18.7",
+        "license": "MIT",
+        "profile": null,
+        "services": [
+          "poc-18-postgres"
+        ],
+        "restartContainer": "poc-18-postgres",
+        "recoverByIdentity": true,
+        "engineFiles": []
+      },
+      "tests": {
+        "a": {
+          "transactional": true,
+          "orphanAfterRollback": false,
+          "committedRan": true,
+          "pass": true,
+          "seconds": 6
+        },
+        "b": {
+          "run": "mx6ic5cs-b",
+          "tKill": 1796239209388,
+          "resumedByOtherWorker": false,
+          "resumeMs": 62579,
+          "recoveredBySameIdentityMs": 4221,
+          "step1Executions": 1,
+          "step2Starts": 2,
+          "step2Completions": 1,
+          "pass": true,
+          "seconds": 66
+        },
+        "c": {
+          "started": 200,
+          "ranWhileStopped": 0,
+          "completed": 200,
+          "missing": 0,
+          "duplicateSteps": 0,
+          "drainMsIncludingWorkerStart": 4495,
+          "pass": true,
+          "seconds": 10
+        },
+        "d": {
+          "flakyOk": true,
+          "flakyAttempts": 3,
+          "observedDelaysMs": [
+            1013,
+            2038
+          ],
+          "terminalFailureDetected": true,
+          "failureStatus": {
+            "raw": "ERROR",
+            "error": "Step fixme has exceeded its maximum of 3 retries. Previous errors: Error 1: bug not fixed yet. Error 2: bug not fixed yet. Error 3: bug not fixed yet"
+          },
+          "attemptsBeforeFailure": 3,
+          "replayMethod": "client.forkWorkflow(id, 0) -> nouveau workflow ba0d3068-07fd-46dc-bd57-5c0e44ff2847",
+          "replayOk": true,
+          "pass": true,
+          "seconds": 4
+        },
+        "h": {
+          "conditionTrue": {
+            "status": "completed",
+            "counts": {
+              "trigger": 1,
+              "condition": 1,
+              "reactionA": 1,
+              "reactionB": 1
+            }
+          },
+          "conditionFalse": {
+            "status": "completed",
+            "counts": {
+              "trigger": 1,
+              "condition": 1,
+              "reactionA": 0,
+              "reactionB": 0
+            }
+          },
+          "areaLoc": 11,
+          "engineLoc": 0,
+          "pass": true,
+          "seconds": 0
+        },
+        "e": {
+          "restartWorkerAndEngineMs": 3610,
+          "signalAccepted": true,
+          "signalToResumeMs": 133,
+          "receivedValue": "edited-by-human",
+          "expiredAfterS": 60.1,
+          "statusSignalled": {
+            "status": "completed",
+            "output": "approved"
+          },
+          "statusExpired": {
+            "status": "completed",
+            "output": "expired"
+          },
+          "applyExecutions": 1,
+          "expiredExecutions": 1,
+          "wrongBranch": 0,
+          "pass": true,
+          "seconds": 60
+        },
+        "g": {
+          "workflows": 2000,
+          "completed": 2000,
+          "startMode": "1 appel par workflow, 50 en parallèle",
+          "enqueuePerS": 282,
+          "workflowsPerS": 79,
+          "p50Ms": 8884,
+          "p99Ms": 18202,
+          "latencyOfCompletedOnly": false,
+          "peakMemMiB": {
+            "postgres": 131,
+            "worker": 145
+          },
+          "pass": true,
+          "seconds": 28
+        }
+      },
+      "footprint": {
+        "extraContainers": 0,
+        "images": {
+          "postgres:18.7": 666
+        },
+        "engineReadyMs": 3056,
+        "workerReadyMs": 1108,
+        "idleMemMiB": {
+          "postgres": 55,
+          "worker": 74
+        }
+      }
+    }
+  },
+  "totalSeconds": 354
+}

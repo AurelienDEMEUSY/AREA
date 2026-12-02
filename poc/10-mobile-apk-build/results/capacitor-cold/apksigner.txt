@@ -3,16 +3,15 @@ Verified using v1 scheme (JAR signing): false
 Verified using v2 scheme (APK Signature Scheme v2): true
 Verified using v3 scheme (APK Signature Scheme v3): true
 Verified using v3.1 scheme (APK Signature Scheme v3.1): false
-Verified using v3.2 scheme (APK Signature Scheme v3.2): false
 Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
-V3.0 Signer: certificate DN: CN=AREA PoC capacitor, O=Epitech, C=FR
-V3.0 Signer: certificate SHA-256 digest: b5811e21d23c5f2391307772c9ac3e5a585c3c4fad64897afe1f3d463076f301
-V3.0 Signer: certificate SHA-1 digest: 8bbfd1e7e5e8775de52ec26c77e3e2388c71adda
-V3.0 Signer: certificate MD5 digest: 8b05f28739af30b4ef23f6c6469ee828
-V3.0 Signer: key algorithm: RSA
-V3.0 Signer: key size (bits): 2048
-V3.0 Signer: public key SHA-256 digest: 48d2c50b7403ddc03af6ab8c6afb4fb03325b721d297c5a32dc1a00cfc940ace
-V3.0 Signer: public key SHA-1 digest: 91bc275e46b9555ff0aaed3ab4b2aa396b82ab65
-V3.0 Signer: public key MD5 digest: fb02a5d7346e151a95f664c558ba4af7
+Signer #1 certificate DN: CN=AREA PoC capacitor, O=Epitech, C=FR
+Signer #1 certificate SHA-256 digest: 3b2770cb66651c89631710c1cfdbe845ea5e9eac5a882dd23d3b8bc607b741c3
+Signer #1 certificate SHA-1 digest: 9fd05f5ceb6ea34a944edf2d3f50a113b91b47b4
+Signer #1 certificate MD5 digest: 226e37a7fbf223de1bc3c852162c99c5
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: baad8eff7c60234619c6d1bdf5484d6d3bb3835dee17da04ca71a2dac4abd91d
+Signer #1 public key SHA-1 digest: 5d30782b7f98cadd4acc3835de0b42c72a946200
+Signer #1 public key MD5 digest: 82bc1176295d1dc8b90548142a318d8b

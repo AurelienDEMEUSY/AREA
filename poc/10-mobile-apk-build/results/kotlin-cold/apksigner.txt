@@ -7,11 +7,11 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 Signer #1 certificate DN: CN=AREA PoC kotlin, O=Epitech, C=FR
-Signer #1 certificate SHA-256 digest: 08a9c09101f1d8fbb97d23c59e9b1400a3f1d35473f4f8b45935de2a387f3c3e
-Signer #1 certificate SHA-1 digest: 40672d1fa4775590c2e95353b057d472b29e6637
-Signer #1 certificate MD5 digest: 575a7322b8e34e37dc599060a334f6a8
+Signer #1 certificate SHA-256 digest: 8a624ace9c64eb54e4272392a8f35169d43e7d362e0ca6e93bee6052795dcfe5
+Signer #1 certificate SHA-1 digest: 313f8e0b81ed966445437b3ebbc1467017449a76
+Signer #1 certificate MD5 digest: 3ecb6a0c5c721563218464ec596670e3
 Signer #1 key algorithm: RSA
 Signer #1 key size (bits): 2048
-Signer #1 public key SHA-256 digest: 963886d4c3f19f761e43fd5ac0a18e8dc4a6e2a69466a5bc7e94758a9557fb55
-Signer #1 public key SHA-1 digest: 1dc8a3c532b66b721ac900ccb35062f68660686a
-Signer #1 public key MD5 digest: b5ae1533d349fa1c54a519bcc2528488
+Signer #1 public key SHA-256 digest: 949d1402cce655e43625a083aa5f6115b3bba138d23db24c06de81166a55eea0
+Signer #1 public key SHA-1 digest: 1bd357bece42f7e04fbaaf537ca3c13793fdddfc
+Signer #1 public key MD5 digest: 805bf3556209db7d70ab3f48a2a22174

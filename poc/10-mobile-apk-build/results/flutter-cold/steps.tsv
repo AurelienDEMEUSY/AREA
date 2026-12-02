@@ -1,5 +1,5 @@
 flutter_create	0.2	ok
-flutter_pub_get	4.5	ok
-flutter_build_apk	327.4	ok
-keystore	1.0	ok
-apksigner_sign	1.0	ok
+flutter_pub_get	2.0	ok
+flutter_build_apk	157.5	ok
+keystore	0.3	ok
+apksigner_sign	0.4	ok

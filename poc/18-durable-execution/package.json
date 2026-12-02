@@ -1,0 +1,15 @@
+{
+  "name": "poc-18-durable-execution",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@dbos-inc/dbos-sdk": "5.7.0",
+    "@hatchet-dev/typescript-sdk": "1.49.2",
+    "@temporalio/client": "1.27.0",
+    "@temporalio/worker": "1.27.0",
+    "@temporalio/workflow": "1.27.0",
+    "inngest": "4.27.0",
+    "pg": "8.23.1",
+    "pg-boss": "12.40.1"
+  }
+}

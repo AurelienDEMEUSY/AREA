@@ -1,0 +1,66 @@
+--------- beginning of main
+12-02 15:59:26.713 16900 17775 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-02 15:59:27.088 16900 19122 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+12-02 15:59:27.088 16900 19124 D CCodec  : allocate(c2.android.vorbis.decoder)
+12-02 15:59:27.089 16900 19124 I CCodec  : setting up 'default' as default (vendor) store
+12-02 15:59:27.089 16900 17776 D BufferPoolAccessor2.0: bufferpool2 0x70e13f63c018 : 0(0 size) total buffers - 0(0 size) used buffers - 2/7 (recycle/alloc) - 5/126 (fetch/transfer)
+12-02 15:59:27.089 16900 17776 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x70e13f63c018 cached: 0/0M, 0/0% in use; allocs: 7, 29% recycled; transfers: 126, 96% unfetched
+12-02 15:59:27.089 16900 19124 I CCodec  : Created component [c2.android.vorbis.decoder] for [c2.android.vorbis.decoder]
+12-02 15:59:27.089 16900 19124 D CCodecConfig: read media type: audio/vorbis
+12-02 15:59:27.090 16900 19124 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-02 15:59:27.090 16900 19124 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-02 15:59:27.090 16900 19124 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-02 15:59:27.090 16900 19124 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-02 15:59:27.090 16900 19124 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-02 15:59:27.090 16900 19124 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-02 15:59:27.090 16900 19124 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-02 15:59:27.090 16900 19124 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-02 15:59:27.090 16900 19124 D CCodecConfig: c2 config diff is Dict {
+12-02 15:59:27.090 16900 19124 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-02 15:59:27.090 16900 19124 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 32768
+12-02 15:59:27.090 16900 19124 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-02 15:59:27.090 16900 19124 D CCodecConfig:   string input.media-type.value = "audio/vorbis"
+12-02 15:59:27.090 16900 19124 D CCodecConfig:   c2::u32 output.large-frame.max-size = 0
+12-02 15:59:27.090 16900 19124 D CCodecConfig:   c2::u32 output.large-frame.threshold-size = 0
+12-02 15:59:27.090 16900 19124 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-02 15:59:27.090 16900 19124 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-02 15:59:27.090 16900 19124 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+12-02 15:59:27.090 16900 19124 D CCodecConfig: }
+12-02 15:59:27.091 16900 19122 E MediaCodec: Media Quality Service not found.
+12-02 15:59:27.091 16900 19124 D CCodec  : [c2.android.vorbis.decoder] buffers are bound to CCodec for this session
+12-02 15:59:27.091 16900 19124 D CCodecConfig: no c2 equivalents for durationUs
+12-02 15:59:27.091 16900 19124 D CCodecConfig: no c2 equivalents for track-id
+12-02 15:59:27.091 16900 19124 D CCodecConfig: no c2 equivalents for csd-1
+12-02 15:59:27.091 16900 19124 D CCodecConfig: no c2 equivalents for flags
+12-02 15:59:27.091 16900 19124 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 88000
+12-02 15:59:27.091 16900 19124 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-02 15:59:27.091 16900 19124 D CCodecConfig:   c2::u32 raw.sample-rate.value = 22050
+12-02 15:59:27.091 16900 19124 W Codec2Client: query -- param skipped: index = 1107298332.
+12-02 15:59:27.091 16900 19124 D CCodec  : encoding statistics level = 0
+12-02 15:59:27.091 16900 19124 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-02 15:59:27.091 16900 19124 D CCodec  :   int32_t bitrate = 88000
+12-02 15:59:27.091 16900 19124 D CCodec  :   int32_t channel-count = 2
+12-02 15:59:27.091 16900 19124 D CCodec  :   int32_t max-input-size = 32768
+12-02 15:59:27.091 16900 19124 D CCodec  :   string mime = "audio/vorbis"
+12-02 15:59:27.091 16900 19124 D CCodec  :   int32_t sample-rate = 22050
+12-02 15:59:27.091 16900 19124 D CCodec  : }
+12-02 15:59:27.091 16900 19124 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-02 15:59:27.091 16900 19124 D CCodec  :   int32_t buffer-batch-max-output-size = 0
+12-02 15:59:27.091 16900 19124 D CCodec  :   int32_t buffer-batch-threshold-output-size = 0
+12-02 15:59:27.091 16900 19124 D CCodec  :   int32_t channel-count = 2
+12-02 15:59:27.091 16900 19124 D CCodec  :   string mime = "audio/raw"
+12-02 15:59:27.091 16900 19124 D CCodec  :   int32_t sample-rate = 22050
+12-02 15:59:27.091 16900 19124 D CCodec  :   int32_t channel-mask = 3
+12-02 15:59:27.091 16900 19124 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-02 15:59:27.091 16900 19124 D CCodec  : }
+12-02 15:59:27.091 16900 19124 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-02 15:59:27.091 16900 19124 E marvin.talkback: Failed to query component interface for required system resources: 6
+12-02 15:59:27.092 16900 19124 W Codec2Client: query -- param skipped: index = 1342179345.
+12-02 15:59:27.092 16900 19124 W Codec2Client: query -- param skipped: index = 2415921170.
+12-02 15:59:27.092 16900 19124 D CCodecBufferChannel: [c2.android.vorbis.decoder#431] Created input block pool with allocatorID 16 => poolID 28 - OK (0)
+12-02 15:59:27.092 16900 19124 I CCodecBufferChannel: [c2.android.vorbis.decoder#431] Created output block pool with allocatorID 16 => poolID 94 - OK
+12-02 15:59:27.092 16900 19124 D CCodecBufferChannel: [c2.android.vorbis.decoder#431] Configured output block pool ids 94 => OK
+12-02 15:59:27.108 16900 19124 D CCodecBufferChannel: [c2.android.vorbis.decoder#431] MediaCodec discarded an unknown buffer
+12-02 15:59:27.108 16900 19124 D CCodecBufferChannel: [c2.android.vorbis.decoder#431] MediaCodec discarded an unknown buffer
+12-02 15:59:27.108 16900 19124 D CCodecBufferChannel: [c2.android.vorbis.decoder#431] MediaCodec discarded an unknown buffer
+12-02 15:59:27.108 16900 19124 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients

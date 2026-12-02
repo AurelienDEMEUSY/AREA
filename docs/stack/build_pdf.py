@@ -118,12 +118,12 @@ doc.addPageTemplates([
 P("<b>Comment lire ce document.</b> Chaque choix est remis en cause face à <b>au moins quatre concurrents</b>, avec deux "
   "types de preuves : (1) une recherche documentaire sur sources primaires (documentations, dépôts, registres npm/PyPI et "
   "API GitHub interrogés les 1er et 2 décembre 2026, synthèse dans " + c("reports/Meilleure stack AREA comparatif.md") +
-  ") ; (2) <b>17 PoC exécutés</b>, un dossier par question dans " + c("poc/") + ", chacun avec son " + c("run.sh") +
+  ") ; (2) <b>19 PoC exécutés</b>, un dossier par question dans " + c("poc/") + ", chacun avec son " + c("run.sh") +
   ", son code et ses résultats bruts. <b>Conditions de mesure :</b> les PoC ont d'abord été développés en parallèle, "
   "puis <b>tous remesurés un par un sur la machine au repos</b> (16 CPU, 16 Go, charge &lt; 2) le 02/12/2026 entre 05h51 "
   "et 06h37 : 12 " + c("run.sh") + " sur 12 terminés sans erreur (journal dans " + c("poc/_rerun/") + "). Les PoC 14 à "
-  "17, ajoutés ensuite, ont tourné ensemble juste après ; le PoC 10 (builds Android) a été remesuré seul pour Expo et "
-  "React Native CLI. Les chiffres restent ceux d'une seule machine : ils comparent des ordres de grandeur.", note)
+  "17, ajoutés ensuite, ont tourné ensemble juste après ; les builds Android du PoC 10 ont été remesurés un par un, "
+  "puis les PoC 18 et 19 ont tourné seuls. Les chiffres restent ceux d'une seule machine : ils comparent des ordres de grandeur.", note)
 
 # ---------------------------------------------------------------- 01 synthèse
 H1("La stack retenue en une page")
@@ -173,7 +173,9 @@ T([["PoC", "Question testée", "Candidats", "Statut"],
    ["14", "SSRF : 25 attaques dont rebinding DNS et redirection", "fetch nu, contrôle DNS, request-filtering-agent, ssrf-req-filter, undici", "Complet (11/11 tests)"],
    ["15", "Gestionnaire de paquets, orchestrateur, lint et format", "npm, pnpm, Yarn ×2, Bun ; Turbo, Nx ; ESLint, Biome, oxlint", "Complet (692 s)"],
    ["16", "Sauvegarde et restauration", "pg_dump, pg_dumpall, postgres-backup-local, pgBackRest, WAL-G", "Complet"],
-   ["17", "Métriques depuis une seule source", "@prometheus-io/client, sql_exporter, prom-client, OpenTelemetry", "Complet"]],
+   ["17", "Métriques depuis une seule source", "@prometheus-io/client, sql_exporter, prom-client, OpenTelemetry", "Complet"],
+   ["18", "Moteurs d'exécution durable contre pg-boss", "pg-boss, Temporal, DBOS, Inngest, Hatchet", "Complet (1 245 s)"],
+   ["19", "APK sur émulateur Android 16 : démarrage, mémoire, arbre d'accessibilité", "Expo, RN CLI, Flutter, Kotlin, Capacitor", "Complet (744 s)"]],
   [0.05, 0.37, 0.36, 0.22])
 P("Chaque dossier " + c("poc/NN-*/") + " contient un README (question, versions, méthode, résultats, verdict, limites), un "
   + c("run.sh") + " non interactif et " + c("results/") + ". Les notes de recherche (5 volets) sont dans "
@@ -255,13 +257,12 @@ P("<b>PoC 10.</b> Une application minimale (liste avec interrupteurs, écran de 
 T([["Candidat", "Image", "Build froid", "Rebuild chaud", "Pic mémoire", "APK", "apksigner", "Bibliothèque OIDC/PKCE"],
    ["Expo SDK 58.1.0 (RN 0.88.1)", "5,41 Go", "236 s", "60 s", "5 645 Mio", "67,0 Mo (4 ABI)", "ok", "expo-auth-session 58.0.20 (officielle)"],
    ["React Native CLI 0.88.1", "5,41 Go", "194 s", "18 s", "4 572 Mio", "60,4 Mo (4 ABI)", "ok", "react-native-app-auth 9.1.0"],
-   ["Flutter 3.50.1*", "9,86 Go", "338 s", "110 s", "3 605 Mio", "48,2 Mo", "ok", "flutter_appauth 13.1.0"],
-   ["Kotlin + Compose*", "1,98 Go", "127 s", "99 s", "3 115 Mio", "1,6 Mo", "ok", "AppAuth-Android 0.11.1 (12/2021)"],
-   ["Capacitor 9.0.0*", "2,36 Go", "112 s", "33 s", "2 366 Mio", "1,2 Mo", "ok", "plugins communautaires (7.1.0)"]],
+   ["Flutter 3.50.1", "9,86 Go", "163 s", "26 s", "3 794 Mio", "48,2 Mo", "ok", "flutter_appauth 13.1.0"],
+   ["Kotlin + Compose", "1,98 Go", "83 s", "41 s", "3 495 Mio", "1,6 Mo", "ok", "AppAuth-Android 0.11.1 (12/2021)"],
+   ["Capacitor 9.0.0", "2,36 Go", "67 s", "10 s", "2 536 Mio", "1,2 Mo", "ok", "plugins communautaires (7.1.0)"]],
   [0.2, 0.08, 0.09, 0.1, 0.1, 0.12, 0.08, 0.23], hl=[1])
-P("Expo et React Native CLI remesurés seuls, machine au repos, rebuild avec cache Gradle. * Flutter, Kotlin et "
-  "Capacitor : un run pendant que d'autres PoC tournaient, durées donc pessimistes. Aucune application n'a été lancée "
-  "sur appareil.", tiny)
+P("Les cinq candidats remesurés un par un, machine au repos, rebuild avec cache Gradle. Comportement à l'exécution sur "
+  "émulateur Android : PoC 19.", tiny)
 P("<b>Lecture honnête.</b> Expo reste le candidat le plus lourd (4 min à froid, ~5,6 Gio de pic, APK de 67 Mo avec "
   "quatre ABI), mais un rebuild avec cache ne prend qu'une minute, et l'APK peut être réduit en ne gardant que l'ABI "
   "arm64-v8a (à vérifier). Expo est retenu parce qu'il est le seul candidat qui réunit à la fois : du code partagé avec le "
@@ -269,11 +270,27 @@ P("<b>Lecture honnête.</b> Expo reste le candidat le plus lourd (4 min à froid
   "OIDC officielle, versionnée avec le SDK, qui charge la découverte OIDC à l'exécution (indispensable puisque l'adresse "
   "du serveur est configurable). Build : " + c("npx expo prebuild -p android") + " puis " + c("./gradlew assembleRelease") +
   ". " + c("eas build --local") + " est exclu : il exige " + c("EXPO_TOKEN") + " et contacte les serveurs d'Expo.")
+P("<b>PoC 19.</b> Les cinq APK installés et lancés sur un émulateur Android 16 (API 36, KVM, profil Pixel 6, TalkBack "
+  "préinstallé et activé pour un passage) : démarrage à froid (médiane de 5), mémoire PSS (médiane de 3), arbre "
+  "d'accessibilité lu par TalkBack (uiautomator), navigation clavier et bascule de langue.")
+T([["", "Expo", "RN CLI", "Flutter", "Kotlin", "Capacitor"],
+   ["Démarrage à froid", "290 ms", "169 ms", "402 ms", "251 ms", "236 ms"],
+   ["Mémoire (PSS)", "48,7 Mo", "51,1 Mo", "57,2 Mo", "18,5 Mo", "63,0 Mo"],
+   ["Interrupteurs exposés cochables, état mis à jour", "oui", "oui", "partiel (2 arrêts de focus par ligne)", "oui", "<b>non</b> (ToggleButton sans état)"],
+   ["Libellé explicite du bouton exposé", "oui", "oui", "oui", "oui", "oui"],
+   ["Cibles &lt; 48 dp (règle Android)", "8", "8", "0", "0", "9 (21,7 dp, sous les 24 px de WCAG 2.5.8)"],
+   ["Tab parcourt 5/5 éléments dans l'ordre", "oui", "oui", "oui", "oui", "oui"],
+   ["Bascule FR / EN visible", "oui", "oui", "oui", "oui", "oui"]],
+  [0.3, 0.12, 0.12, 0.16, 0.12, 0.18], hl=[])
+P("Expo et React Native CLI ont des arbres d'accessibilité identiques : Expo ne coûte rien en accessibilité. Ses trois "
+  "défauts mesurés se corrigent dans le code de l'app (cibles de 48 dp minimum, " + c("accessibilityLabel") + " sur "
+  "chaque champ, pas de " + c("&lt;Button&gt;") + " natif qui met les libellés en capitales). Limite : TalkBack était "
+  "actif mais sa synthèse vocale ne s'est pas initialisée ; on a mesuré l'arbre et le focus, pas la parole.", tiny)
 VERDICT("Expo SDK 58 (React Native 0.88.1), expo-auth-session 58.0.20, image de build épinglée par digest, keystore de "
         "démonstration injecté par secret Compose, redirection OAuth par App Link HTTPS ou schéma en DNS inversé.")
-REJ([["Capacitor 9", "Build le plus rapide et APK le plus léger (PoC 10), mais l'interface est une WebView : TalkBack annonce le conteneur et perd le focus (workarounds documentés par Ionic) ; aucun plugin OIDC officiel ; exige JDK 21."],
+REJ([["Capacitor 9", "Build le plus rapide et APK le plus léger (PoC 10), mais sur Android 16 l'interrupteur n'expose ni son rôle cochable ni son état, les boutons font 21,7 dp, et la mémoire est la plus haute (63 Mo, PoC 19) ; aucun plugin OIDC officiel ; exige JDK 21."],
      ["Flutter 3.50", "Image la plus lourde (9,86 Go, PoC 10) ; Dart, donc rien de partagé avec le web ; la 3.50 déprécie flutter_localizations ; l'image Docker de référence s'arrête à 3.44 ; APK sans permission INTERNET par défaut."],
-     ["Kotlin + Compose", "Build et APK les plus légers (PoC 10), meilleure fidélité TalkBack, mais nouveau langage, aucun code partagé, et AppAuth-Android n'a rien publié depuis 12/2021."],
+     ["Kotlin + Compose", "Meilleur résultat brut : APK de 1,6 Mo, 18,5 Mo de mémoire, 0 défaut d'accessibilité (PoC 10 et 19). Mais nouveau langage, aucun code partagé avec le web, et AppAuth-Android n'a rien publié depuis 12/2021."],
      ["React Native CLI nu", "Build un peu plus rapide (194 s, PoC 10), mais perd expo-auth-session, les config plugins et prebuild ; son OIDC dépend d'AppAuth-Android, sans version depuis 12/2021."],
      [".NET MAUI / KMP / NativeScript / Lynx / Tauri", "C#, Kotlin ou Rust sans partage ; MAUI supporté ~18 mois par version ; Lynx et Tauri mobile trop jeunes ou sans OAuth mobile officiel."]])
 
@@ -453,7 +470,23 @@ REJ([["BullMQ 6 (Valkey ou PostgreSQL)", "Le job survit au rollback de l'applica
      ["Graphile Worker 0.18", "Après SIGKILL, le job n'est pas relancé (verrou de 4 h, PoC 05) : incompatible avec SYS-K8S ; backoff non configurable, rejeu buggé en 0.18."],
      ["RabbitMQ 4.4", "Le plus rapide (41 800 jobs/s) et la meilleure relance, mais broker en plus (233 Mo au repos), message orphelin au rollback, pas de planificateur ; ENG-RETRY dit « sans broker »."],
      ["SQL maison (SKIP LOCKED)", "Fonctionne (PoC 05), mais ENG-ASYNC demande un broker ou une file existante et justifiée ; ce serait du code à maintenir."],
-     ["Temporal / DBOS / Inngest / Hatchet", "Non testés : ajoutent des services (ou des licences SSPL/BSL) et remplaceraient le moteur de workflow que l'équipe doit concevoir et défendre."]])
+     ["Temporal / DBOS / Inngest / Hatchet", "Testés au PoC 18 (ci-dessous) : remplaceraient le moteur de workflow que l'équipe doit concevoir et défendre, et trois sur quatre lancent un workflow orphelin quand la transaction de l'application est annulée."]])
+H2("Moteurs d'exécution durable contre pg-boss (PoC 18)")
+P("Même harnais pour les cinq : (a) déduplication puis démarrage du workflow dans une transaction annulée, (b) worker "
+  "tué au milieu d'une étape, (c) arrêt, 200 workflows, redémarrage, (d) relances et rejeu, (e) revue humaine qui "
+  "attend un signal 60 s, survit à un redémarrage puis reprend ou expire, (g) 2 000 workflows à 2 étapes. Run complet "
+  "de 1 245 s, machine seule.", small)
+T([["Candidat", "(a) rien de lancé si rollback", "(b) crash", "(e) revue humaine", "(g) workflows/s, p99", "Conteneurs en plus", "Licence"],
+   ["<b>pg-boss 12.40 + moteur maison (~80 lignes)</b>", "<b>oui</b>", "oui (autre worker, 15,6 s)", "oui", "74, 2,2 s", "0", "MIT"],
+   ["DBOS Transact 5.7", "oui", "repris seulement par le même worker", "oui", "189, 10,1 s", "0", "MIT"],
+   ["Temporal (serveur 1.x + SDK TS)", "<b>non</b> (orphelin)", "oui", "oui", "erreur pendant le banc", "1", "MIT"],
+   ["Inngest (auto-hébergé)", "<b>non</b> (orphelin)", "<b>échec</b>", "<b>échec</b>", "101, 19,6 s", "2 (dont Valkey)", "SSPL / Apache différé"],
+   ["Hatchet (hatchet-lite)", "<b>non</b> (orphelin)", "oui", "oui", "19, 90,5 s", "1", "MIT"]],
+  [0.27, 0.15, 0.17, 0.12, 0.13, 0.08, 0.08], hl=[1])
+P("pg-boss est confirmé : seul candidat avec DBOS à refuser de lancer un workflow quand la transaction de l'application "
+  "échoue, sans conteneur en plus, et la logique de workflow reste le code de l'équipe (ce que le sujet évalue). DBOS est "
+  "le seul rival sérieux, mais après un crash il ne reprend le travail que sur le même identifiant de worker, ce qui "
+  "pose problème avec plusieurs réplicas (SYS-K8S), et il prendrait en charge le moteur lui-même.", tiny)
 P("<b>Redis : non.</b> Sessions, state OAuth, vérificateurs PKCE, compteurs de rate limiting et verrous tiennent dans "
   "PostgreSQL (PoC 11 : limite partagée exacte entre deux instances). Valkey n'aurait d'usage qu'avec BullMQ.")
 
@@ -644,10 +677,11 @@ T([["Sujet", "v1 (23/11) / v2 (24/11)", "Version finale (02/12)", "Preuve"],
 
 # ---------------------------------------------------------------- 17 limites
 H1("Limites et points non vérifiés")
-B("Toutes les mesures viennent d'une seule machine (16 CPU, 16 Go). Les PoC 01 à 09 et 11 à 13 ont été remesurés un par "
-  "un, machine au repos ; chaque " + c("run.sh") + " permet de les rejouer ailleurs.",
-  "PoC 10 : aucune application lancée sur appareil, TalkBack non testé en conditions réelles.",
-  "Non testés : Temporal, Drizzle 1.0 RC, Prisma 8 RC, compatibilité Metro/Expo réelle du client Orval (vérifiée par "
+B("Toutes les mesures viennent d'une seule machine (16 CPU, 16 Go). Les PoC 01 à 13 ont été remesurés un par un, "
+  "machine au repos ; chaque " + c("run.sh") + " permet de les rejouer ailleurs.",
+  "PoC 19 : émulateur Android 16, pas un téléphone physique ; TalkBack activé mais sans synthèse vocale, donc l'arbre "
+  "d'accessibilité et le focus sont mesurés, pas ce qui est prononcé.",
+  "Non testés : Drizzle 1.0 RC, Prisma 8 RC, compatibilité Metro/Expo réelle du client Orval (vérifiée par "
   "compilation sans DOM seulement).",
   "Les benchmarks publics cités sont soit archivés (TechEmpower R23), soit publiés par les éditeurs (Drizzle, Prisma, "
   "Graphile, pnpm, Biome) ; les téléchargements npm ont été multipliés par 2 à 35 en un an et ne servent qu'à comparer "
@@ -674,6 +708,8 @@ T([["Dossier", "Commande", "Durée indicative"],
    ["poc/15-monorepo-tooling", "./run.sh (ou ./run.sh lint)", "≈ 12 min"],
    ["poc/16-backup-restore", "./run.sh", "≈ 5 min 30"],
    ["poc/17-metrics-observability", "./run.sh", "≈ 40 s à 2 min"],
+   ["poc/18-durable-execution", "./run.sh", "≤ 20 min"],
+   ["poc/19-android-runtime-a11y", "./run.sh (KVM requis)", "≈ 12 min + image de 9,5 Go"],
    ["poc/_rerun", "./run_all.sh (PoC 01 à 13 sauf 10, un par un)", "≈ 45 min"]],
   [0.35, 0.4, 0.25])
 P("Ce document est généré par " + c("python3 docs/stack/build_pdf.py AREA_choix_stack_final.pdf") + ".", tiny)

@@ -1,0 +1,380 @@
+{
+ "date": "2026-12-02T15:47:50",
+ "device": {
+  "android_release": "16",
+  "api_level": "36",
+  "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys",
+  "build_type": "userdebug",
+  "model": "sdk_gphone64_x86_64",
+  "abi": "x86_64",
+  "density_dpi": 420,
+  "size": "Physical size: 1080x2400",
+  "sysimg_source_properties": {
+   "Pkg.Desc": "System Image x86_64 with Google APIs.",
+   "Pkg.Revision": "7",
+   "Pkg.Dependencies": "emulator#35.4.9",
+   "AndroidVersion.ApiLevel": "36",
+   "AndroidVersion.ExtensionLevel": "17",
+   "AndroidVersion.IsBaseSdk": "true",
+   "SystemImage.Abi": "x86_64",
+   "SystemImage.TagId": "google_apis",
+   "SystemImage.TagDisplay": "Google APIs",
+   "SystemImage.GpuSupport": "true",
+   "Addon.VendorId": "google",
+   "Addon.VendorDisplay": "Google Inc."
+  },
+  "emulator_version": "Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)",
+  "webview": "com.google.android.webview, 133.0.6943.137",
+  "boot": "boot_s=24"
+ },
+ "apps": {
+  "expo": {
+   "fw": "expo",
+   "pkg": "com.area.poc.expo",
+   "activity": "com.area.poc.expo.MainActivity",
+   "apk_bytes": 66997003,
+   "install": {
+    "ok": true,
+    "seconds": 1.0,
+    "out": "Performing Streamed Install\nSuccess"
+   },
+   "cold_starts": [
+    {
+     "total_ms": 664,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.expo\nStarting: Intent { cmp=com.area.poc.expo/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.expo/.MainActivity\nTotalTime: 664\nWaitTime: 665\nComplete"
+    },
+    {
+     "total_ms": 208,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.expo\nStarting: Intent { cmp=com.area.poc.expo/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.expo/.MainActivity\nTotalTime: 208\nWaitTime: 209\nComplete"
+    },
+    {
+     "total_ms": 1805,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.expo\nStarting: Intent { cmp=com.area.poc.expo/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.expo/.MainActivity\nTotalTime: 1805\nWaitTime: 1806\nComplete"
+    },
+    {
+     "total_ms": 290,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.expo\nStarting: Intent { cmp=com.area.poc.expo/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.expo/.MainActivity\nTotalTime: 290\nWaitTime: 294\nComplete"
+    },
+    {
+     "total_ms": 252,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.expo\nStarting: Intent { cmp=com.area.poc.expo/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.expo/.MainActivity\nTotalTime: 252\nWaitTime: 257\nComplete"
+    }
+   ],
+   "cold_start_median_ms": 290,
+   "pss_kb": [
+    57106,
+    49785,
+    49887
+   ],
+   "pss_median_kb": 49887,
+   "alive_after_start": true,
+   "crash_log": "",
+   "installed_code_kb": 69816,
+   "data_kb": 616,
+   "package_dump": [
+    "minSdk=24",
+    "targetSdk=36",
+    "versionName=1.0.0"
+   ]
+  },
+  "rncli": {
+   "fw": "rncli",
+   "pkg": "com.area.poc.rncli",
+   "activity": "com.area.poc.rncli.MainActivity",
+   "apk_bytes": 60400769,
+   "install": {
+    "ok": true,
+    "seconds": 0.5,
+    "out": "Performing Streamed Install\nSuccess"
+   },
+   "cold_starts": [
+    {
+     "total_ms": 174,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.rncli\nStarting: Intent { cmp=com.area.poc.rncli/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.rncli/.MainActivity\nTotalTime: 174\nWaitTime: 175\nComplete"
+    },
+    {
+     "total_ms": 152,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.rncli\nStarting: Intent { cmp=com.area.poc.rncli/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.rncli/.MainActivity\nTotalTime: 152\nWaitTime: 155\nComplete"
+    },
+    {
+     "total_ms": 163,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.rncli\nStarting: Intent { cmp=com.area.poc.rncli/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.rncli/.MainActivity\nTotalTime: 163\nWaitTime: 168\nComplete"
+    },
+    {
+     "total_ms": 169,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.rncli\nStarting: Intent { cmp=com.area.poc.rncli/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.rncli/.MainActivity\nTotalTime: 169\nWaitTime: 169\nComplete"
+    },
+    {
+     "total_ms": 169,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.rncli\nStarting: Intent { cmp=com.area.poc.rncli/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.rncli/.MainActivity\nTotalTime: 169\nWaitTime: 172\nComplete"
+    }
+   ],
+   "cold_start_median_ms": 169,
+   "pss_kb": [
+    61949,
+    52318,
+    52334
+   ],
+   "pss_median_kb": 52334,
+   "alive_after_start": true,
+   "crash_log": "",
+   "installed_code_kb": 71348,
+   "data_kb": 844,
+   "package_dump": [
+    "minSdk=24",
+    "targetSdk=36",
+    "versionName=1.0"
+   ]
+  },
+  "flutter": {
+   "fw": "flutter",
+   "pkg": "com.area.poc.area_poc_flutter",
+   "activity": "com.area.poc.area_poc_flutter.MainActivity",
+   "apk_bytes": 48226433,
+   "install": {
+    "ok": true,
+    "seconds": 0.3,
+    "out": "Performing Streamed Install\nSuccess"
+   },
+   "cold_starts": [
+    {
+     "total_ms": 463,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.area_poc_flutter\nStarting: Intent { cmp=com.area.poc.area_poc_flutter/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.area_poc_flutter/.MainActivity\nTotalTime: 463\nWaitTime: 465\nComplete"
+    },
+    {
+     "total_ms": 404,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.area_poc_flutter\nStarting: Intent { cmp=com.area.poc.area_poc_flutter/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.area_poc_flutter/.MainActivity\nTotalTime: 404\nWaitTime: 407\nComplete"
+    },
+    {
+     "total_ms": 402,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.area_poc_flutter\nStarting: Intent { cmp=com.area.poc.area_poc_flutter/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.area_poc_flutter/.MainActivity\nTotalTime: 402\nWaitTime: 403\nComplete"
+    },
+    {
+     "total_ms": 401,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.area_poc_flutter\nStarting: Intent { cmp=com.area.poc.area_poc_flutter/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.area_poc_flutter/.MainActivity\nTotalTime: 401\nWaitTime: 402\nComplete"
+    },
+    {
+     "total_ms": 389,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.area_poc_flutter\nStarting: Intent { cmp=com.area.poc.area_poc_flutter/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.area_poc_flutter/.MainActivity\nTotalTime: 389\nWaitTime: 392\nComplete"
+    }
+   ],
+   "cold_start_median_ms": 402,
+   "pss_kb": [
+    58546,
+    58559,
+    58753
+   ],
+   "pss_median_kb": 58559,
+   "alive_after_start": true,
+   "crash_log": "",
+   "installed_code_kb": 47956,
+   "data_kb": 216,
+   "package_dump": [
+    "minSdk=24",
+    "targetSdk=36",
+    "versionName=1.0.0"
+   ]
+  },
+  "kotlin": {
+   "fw": "kotlin",
+   "pkg": "com.area.poc.kotlin",
+   "activity": "com.area.poc.kotlin.MainActivity",
+   "apk_bytes": 1607170,
+   "install": {
+    "ok": true,
+    "seconds": 0.2,
+    "out": "Performing Streamed Install\nSuccess"
+   },
+   "cold_starts": [
+    {
+     "total_ms": 296,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.kotlin\nStarting: Intent { cmp=com.area.poc.kotlin/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.kotlin/.MainActivity\nTotalTime: 296\nWaitTime: 297\nComplete"
+    },
+    {
+     "total_ms": 251,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.kotlin\nStarting: Intent { cmp=com.area.poc.kotlin/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.kotlin/.MainActivity\nTotalTime: 251\nWaitTime: 253\nComplete"
+    },
+    {
+     "total_ms": 235,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.kotlin\nStarting: Intent { cmp=com.area.poc.kotlin/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.kotlin/.MainActivity\nTotalTime: 235\nWaitTime: 237\nComplete"
+    },
+    {
+     "total_ms": 252,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.kotlin\nStarting: Intent { cmp=com.area.poc.kotlin/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.kotlin/.MainActivity\nTotalTime: 252\nWaitTime: 253\nComplete"
+    },
+    {
+     "total_ms": 243,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.kotlin\nStarting: Intent { cmp=com.area.poc.kotlin/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.kotlin/.MainActivity\nTotalTime: 243\nWaitTime: 244\nComplete"
+    }
+   ],
+   "cold_start_median_ms": 251,
+   "pss_kb": [
+    25153,
+    18963,
+    18987
+   ],
+   "pss_median_kb": 18987,
+   "alive_after_start": true,
+   "crash_log": "",
+   "installed_code_kb": 3536,
+   "data_kb": 352,
+   "package_dump": [
+    "minSdk=24",
+    "targetSdk=36",
+    "versionName=1.0"
+   ]
+  },
+  "capacitor": {
+   "fw": "capacitor",
+   "pkg": "com.area.poc.capacitor",
+   "activity": "com.area.poc.capacitor.MainActivity",
+   "apk_bytes": 1171509,
+   "install": {
+    "ok": true,
+    "seconds": 0.2,
+    "out": "Performing Streamed Install\nSuccess"
+   },
+   "cold_starts": [
+    {
+     "total_ms": 306,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.capacitor\nStarting: Intent { cmp=com.area.poc.capacitor/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.capacitor/.MainActivity\nTotalTime: 306\nWaitTime: 309\nComplete"
+    },
+    {
+     "total_ms": 236,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.capacitor\nStarting: Intent { cmp=com.area.poc.capacitor/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.capacitor/.MainActivity\nTotalTime: 236\nWaitTime: 240\nComplete"
+    },
+    {
+     "total_ms": 217,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.capacitor\nStarting: Intent { cmp=com.area.poc.capacitor/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.capacitor/.MainActivity\nTotalTime: 217\nWaitTime: 218\nComplete"
+    },
+    {
+     "total_ms": 234,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.capacitor\nStarting: Intent { cmp=com.area.poc.capacitor/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.capacitor/.MainActivity\nTotalTime: 234\nWaitTime: 235\nComplete"
+    },
+    {
+     "total_ms": 237,
+     "launch_state": "COLD",
+     "ok": true,
+     "raw": "Stopping: com.area.poc.capacitor\nStarting: Intent { cmp=com.area.poc.capacitor/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.area.poc.capacitor/.MainActivity\nTotalTime: 237\nWaitTime: 238\nComplete"
+    }
+   ],
+   "cold_start_median_ms": 236,
+   "pss_kb": [
+    66431,
+    64532,
+    64557
+   ],
+   "pss_median_kb": 64557,
+   "alive_after_start": true,
+   "crash_log": "",
+   "installed_code_kb": 1956,
+   "data_kb": 920,
+   "package_dump": [
+    "minSdk=26",
+    "targetSdk=37",
+    "versionName=1.0"
+   ]
+  }
+ },
+ "locale": {
+  "fr-FR": {
+   "locale": "fr-FR",
+   "ok": true,
+   "seconds": 28.2,
+   "persist.sys.locale": "fr-FR"
+  },
+  "en-US": {
+   "locale": "en-US",
+   "ok": true,
+   "seconds": 28.3,
+   "persist.sys.locale": "en-US"
+  }
+ },
+ "talkback": {
+  "present": true,
+  "accessibility_packages": [
+   "package:com.android.systemui.accessibility.accessibilitymenu",
+   "package:com.google.android.accessibility.switchaccess",
+   "package:com.google.android.apps.accessibility.voiceaccess",
+   "package:com.google.android.marvin.talkbackoverlay",
+   "package:com.google.android.marvin.talkback",
+   "package:com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__"
+  ],
+  "enabled_services": "com.google.android.marvin.talkback/com.google.android.marvin.talkback.TalkBackService",
+  "cold_start_ms_with_talkback": {
+   "expo": [
+    222,
+    184,
+    156
+   ],
+   "rncli": [
+    218,
+    161,
+    156
+   ],
+   "flutter": [
+    613,
+    502,
+    541
+   ],
+   "kotlin": [
+    378,
+    259,
+    237
+   ],
+   "capacitor": [
+    305,
+    315,
+    340
+   ]
+  }
+ }
+}

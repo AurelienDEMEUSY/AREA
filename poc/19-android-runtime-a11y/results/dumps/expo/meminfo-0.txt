@@ -1,0 +1,64 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 52019 Realtime: 52019
+
+** MEMINFO in pid 4224 [com.area.poc.expo] **
+                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    13256    13212        0        1    16744    24588    19441     1410
+  Dalvik Heap     5970     5848        0        0    13704     7740     3870     3870
+ Dalvik Other     6342     6320        4        0     7076                           
+        Stack      588      588        0        0      596                           
+       Ashmem       10        0        0        0      604                           
+    Other dev       13        0       12        0      252                           
+     .so mmap     6016      284     3184        5    41136                           
+    .jar mmap     1228        0      128        0    34824                           
+    .apk mmap    13567      388    12980        0    15396                           
+    .ttf mmap      418        0      160        0     1336                           
+    .dex mmap     4517        0     4492        0     5408                           
+    .oat mmap      553        0      116        0    11600                           
+    .art mmap     1155      700        8       29    29888                           
+   Other mmap      146        4       92        0     1512                           
+      Unknown     3292     3288        0        0     3884                           
+        TOTAL    57106    30632    21176       35   183960    32328    23311     5280
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:     6556                          43592
+         Native Heap:    13212                          16744
+                Code:    21732                         109724
+               Stack:      588                            596
+            Graphics:        0                              0
+       Private Other:     9720
+              System:     5298
+             Unknown:                                   13304
+ 
+           TOTAL PSS:    57106            TOTAL RSS:   183960       TOTAL SWAP PSS:       35
+ 
+ Objects
+               Views:       21         ViewRootImpl:        1
+         AppContexts:        7           Activities:        1
+              Assets:       21        AssetManagers:        0
+       Local Binders:       15        Proxy Binders:       55
+       Parcel memory:        9         Parcel count:       29
+    Death Recipients:        0             WebViews:        0
+ 
+ Native Allocations
+                         Count                       Total(kB)
+                        ------                         ------
+    Other (malloced):      413                             37
+ Other (nonmalloced):       73                             55
+   Bitmap (malloced):        3                             64
+ 
+ SQL
+         MEMORY_USED:       88
+  PAGECACHE_OVERFLOW:       29          MALLOC_SIZE:       46
+ 
+ DATABASES
+      pgsz     dbsz   Lookaside(b) cache hits cache misses cache size  Dbname
+PER CONNECTION STATS
+         4       20             34     1    31     4  /data/user/0/com.area.poc.expo/databases/RKStorage
+POOL STATS
+     cache hits  cache misses    cache size  Dbname
+              1            32            33  /data/user/0/com.area.poc.expo/databases/RKStorage

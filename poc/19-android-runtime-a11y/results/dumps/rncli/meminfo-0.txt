@@ -1,0 +1,66 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 149289 Realtime: 149289
+
+** MEMINFO in pid 6106 [com.area.poc.rncli] **
+                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    13374    13360        0       35    14536    24064    19253     1349
+  Dalvik Heap     5294     5248        0       92     7448     7536     3768     3768
+ Dalvik Other     8130     8116        0        3     8688                           
+        Stack      580      580        0        0      588                           
+       Ashmem       10        0        0        0      604                           
+    Other dev       13        0       12        0      256                           
+     .so mmap     5769      284     3068       11    39888                           
+    .jar mmap     1150        0      132        0    34468                           
+    .apk mmap    12012    11764      120        0    13520                           
+    .ttf mmap      344        0       48        0     1336                           
+    .dex mmap    10225        0    10200        0    11108                           
+    .oat mmap      550        0      124        0    11672                           
+    .art mmap      980      616       36      121    23448                           
+   Other mmap      152       36       92        0     1304                           
+      Unknown     3104     3096        4        0     3612                           
+        TOTAL    61949    43100    13836      262   172476    31600    23021     5117
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:     5900                          30896
+         Native Heap:    13360                          14536
+                Code:    25740                         112016
+               Stack:      580                            588
+            Graphics:        0                              0
+       Private Other:    11356
+              System:     5013
+             Unknown:                                   14440
+ 
+           TOTAL PSS:    61949            TOTAL RSS:   172476       TOTAL SWAP PSS:      262
+ 
+ Objects
+               Views:       21         ViewRootImpl:        1
+         AppContexts:        7           Activities:        1
+              Assets:       21        AssetManagers:        0
+       Local Binders:       17        Proxy Binders:       52
+       Parcel memory:        6         Parcel count:       27
+    Death Recipients:        0             WebViews:        0
+ 
+ Native Allocations
+                         Count                       Total(kB)
+                        ------                         ------
+    Other (malloced):      410                             37
+ Other (nonmalloced):       73                             55
+   Bitmap (malloced):        3                             64
+ 
+ SQL
+         MEMORY_USED:      173
+  PAGECACHE_OVERFLOW:       50          MALLOC_SIZE:       46
+ 
+ DATABASES
+      pgsz     dbsz   Lookaside(b) cache hits cache misses cache size  Dbname
+PER CONNECTION STATS
+         4       24             17     0    22     1  /data/user/0/com.area.poc.rncli/databases/AsyncStorage
+         4        8                    0     0     0    (attached) temp
+         4       24             40     3    23     4  /data/user/0/com.area.poc.rncli/databases/AsyncStorage (1)
+POOL STATS
+     cache hits  cache misses    cache size  Dbname
+              3            49            52  /data/user/0/com.area.poc.rncli/databases/AsyncStorage

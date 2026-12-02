@@ -14,34 +14,19 @@ dist/index.html                  0.34 kB │ gzip:  0.25 kB
 dist/assets/web-JQ1I-jqj.js      1.19 kB │ gzip:  0.54 kB
 dist/assets/index-_CORi4oZ.js  286.78 kB │ gzip: 90.78 kB
 
-[32m✓ built in 361ms[39m
+[32m✓ built in 87ms[39m
 ::step cap_sync :: npx cap sync android
-✔ Copying web assets from dist to android/app/src/main/assets/public in 11.67ms
-✔ Creating capacitor.config.json in android/app/src/main/assets in 726.92μs
-✔ copy android in 23.11ms
-✔ Updating Android plugins in 1.50ms
+✔ Copying web assets from dist to android/app/src/main/assets/public in 2.66ms
+✔ Creating capacitor.config.json in android/app/src/main/assets in 267.40μs
+✔ copy android in 7.18ms
+✔ Updating Android plugins in 612.09μs
 [info] Found 1 Capacitor plugin for android:
        @capacitor/preferences@9.0.2
-✔ update android in 23.80ms
-[info] Sync finished in 0.064s
+✔ update android in 9.61ms
+[info] Sync finished in 0.021s
 ::step gradle_assembleRelease :: bash -c cd android && ./gradlew assembleRelease --console=plain
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
-Checking the license for package Android SDK Build-Tools 36 in /opt/android-sdk/licenses
-License for package Android SDK Build-Tools 36 accepted.
-Preparing "Install Android SDK Build-Tools 36 v.36.0.0".
-"Install Android SDK Build-Tools 36 v.36.0.0" ready.
-Installing Android SDK Build-Tools 36 in /opt/android-sdk/build-tools/36.0.0
-"Install Android SDK Build-Tools 36 v.36.0.0" complete.
-"Install Android SDK Build-Tools 36 v.36.0.0" finished.
-[=========                              ] 25%                                   
-Checking the license for package Android SDK Platform-Tools in /opt/android-sdk/licenses
-License for package Android SDK Platform-Tools accepted.
-Preparing "Install Android SDK Platform-Tools v.37.0.3".
-"Install Android SDK Platform-Tools v.37.0.3" ready.
-Installing Android SDK Platform-Tools in /opt/android-sdk/platform-tools
-"Install Android SDK Platform-Tools v.37.0.3" complete.
-"Install Android SDK Platform-Tools v.37.0.3" finished.
 > Task :app:preBuild UP-TO-DATE
 > Task :app:preReleaseBuild UP-TO-DATE
 > Task :app:mergeReleaseJniLibFolders UP-TO-DATE
@@ -194,7 +179,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 27s
+BUILD SUCCESSFUL in 6s
 118 actionable tasks: 1 executed, 117 up-to-date
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ::step keystore :: keytool -genkeypair -keystore /tmp/release.jks -alias area -keyalg RSA -keysize 2048 -validity 10000 -storepass:env KS_PASS -keypass:env KS_PASS -dname CN=AREA PoC capacitor, O=Epitech, C=FR

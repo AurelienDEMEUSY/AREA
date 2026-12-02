@@ -1,105 +1,99 @@
 #0 building with "default" instance using docker driver
 
 #1 [internal] load build definition from kotlin.Dockerfile
-#1 transferring dockerfile:
 #1 transferring dockerfile: 1.01kB done
-#1 DONE 1.7s
+#1 DONE 0.0s
 
 #2 [internal] load metadata for docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble
-#2 DONE 1.6s
+#2 DONE 0.7s
 
 #3 [internal] load .dockerignore
 #3 transferring context: 2B done
 #3 DONE 0.0s
 
-#4 [1/4] FROM docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble@sha256:8d221db369c64062a041ae21724057fcd59ddfecb74acf0d15302521816412cb
-#4 resolve docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble@sha256:8d221db369c64062a041ae21724057fcd59ddfecb74acf0d15302521816412cb 3.7s done
+#4 [1/3] FROM docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble@sha256:a8d2e593820537e92c1f34bb2e3b6a9b90fe51054f22b58fe9cb862b35a8455e
+#4 resolve docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble@sha256:a8d2e593820537e92c1f34bb2e3b6a9b90fe51054f22b58fe9cb862b35a8455e done
 #4 CACHED
 
 #5 [2/3] RUN apt-get update && apt-get install -y --no-install-recommends unzip && rm -rf /var/lib/apt/lists/*
-#5 1.203 Get:1 http://archive.ubuntu.com/ubuntu noble InRelease [256 kB]
-#5 1.219 Get:2 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
-#5 1.233 Get:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
-#5 1.248 Get:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
-#5 1.367 Get:5 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages [1,808 kB]
-#5 1.430 Get:6 http://archive.ubuntu.com/ubuntu noble/multiverse amd64 Packages [331 kB]
-#5 1.434 Get:7 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages [19.3 MB]
-#5 1.472 Get:8 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [2,316 kB]
-#5 1.751 Get:9 http://archive.ubuntu.com/ubuntu noble/restricted amd64 Packages [117 kB]
-#5 1.755 Get:10 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1,863 kB]
-#5 1.784 Get:11 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2,196 kB]
-#5 1.815 Get:12 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2,438 kB]
-#5 1.842 Get:13 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1,590 kB]
-#5 1.854 Get:14 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [61.7 kB]
-#5 1.854 Get:15 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [669 B]
-#5 1.854 Get:16 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [49.0 kB]
-#5 1.857 Get:17 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [36.3 kB]
-#5 1.982 Get:18 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [55.6 kB]
-#5 1.986 Get:19 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1,544 kB]
-#5 3.139 Fetched 34.4 MB in 2s (17.3 MB/s)
-#5 3.139 Reading package lists...
-#5 4.045 Reading package lists...
-#5 4.865 Building dependency tree...
-#5 5.049 Reading state information...
-#5 5.259 Suggested packages:
-#5 5.259   zip
-#5 5.284 The following NEW packages will be installed:
-#5 5.284   unzip
-#5 5.344 0 upgraded, 1 newly installed, 0 to remove and 8 not upgraded.
-#5 5.344 Need to get 174 kB of archives.
-#5 5.344 After this operation, 384 kB of additional disk space will be used.
-#5 5.344 Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 unzip amd64 6.0-28ubuntu4.1 [174 kB]
-#5 5.725 debconf: delaying package configuration, since apt-utils is not installed
-#5 7.309 Fetched 174 kB in 0s (2,657 kB/s)
-#5 12.25 Selecting previously unselected package unzip.
-#5 12.25 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6838 files and directories currently installed.)
-#5 13.51 Preparing to unpack .../unzip_6.0-28ubuntu4.1_amd64.deb ...
-#5 14.02 Unpacking unzip (6.0-28ubuntu4.1) ...
-#5 16.30 Setting up unzip (6.0-28ubuntu4.1) ...
-#5 DONE 20.6s
+#5 0.195 Get:1 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+#5 0.207 Get:2 http://archive.ubuntu.com/ubuntu noble InRelease [256 kB]
+#5 0.241 Get:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+#5 0.255 Get:4 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [2,316 kB]
+#5 0.255 Get:5 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+#5 0.291 Get:6 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages [1,808 kB]
+#5 0.328 Get:7 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1,590 kB]
+#5 0.372 Get:8 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [55.6 kB]
+#5 0.372 Get:9 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1,544 kB]
+#5 0.388 Get:10 http://archive.ubuntu.com/ubuntu noble/multiverse amd64 Packages [331 kB]
+#5 0.392 Get:11 http://archive.ubuntu.com/ubuntu noble/restricted amd64 Packages [117 kB]
+#5 0.398 Get:12 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages [19.3 MB]
+#5 0.685 Get:13 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [74.6 kB]
+#5 0.688 Get:14 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2,480 kB]
+#5 0.725 Get:15 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2,196 kB]
+#5 0.759 Get:16 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1,863 kB]
+#5 0.785 Get:17 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [36.3 kB]
+#5 0.785 Get:18 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [49.0 kB]
+#5 0.785 Get:19 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [669 B]
+#5 1.226 Fetched 34.4 MB in 1s (31.2 MB/s)
+#5 1.226 Reading package lists...
+#5 1.653 Reading package lists...
+#5 2.081 Building dependency tree...
+#5 2.165 Reading state information...
+#5 2.248 Suggested packages:
+#5 2.248   zip
+#5 2.262 The following NEW packages will be installed:
+#5 2.262   unzip
+#5 2.307 0 upgraded, 1 newly installed, 0 to remove and 8 not upgraded.
+#5 2.307 Need to get 174 kB of archives.
+#5 2.307 After this operation, 384 kB of additional disk space will be used.
+#5 2.307 Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 unzip amd64 6.0-28ubuntu4.1 [174 kB]
+#5 2.398 debconf: delaying package configuration, since apt-utils is not installed
+#5 2.411 Fetched 174 kB in 0s (3,105 kB/s)
+#5 2.420 Selecting previously unselected package unzip.
+#5 2.420 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6838 files and directories currently installed.)
+#5 2.430 Preparing to unpack .../unzip_6.0-28ubuntu4.1_amd64.deb ...
+#5 2.456 Unpacking unzip (6.0-28ubuntu4.1) ...
+#5 2.470 Setting up unzip (6.0-28ubuntu4.1) ...
+#5 DONE 2.5s
 
 #6 [3/3] RUN curl -fsSLo /tmp/clt.zip https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip  && echo "e025545c62a8e64c7559119566a569fb1dec5f60  /tmp/clt.zip" | sha1sum -c -  && mkdir -p /opt/android-sdk/cmdline-tools && unzip -q /tmp/clt.zip -d /opt/android-sdk/cmdline-tools  && mv /opt/android-sdk/cmdline-tools/cmdline-tools /opt/android-sdk/cmdline-tools/latest && rm /tmp/clt.zip  && yes | sdkmanager --licenses > /dev/null  && sdkmanager --install "platform-tools" "platforms;android-37.2" "build-tools;36.0.0" > /dev/null
-#6 9.881 /tmp/clt.zip: OK
-#6 10.67 WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.
-#6 10.67 The 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.
-#6 10.67 To learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)
-#6 10.67 
-#6 10.67 Warning: The --licenses option is no longer needed.
-#6 10.67 WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.
-#6 10.67 The 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.
-#6 10.67 To learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)
-#6 10.67 
-#6 10.69 Downloading Android CLI...
-#6 12.02 Unpacking embedded installation...
-#6 13.42 
-#6 13.42 Terms of Service and License Agreement for the Android Software Development Kit
-#6 13.42 
-#6 13.42 https://developer.android.com/studio/terms
-#6 13.42 
-#6 13.42 Google collects usage data for the Android CLI, such as commands, sub-commands, and flags used. This data does not include custom parameters or identifiable information. This information helps improve the tool and is collected in accordance with Google's Privacy Policy.
-#6 13.42 
-#6 13.42 https://policies.google.com/privacy
-#6 13.42 
-#6 13.42 Disable Android CLI metrics collection by using the --no-metrics flag.
-#6 13.42 
-#6 13.42 Tip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.
-#6 26.39 Dec 02, 2026 12:12:58 AM java.util.prefs.FileSystemPreferences setupUserRoot
-#6 26.39 INFO: Created user preferences directory.
-#6 DONE 27.0s
+#6 3.000 /tmp/clt.zip: OK
+#6 3.621 WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.
+#6 3.621 The 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.
+#6 3.621 To learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)
+#6 3.621 
+#6 3.621 Warning: The --licenses option is no longer needed.
+#6 3.622 WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.
+#6 3.622 The 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.
+#6 3.622 To learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)
+#6 3.622 
+#6 3.626 Downloading Android CLI...
+#6 4.955 Unpacking embedded installation...
+#6 5.665 
+#6 5.665 Terms of Service and License Agreement for the Android Software Development Kit
+#6 5.665 
+#6 5.665 https://developer.android.com/studio/terms
+#6 5.665 
+#6 5.665 Google collects usage data for the Android CLI, such as commands, sub-commands, and flags used. This data does not include custom parameters or identifiable information. This information helps improve the tool and is collected in accordance with Google's Privacy Policy.
+#6 5.665 
+#6 5.665 https://policies.google.com/privacy
+#6 5.665 
+#6 5.665 Disable Android CLI metrics collection by using the --no-metrics flag.
+#6 5.665 
+#6 5.665 Tip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.
+#6 12.34 Dec 02, 2026 6:24:27 AM java.util.prefs.FileSystemPreferences setupUserRoot
+#6 12.34 INFO: Created user preferences directory.
+#6 DONE 16.3s
 
 #7 exporting to image
 #7 exporting layers
-#7 exporting layers 20.2s done
-#7 exporting manifest sha256:1d522d2b9f1ad67e0f1f212e423c79c7e26df85951a57ec13ff7f672c231996c
-#7 exporting manifest sha256:1d522d2b9f1ad67e0f1f212e423c79c7e26df85951a57ec13ff7f672c231996c 1.2s done
-#7 exporting config sha256:4a9c2c055187a4762e0aa7c3702552d9da11de84a807e96603413136e2024c96
-#7 exporting config sha256:4a9c2c055187a4762e0aa7c3702552d9da11de84a807e96603413136e2024c96 0.9s done
-#7 exporting attestation manifest sha256:c2765bcc470925b3999b729e0c5c6e1186282c8d0b49d043fbe3782f5c01b488
-#7 exporting attestation manifest sha256:c2765bcc470925b3999b729e0c5c6e1186282c8d0b49d043fbe3782f5c01b488 0.6s done
-#7 exporting manifest list sha256:6dd035b4ab6814a07f1a9989f1cf351c2eb49d8ad27ad63978d93792d60b0c4a
-#7 exporting manifest list sha256:6dd035b4ab6814a07f1a9989f1cf351c2eb49d8ad27ad63978d93792d60b0c4a 0.2s done
-#7 naming to docker.io/library/poc-10-kotlin:latest
-#7 naming to docker.io/library/poc-10-kotlin:latest 0.1s done
+#7 exporting layers 15.0s done
+#7 exporting manifest sha256:e7339ca5535020e02a4a4d00b26674f5bde4058584971ca2c72caad7306a6bd5 0.0s done
+#7 exporting config sha256:c38ae123e8a0060a7ecb8a495b7dbe73daca1587dd3160f59a33966b0b548b39 0.0s done
+#7 exporting attestation manifest sha256:70e7e4dd0ea5fd1b302430c7d44cde54018721e23f1b2103f01985334b5152f4 0.0s done
+#7 exporting manifest list sha256:9992e6071ccc7c27a7dfbc7189af026f8a8809eeebdb8db89bb998fe95376252 done
+#7 naming to docker.io/library/poc-10-kotlin:latest done
 #7 unpacking to docker.io/library/poc-10-kotlin:latest
-#7 unpacking to docker.io/library/poc-10-kotlin:latest 18.8s done
-#7 DONE 43.3s
+#7 unpacking to docker.io/library/poc-10-kotlin:latest 5.4s done
+#7 DONE 20.8s

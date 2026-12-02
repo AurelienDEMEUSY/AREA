@@ -1,6 +1,6 @@
 ::step npm_ci :: npm_install
 
-added 127 packages in 3s
+added 127 packages in 1s
 ::step vite_build :: npm run build
 
 > area-poc-capacitor@1.0.0 build
@@ -15,30 +15,30 @@ dist/index.html                  0.34 kB │ gzip:  0.25 kB
 dist/assets/web-JQ1I-jqj.js      1.19 kB │ gzip:  0.54 kB
 dist/assets/index-_CORi4oZ.js  286.78 kB │ gzip: 90.78 kB
 
-[32m✓ built in 178ms[39m
+[32m✓ built in 83ms[39m
 ::step cap_add :: npx cap add android
-✔ Adding native android project in android in 18.31ms
-✔ add in 18.86ms
-✔ Copying web assets from dist to android/app/src/main/assets/public in 2.60ms
-✔ Creating capacitor.config.json in android/app/src/main/assets in 375.55μs
-✔ copy android in 9.54ms
-✔ Updating Android plugins in 1.70ms
+✔ Adding native android project in android in 11.16ms
+✔ add in 11.53ms
+✔ Copying web assets from dist to android/app/src/main/assets/public in 77.24ms
+✔ Creating capacitor.config.json in android/app/src/main/assets in 416.03μs
+✔ copy android in 81.37ms
+✔ Updating Android plugins in 885.28μs
 [info] Found 1 Capacitor plugin for android:
        @capacitor/preferences@9.0.2
-✔ update android in 13.54ms
-✔ Syncing Gradle in 291.71μs
+✔ update android in 6.11ms
+✔ Syncing Gradle in 81.72μs
 [success] android platform added!
 Follow the Developer Workflow guide to get building:
 https://capacitorjs.com/docs/basics/workflow
 ::step cap_sync :: npx cap sync android
-✔ Copying web assets from dist to android/app/src/main/assets/public in 2.68ms
-✔ Creating capacitor.config.json in android/app/src/main/assets in 300.31μs
-✔ copy android in 9.47ms
-✔ Updating Android plugins in 1.01ms
+✔ Copying web assets from dist to android/app/src/main/assets/public in 1.72ms
+✔ Creating capacitor.config.json in android/app/src/main/assets in 229.87μs
+✔ copy android in 6.32ms
+✔ Updating Android plugins in 584.14μs
 [info] Found 1 Capacitor plugin for android:
        @capacitor/preferences@9.0.2
-✔ update android in 20.89ms
-[info] Sync finished in 0.038s
+✔ update android in 9.95ms
+[info] Sync finished in 0.021s
 ::step gradle_assembleRelease :: bash -c cd android && ./gradlew assembleRelease --console=plain
 Fetching distribution.
 Downloading https://services.gradle.org/distributions/gradle-9.8.2-all.zip
@@ -55,21 +55,6 @@ For more details see https://docs.gradle.org/9.8.2/release-notes.html
 
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
-Checking the license for package Android SDK Build-Tools 36 in /opt/android-sdk/licenses
-License for package Android SDK Build-Tools 36 accepted.
-Preparing "Install Android SDK Build-Tools 36 v.36.0.0".
-"Install Android SDK Build-Tools 36 v.36.0.0" ready.
-Installing Android SDK Build-Tools 36 in /opt/android-sdk/build-tools/36.0.0
-"Install Android SDK Build-Tools 36 v.36.0.0" complete.
-"Install Android SDK Build-Tools 36 v.36.0.0" finished.
-[=========                              ] 25%                                   
-Checking the license for package Android SDK Platform-Tools in /opt/android-sdk/licenses
-License for package Android SDK Platform-Tools accepted.
-Preparing "Install Android SDK Platform-Tools v.37.0.3".
-"Install Android SDK Platform-Tools v.37.0.3" ready.
-Installing Android SDK Platform-Tools in /opt/android-sdk/platform-tools
-"Install Android SDK Platform-Tools v.37.0.3" complete.
-"Install Android SDK Platform-Tools v.37.0.3" finished.
 > Task :app:preBuild UP-TO-DATE
 > Task :app:preReleaseBuild UP-TO-DATE
 > Task :app:mergeReleaseJniLibFolders
@@ -91,41 +76,41 @@ Installing Android SDK Platform-Tools in /opt/android-sdk/platform-tools
 > Task :capacitor-android:packageReleaseResources
 > Task :capacitor-android:processReleaseNavigationResources
 > Task :capacitor-preferences:generateReleaseResources
+> Task :capacitor-android:javaPreCompileRelease
 > Task :capacitor-preferences:packageReleaseResources
 > Task :capacitor-preferences:processReleaseNavigationResources
-> Task :capacitor-android:javaPreCompileRelease
-> Task :capacitor-preferences:javaPreCompileRelease FROM-CACHE
 > Task :capacitor-preferences:parseReleaseLocalResources
+> Task :capacitor-preferences:javaPreCompileRelease FROM-CACHE
 > Task :capacitor-android:parseReleaseLocalResources
-> Task :app:checkReleaseDuplicateClasses
-> Task :capacitor-android:generateReleaseRFile
 > Task :capacitor-preferences:generateReleaseRFile
-> Task :app:generateReleaseResources
+> Task :capacitor-android:generateReleaseRFile
 > Task :capacitor-android:compileReleaseKotlin NO-SOURCE
+> Task :app:checkReleaseDuplicateClasses
 
 > Task :capacitor-android:compileReleaseJavaWithJavac
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
 
 > Task :capacitor-android:mergeReleaseGeneratedProguardFiles
-> Task :capacitor-android:bundleLibCompileToJarRelease
 > Task :capacitor-android:exportReleaseConsumerProguardFiles
+> Task :capacitor-android:bundleLibCompileToJarRelease
+> Task :app:generateReleaseResources
 > Task :capacitor-preferences:compileReleaseKotlin NO-SOURCE
 > Task :capacitor-preferences:compileReleaseJavaWithJavac
 > Task :capacitor-preferences:mergeReleaseGeneratedProguardFiles
 > Task :capacitor-preferences:exportReleaseConsumerProguardFiles
 > Task :app:packageReleaseResources
 > Task :app:processReleaseNavigationResources
-> Task :app:javaPreCompileRelease FROM-CACHE
 > Task :capacitor-preferences:bundleLibCompileToJarRelease
+> Task :app:javaPreCompileRelease FROM-CACHE
 > Task :capacitor-android:prepareReleaseArtProfile
 > Task :capacitor-preferences:prepareReleaseArtProfile
 > Task :app:parseReleaseLocalResources
+> Task :app:mergeReleaseArtProfile
 > Task :app:generateReleaseRFile
 > Task :app:compileReleaseKotlin NO-SOURCE
-> Task :app:mergeReleaseArtProfile
-> Task :app:compileReleaseJavaWithJavac
 > Task :capacitor-android:writeReleaseAarMetadata
+> Task :app:compileReleaseJavaWithJavac
 > Task :capacitor-preferences:writeReleaseAarMetadata
 > Task :app:mapReleaseSourceSetPaths
 > Task :app:checkReleaseAarMetadata
@@ -135,20 +120,23 @@ Note: Recompile with -Xlint:unchecked for details.
 > Task :capacitor-android:extractDeepLinksRelease
 > Task :capacitor-preferences:extractDeepLinksRelease FROM-CACHE
 > Task :capacitor-android:mapReleaseSourceSetPaths
+> Task :capacitor-preferences:processReleaseManifest
+> Task :capacitor-android:processReleaseManifest
 > Task :capacitor-android:compileReleaseLibraryResources
+> Task :app:processReleaseMainManifest
+> Task :app:mergeReleaseResources
+> Task :app:processReleaseManifest
 > Task :capacitor-preferences:mapReleaseSourceSetPaths
 > Task :capacitor-preferences:compileReleaseLibraryResources
-> Task :capacitor-android:bundleLibRuntimeToJarRelease
+> Task :app:processReleaseManifestForPackage
 > Task :capacitor-preferences:bundleLibRuntimeToJarRelease
+> Task :capacitor-android:bundleLibRuntimeToJarRelease
 > Task :app:extractProguardFiles
 > Task :app:processReleaseJavaRes NO-SOURCE
-> Task :capacitor-android:processReleaseManifest
-> Task :capacitor-preferences:processReleaseManifest
-> Task :app:mergeReleaseResources
 > Task :capacitor-android:processReleaseJavaRes
-> Task :app:processReleaseMainManifest
-> Task :app:processReleaseManifest
 > Task :capacitor-preferences:processReleaseJavaRes NO-SOURCE
+> Task :app:processReleaseResources
+> Task :app:mergeReleaseGeneratedProguardFiles
 > Task :app:mergeReleaseStartupProfile
 > Task :app:generateReleaseAssets UP-TO-DATE
 > Task :capacitor-android:generateReleaseAssets UP-TO-DATE
@@ -158,22 +146,19 @@ Note: Recompile with -Xlint:unchecked for details.
 > Task :app:mergeReleaseAssets
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
+> Task :app:expandReleaseArtProfileWildcards
 > Task :capacitor-android:createFullJarRelease
 > Task :capacitor-android:extractProguardFiles
 > Task :app:mergeReleaseJavaResource
 > Task :capacitor-android:generateReleaseLintModel
 > Task :capacitor-android:prepareLintJarForPublish
 > Task :capacitor-preferences:createFullJarRelease
-> Task :app:processReleaseManifestForPackage
 > Task :capacitor-preferences:extractProguardFiles
-> Task :app:processReleaseResources
 > Task :capacitor-preferences:generateReleaseLintModel
-> Task :app:mergeReleaseGeneratedProguardFiles
 > Task :capacitor-preferences:prepareLintJarForPublish
-> Task :capacitor-preferences:checkReleaseAarMetadata
 > Task :app:generateReleaseLintVitalReportModel
+> Task :capacitor-preferences:checkReleaseAarMetadata
 > Task :capacitor-preferences:extractDeepLinksForAarRelease
-> Task :app:expandReleaseArtProfileWildcards
 > Task :capacitor-preferences:extractReleaseAnnotations
 > Task :capacitor-preferences:mergeReleaseConsumerProguardFiles
 > Task :capacitor-preferences:mergeReleaseJavaResource
@@ -207,13 +192,13 @@ Note: Recompile with -Xlint:unchecked for details.
 > Task :capacitor-preferences:mergeReleaseResources
 > Task :capacitor-preferences:verifyReleaseResources
 > Task :capacitor-preferences:assembleRelease
+> Task :app:minifyReleaseWithR8
+> Task :app:compileReleaseArtProfile
 > Task :capacitor-preferences:lintVitalAnalyzeRelease
 > Task :capacitor-android:lintVitalAnalyzeRelease
 > Task :app:lintVitalAnalyzeRelease
 > Task :app:lintVitalReportRelease
 > Task :app:lintVitalRelease
-> Task :app:minifyReleaseWithR8
-> Task :app:compileReleaseArtProfile
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
@@ -226,7 +211,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 43s
+BUILD SUCCESSFUL in 59s
 118 actionable tasks: 114 executed, 4 from cache
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ::step keystore :: keytool -genkeypair -keystore /tmp/release.jks -alias area -keyalg RSA -keysize 2048 -validity 10000 -storepass:env KS_PASS -keypass:env KS_PASS -dname CN=AREA PoC capacitor, O=Epitech, C=FR

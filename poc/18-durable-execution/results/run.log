@@ -1,0 +1,292 @@
+19:17:15 == pgboss: fresh PostgreSQL
+19:17:25 pgboss footprint {"extraContainers":0,"images":{"postgres:18.7":666},"engineReadyMs":710,"workerReadyMs":1073,"idleMemMiB":{"postgres":110,"worker":80}}
+19:17:25 pgboss (a)
+19:17:31 pgboss a {"transactional":true,"orphanAfterRollback":false,"committedRan":true,"pass":true,"seconds":5}
+19:17:31 pgboss (b)
+19:17:49 pgboss b {"run":"mx6ic5cs-b","tKill":1796239052138,"resumedByOtherWorker":true,"resumeMs":13734,"recoveredBySameIdentityMs":null,"step1Executions":1,"step2Starts":2,"step2Completions":1,"pass":true,"seconds":18}
+19:17:49 pgboss (c)
+19:17:57 pgboss c {"started":200,"ranWhileStopped":0,"completed":200,"missing":0,"duplicateSteps":0,"drainMsIncludingWorkerStart":3161,"pass":true,"seconds":9}
+19:17:57 pgboss (d)
+19:18:03 pgboss d {"flakyOk":true,"flakyAttempts":3,"observedDelaysMs":[2037,3479],"terminalFailureDetected":true,"failureStatus":{"raw":"job en dead-letter (wf-dlq)","error":"bug not fixed yet"},"attemptsBeforeFailure":3,"replayMethod":"boss.redrive(dead-letter, ids) : 1 job(s) remis en file","replayOk":true,"pass":true,"seconds":6}
+19:18:03 pgboss (h)
+19:18:04 pgboss h {"conditionTrue":{"status":"completed","counts":{"trigger":1,"condition":1,"reactionA":1,"reactionB":1}},"conditionFalse":{"status":"completed","counts":{"trigger":1,"condition":1,"reactionA":0,"reactionB":0}},"areaLoc":13,"engineLoc":80,"pass":true,"seconds":0}
+19:18:04 pgboss (e)
+[pg-boss] terminating connection due to administrator command
+19:19:04 pgboss e {"restartWorkerAndEngineMs":3208,"signalAccepted":true,"signalToResumeMs":194,"receivedValue":"edited-by-human","expiredAfterS":60.2,"statusSignalled":{"status":"completed","output":"completed"},"statusExpired":{"status":"completed","output":"expired"},"applyExecutions":1,"expiredExecutions":1,"wrongBranch":0,"pass":true,"seconds":60}
+19:19:04 pgboss (g)
+19:19:49 pgboss g {"workflows":2000,"completed":2000,"startMode":"1 appel par workflow, 50 en parallèle","enqueuePerS":49,"workflowsPerS":48,"p50Ms":1111,"p99Ms":2515,"latencyOfCompletedOnly":false,"peakMemMiB":{"postgres":248,"worker":155},"pass":true,"seconds":45}
+19:19:50 == dbos: fresh PostgreSQL
+Running DBOS system database migrations...
+19:20:03 dbos footprint {"extraContainers":0,"images":{"postgres:18.7":666},"engineReadyMs":3056,"workerReadyMs":1108,"idleMemMiB":{"postgres":55,"worker":74}}
+19:20:03 dbos (a)
+19:20:08 dbos a {"transactional":true,"orphanAfterRollback":false,"committedRan":true,"pass":true,"seconds":6}
+19:20:08 dbos (b)
+19:21:15 dbos b {"run":"mx6ic5cs-b","tKill":1796239209388,"resumedByOtherWorker":false,"resumeMs":62579,"recoveredBySameIdentityMs":4221,"step1Executions":1,"step2Starts":2,"step2Completions":1,"pass":true,"seconds":66}
+19:21:15 dbos (c)
+19:21:25 dbos c {"started":200,"ranWhileStopped":0,"completed":200,"missing":0,"duplicateSteps":0,"drainMsIncludingWorkerStart":4495,"pass":true,"seconds":10}
+19:21:25 dbos (d)
+Error in step being automatically retried. Attempt 1 of 3. Error: flaky failure
+    at Object.flaky (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/src/steps.js:25:54)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:685:31
+    at async runWithParentContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:138:12)
+    at async runInStepContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:170:12)
+    at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:683:17
+    at async invokeStepAttempt (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:689:17)
+    at async DBOSExecutor.callStepFunctionAt (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:729:34)
+    at async DBOSExecutor.callStepFunction (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:614:16)
+    at async runWithParentContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:138:12)
+Error in step being automatically retried. Attempt 1 of 3. Error: bug not fixed yet
+    at Object.fixme (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/src/steps.js:33:26)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:685:31
+    at async runWithParentContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:138:12)
+    at async runInStepContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:170:12)
+    at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:683:17
+    at async invokeStepAttempt (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:689:17)
+    at async DBOSExecutor.callStepFunctionAt (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:729:34)
+    at async DBOSExecutor.callStepFunction (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:614:16)
+    at async runWithParentContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:138:12)
+Error in step being automatically retried. Attempt 2 of 3. Error: flaky failure
+    at Object.flaky (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/src/steps.js:25:54)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:685:31
+    at async runWithParentContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:138:12)
+    at async runInStepContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:170:12)
+    at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:683:17
+    at async invokeStepAttempt (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:689:17)
+    at async DBOSExecutor.callStepFunctionAt (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:729:34)
+    at async DBOSExecutor.callStepFunction (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:614:16)
+    at async runWithParentContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:138:12)
+Error in step being automatically retried. Attempt 2 of 3. Error: bug not fixed yet
+    at Object.fixme (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/src/steps.js:33:26)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:685:31
+    at async runWithParentContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:138:12)
+    at async runInStepContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:170:12)
+    at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:683:17
+    at async invokeStepAttempt (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:689:17)
+    at async DBOSExecutor.callStepFunctionAt (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:729:34)
+    at async DBOSExecutor.callStepFunction (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:614:16)
+    at async runWithParentContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:138:12)
+Error in step being automatically retried. Attempt 3 of 3. Error: bug not fixed yet
+    at Object.fixme (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/src/steps.js:33:26)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:685:31
+    at async runWithParentContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:138:12)
+    at async runInStepContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:170:12)
+    at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:683:17
+    at async invokeStepAttempt (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:689:17)
+    at async DBOSExecutor.callStepFunctionAt (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:729:34)
+    at async DBOSExecutor.callStepFunction (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:614:16)
+    at async runWithParentContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:138:12)
+Step fixme has exceeded its maximum of 3 retries. Previous errors: Error 1: bug not fixed yet. Error 2: bug not fixed yet. Error 3: bug not fixed yet 
+ Error: Step fixme has exceeded its maximum of 3 retries. Previous errors: Error 1: bug not fixed yet. Error 2: bug not fixed yet. Error 3: bug not fixed yet
+    at DBOSExecutor.callStepFunctionAt (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:785:38)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async DBOSExecutor.callStepFunction (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:614:16)
+    at async runWithParentContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:138:12)
+    at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:510:32
+    at async runWorkflow (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:509:40)
+  [errors]: [
+  Error: bug not fixed yet
+      at Object.fixme (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/src/steps.js:33:26)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:685:31
+      at async runWithParentContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:138:12)
+      at async runInStepContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:170:12)
+      at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:683:17
+      at async invokeStepAttempt (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:689:17)
+      at async DBOSExecutor.callStepFunctionAt (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:729:34)
+      at async DBOSExecutor.callStepFunction (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:614:16)
+      at async runWithParentContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:138:12),
+  Error: bug not fixed yet
+      at Object.fixme (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/src/steps.js:33:26)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:685:31
+      at async runWithParentContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:138:12)
+      at async runInStepContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:170:12)
+      at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:683:17
+      at async invokeStepAttempt (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:689:17)
+      at async DBOSExecutor.callStepFunctionAt (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:729:34)
+      at async DBOSExecutor.callStepFunction (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:614:16)
+      at async runWithParentContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:138:12),
+  Error: bug not fixed yet
+      at Object.fixme (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/src/steps.js:33:26)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:685:31
+      at async runWithParentContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:138:12)
+      at async runInStepContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:170:12)
+      at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:683:17
+      at async invokeStepAttempt (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:689:17)
+      at async DBOSExecutor.callStepFunctionAt (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:729:34)
+      at async DBOSExecutor.callStepFunction (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/dbos-executor.js:614:16)
+      at async runWithParentContext (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@dbos-inc/dbos-sdk/dist/src/context.js:138:12)
+]
+19:21:28 dbos d {"flakyOk":true,"flakyAttempts":3,"observedDelaysMs":[1013,2038],"terminalFailureDetected":true,"failureStatus":{"raw":"ERROR","error":"Step fixme has exceeded its maximum of 3 retries. Previous errors: Error 1: bug not fixed yet. Error 2: bug not fixed yet. Error 3: bug not fixed yet"},"attemptsBeforeFailure":3,"replayMethod":"client.forkWorkflow(id, 0) -> nouveau workflow ba0d3068-07fd-46dc-bd57-5c0e44ff2847","replayOk":true,"pass":true,"seconds":4}
+19:21:28 dbos (h)
+19:21:29 dbos h {"conditionTrue":{"status":"completed","counts":{"trigger":1,"condition":1,"reactionA":1,"reactionB":1}},"conditionFalse":{"status":"completed","counts":{"trigger":1,"condition":1,"reactionA":0,"reactionB":0}},"areaLoc":11,"engineLoc":0,"pass":true,"seconds":0}
+19:21:29 dbos (e)
+Could not verify the existence of database app, continuing: Connection terminated unexpectedly
+19:22:29 dbos e {"restartWorkerAndEngineMs":3610,"signalAccepted":true,"signalToResumeMs":133,"receivedValue":"edited-by-human","expiredAfterS":60.1,"statusSignalled":{"status":"completed","output":"approved"},"statusExpired":{"status":"completed","output":"expired"},"applyExecutions":1,"expiredExecutions":1,"wrongBranch":0,"pass":true,"seconds":60}
+19:22:29 dbos (g)
+19:22:57 dbos g {"workflows":2000,"completed":2000,"startMode":"1 appel par workflow, 50 en parallèle","enqueuePerS":282,"workflowsPerS":79,"p50Ms":8884,"p99Ms":18202,"latencyOfCompletedOnly":false,"peakMemMiB":{"postgres":131,"worker":145},"pass":true,"seconds":28}
+19:22:59 == temporal: fresh PostgreSQL
+(node:393107) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T19:23:12.824Z [INFO] Worker state changed { sdkComponent: 'worker', taskQueue: 'area', state: 'RUNNING' }
+2026-12-02T19:23:12.843Z [INFO] No Nexus services registered, not polling for Nexus tasks { sdkComponent: 'worker', taskQueue: 'area' }
+19:23:19 temporal footprint {"extraContainers":1,"images":{"temporalio/temporal:1.10.1":182},"engineReadyMs":7763,"workerReadyMs":3740,"idleMemMiB":{"temporal":96,"worker":184}}
+19:23:19 temporal (a)
+19:23:20 temporal a {"transactional":false,"orphanAfterRollback":true,"committedRan":true,"pass":false,"seconds":1}
+19:23:20 temporal (b)
+2026-12-02T19:23:24.811Z [INFO] Worker state changed { sdkComponent: 'worker', taskQueue: 'area', state: 'RUNNING' }
+2026-12-02T19:23:24.829Z [INFO] No Nexus services registered, not polling for Nexus tasks { sdkComponent: 'worker', taskQueue: 'area' }
+19:23:35 temporal b {"run":"mx6ic5cs-b","tKill":1796239401359,"resumedByOtherWorker":true,"resumeMs":10443,"recoveredBySameIdentityMs":null,"step1Executions":1,"step2Starts":2,"step2Completions":1,"pass":true,"seconds":15}
+19:23:35 temporal (c)
+2026-12-02T19:23:35.053Z [INFO] Worker state changed { sdkComponent: 'worker', taskQueue: 'area', state: 'STOPPING' }
+2026-12-02T19:23:35.055Z [INFO] Worker state changed { sdkComponent: 'worker', taskQueue: 'area', state: 'DRAINING' }
+2026-12-02T19:23:35.479Z [INFO] Worker state changed { sdkComponent: 'worker', taskQueue: 'area', state: 'DRAINED' }
+2026-12-02T19:23:35.482Z [INFO] Worker state changed { sdkComponent: 'worker', taskQueue: 'area', state: 'STOPPED' }
+2026-12-02T19:23:59.629Z [INFO] Worker state changed { sdkComponent: 'worker', taskQueue: 'area', state: 'RUNNING' }
+2026-12-02T19:23:59.649Z [INFO] No Nexus services registered, not polling for Nexus tasks { sdkComponent: 'worker', taskQueue: 'area' }
+19:25:26 temporal c {"started":200,"ranWhileStopped":0,"completed":200,"missing":0,"duplicateSteps":0,"drainMsIncludingWorkerStart":87304,"pass":true,"seconds":111}
+19:25:26 temporal (d)
+2026-12-02T19:25:26.658Z [WARN] Activity failed {
+  sdkComponent: 'worker',
+  taskQueue: 'area',
+  isLocal: false,
+  attempt: 1,
+  namespace: 'default',
+  taskToken: 'CiQwMWEyMzgzNS1lMTVlLTc1MWYtODc3Yi04YzUwMDFiZjZjNzYSEG14NmljNWNzLWQtZmxha3kaJDAxYTIzODM4LTA5YWEtNzdhMi05NzYyLWMzN2QzOThkMWM0MCAFKAEyATFCBWZsYWt5SggIARDwykAYAQ==',
+  activityId: '1',
+  activityType: 'flaky',
+  workflowId: 'mx6ic5cs-d-flaky',
+  workflowRunId: '01a23838-09aa-77a2-9762-c37d398d1c40',
+  workflowType: 'flaky',
+  error: Error: flaky failure
+      at flaky (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/src/steps.js:25:54)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Activity.execute (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/activity.js:108:20)
+      at async NativeConnection.withAbortSignal (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/connection.js:172:16)
+      at async Client.withAbortSignal (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/client/lib/base-client.js:67:16)
+      at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/activity.js:174:32
+      at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/worker.js:857:30,
+  durationMs: 30
+}
+2026-12-02T19:25:26.691Z [WARN] Activity failed {
+  sdkComponent: 'worker',
+  taskQueue: 'area',
+  isLocal: false,
+  attempt: 1,
+  namespace: 'default',
+  taskToken: 'CiQwMWEyMzgzNS1lMTVlLTc1MWYtODc3Yi04YzUwMDFiZjZjNzYSEG14NmljNWNzLWQtZml4bWUaJDAxYTIzODM4LTBhMmQtN2E2Zi1iMzFmLWYwMjQ2NWNkNGQ4OSAFKAEyATFCBWZpeG1lSggIARD3ykAYAQ==',
+  activityId: '1',
+  activityType: 'fixme',
+  workflowId: 'mx6ic5cs-d-fixme',
+  workflowRunId: '01a23838-0a2d-7a6f-b31f-f02465cd4d89',
+  workflowType: 'fixme',
+  error: Error: bug not fixed yet
+      at fixme (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/src/steps.js:33:26)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Activity.execute (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/activity.js:108:20)
+      at async NativeConnection.withAbortSignal (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/connection.js:172:16)
+      at async Client.withAbortSignal (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/client/lib/base-client.js:67:16)
+      at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/activity.js:174:32
+      at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/worker.js:857:30,
+  durationMs: 14
+}
+2026-12-02T19:25:27.744Z [WARN] Activity failed {
+  sdkComponent: 'worker',
+  taskQueue: 'area',
+  isLocal: false,
+  attempt: 2,
+  namespace: 'default',
+  taskToken: 'CiQwMWEyMzgzNS1lMTVlLTc1MWYtODc3Yi04YzUwMDFiZjZjNzYSEG14NmljNWNzLWQtZmxha3kaJDAxYTIzODM4LTA5YWEtNzdhMi05NzYyLWMzN2QzOThkMWM0MCAFKAIyATFCBWZsYWt5SggIARCBy0AYAQ==',
+  activityId: '1',
+  activityType: 'flaky',
+  workflowId: 'mx6ic5cs-d-flaky',
+  workflowRunId: '01a23838-09aa-77a2-9762-c37d398d1c40',
+  workflowType: 'flaky',
+  error: Error: flaky failure
+      at flaky (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/src/steps.js:25:54)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Activity.execute (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/activity.js:108:20)
+      at async NativeConnection.withAbortSignal (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/connection.js:172:16)
+      at async Client.withAbortSignal (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/client/lib/base-client.js:67:16)
+      at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/activity.js:174:32
+      at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/worker.js:857:30,
+  durationMs: 8
+}
+2026-12-02T19:25:27.771Z [WARN] Activity failed {
+  sdkComponent: 'worker',
+  taskQueue: 'area',
+  isLocal: false,
+  attempt: 2,
+  namespace: 'default',
+  taskToken: 'CiQwMWEyMzgzNS1lMTVlLTc1MWYtODc3Yi04YzUwMDFiZjZjNzYSEG14NmljNWNzLWQtZml4bWUaJDAxYTIzODM4LTBhMmQtN2E2Zi1iMzFmLWYwMjQ2NWNkNGQ4OSAFKAIyATFCBWZpeG1lSggIARCEy0AYAQ==',
+  activityId: '1',
+  activityType: 'fixme',
+  workflowId: 'mx6ic5cs-d-fixme',
+  workflowRunId: '01a23838-0a2d-7a6f-b31f-f02465cd4d89',
+  workflowType: 'fixme',
+  error: Error: bug not fixed yet
+      at fixme (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/src/steps.js:33:26)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Activity.execute (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/activity.js:108:20)
+      at async NativeConnection.withAbortSignal (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/connection.js:172:16)
+      at async Client.withAbortSignal (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/client/lib/base-client.js:67:16)
+      at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/activity.js:174:32
+      at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/worker.js:857:30,
+  durationMs: 9
+}
+2026-12-02T19:25:29.808Z [WARN] Activity failed {
+  sdkComponent: 'worker',
+  taskQueue: 'area',
+  isLocal: false,
+  attempt: 3,
+  namespace: 'default',
+  taskToken: 'CiQwMWEyMzgzNS1lMTVlLTc1MWYtODc3Yi04YzUwMDFiZjZjNzYSEG14NmljNWNzLWQtZml4bWUaJDAxYTIzODM4LTBhMmQtN2E2Zi1iMzFmLWYwMjQ2NWNkNGQ4OSAFKAMyATFCBWZpeG1lSggIARCOy0AYAQ==',
+  activityId: '1',
+  activityType: 'fixme',
+  workflowId: 'mx6ic5cs-d-fixme',
+  workflowRunId: '01a23838-0a2d-7a6f-b31f-f02465cd4d89',
+  workflowType: 'fixme',
+  error: Error: bug not fixed yet
+      at fixme (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/src/steps.js:33:26)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Activity.execute (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/activity.js:108:20)
+      at async NativeConnection.withAbortSignal (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/connection.js:172:16)
+      at async Client.withAbortSignal (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/client/lib/base-client.js:67:16)
+      at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/activity.js:174:32
+      at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/worker.js:857:30,
+  durationMs: 7
+}
+2026-12-02T19:25:30.001Z [WARN] Workflow failed {
+  sdkComponent: 'worker',
+  taskQueue: 'area',
+  namespace: 'default',
+  workflowId: 'mx6ic5cs-d-fixme',
+  runId: '01a23838-0a2d-7a6f-b31f-f02465cd4d89',
+  workflowType: 'fixme',
+  error: [Error: Activity task failed] {
+    [cause]: Error: bug not fixed yet
+        at fixme (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/src/steps.js:33:26)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async Activity.execute (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/activity.js:108:20)
+        at async NativeConnection.withAbortSignal (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/connection.js:172:16)
+        at async Client.withAbortSignal (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/client/lib/base-client.js:67:16)
+        at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/activity.js:174:32
+        at async /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/18-durable-execution/node_modules/@temporalio/worker/lib/worker.js:857:30 {
+      [cause]: undefined
+    }
+  }
+}
+19:25:31 temporal d {"flakyOk":true,"flakyAttempts":3,"observedDelaysMs":[1110,2045],"terminalFailureDetected":true,"failureStatus":{"raw":"FAILED","error":"Workflow execution failed <- Activity task failed <- bug not fixed yet"},"attemptsBeforeFailure":3,"replayMethod":"workflowService.resetWorkflowExecution (reset au 1er WorkflowTaskCompleted, event 4)","replayOk":true,"pass":true,"seconds":5}
+19:25:31 temporal (h)
+19:25:32 temporal h {"conditionTrue":{"status":"completed","counts":{"trigger":1,"condition":1,"reactionA":1,"reactionB":1}},"conditionFalse":{"status":"completed","counts":{"trigger":1,"condition":1,"reactionA":0,"reactionB":0}},"areaLoc":8,"engineLoc":0,"pass":true,"seconds":2}
+19:25:32 temporal (e)
+2026-12-02T19:25:42.060Z [INFO] Worker state changed { sdkComponent: 'worker', taskQueue: 'area', state: 'RUNNING' }
+2026-12-02T19:25:42.076Z [INFO] No Nexus services registered, not polling for Nexus tasks { sdkComponent: 'worker', taskQueue: 'area' }
+19:26:33 temporal e {"restartWorkerAndEngineMs":7624,"signalAccepted":true,"signalToResumeMs":767,"receivedValue":"edited-by-human","expiredAfterS":60.4,"statusSignalled":{"status":"completed","output":"approved"},"statusExpired":{"status":"completed","output":"expired"},"applyExecutions":1,"expiredExecutions":1,"wrongBranch":0,"pass":true,"seconds":61}
+19:26:33 temporal (g)

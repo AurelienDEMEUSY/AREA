@@ -1,6 +1,6 @@
 npm_ci	0.0	ok
-vite_build	1.7	ok
-cap_sync	2.1	ok
-gradle_assembleRelease	27.5	ok
-keystore	0.6	ok
-apksigner_sign	0.5	ok
+vite_build	0.4	ok
+cap_sync	0.3	ok
+gradle_assembleRelease	6.7	ok
+keystore	0.3	ok
+apksigner_sign	0.3	ok

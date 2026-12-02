@@ -174,7 +174,7 @@ T([["PoC", "Question testée", "Candidats", "Statut"],
    ["15", "Gestionnaire de paquets, orchestrateur, lint et format", "npm, pnpm, Yarn ×2, Bun ; Turbo, Nx ; ESLint, Biome, oxlint", "Complet (692 s)"],
    ["16", "Sauvegarde et restauration", "pg_dump, pg_dumpall, postgres-backup-local, pgBackRest, WAL-G", "Complet"],
    ["17", "Métriques depuis une seule source", "@prometheus-io/client, sql_exporter, prom-client, OpenTelemetry", "Complet"],
-   ["18", "Moteurs d'exécution durable contre pg-boss", "pg-boss, Temporal, DBOS, Inngest, Hatchet", "Complet (1 245 s)"],
+   ["18", "Moteurs d'exécution durable contre pg-boss", "pg-boss, Temporal, DBOS, Inngest, Hatchet", "Complet"],
    ["19", "APK sur émulateur Android 16 : démarrage, mémoire, arbre d'accessibilité", "Expo, RN CLI, Flutter, Kotlin, Capacitor", "Complet (744 s)"]],
   [0.05, 0.37, 0.36, 0.22])
 P("Chaque dossier " + c("poc/NN-*/") + " contient un README (question, versions, méthode, résultats, verdict, limites), un "
@@ -474,15 +474,15 @@ REJ([["BullMQ 6 (Valkey ou PostgreSQL)", "Le job survit au rollback de l'applica
 H2("Moteurs d'exécution durable contre pg-boss (PoC 18)")
 P("Même harnais pour les cinq : (a) déduplication puis démarrage du workflow dans une transaction annulée, (b) worker "
   "tué au milieu d'une étape, (c) arrêt, 200 workflows, redémarrage, (d) relances et rejeu, (e) revue humaine qui "
-  "attend un signal 60 s, survit à un redémarrage puis reprend ou expire, (g) 2 000 workflows à 2 étapes. Run complet "
-  "de 1 245 s, machine seule.", small)
-T([["Candidat", "(a) rien de lancé si rollback", "(b) crash", "(e) revue humaine", "(g) workflows/s, p99", "Conteneurs en plus", "Licence"],
-   ["<b>pg-boss 12.40 + moteur maison (~80 lignes)</b>", "<b>oui</b>", "oui (autre worker, 15,6 s)", "oui", "74, 2,2 s", "0", "MIT"],
-   ["DBOS Transact 5.7", "oui", "repris seulement par le même worker", "oui", "189, 10,1 s", "0", "MIT"],
-   ["Temporal (serveur 1.x + SDK TS)", "<b>non</b> (orphelin)", "oui", "oui", "erreur pendant le banc", "1", "MIT"],
-   ["Inngest (auto-hébergé)", "<b>non</b> (orphelin)", "<b>échec</b>", "<b>échec</b>", "101, 19,6 s", "2 (dont Valkey)", "SSPL / Apache différé"],
-   ["Hatchet (hatchet-lite)", "<b>non</b> (orphelin)", "oui", "oui", "19, 90,5 s", "1", "MIT"]],
-  [0.27, 0.15, 0.17, 0.12, 0.13, 0.08, 0.08], hl=[1])
+  "attend un signal 60 s, survit à un redémarrage puis reprend ou expire, (g) 2 000 workflows à 2 étapes. Machine seule, "
+  "dernier run complet (les débits varient d'un run à l'autre : pg-boss 48 à 81, DBOS 79 à 189 workflows/s).", small)
+T([["Candidat", "(a) rien de lancé si rollback", "(b) reprise par un autre worker", "(e) revue : signal / expiration à 60 s", "(g) workflows/s, p99", "Conteneurs en plus", "Licence"],
+   ["<b>pg-boss 12.40 + moteur maison (~80 lignes)</b>", "<b>oui</b>", "14,1 s", "21 ms / 60,1 s", "48, 2,5 s", "0", "MIT"],
+   ["DBOS Transact 5.7", "oui", "<b>jamais en 60 s</b> (même worker seulement)", "17 ms / 60 s", "79, 18,2 s", "0", "MIT"],
+   ["Temporal (serveur de dev + SDK TS)", "<b>non</b> (orphelin)", "10,4 s", "767 ms / 60,4 s", "≈ 4 durable (116 en mémoire)", "1", "MIT"],
+   ["Inngest (auto-hébergé)", "<b>non</b> (orphelin)", "<b>167 s</b>", "631 ms / 60,1 s", "31, 64,4 s", "2 (dont Valkey)", "SSPL (serveur)"],
+   ["Hatchet (hatchet-lite)", "<b>non</b> (orphelin)", "46,3 s", "<b>50,9 s / 70,8 s</b>", "10 (1 754/2 000 en 150 s)", "1", "MIT"]],
+  [0.24, 0.13, 0.17, 0.15, 0.15, 0.08, 0.08], hl=[1])
 P("pg-boss est confirmé : seul candidat avec DBOS à refuser de lancer un workflow quand la transaction de l'application "
   "échoue, sans conteneur en plus, et la logique de workflow reste le code de l'équipe (ce que le sujet évalue). DBOS est "
   "le seul rival sérieux, mais après un crash il ne reprend le travail que sur le même identifiant de worker, ce qui "

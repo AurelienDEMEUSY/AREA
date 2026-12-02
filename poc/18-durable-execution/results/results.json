@@ -278,7 +278,386 @@
           "worker": 74
         }
       }
+    },
+    "temporal": {
+      "info": {
+        "name": "temporal",
+        "label": "Temporal",
+        "versions": "@temporalio/* 1.27.0, temporalio/temporal:1.10.1 (CLI, `server start-dev`, SQLite)",
+        "license": "MIT (SDK et serveur)",
+        "profile": "temporal",
+        "services": [
+          "poc-18-temporal"
+        ],
+        "restartContainer": "poc-18-temporal",
+        "engineFiles": []
+      },
+      "tests": {
+        "a": {
+          "transactional": false,
+          "orphanAfterRollback": true,
+          "committedRan": true,
+          "pass": false,
+          "seconds": 1
+        },
+        "b": {
+          "run": "mx6ic5cs-b",
+          "tKill": 1796239401359,
+          "resumedByOtherWorker": true,
+          "resumeMs": 10443,
+          "recoveredBySameIdentityMs": null,
+          "step1Executions": 1,
+          "step2Starts": 2,
+          "step2Completions": 1,
+          "pass": true,
+          "seconds": 15
+        },
+        "c": {
+          "started": 200,
+          "ranWhileStopped": 0,
+          "completed": 200,
+          "missing": 0,
+          "duplicateSteps": 0,
+          "drainMsIncludingWorkerStart": 87304,
+          "pass": true,
+          "seconds": 111
+        },
+        "d": {
+          "flakyOk": true,
+          "flakyAttempts": 3,
+          "observedDelaysMs": [
+            1110,
+            2045
+          ],
+          "terminalFailureDetected": true,
+          "failureStatus": {
+            "raw": "FAILED",
+            "error": "Workflow execution failed <- Activity task failed <- bug not fixed yet"
+          },
+          "attemptsBeforeFailure": 3,
+          "replayMethod": "workflowService.resetWorkflowExecution (reset au 1er WorkflowTaskCompleted, event 4)",
+          "replayOk": true,
+          "pass": true,
+          "seconds": 5
+        },
+        "h": {
+          "conditionTrue": {
+            "status": "completed",
+            "counts": {
+              "trigger": 1,
+              "condition": 1,
+              "reactionA": 1,
+              "reactionB": 1
+            }
+          },
+          "conditionFalse": {
+            "status": "completed",
+            "counts": {
+              "trigger": 1,
+              "condition": 1,
+              "reactionA": 0,
+              "reactionB": 0
+            }
+          },
+          "areaLoc": 8,
+          "engineLoc": 0,
+          "pass": true,
+          "seconds": 2
+        },
+        "e": {
+          "restartWorkerAndEngineMs": 7624,
+          "signalAccepted": true,
+          "signalToResumeMs": 767,
+          "receivedValue": "edited-by-human",
+          "expiredAfterS": 60.4,
+          "statusSignalled": {
+            "status": "completed",
+            "output": "approved"
+          },
+          "statusExpired": {
+            "status": "completed",
+            "output": "expired"
+          },
+          "applyExecutions": 1,
+          "expiredExecutions": 1,
+          "wrongBranch": 0,
+          "pass": true,
+          "seconds": 61
+        },
+        "g": {
+          "error": "run interrompu (budget de temps) ; le run précédent (17:03 UTC) avait aussi échoué en (g) : délai de 240 s dépassé, SQLite fichier du serveur de dev ~4 workflows/s (voir results/temporal-inmemory-bench.json et README)",
+          "pass": false
+        }
+      },
+      "source": "run du 2026-12-02 19:15 UTC (ce fichier), interrompu pendant (g)",
+      "footprint": {
+        "extraContainers": 1,
+        "images": {
+          "temporalio/temporal:1.10.1": 182
+        },
+        "engineReadyMs": 7763,
+        "workerReadyMs": 3740,
+        "idleMemMiB": {
+          "temporal": 96,
+          "worker": 184
+        }
+      }
+    },
+    "inngest": {
+      "info": {
+        "name": "inngest",
+        "label": "Inngest (self-hosted)",
+        "versions": "inngest (SDK) 4.27.0, inngest/inngest:v1.53.0 (`inngest start`) + valkey/valkey:9.2.1 + PostgreSQL 18.7",
+        "license": "SDK Apache-2.0 ; serveur SSPL-1.0 + « Apache 2.0 Future License » (DOSP)",
+        "profile": "inngest",
+        "services": [
+          "poc-18-inngest",
+          "poc-18-valkey",
+          "poc-18-postgres"
+        ],
+        "restartContainer": "poc-18-inngest",
+        "engineFiles": []
+      },
+      "source": "run complet du 2026-12-02 17:03 UTC (résultats transcrits depuis son RESULTS.md / run.log, fichier écrasé par le run suivant)",
+      "footprint": {
+        "extraContainers": 2,
+        "images": {
+          "inngest/inngest:v1.53.0": 302,
+          "valkey/valkey:9.2.1": 176,
+          "postgres:18.7": 666
+        },
+        "engineReadyMs": 5320,
+        "workerReadyMs": 2201,
+        "idleMemMiB": {
+          "inngest": 57,
+          "valkey": 19,
+          "postgres": 64,
+          "worker": 121
+        }
+      },
+      "tests": {
+        "a": {
+          "transactional": false,
+          "orphanAfterRollback": true,
+          "committedRan": true,
+          "pass": false
+        },
+        "b": {
+          "resumedByOtherWorker": false,
+          "resumeMs": null,
+          "recoveredBySameIdentityMs": null,
+          "step1Executions": 1,
+          "step2Starts": 1,
+          "step2Completions": 0,
+          "pass": false,
+          "lateResumeMs": 167025,
+          "step2CompletionsAtEnd": 0,
+          "step1ExecutionsAtEnd": 1
+        },
+        "c": {
+          "started": 200,
+          "ranWhileStopped": 0,
+          "completed": 200,
+          "missing": 0,
+          "duplicateSteps": 0,
+          "drainMsIncludingWorkerStart": 9200,
+          "pass": true
+        },
+        "d": {
+          "flakyOk": true,
+          "flakyAttempts": 3,
+          "observedDelaysMs": [
+            18037,
+            56106
+          ],
+          "terminalFailureDetected": true,
+          "failureStatus": {
+            "raw": "Failed",
+            "error": "bug not fixed yet"
+          },
+          "attemptsBeforeFailure": 3,
+          "replayMethod": "nouvel envoi de l'événement (id différent) : pas d'API REST de rejeu en self-hosted utilisée",
+          "replayOk": true,
+          "pass": true
+        },
+        "h": {
+          "conditionTrue": {
+            "status": "completed",
+            "counts": {
+              "trigger": 1,
+              "condition": 1,
+              "reactionA": 1,
+              "reactionB": 1
+            }
+          },
+          "conditionFalse": {
+            "status": "completed",
+            "counts": {
+              "trigger": 1,
+              "condition": 1,
+              "reactionA": 0,
+              "reactionB": 0
+            }
+          },
+          "areaLoc": 9,
+          "engineLoc": 0,
+          "pass": true
+        },
+        "e": {
+          "signalToResumeMs": 631,
+          "receivedValue": "edited-by-human",
+          "expiredAfterS": 60.1,
+          "statusExpired": {
+            "status": "completed"
+          },
+          "applyExecutions": 1,
+          "expiredExecutions": 1,
+          "wrongBranch": 0,
+          "pass": true
+        },
+        "g": {
+          "workflows": 2000,
+          "completed": 2000,
+          "startMode": "lots de 100 (API batch)",
+          "enqueuePerS": 10811,
+          "workflowsPerS": 31,
+          "p50Ms": 34898,
+          "p99Ms": 64416,
+          "peakMemMiB": {
+            "inngest": 226,
+            "valkey": 36,
+            "postgres": 200,
+            "worker": 322
+          },
+          "pass": true
+        }
+      }
+    },
+    "hatchet": {
+      "info": {
+        "name": "hatchet",
+        "label": "Hatchet (hatchet-lite)",
+        "versions": "@hatchet-dev/typescript-sdk 1.49.2, ghcr.io/hatchet-dev/hatchet/hatchet-lite:v0.122.0, PostgreSQL 18.7 (file de messages PostgreSQL)",
+        "license": "MIT",
+        "profile": "hatchet",
+        "services": [
+          "poc-18-hatchet",
+          "poc-18-postgres"
+        ],
+        "restartContainer": "poc-18-hatchet",
+        "engineFiles": []
+      },
+      "source": "run complet du 2026-12-02 17:03 UTC (résultats transcrits depuis son RESULTS.md / run.log, fichier écrasé par le run suivant)",
+      "footprint": {
+        "extraContainers": 1,
+        "images": {
+          "ghcr.io/hatchet-dev/hatchet/hatchet-lite:v0.122.0": 320,
+          "postgres:18.7": 666
+        },
+        "engineReadyMs": 15851,
+        "workerReadyMs": 3333,
+        "idleMemMiB": {
+          "hatchet": 99,
+          "postgres": 201,
+          "worker": 157
+        }
+      },
+      "tests": {
+        "a": {
+          "transactional": false,
+          "orphanAfterRollback": true,
+          "committedRan": true,
+          "pass": false
+        },
+        "b": {
+          "resumedByOtherWorker": true,
+          "resumeMs": 46305,
+          "recoveredBySameIdentityMs": null,
+          "step1Executions": 1,
+          "step2Starts": 2,
+          "step2Completions": 1,
+          "pass": true
+        },
+        "c": {
+          "started": 200,
+          "ranWhileStopped": 0,
+          "completed": 200,
+          "missing": 0,
+          "duplicateSteps": 0,
+          "drainMsIncludingWorkerStart": 15300,
+          "pass": true
+        },
+        "d": {
+          "flakyOk": true,
+          "flakyAttempts": 3,
+          "observedDelaysMs": [
+            2478,
+            5071
+          ],
+          "terminalFailureDetected": true,
+          "failureStatus": {
+            "raw": "FAILED",
+            "error": "bug not fixed yet"
+          },
+          "attemptsBeforeFailure": 3,
+          "replayMethod": "hatchet.runs.replay({ ids })",
+          "replayOk": true,
+          "pass": true
+        },
+        "h": {
+          "conditionTrue": {
+            "status": "completed",
+            "counts": {
+              "trigger": 1,
+              "condition": 1,
+              "reactionA": 1,
+              "reactionB": 1
+            }
+          },
+          "conditionFalse": {
+            "status": "completed",
+            "counts": {
+              "trigger": 1,
+              "condition": 1,
+              "reactionA": 0,
+              "reactionB": 0
+            }
+          },
+          "areaLoc": 13,
+          "engineLoc": 0,
+          "pass": true
+        },
+        "e": {
+          "signalToResumeMs": 50873,
+          "receivedValue": "edited-by-human",
+          "expiredAfterS": 70.8,
+          "statusExpired": {
+            "status": "completed"
+          },
+          "applyExecutions": 1,
+          "expiredExecutions": 1,
+          "wrongBranch": 0,
+          "pass": true
+        },
+        "g": {
+          "workflows": 2000,
+          "completed": 1754,
+          "startMode": "lots de 100 (API batch)",
+          "enqueuePerS": 70,
+          "workflowsPerS": 10,
+          "p50Ms": 94580,
+          "p99Ms": 166236,
+          "latencyOfCompletedOnly": true,
+          "peakMemMiB": {
+            "hatchet": 454,
+            "postgres": 1294,
+            "worker": 234
+          },
+          "pass": false
+        }
+      }
     }
   },
-  "totalSeconds": 354
+  "totalSeconds": 354,
+  "note": "pg-boss, DBOS, Temporal (a..h) : run 19:15 UTC (sommeil machine bloqué par systemd-inhibit), interrompu pendant Temporal (g) pour tenir le délai. Inngest et Hatchet : run complet 17:03 UTC (deux mises en veille de la machine ont touché Temporal (e), pas Inngest/Hatchet qui ont tourné après)."
 }

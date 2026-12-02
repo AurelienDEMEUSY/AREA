@@ -1,7 +1,7 @@
 Schemathesis v4.34.4
 ━━━━━━━━━━━━━━━━━━━━
 
- ✅  Loaded specification from http://127.0.0.1:44013/openapi.json (in 1.33s)
+ ✅  Loaded specification from http://127.0.0.1:44013/openapi.json (in 1.13s)
 
      Base URL:         http://127.0.0.1:44013/
      Specification:    Open API 3.0.3
@@ -16,7 +16,7 @@ Schemathesis v4.34.4
 
      ⏭  3 skipped
 
- ❌  Coverage (in 2.28s)
+ ❌  Coverage (in 1.80s)
 
      ❌ 3 failed
 
@@ -24,7 +24,7 @@ Schemathesis v4.34.4
 
      ✅ 2 passed  ❌ 1 failed
 
- ❌  Stateful (in 0.97s)
+ ❌  Stateful (in 0.80s)
 
      Scenarios:    28
      API Links:    0 covered / 1 selected / 1 total (1 inferred)
@@ -33,7 +33,7 @@ Schemathesis v4.34.4
 
 =================================== FAILURES ===================================
 _______________________________ POST /workflows ________________________________
-1. Test Case ID: BF010b
+1. Test Case ID: J5pZbp
 
 - ST101 Server error
 
@@ -50,10 +50,10 @@ Reproduce with:
 
     curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"enabled": false, "name": "0"}' http://127.0.0.1:44013/workflows
 
-    st replay BF010b
+    st replay J5pZbp
 
 ____________________________ QUERY /workflows/{id} _____________________________
-1. Test Case ID: NPxRsS
+1. Test Case ID: auGKFq
 
 - ST204 Wrong response to undeclared method
 
@@ -69,10 +69,10 @@ Reproduce with:
 
     curl -X QUERY -H 'Authorization: [Filtered]' http://127.0.0.1:44013/workflows/0
 
-    st replay NPxRsS
+    st replay auGKFq
 
 __________________________________ TRACE /me ___________________________________
-1. Test Case ID: hwOZTL
+1. Test Case ID: zsrpiW
 
 - ST204 Wrong response to undeclared method
 
@@ -88,7 +88,7 @@ Reproduce with:
 
     curl -X TRACE -H 'Authorization: [Filtered]' http://127.0.0.1:44013/me
 
-    st replay hwOZTL
+    st replay zsrpiW
 
 =================================== WARNINGS ===================================
 
@@ -138,4 +138,4 @@ Reports:
 
 Seed: 42
 
-======================== 4 failures, 1 warning in 3.93s ========================
+======================== 4 failures, 1 warning in 3.26s ========================

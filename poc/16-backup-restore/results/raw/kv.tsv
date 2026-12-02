@@ -1,0 +1,116 @@
+dataset	seed_s	3.26
+dataset	db_bytes	130946751
+dataset	rows	1000 users, 2000 tokens, 5000 workflows, 200000 executions, 5000 pg-boss jobs
+versions	postgres	18.7 (Debian 18.7-1.pgdg13+5)
+versions	pg_dump_sidecar	pg_dump (PostgreSQL) 18.7
+versions	pg_dump_backup_local	pg_dump (PostgreSQL) 18.0 (Debian 18.0-1.pgdg13+3)
+versions	image postgres:18.7	postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+versions	image postgres:18.7-alpine	postgres@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
+versions	image prodrigestivill/postgres-backup-local:18-debian-d257e5d	prodrigestivill/postgres-backup-local@sha256:f70742ebe42b2277689b028d1fd15aa80f77cffa01da163cc9f85a6ff1866e7f
+pgdump	containers	2
+pgdump	config_loc	29
+pgdump	backup_s	0.95
+pgdump	backup_file	/backups/pgdump/area-20261202T055648Z.dump
+pgdump	backup_bytes	15921974
+pgdump	grep_control_hits	1
+pgdump	grep_token_plaintext_hits	0
+pgdump	restore_exit	0
+pgdump	restore_s	1.67
+pgdump	restore_error_lines	0
+pgdump	restore_data_identical	true
+pgdump	product_pgboss_fetch_ok	true
+pgdump	write_after_backup_kept	f
+pgdumpall	containers	2
+pgdumpall	config_loc	29
+pgdumpall	backup_s	0.99
+pgdumpall	backup_file	/backups/pgdumpall/cluster-20261202T055653Z.sql.gz
+pgdumpall	backup_bytes	16384591
+pgdumpall	grep_control_hits	1
+pgdumpall	grep_token_plaintext_hits	0
+pgdumpall	restore_exit	0
+pgdumpall	restore_s	2.18
+pgdumpall	restore_error_lines	2
+pgdumpall	restore_data_identical	true
+pgdumpall	product_pgboss_fetch_ok	true
+pgdumpall	write_after_backup_kept	f
+backup-local	containers	2
+backup-local	config_loc	19
+backup-local	backup_s	0.55
+backup-local	backup_file	/backups/last/area-20261202-055658.sql.gz
+backup-local	backup_bytes	18172780
+backup-local	grep_control_hits	1
+backup-local	grep_token_plaintext_hits	0
+backup-local	restore_exit	0
+backup-local	restore_s	2.97
+backup-local	restore_error_lines	0
+backup-local	restore_data_identical	true
+backup-local	product_pgboss_fetch_ok	true
+backup-local	write_after_backup_kept	f
+pgdump	crash_restore_exit	0
+pgdump	crash_restore_s	4.28
+pgdump	crash_markers_written	5
+pgdump	crash_markers_survived	0
+pgdump	crash_data_loss_window_s	5.5
+backup-local	scheduled_backup_observed	true
+backup-local	scheduled_backup_wait_s	32.19
+backup-local	scheduled_backup_name	/backups/last/area-20261202-055747.sql.gz
+pgdump	scheduled_backup_observed	true
+pgdump	scheduled_backup_wait_s	46.28
+pgdump	scheduled_backup_name	/backups/pgdump/area-20261202T055800Z.dump
+pgdumpall	scheduled_backup_observed	true
+pgdumpall	scheduled_backup_wait_s	47.43
+pgdumpall	scheduled_backup_name	/backups/pgdumpall/cluster-20261202T055801Z.sql.gz
+dump	backups_listing	/backups/pgdump: area-20261202T055648Z.dump area-20261202T055703Z.dump area-20261202T055800Z.dump  /backups/pgdumpall: cluster-20261202T055653Z.sql.gz cluster-20261202T055801Z.sql.gz 
+pgbackrest	image_build_s	0.33
+pgbackrest	containers	2
+pgbackrest	config_loc	56
+versions	pgbackrest	pgBackRest 2.60.1
+pgbackrest	backup_exit	0
+pgbackrest	backup_s	4.05
+pgbackrest	backup_bytes	55127387
+pgbackrest	backup_base_bytes	22659671
+pgbackrest	backup_label	20261202-055823F
+pgbackrest	restore_exit	0
+pgbackrest	restore_s	3.80
+pgbackrest	restore_target	2026-12-02 05:58:28.131028+00
+pgbackrest	restore_data_identical	true
+pgbackrest	product_pgboss_fetch_ok	true
+pgbackrest	write_after_backup_kept	t
+pgbackrest	grep_control_hits	4
+pgbackrest	grep_token_plaintext_hits	0
+pgbackrest	backup2_s	1.97
+pgbackrest	crash_restore_exit	0
+pgbackrest	crash_restore_s	3.19
+pgbackrest	crash_markers_written	25
+pgbackrest	crash_markers_survived	18
+pgbackrest	crash_data_loss_window_s	8.7
+pgbackrest	scheduled_backup_observed	true
+pgbackrest	scheduled_backup_wait_s	55.38
+pgbackrest	scheduled_backup_name	20261202-060001F
+walg	image_build_s	0.26
+walg	containers	2
+walg	config_loc	67
+versions	wal-g	wal-g version v3.0.10	c4f30d4	2026.11.17_20:44:42	PostgreSQL
+walg	backup_exit	0
+walg	backup_s	2.44
+walg	backup_bytes	82648816
+walg	backup_base_bytes	34902581
+walg	backup_label	base_00000001000000000000000B
+walg	restore_exit	0
+walg	restore_s	10.35
+walg	restore_target	2026-12-02 06:00:24.158882+00
+walg	restore_data_identical	true
+walg	product_pgboss_fetch_ok	true
+walg	write_after_backup_kept	t
+walg	grep_control_hits	4
+walg	grep_token_plaintext_hits	0
+walg	backup2_s	2.15
+walg	crash_restore_exit	0
+walg	crash_restore_s	2.88
+walg	crash_markers_written	25
+walg	crash_markers_survived	17
+walg	crash_data_loss_window_s	9.7
+walg	scheduled_backup_observed	true
+walg	scheduled_backup_wait_s	53.53
+walg	scheduled_backup_name	base_000000030000000000000010
+run	total_s	333.13

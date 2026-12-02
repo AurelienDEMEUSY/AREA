@@ -5,48 +5,48 @@
   "results": [
     {
       "engine": "lexical",
-      "renderOpsPerSec": 1195434,
-      "compileAndRenderOpsPerSec": 998886
+      "renderOpsPerSec": 1232826,
+      "compileAndRenderOpsPerSec": 1227393
     },
     {
       "engine": "handlebars",
-      "renderOpsPerSec": 1636647,
-      "compileAndRenderOpsPerSec": 16597
+      "renderOpsPerSec": 1835331,
+      "compileAndRenderOpsPerSec": 24819
     },
     {
       "engine": "mustache",
-      "renderOpsPerSec": 1156875,
-      "compileAndRenderOpsPerSec": 1287540
+      "renderOpsPerSec": 1501796,
+      "compileAndRenderOpsPerSec": 1475154
     },
     {
       "engine": "lodash.template",
-      "renderOpsPerSec": 1950021,
-      "compileAndRenderOpsPerSec": 261739
+      "renderOpsPerSec": 2283001,
+      "compileAndRenderOpsPerSec": 279047
     },
     {
       "engine": "nunjucks",
-      "renderOpsPerSec": 2222860,
-      "compileAndRenderOpsPerSec": 58845
+      "renderOpsPerSec": 2532256,
+      "compileAndRenderOpsPerSec": 65688
     },
     {
       "engine": "eta",
-      "renderOpsPerSec": 1641824,
-      "compileAndRenderOpsPerSec": 166029
+      "renderOpsPerSec": 1892275,
+      "compileAndRenderOpsPerSec": 212172
     },
     {
       "engine": "liquidjs",
-      "renderOpsPerSec": 1002445,
-      "compileAndRenderOpsPerSec": 116849
+      "renderOpsPerSec": 1343570,
+      "compileAndRenderOpsPerSec": 174737
     },
     {
       "engine": "jsonata",
-      "renderOpsPerSec": 249481,
-      "compileAndRenderOpsPerSec": 15239
+      "renderOpsPerSec": 290064,
+      "compileAndRenderOpsPerSec": 18943
     },
     {
       "engine": "new Function",
-      "renderOpsPerSec": 4429423,
-      "compileAndRenderOpsPerSec": 714652
+      "renderOpsPerSec": 5867906,
+      "compileAndRenderOpsPerSec": 808835
     }
   ]
 }

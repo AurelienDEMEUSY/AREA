@@ -1,0 +1,498 @@
+{
+  "generated_at": "2026-12-02T06:03:01.644Z",
+  "meta": {
+    "seed_s": 2.5,
+    "total_s": 37,
+    "postgres": "18.7 (Debian 18.7-1.pgdg13+5)",
+    "node": "v24.22.3",
+    "prometheus": "prometheus, version 3.16.0 (branch: HEAD, revision: e2e28adeee2c5883d000fc82aca6008cfbf7e96d)",
+    "sql_exporter": "sql_exporter, version 0.24.14 (branch: HEAD, revision: cce243693a7865068e3247725ec087d809310025)",
+    "image_digests": [
+      "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328",
+      "burningalchemist/sql_exporter@sha256:9ca0661972dbe8a31b7ebe38f9e3fe11699a1e0104a3bd887701cf9fc7d89e82",
+      "prom/prometheus@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06",
+      "grafana/grafana@sha256:9fd7619deb8923fc422f2183c3f82fc8dc2f668fd2b54b087336f597cfd92b0d"
+    ],
+    "npm": {
+      "@prometheus-io/client": "0.16.1",
+      "prom-client": "15.1.3",
+      "@opentelemetry/sdk-metrics": "3.1.1",
+      "@opentelemetry/exporter-prometheus": "0.301.2",
+      "@opentelemetry/api": "1.10.0",
+      "pg": "8.23.1"
+    },
+    "loc": {
+      "pgscrape": 32,
+      "promclient": 12,
+      "otel": 13,
+      "sqlexporter": 44
+    }
+  },
+  "single_store": {
+    "pgscrape": true,
+    "promclient": false,
+    "otel": false,
+    "sqlexporter": true
+  },
+  "started_at": "2026-12-02T06:02:30.040Z",
+  "prometheus_targets": [
+    {
+      "job": "area-otel",
+      "instance": "127.0.0.1:48025",
+      "health": "up",
+      "lastError": "",
+      "scrapeDurationS": 0.001880155
+    },
+    {
+      "job": "area-otel",
+      "instance": "127.0.0.1:48026",
+      "health": "up",
+      "lastError": "",
+      "scrapeDurationS": 0.00143127
+    },
+    {
+      "job": "area-pgscrape",
+      "instance": "127.0.0.1:48021",
+      "health": "up",
+      "lastError": "",
+      "scrapeDurationS": 0.02187699
+    },
+    {
+      "job": "area-pgscrape",
+      "instance": "127.0.0.1:48022",
+      "health": "up",
+      "lastError": "",
+      "scrapeDurationS": 0.021553379
+    },
+    {
+      "job": "area-promclient",
+      "instance": "127.0.0.1:48023",
+      "health": "up",
+      "lastError": "",
+      "scrapeDurationS": 0.001722601
+    },
+    {
+      "job": "area-promclient",
+      "instance": "127.0.0.1:48024",
+      "health": "up",
+      "lastError": "",
+      "scrapeDurationS": 0.000656531
+    },
+    {
+      "job": "area-sqlexporter",
+      "instance": "127.0.0.1:48015",
+      "health": "up",
+      "lastError": "",
+      "scrapeDurationS": 0.019308574
+    }
+  ],
+  "targets_up_after_s": 5.518,
+  "runs": {
+    "per_instance": {
+      "48021": 120,
+      "48022": 80,
+      "48023": 120,
+      "48024": 80,
+      "48025": 120,
+      "48026": 80
+    },
+    "seconds": 0.798,
+    "seeded_finished_runs": 200000
+  },
+  "before_restart": {
+    "db": {
+      "total": 200600,
+      "since_start": 600,
+      "top_failing_all_time": 42,
+      "top_failing_since_start": 7
+    },
+    "web_stats_all_time": {
+      "runs": 200600,
+      "failed": 16220,
+      "most_failing_area": 42
+    },
+    "modes": {
+      "pgscrape": {
+        "scrape_direct": {
+          "A": 200600,
+          "B": 200600
+        },
+        "promql_sum": 401200,
+        "promql_max_dedup": 200600,
+        "promql_increase_sum": 1366.7,
+        "promql_increase_max_dedup": 684.5,
+        "promql_top_failing": "42"
+      },
+      "promclient": {
+        "scrape_direct": {
+          "A": 120,
+          "B": 80
+        },
+        "promql_sum": 200,
+        "promql_max_dedup": 120,
+        "promql_increase_sum": 0,
+        "promql_increase_max_dedup": 0,
+        "promql_top_failing": "7"
+      },
+      "otel": {
+        "scrape_direct": {
+          "A": 120,
+          "B": 80
+        },
+        "promql_sum": 200,
+        "promql_max_dedup": 120,
+        "promql_increase_sum": 0,
+        "promql_increase_max_dedup": 0,
+        "promql_top_failing": "7"
+      },
+      "sqlexporter": {
+        "scrape_direct": {
+          "exporter": 200600
+        },
+        "promql_sum": 200600,
+        "promql_max_dedup": 200600,
+        "promql_increase_sum": 660.2,
+        "promql_increase_max_dedup": 660.3,
+        "promql_top_failing": "42"
+      }
+    },
+    "window": "17s"
+  },
+  "after_restart": {
+    "db": {
+      "total": 200600,
+      "since_start": 600,
+      "top_failing_all_time": 42,
+      "top_failing_since_start": 7
+    },
+    "web_stats_all_time": {
+      "runs": 200600,
+      "failed": 16220,
+      "most_failing_area": 42
+    },
+    "modes": {
+      "pgscrape": {
+        "scrape_direct": {
+          "A": 200600,
+          "B": 200600
+        },
+        "promql_sum": 401200,
+        "promql_max_dedup": 200600,
+        "promql_increase_sum": 1377,
+        "promql_increase_max_dedup": 689.2666666666668,
+        "promql_top_failing": "42"
+      },
+      "promclient": {
+        "scrape_direct": {
+          "A": 0,
+          "B": 80
+        },
+        "promql_sum": 80,
+        "promql_max_dedup": 80,
+        "promql_increase_sum": 0,
+        "promql_increase_max_dedup": 0,
+        "promql_top_failing": "7"
+      },
+      "otel": {
+        "scrape_direct": {
+          "A": 0,
+          "B": 80
+        },
+        "promql_sum": 80,
+        "promql_max_dedup": 80,
+        "promql_increase_sum": 0,
+        "promql_increase_max_dedup": 0,
+        "promql_top_failing": "7"
+      },
+      "sqlexporter": {
+        "scrape_direct": {
+          "exporter": 200600
+        },
+        "promql_sum": 200600,
+        "promql_max_dedup": 200600,
+        "promql_increase_sum": 673.1666666666666,
+        "promql_increase_max_dedup": 673.2333333333333,
+        "promql_top_failing": "42"
+      }
+    },
+    "window": "24s"
+  },
+  "explain": {
+    "no_index": {
+      "runs": {
+        "execution_ms": 14.082,
+        "nodes": [
+          "Aggregate",
+          "Gather Merge",
+          "Sort",
+          "Aggregate",
+          "Seq Scan"
+        ]
+      },
+      "hist": {
+        "execution_ms": 10.616,
+        "nodes": [
+          "Aggregate",
+          "Gather",
+          "Aggregate",
+          "Seq Scan"
+        ]
+      }
+    },
+    "with_index": {
+      "runs": {
+        "execution_ms": 12.089,
+        "nodes": [
+          "Aggregate",
+          "Gather Merge",
+          "Aggregate",
+          "Index Only Scan (executions_metrics_idx)"
+        ]
+      },
+      "hist": {
+        "execution_ms": 8.783,
+        "nodes": [
+          "Aggregate",
+          "Gather",
+          "Aggregate",
+          "Index Only Scan (executions_metrics_idx)"
+        ]
+      }
+    }
+  },
+  "latency": {
+    "no_index": {
+      "pgscrape": {
+        "p50_ms": 20.2,
+        "p95_ms": 21.1,
+        "bytes": 52579
+      },
+      "promclient": {
+        "p50_ms": 0.6,
+        "p95_ms": 0.7,
+        "bytes": 678
+      },
+      "otel": {
+        "p50_ms": 0.5,
+        "p95_ms": 0.7,
+        "bytes": 240
+      },
+      "sqlexporter": {
+        "p50_ms": 20.4,
+        "p95_ms": 22.2,
+        "bytes": 52793
+      }
+    },
+    "with_index": {
+      "pgscrape": {
+        "p50_ms": 17,
+        "p95_ms": 19,
+        "bytes": 52578
+      },
+      "sqlexporter": {
+        "p50_ms": 17.9,
+        "p95_ms": 19.6,
+        "bytes": 52794
+      }
+    }
+  },
+  "executions_rows": 200600,
+  "immutability": [
+    {
+      "role": "area_app",
+      "what": "UPDATE d'un run terminé",
+      "expect": "refused",
+      "outcome": "refused",
+      "pass": true,
+      "error": "executions: run 41 terminé (failed), réécriture interdite"
+    },
+    {
+      "role": "area_app",
+      "what": "DELETE d'un run terminé",
+      "expect": "refused",
+      "outcome": "refused",
+      "pass": true,
+      "error": "permission denied for table executions"
+    },
+    {
+      "role": "area_app",
+      "what": "TRUNCATE executions",
+      "expect": "refused",
+      "outcome": "refused",
+      "pass": true,
+      "error": "permission denied for table executions"
+    },
+    {
+      "role": "area_app",
+      "what": "désactiver le trigger",
+      "expect": "refused",
+      "outcome": "refused",
+      "pass": true,
+      "error": "must be owner of table executions"
+    },
+    {
+      "role": "area_app",
+      "what": "cycle normal running → succeeded",
+      "expect": "accepted",
+      "outcome": "accepted",
+      "pass": true,
+      "error": null
+    },
+    {
+      "role": "postgres",
+      "what": "UPDATE d'un run terminé (superutilisateur propriétaire)",
+      "expect": "refused",
+      "outcome": "refused",
+      "pass": true,
+      "error": "executions: run 41 terminé (failed), réécriture interdite"
+    },
+    {
+      "role": "postgres",
+      "what": "TRUNCATE (superutilisateur propriétaire)",
+      "expect": "refused",
+      "outcome": "refused",
+      "pass": true,
+      "error": "executions: TRUNCATE interdit (historique immuable)"
+    },
+    {
+      "role": "postgres",
+      "what": "contournement : DISABLE TRIGGER puis UPDATE (annulé par ROLLBACK)",
+      "expect": "accepted",
+      "outcome": "accepted",
+      "pass": true,
+      "error": null
+    },
+    {
+      "role": "area_append_only",
+      "what": "variante REVOKE : UPDATE d'un run terminé",
+      "expect": "refused",
+      "outcome": "refused",
+      "pass": true,
+      "error": "permission denied for table executions"
+    },
+    {
+      "role": "area_append_only",
+      "what": "variante REVOKE : cycle running → succeeded (bloqué aussi)",
+      "expect": "refused",
+      "outcome": "refused",
+      "pass": true,
+      "error": "permission denied for table executions"
+    }
+  ],
+  "finished_row_unchanged": true,
+  "grafana": {
+    "version": "13.2.7",
+    "dashboard_http": 200,
+    "provisioned": true,
+    "panels": [
+      {
+        "title": "Runs sur la période",
+        "http": 200,
+        "error": null,
+        "series": [
+          {
+            "labels": {},
+            "last": 635.1977770513239
+          }
+        ],
+        "has_data": true
+      },
+      {
+        "title": "Taux d'échec sur la période",
+        "http": 200,
+        "error": null,
+        "series": [
+          {
+            "labels": {},
+            "last": 0.11
+          }
+        ],
+        "has_data": true
+      },
+      {
+        "title": "Durée p95 sur la période",
+        "http": 200,
+        "error": null,
+        "series": [
+          {
+            "labels": {},
+            "last": 0.1048387096774194
+          }
+        ],
+        "has_data": true
+      },
+      {
+        "title": "Runs (historique complet)",
+        "http": 200,
+        "error": null,
+        "series": [
+          {
+            "labels": {},
+            "last": 200600
+          }
+        ],
+        "has_data": true
+      },
+      {
+        "title": "Runs par minute",
+        "http": 200,
+        "error": null,
+        "series": [
+          {
+            "labels": {
+              "status": "failed"
+            },
+            "last": 73.33333333333334
+          },
+          {
+            "labels": {
+              "status": "succeeded"
+            },
+            "last": 593.3333333333334
+          }
+        ],
+        "has_data": true
+      },
+      {
+        "title": "AREA qui échouent le plus (période)",
+        "http": 200,
+        "error": null,
+        "series": [
+          {
+            "labels": {
+              "area_id": "7"
+            },
+            "last": 31.815053939195817
+          },
+          {
+            "labels": {
+              "area_id": "19"
+            },
+            "last": 6.363010787839164
+          },
+          {
+            "labels": {
+              "area_id": "1"
+            },
+            "last": 6.363010787839164
+          },
+          {
+            "labels": {
+              "area_id": "17"
+            },
+            "last": 6.363010787839164
+          },
+          {
+            "labels": {
+              "area_id": "18"
+            },
+            "last": 6.363010787839164
+          }
+        ],
+        "has_data": true
+      }
+    ]
+  },
+  "db_truth_15m": 601,
+  "db_failed_15m_top": "7"
+}

@@ -1,24 +1,24 @@
 #0 building with "default" instance using docker driver
 
 #1 [internal] load build definition from expo.Dockerfile
-#1 transferring dockerfile: 1.37kB done
+#1 transferring dockerfile: 1.41kB done
 #1 DONE 0.0s
 
 #2 [internal] load metadata for docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble
-#2 DONE 0.4s
+#2 DONE 0.8s
 
 #3 [internal] load .dockerignore
 #3 transferring context: 2B done
 #3 DONE 0.0s
 
-#4 [1/4] FROM docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble@sha256:8d221db369c64062a041ae21724057fcd59ddfecb74acf0d15302521816412cb
-#4 resolve docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble@sha256:8d221db369c64062a041ae21724057fcd59ddfecb74acf0d15302521816412cb 0.0s done
+#4 [1/4] FROM docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble@sha256:a8d2e593820537e92c1f34bb2e3b6a9b90fe51054f22b58fe9cb862b35a8455e
+#4 resolve docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble@sha256:a8d2e593820537e92c1f34bb2e3b6a9b90fe51054f22b58fe9cb862b35a8455e done
 #4 DONE 0.0s
 
-#5 [3/4] RUN curl -fsSLo /tmp/clt.zip https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip  && echo "e025545c62a8e64c7559119566a569fb1dec5f60  /tmp/clt.zip" | sha1sum -c -  && mkdir -p /opt/android-sdk/cmdline-tools && unzip -q /tmp/clt.zip -d /opt/android-sdk/cmdline-tools  && mv /opt/android-sdk/cmdline-tools/cmdline-tools /opt/android-sdk/cmdline-tools/latest && rm /tmp/clt.zip  && yes | sdkmanager --licenses > /dev/null  && sdkmanager --install "platforms;android-37.0" "build-tools;37.0.0" "ndk;27.1.12297006" "cmake;3.22.1" > /dev/null
+#5 [2/4] RUN apt-get update && apt-get install -y --no-install-recommends unzip xz-utils git && rm -rf /var/lib/apt/lists/*
 #5 CACHED
 
-#6 [2/4] RUN apt-get update && apt-get install -y --no-install-recommends unzip xz-utils git && rm -rf /var/lib/apt/lists/*
+#6 [3/4] RUN curl -fsSLo /tmp/clt.zip https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip  && echo "e025545c62a8e64c7559119566a569fb1dec5f60  /tmp/clt.zip" | sha1sum -c -  && mkdir -p /opt/android-sdk/cmdline-tools && unzip -q /tmp/clt.zip -d /opt/android-sdk/cmdline-tools  && mv /opt/android-sdk/cmdline-tools/cmdline-tools /opt/android-sdk/cmdline-tools/latest && rm /tmp/clt.zip  && yes | sdkmanager --licenses > /dev/null  && sdkmanager --install "platform-tools" "platforms;android-37.0" "build-tools;37.0.0" "build-tools;36.0.0" "ndk;27.1.12297006" "cmake;3.22.1" > /dev/null
 #6 CACHED
 
 #7 [4/4] RUN curl -fsSLo /tmp/node.tar.xz https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.xz  && echo "2fc22187ff0f84142061112bb34fa8e1f5161172f0735b8aa98ba45917fa2369  /tmp/node.tar.xz" | sha256sum -c -  && mkdir /opt/node && tar -xJf /tmp/node.tar.xz -C /opt/node --strip-components=1 && rm /tmp/node.tar.xz
@@ -26,11 +26,10 @@
 
 #8 exporting to image
 #8 exporting layers done
-#8 exporting manifest sha256:fa10691bffc3086e2939932438bb409f951af6b0eb6335fbb01949023723b421 done
-#8 exporting config sha256:fcc25b08725f127b18c4c357106faea1b28e4a38b217a60213dbfc46d63a478e 0.0s done
-#8 exporting attestation manifest sha256:3215fc9e8e3774ac586bf9973a714132440887fda99d93c158385efec041be17 0.0s done
-#8 exporting manifest list sha256:b7ee80859e4745d594909e75b6f988d854be66337d27f1db6ccb151ea8e31719
-#8 exporting manifest list sha256:b7ee80859e4745d594909e75b6f988d854be66337d27f1db6ccb151ea8e31719 done
-#8 naming to docker.io/library/poc-10-expo:latest 0.0s done
+#8 exporting manifest sha256:c8da202edb9f4f8af7f638b2db73ea09cfb1bd9d2110a9c98dd7dd62a6f56f2f done
+#8 exporting config sha256:18d62ff038ec8685f14170559caee48cad6ba00d4b68b2c1fc830ad5cfbe3825 done
+#8 exporting attestation manifest sha256:7feb534cfbdf488dd3848bbdc990052caa469e64ce349bda93ff5eb0c222d341 done
+#8 exporting manifest list sha256:d87ed7a8ba0b921896039463bcf696c2be2fce26cc48cead321415fc417a0517 done
+#8 naming to docker.io/library/poc-10-expo:latest done
 #8 unpacking to docker.io/library/poc-10-expo:latest done
-#8 DONE 0.1s
+#8 DONE 0.0s

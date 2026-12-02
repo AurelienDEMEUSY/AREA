@@ -1,0 +1,17 @@
+{
+  "name": "poc-14-ssrf-protection",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "netns/enter.sh node --test test/*.test.mjs",
+    "matrix": "netns/enter.sh node src/matrix.mjs"
+  },
+  "dependencies": {
+    "axios": "1.21.1",
+    "dns2": "3.1.1",
+    "ipaddr.js": "2.5.0",
+    "request-filtering-agent": "3.3.1",
+    "ssrf-req-filter": "1.1.1",
+    "undici": "8.14.0"
+  }
+}

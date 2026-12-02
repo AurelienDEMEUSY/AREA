@@ -1,0 +1,33 @@
+=== 06:45:34 install bun fresh
+bun install v1.4.5 (a7733435c)
+Resolving dependencies
+Resolved, downloaded and extracted [2455]
+Saved lockfile
+
++ @types/node@24.19.4 (v26.6.11 available)
++ typescript@6.0.3 (v7.0.2 available)
++ vitest@5.1.2
+
+628 packages installed [23.05s]
+=== 06:45:58 install bun fresh
+bun install v1.4.5 (a7733435c)
+Resolving dependencies
+Resolved, downloaded and extracted [2479]
+Saved lockfile
+
++ @types/node@24.19.4 (v26.6.11 available)
++ typescript@6.0.3 (v7.0.2 available)
++ vitest@5.1.2
+
+628 packages installed [23.37s]
+=== 06:46:23 install bun fresh
+bun install v1.4.5 (a7733435c)
+Resolving dependencies
+Resolved, downloaded and extracted [2473]
+Saved lockfile
+
++ @types/node@24.19.4 (v26.6.11 available)
++ typescript@6.0.3 (v7.0.2 available)
++ vitest@5.1.2
+
+628 packages installed [26.72s]

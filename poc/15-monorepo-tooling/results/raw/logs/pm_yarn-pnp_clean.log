@@ -1,0 +1,60 @@
+=== 06:44:27 install yarn-pnp fresh
+➤ YN0000: · Yarn 4.19.0
+➤ YN0000: ┌ Resolution step
+➤ YN0085: │ + @nestjs/cli@npm:12.0.15, @nestjs/common@npm:12.6.3, @nestjs/core@npm:12.6.3, @nestjs/platform-express@npm:12.6.3, @nestjs/swagger@npm:12.1.3, and 698 more.
+➤ YN0000: └ Completed in 3s 805ms
+➤ YN0000: ┌ Post-resolution validation
+➤ YN0060: │ @nestjs/common is listed by your project with version 12.6.3 (p156382), which doesn't satisfy what nestjs-zod and other dependencies request (but they have non-overlapping ranges!).
+➤ YN0060: │ @nestjs/swagger is listed by your project with version 12.1.3 (pb37765), which doesn't satisfy what nestjs-zod requests (^7.4.2 || ^8.0.0 || ^11.0.0).
+➤ YN0002: │ area-monorepo@workspace:. doesn't provide vite (p308d25), requested by vitest.
+➤ YN0086: │ Some peer dependencies are incorrectly met by your project; run yarn explain peer-requirements <hash> for details, where <hash> is the six-letter p-prefixed code.
+➤ YN0086: │ Some peer dependencies are incorrectly met by dependencies; run yarn explain peer-requirements for details.
+➤ YN0000: └ Completed
+➤ YN0000: ┌ Fetch step
+➤ YN0013: │ 666 packages were added to the project (+ 472.48 MiB).
+➤ YN0000: └ Completed in 3s 378ms
+➤ YN0000: ┌ Link step
+➤ YN0092: │ ESM support for PnP uses the experimental loader API and is therefore experimental
+➤ YN0004: │ @scarf/scarf@npm:1.4.0 lists build scripts, but all build scripts have been disabled.
+➤ YN0000: └ Completed in 1s 379ms
+➤ YN0000: · Done with warnings in 8s 624ms
+=== 06:44:36 install yarn-pnp fresh
+➤ YN0000: · Yarn 4.19.0
+➤ YN0000: ┌ Resolution step
+➤ YN0085: │ + @nestjs/cli@npm:12.0.15, @nestjs/common@npm:12.6.3, @nestjs/core@npm:12.6.3, @nestjs/platform-express@npm:12.6.3, @nestjs/swagger@npm:12.1.3, and 698 more.
+➤ YN0000: └ Completed in 3s 450ms
+➤ YN0000: ┌ Post-resolution validation
+➤ YN0060: │ @nestjs/common is listed by your project with version 12.6.3 (p156382), which doesn't satisfy what nestjs-zod and other dependencies request (but they have non-overlapping ranges!).
+➤ YN0060: │ @nestjs/swagger is listed by your project with version 12.1.3 (pb37765), which doesn't satisfy what nestjs-zod requests (^7.4.2 || ^8.0.0 || ^11.0.0).
+➤ YN0002: │ area-monorepo@workspace:. doesn't provide vite (p308d25), requested by vitest.
+➤ YN0086: │ Some peer dependencies are incorrectly met by your project; run yarn explain peer-requirements <hash> for details, where <hash> is the six-letter p-prefixed code.
+➤ YN0086: │ Some peer dependencies are incorrectly met by dependencies; run yarn explain peer-requirements for details.
+➤ YN0000: └ Completed
+➤ YN0000: ┌ Fetch step
+➤ YN0013: │ 666 packages were added to the project (+ 472.48 MiB).
+➤ YN0000: └ Completed in 4s 532ms
+➤ YN0000: ┌ Link step
+➤ YN0092: │ ESM support for PnP uses the experimental loader API and is therefore experimental
+➤ YN0004: │ @scarf/scarf@npm:1.4.0 lists build scripts, but all build scripts have been disabled.
+➤ YN0000: └ Completed in 2s 95ms
+➤ YN0000: · Done with warnings in 10s 126ms
+=== 06:44:47 install yarn-pnp fresh
+➤ YN0000: · Yarn 4.19.0
+➤ YN0000: ┌ Resolution step
+➤ YN0085: │ + @nestjs/cli@npm:12.0.15, @nestjs/common@npm:12.6.3, @nestjs/core@npm:12.6.3, @nestjs/platform-express@npm:12.6.3, @nestjs/swagger@npm:12.1.3, and 698 more.
+➤ YN0000: └ Completed in 3s 365ms
+➤ YN0000: ┌ Post-resolution validation
+➤ YN0060: │ @nestjs/common is listed by your project with version 12.6.3 (p156382), which doesn't satisfy what nestjs-zod and other dependencies request (but they have non-overlapping ranges!).
+➤ YN0060: │ @nestjs/swagger is listed by your project with version 12.1.3 (pb37765), which doesn't satisfy what nestjs-zod requests (^7.4.2 || ^8.0.0 || ^11.0.0).
+➤ YN0002: │ area-monorepo@workspace:. doesn't provide vite (p308d25), requested by vitest.
+➤ YN0086: │ Some peer dependencies are incorrectly met by your project; run yarn explain peer-requirements <hash> for details, where <hash> is the six-letter p-prefixed code.
+➤ YN0086: │ Some peer dependencies are incorrectly met by dependencies; run yarn explain peer-requirements for details.
+➤ YN0000: └ Completed
+➤ YN0000: ┌ Fetch step
+➤ YN0013: │ 666 packages were added to the project (+ 472.48 MiB).
+➤ YN0000: └ Completed in 5s 296ms
+➤ YN0000: ┌ Link step
+➤ YN0092: │ ESM support for PnP uses the experimental loader API and is therefore experimental
+➤ YN0004: │ @scarf/scarf@npm:1.4.0 lists build scripts, but all build scripts have been disabled.
+➤ YN0000: └ Completed in 1s 113ms
+➤ YN0000: · Done with warnings in 9s 824ms

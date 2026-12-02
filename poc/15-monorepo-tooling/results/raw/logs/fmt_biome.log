@@ -1,0 +1,2691 @@
+=== 06:50:16 /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/node_modules/.bin/biome format apps packages
+apps/mobile/app.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    23 23 │         "favicon": "./assets/favicon.png"
+    24 24 │       },
+    25    │ - ····"plugins":·[
+    26    │ - ······"expo-localization"
+    27    │ - ····]
+       25 │ + ····"plugins":·["expo-localization"]
+    28 26 │     }
+    29 27 │   }
+  
+
+apps/mobile/package.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    20 20 │       "react-native": "0.88.1"
+    21 21 │     },
+    22    │ - ··"devDependencies":·{·"@types/react":·"19.3.3",·"typescript":·"6.0.3"·}
+       22 │ + ··"devDependencies":·{
+       23 │ + ····"@types/react":·"19.3.3",
+       24 │ + ····"typescript":·"6.0.3"
+       25 │ + ··}
+    23 26 │   }
+    24 27 │   
+  
+
+apps/mobile/src/i18n.ts format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+     5  5 │   
+     6  6 │   const resources = {
+     7    │ - ··en:·{·translation:·{
+     8    │ - ····...common.en,
+     9    │ - ····workflows:·'Workflows',·settings:·'Settings',·serverUrl:·'Server·URL',
+    10    │ - ····save:·'Save',·saved:·'Saved',·saveA11y:·'Save·the·server·address',
+    11    │ - ····toggleA11y:·'Enable·workflow·{{name}}',
+    12    │ - ··}·},
+    13    │ - ··fr:·{·translation:·{
+    14    │ - ····...common.fr,
+    15    │ - ····workflows:·'Workflows',·settings:·'Réglages',·serverUrl:·'Adresse·du·serveur',
+    16    │ - ····save:·'Enregistrer',·saved:·'Enregistré',·saveA11y:·"Enregistrer·l'adresse·du·serveur",
+    17    │ - ····toggleA11y:·'Activer·le·workflow·{{name}}',
+    18    │ - ··}·},
+        7 │ + ··en:·{
+        8 │ + ····translation:·{
+        9 │ + ······...common.en,
+       10 │ + ······workflows:·'Workflows',
+       11 │ + ······settings:·'Settings',
+       12 │ + ······serverUrl:·'Server·URL',
+       13 │ + ······save:·'Save',
+       14 │ + ······saved:·'Saved',
+       15 │ + ······saveA11y:·'Save·the·server·address',
+       16 │ + ······toggleA11y:·'Enable·workflow·{{name}}',
+       17 │ + ····},
+       18 │ + ··},
+       19 │ + ··fr:·{
+       20 │ + ····translation:·{
+       21 │ + ······...common.fr,
+       22 │ + ······workflows:·'Workflows',
+       23 │ + ······settings:·'Réglages',
+       24 │ + ······serverUrl:·'Adresse·du·serveur',
+       25 │ + ······save:·'Enregistrer',
+       26 │ + ······saved:·'Enregistré',
+       27 │ + ······saveA11y:·"Enregistrer·l'adresse·du·serveur",
+       28 │ + ······toggleA11y:·'Activer·le·workflow·{{name}}',
+       29 │ + ····},
+       30 │ + ··},
+    19 31 │   };
+    20 32 │   
+  
+
+apps/mobile/src/screens/Screen01.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen01() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen02.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen02() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen03.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen03() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen04.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen04() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen05.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen05() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen06.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen06() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen07.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen07() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen08.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen08() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen09.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen09() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen10.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen10() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/server/package.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+     3  3 │     "private": true,
+     4  4 │     "type": "module",
+     5    │ - ··"scripts":·{·"build":·"nest·build",·"lint":·"eslint·src·test",·"test":·"vitest·run"·},
+        5 │ + ··"scripts":·{
+        6 │ + ····"build":·"nest·build",
+        7 │ + ····"lint":·"eslint·src·test",
+        8 │ + ····"test":·"vitest·run"
+        9 │ + ··},
+     6 10 │     "dependencies": {
+     7 11 │       "@area/shared": "workspace:*",
+    ····· │ 
+    15 19 │       "zod": "4.6.7"
+    16 20 │     },
+    17    │ - ··"devDependencies":·{·"@nestjs/cli":·"12.0.15",·"@types/node":·"24.19.4",·"typescript":·"6.0.3"·}
+       21 │ + ··"devDependencies":·{
+       22 │ + ····"@nestjs/cli":·"12.0.15",
+       23 │ + ····"@types/node":·"24.19.4",
+       24 │ + ····"typescript":·"6.0.3"
+       25 │ + ··}
+    18 26 │   }
+    19 27 │   
+  
+
+apps/server/tsconfig.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    10 10 │       "emitDecoratorMetadata": true,
+    11 11 │       "skipLibCheck": true,
+    12    │ - ····"types":·[
+    13    │ - ······"node"
+    14    │ - ····]
+       12 │ + ····"types":·["node"]
+    15 13 │     },
+    16    │ - ··"include":·[
+    17    │ - ····"src",
+    18    │ - ····"test"
+    19    │ - ··]
+    20    │ - }
+       14 │ + ··"include":·["src",·"test"]
+       15 │ + }
+       16 │ + 
+  
+
+apps/web/package.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+     3  3 │     "private": true,
+     4  4 │     "type": "module",
+     5    │ - ··"scripts":·{·"build":·"vite·build",·"lint":·"eslint·src·test",·"test":·"vitest·run"·},
+        5 │ + ··"scripts":·{
+        6 │ + ····"build":·"vite·build",
+        7 │ + ····"lint":·"eslint·src·test",
+        8 │ + ····"test":·"vitest·run"
+        9 │ + ··},
+     6 10 │     "dependencies": {
+     7 11 │       "@area/shared": "workspace:*",
+  
+
+apps/web/tsconfig.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    1  1 │   {
+    2  2 │     "compilerOptions": {
+    3    │ - ····"target":·"es2023",·"module":·"esnext",·"moduleResolution":·"bundler",·"jsx":·"react-jsx",
+    4    │ - ····"lib":·["es2023",·"dom"],·"strict":·true,·"noEmit":·true,·"skipLibCheck":·true,·"types":·[]
+       3 │ + ····"target":·"es2023",
+       4 │ + ····"module":·"esnext",
+       5 │ + ····"moduleResolution":·"bundler",
+       6 │ + ····"jsx":·"react-jsx",
+       7 │ + ····"lib":·["es2023",·"dom"],
+       8 │ + ····"strict":·true,
+       9 │ + ····"noEmit":·true,
+      10 │ + ····"skipLibCheck":·true,
+      11 │ + ····"types":·[]
+    5 12 │     },
+    6 13 │     "include": ["src", "test", "seeds"]
+  
+
+packages/shared/package.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+     6  6 │     "main": "./dist/index.js",
+     7  7 │     "types": "./dist/index.d.ts",
+     8    │ - ··"exports":·{·".":·{·"types":·"./dist/index.d.ts",·"default":·"./dist/index.js"·}·},
+     9    │ - ··"scripts":·{·"build":·"tsc·-p·tsconfig.build.json",·"lint":·"eslint·src·test",·"test":·"vitest·run"·},
+    10    │ - ··"dependencies":·{·"zod":·"4.6.7"·},
+    11    │ - ··"devDependencies":·{·"typescript":·"6.0.3"·}
+        8 │ + ··"exports":·{
+        9 │ + ····".":·{
+       10 │ + ······"types":·"./dist/index.d.ts",
+       11 │ + ······"default":·"./dist/index.js"
+       12 │ + ····}
+       13 │ + ··},
+       14 │ + ··"scripts":·{
+       15 │ + ····"build":·"tsc·-p·tsconfig.build.json",
+       16 │ + ····"lint":·"eslint·src·test",
+       17 │ + ····"test":·"vitest·run"
+       18 │ + ··},
+       19 │ + ··"dependencies":·{
+       20 │ + ····"zod":·"4.6.7"
+       21 │ + ··},
+       22 │ + ··"devDependencies":·{
+       23 │ + ····"typescript":·"6.0.3"
+       24 │ + ··}
+    12 25 │   }
+    13 26 │   
+  
+
+packages/shared/test/schemas.test.ts format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+     4  4 │   describe('shared', () => {
+     5  5 │     it('accepts a valid workflow', () => {
+     6    │ - ····expect(WorkflowSchema.parse({·id:·'wf_1',·name:·'a',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).id).toBe('wf_1');
+        6 │ + ····expect(
+        7 │ + ······WorkflowSchema.parse({·id:·'wf_1',·name:·'a',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).id,
+        8 │ + ····).toBe('wf_1');
+     7  9 │     });
+     8 10 │     it('rejects an empty name', () => {
+     9    │ - ····expect(WorkflowSchema.safeParse({·id:·'wf_1',·name:·'',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success).toBe(false);
+       11 │ + ····expect(
+       12 │ + ······WorkflowSchema.safeParse({·id:·'wf_1',·name:·'',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success,
+       13 │ + ····).toBe(false);
+    10 14 │     });
+    11 15 │     it('parses API responses with the schema', async () => {
+    12    │ - ····const·fake·=·(()·=>·Promise.resolve(new·Response(JSON.stringify({·userId:·'u1'·}),·{·status:·200·})))·as·typeof·fetch;
+       16 │ + ····const·fake·=·(()·=>
+       17 │ + ······Promise.resolve(new·Response(JSON.stringify({·userId:·'u1'·}),·{·status:·200·})))·as·typeof·fetch;
+    13 18 │       await expect(createApiClient('http://x', 't', fake).getMe()).resolves.toEqual({ userId: 'u1' });
+    14 19 │     });
+  
+
+packages/shared/tsconfig.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    1  1 │   {
+    2  2 │     "compilerOptions": {
+    3    │ - ····"target":·"es2023",·"module":·"nodenext",·"moduleResolution":·"nodenext",
+    4    │ - ····"strict":·true,·"declaration":·true,·"skipLibCheck":·true,·"outDir":·"dist",·"rootDir":·".",·"types":·[]
+       3 │ + ····"target":·"es2023",
+       4 │ + ····"module":·"nodenext",
+       5 │ + ····"moduleResolution":·"nodenext",
+       6 │ + ····"strict":·true,
+       7 │ + ····"declaration":·true,
+       8 │ + ····"skipLibCheck":·true,
+       9 │ + ····"outDir":·"dist",
+      10 │ + ····"rootDir":·".",
+      11 │ + ····"types":·[]
+    5 12 │     },
+    6 13 │     "include": ["src", "test"]
+  
+
+The number of diagnostics exceeds the limit allowed. Use --max-diagnostics to increase it.
+Diagnostics not shown: 164.
+Checked 227 files in 52ms. No fixes applied.
+Found 184 errors.
+format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Some errors were emitted while running checks.
+  
+
+=== 06:50:33 /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/node_modules/.bin/biome format apps packages
+apps/mobile/App.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function App() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/app.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    23 23 │         "favicon": "./assets/favicon.png"
+    24 24 │       },
+    25    │ - ····"plugins":·[
+    26    │ - ······"expo-localization"
+    27    │ - ····]
+       25 │ + ····"plugins":·["expo-localization"]
+    28 26 │     }
+    29 27 │   }
+  
+
+apps/mobile/package.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    20 20 │       "react-native": "0.88.1"
+    21 21 │     },
+    22    │ - ··"devDependencies":·{·"@types/react":·"19.3.3",·"typescript":·"6.0.3"·}
+       22 │ + ··"devDependencies":·{
+       23 │ + ····"@types/react":·"19.3.3",
+       24 │ + ····"typescript":·"6.0.3"
+       25 │ + ··}
+    23 26 │   }
+    24 27 │   
+  
+
+apps/mobile/src/i18n.ts format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+     5  5 │   
+     6  6 │   const resources = {
+     7    │ - ··en:·{·translation:·{
+     8    │ - ····...common.en,
+     9    │ - ····workflows:·'Workflows',·settings:·'Settings',·serverUrl:·'Server·URL',
+    10    │ - ····save:·'Save',·saved:·'Saved',·saveA11y:·'Save·the·server·address',
+    11    │ - ····toggleA11y:·'Enable·workflow·{{name}}',
+    12    │ - ··}·},
+    13    │ - ··fr:·{·translation:·{
+    14    │ - ····...common.fr,
+    15    │ - ····workflows:·'Workflows',·settings:·'Réglages',·serverUrl:·'Adresse·du·serveur',
+    16    │ - ····save:·'Enregistrer',·saved:·'Enregistré',·saveA11y:·"Enregistrer·l'adresse·du·serveur",
+    17    │ - ····toggleA11y:·'Activer·le·workflow·{{name}}',
+    18    │ - ··}·},
+        7 │ + ··en:·{
+        8 │ + ····translation:·{
+        9 │ + ······...common.en,
+       10 │ + ······workflows:·'Workflows',
+       11 │ + ······settings:·'Settings',
+       12 │ + ······serverUrl:·'Server·URL',
+       13 │ + ······save:·'Save',
+       14 │ + ······saved:·'Saved',
+       15 │ + ······saveA11y:·'Save·the·server·address',
+       16 │ + ······toggleA11y:·'Enable·workflow·{{name}}',
+       17 │ + ····},
+       18 │ + ··},
+       19 │ + ··fr:·{
+       20 │ + ····translation:·{
+       21 │ + ······...common.fr,
+       22 │ + ······workflows:·'Workflows',
+       23 │ + ······settings:·'Réglages',
+       24 │ + ······serverUrl:·'Adresse·du·serveur',
+       25 │ + ······save:·'Enregistrer',
+       26 │ + ······saved:·'Enregistré',
+       27 │ + ······saveA11y:·"Enregistrer·l'adresse·du·serveur",
+       28 │ + ······toggleA11y:·'Activer·le·workflow·{{name}}',
+       29 │ + ····},
+       30 │ + ··},
+    19 31 │   };
+    20 32 │   
+  
+
+apps/mobile/src/screens/Screen01.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen01() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen02.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen02() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen03.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen03() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen04.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen04() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen06.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen06() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen09.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen09() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen10.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen10() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen12.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen12() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen13.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen13() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/server/package.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+     3  3 │     "private": true,
+     4  4 │     "type": "module",
+     5    │ - ··"scripts":·{·"build":·"nest·build",·"lint":·"eslint·src·test",·"test":·"vitest·run"·},
+        5 │ + ··"scripts":·{
+        6 │ + ····"build":·"nest·build",
+        7 │ + ····"lint":·"eslint·src·test",
+        8 │ + ····"test":·"vitest·run"
+        9 │ + ··},
+     6 10 │     "dependencies": {
+     7 11 │       "@area/shared": "workspace:*",
+    ····· │ 
+    15 19 │       "zod": "4.6.7"
+    16 20 │     },
+    17    │ - ··"devDependencies":·{·"@nestjs/cli":·"12.0.15",·"@types/node":·"24.19.4",·"typescript":·"6.0.3"·}
+       21 │ + ··"devDependencies":·{
+       22 │ + ····"@nestjs/cli":·"12.0.15",
+       23 │ + ····"@types/node":·"24.19.4",
+       24 │ + ····"typescript":·"6.0.3"
+       25 │ + ··}
+    18 26 │   }
+    19 27 │   
+  
+
+apps/server/tsconfig.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    10 10 │       "emitDecoratorMetadata": true,
+    11 11 │       "skipLibCheck": true,
+    12    │ - ····"types":·[
+    13    │ - ······"node"
+    14    │ - ····]
+       12 │ + ····"types":·["node"]
+    15 13 │     },
+    16    │ - ··"include":·[
+    17    │ - ····"src",
+    18    │ - ····"test"
+    19    │ - ··]
+    20    │ - }
+       14 │ + ··"include":·["src",·"test"]
+       15 │ + }
+       16 │ + 
+  
+
+apps/web/package.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+     3  3 │     "private": true,
+     4  4 │     "type": "module",
+     5    │ - ··"scripts":·{·"build":·"vite·build",·"lint":·"eslint·src·test",·"test":·"vitest·run"·},
+        5 │ + ··"scripts":·{
+        6 │ + ····"build":·"vite·build",
+        7 │ + ····"lint":·"eslint·src·test",
+        8 │ + ····"test":·"vitest·run"
+        9 │ + ··},
+     6 10 │     "dependencies": {
+     7 11 │       "@area/shared": "workspace:*",
+  
+
+apps/web/tsconfig.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    1  1 │   {
+    2  2 │     "compilerOptions": {
+    3    │ - ····"target":·"es2023",·"module":·"esnext",·"moduleResolution":·"bundler",·"jsx":·"react-jsx",
+    4    │ - ····"lib":·["es2023",·"dom"],·"strict":·true,·"noEmit":·true,·"skipLibCheck":·true,·"types":·[]
+       3 │ + ····"target":·"es2023",
+       4 │ + ····"module":·"esnext",
+       5 │ + ····"moduleResolution":·"bundler",
+       6 │ + ····"jsx":·"react-jsx",
+       7 │ + ····"lib":·["es2023",·"dom"],
+       8 │ + ····"strict":·true,
+       9 │ + ····"noEmit":·true,
+      10 │ + ····"skipLibCheck":·true,
+      11 │ + ····"types":·[]
+    5 12 │     },
+    6 13 │     "include": ["src", "test", "seeds"]
+  
+
+packages/shared/package.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+     6  6 │     "main": "./dist/index.js",
+     7  7 │     "types": "./dist/index.d.ts",
+     8    │ - ··"exports":·{·".":·{·"types":·"./dist/index.d.ts",·"default":·"./dist/index.js"·}·},
+     9    │ - ··"scripts":·{·"build":·"tsc·-p·tsconfig.build.json",·"lint":·"eslint·src·test",·"test":·"vitest·run"·},
+    10    │ - ··"dependencies":·{·"zod":·"4.6.7"·},
+    11    │ - ··"devDependencies":·{·"typescript":·"6.0.3"·}
+        8 │ + ··"exports":·{
+        9 │ + ····".":·{
+       10 │ + ······"types":·"./dist/index.d.ts",
+       11 │ + ······"default":·"./dist/index.js"
+       12 │ + ····}
+       13 │ + ··},
+       14 │ + ··"scripts":·{
+       15 │ + ····"build":·"tsc·-p·tsconfig.build.json",
+       16 │ + ····"lint":·"eslint·src·test",
+       17 │ + ····"test":·"vitest·run"
+       18 │ + ··},
+       19 │ + ··"dependencies":·{
+       20 │ + ····"zod":·"4.6.7"
+       21 │ + ··},
+       22 │ + ··"devDependencies":·{
+       23 │ + ····"typescript":·"6.0.3"
+       24 │ + ··}
+    12 25 │   }
+    13 26 │   
+  
+
+packages/shared/test/schemas.test.ts format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+     4  4 │   describe('shared', () => {
+     5  5 │     it('accepts a valid workflow', () => {
+     6    │ - ····expect(WorkflowSchema.parse({·id:·'wf_1',·name:·'a',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).id).toBe('wf_1');
+        6 │ + ····expect(
+        7 │ + ······WorkflowSchema.parse({·id:·'wf_1',·name:·'a',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).id,
+        8 │ + ····).toBe('wf_1');
+     7  9 │     });
+     8 10 │     it('rejects an empty name', () => {
+     9    │ - ····expect(WorkflowSchema.safeParse({·id:·'wf_1',·name:·'',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success).toBe(false);
+       11 │ + ····expect(
+       12 │ + ······WorkflowSchema.safeParse({·id:·'wf_1',·name:·'',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success,
+       13 │ + ····).toBe(false);
+    10 14 │     });
+    11 15 │     it('parses API responses with the schema', async () => {
+    12    │ - ····const·fake·=·(()·=>·Promise.resolve(new·Response(JSON.stringify({·userId:·'u1'·}),·{·status:·200·})))·as·typeof·fetch;
+       16 │ + ····const·fake·=·(()·=>
+       17 │ + ······Promise.resolve(new·Response(JSON.stringify({·userId:·'u1'·}),·{·status:·200·})))·as·typeof·fetch;
+    13 18 │       await expect(createApiClient('http://x', 't', fake).getMe()).resolves.toEqual({ userId: 'u1' });
+    14 19 │     });
+  
+
+packages/shared/tsconfig.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    1  1 │   {
+    2  2 │     "compilerOptions": {
+    3    │ - ····"target":·"es2023",·"module":·"nodenext",·"moduleResolution":·"nodenext",
+    4    │ - ····"strict":·true,·"declaration":·true,·"skipLibCheck":·true,·"outDir":·"dist",·"rootDir":·".",·"types":·[]
+       3 │ + ····"target":·"es2023",
+       4 │ + ····"module":·"nodenext",
+       5 │ + ····"moduleResolution":·"nodenext",
+       6 │ + ····"strict":·true,
+       7 │ + ····"declaration":·true,
+       8 │ + ····"skipLibCheck":·true,
+       9 │ + ····"outDir":·"dist",
+      10 │ + ····"rootDir":·".",
+      11 │ + ····"types":·[]
+    5 12 │     },
+    6 13 │     "include": ["src", "test"]
+  
+
+The number of diagnostics exceeds the limit allowed. Use --max-diagnostics to increase it.
+Diagnostics not shown: 164.
+Checked 227 files in 13ms. No fixes applied.
+Found 184 errors.
+format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Some errors were emitted while running checks.
+  
+
+=== 06:50:50 /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/node_modules/.bin/biome format apps packages
+apps/mobile/App.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function App() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/app.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    23 23 │         "favicon": "./assets/favicon.png"
+    24 24 │       },
+    25    │ - ····"plugins":·[
+    26    │ - ······"expo-localization"
+    27    │ - ····]
+       25 │ + ····"plugins":·["expo-localization"]
+    28 26 │     }
+    29 27 │   }
+  
+
+apps/mobile/package.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    20 20 │       "react-native": "0.88.1"
+    21 21 │     },
+    22    │ - ··"devDependencies":·{·"@types/react":·"19.3.3",·"typescript":·"6.0.3"·}
+       22 │ + ··"devDependencies":·{
+       23 │ + ····"@types/react":·"19.3.3",
+       24 │ + ····"typescript":·"6.0.3"
+       25 │ + ··}
+    23 26 │   }
+    24 27 │   
+  
+
+apps/mobile/src/i18n.ts format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+     5  5 │   
+     6  6 │   const resources = {
+     7    │ - ··en:·{·translation:·{
+     8    │ - ····...common.en,
+     9    │ - ····workflows:·'Workflows',·settings:·'Settings',·serverUrl:·'Server·URL',
+    10    │ - ····save:·'Save',·saved:·'Saved',·saveA11y:·'Save·the·server·address',
+    11    │ - ····toggleA11y:·'Enable·workflow·{{name}}',
+    12    │ - ··}·},
+    13    │ - ··fr:·{·translation:·{
+    14    │ - ····...common.fr,
+    15    │ - ····workflows:·'Workflows',·settings:·'Réglages',·serverUrl:·'Adresse·du·serveur',
+    16    │ - ····save:·'Enregistrer',·saved:·'Enregistré',·saveA11y:·"Enregistrer·l'adresse·du·serveur",
+    17    │ - ····toggleA11y:·'Activer·le·workflow·{{name}}',
+    18    │ - ··}·},
+        7 │ + ··en:·{
+        8 │ + ····translation:·{
+        9 │ + ······...common.en,
+       10 │ + ······workflows:·'Workflows',
+       11 │ + ······settings:·'Settings',
+       12 │ + ······serverUrl:·'Server·URL',
+       13 │ + ······save:·'Save',
+       14 │ + ······saved:·'Saved',
+       15 │ + ······saveA11y:·'Save·the·server·address',
+       16 │ + ······toggleA11y:·'Enable·workflow·{{name}}',
+       17 │ + ····},
+       18 │ + ··},
+       19 │ + ··fr:·{
+       20 │ + ····translation:·{
+       21 │ + ······...common.fr,
+       22 │ + ······workflows:·'Workflows',
+       23 │ + ······settings:·'Réglages',
+       24 │ + ······serverUrl:·'Adresse·du·serveur',
+       25 │ + ······save:·'Enregistrer',
+       26 │ + ······saved:·'Enregistré',
+       27 │ + ······saveA11y:·"Enregistrer·l'adresse·du·serveur",
+       28 │ + ······toggleA11y:·'Activer·le·workflow·{{name}}',
+       29 │ + ····},
+       30 │ + ··},
+    19 31 │   };
+    20 32 │   
+  
+
+apps/mobile/src/screens/Screen02.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen02() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen03.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen03() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen04.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen04() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen05.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen05() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen06.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen06() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen07.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen07() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen08.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen08() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen09.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen09() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/mobile/src/screens/Screen11.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    13 13 │   const KEY = 'serverUrl';
+    14 14 │   // Validates a sample payload with the shared Zod schema (proves Metro resolves the workspace package).
+    15    │ - const·SAMPLE_OK·=·WorkflowSchema.safeParse({·id:·'1',·name:·'x',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success;
+       15 │ + const·SAMPLE_OK·=·WorkflowSchema.safeParse({
+       16 │ + ··id:·'1',
+       17 │ + ··name:·'x',
+       18 │ + ··enabled:·true,
+       19 │ + ··createdAt:·'2026-01-01T00:00:00.000Z',
+       20 │ + }).success;
+    16 21 │   
+    17 22 │   export default function Screen11() {
+    ····· │ 
+    22 27 │     const [saved, setSaved] = useState(false);
+    23 28 │   
+    24    │ - ··useEffect(()·=>·{·void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));·},·[]);
+       29 │ + ··useEffect(()·=>·{
+       30 │ + ····void·AsyncStorage.getItem(KEY).then((v)·=>·setUrl(v·??·'http://10.0.2.2:8080'));
+       31 │ + ··},·[]);
+    25 32 │   
+    26 33 │     return (
+    ····· │ 
+    36 43 │             renderItem={({ item }) => (
+    37 44 │               <View style={styles.row}>
+    38    │ - ··············<Text·style={styles.text}>{item.name}{SAMPLE_OK·?·''·:·'·(!)'}</Text>
+       45 │ + ··············<Text·style={styles.text}>
+       46 │ + ················{item.name}
+       47 │ + ················{SAMPLE_OK·?·''·:·'·(!)'}
+       48 │ + ··············</Text>
+    39 49 │                 <Switch
+    40 50 │                   accessibilityLabel={t('toggleA11y', { name: item.name })}
+    ····· │ 
+    47 57 │         ) : (
+    48 58 │           <View style={styles.settings}>
+    49    │ - ··········<Text·nativeID="urlLabel"·style={styles.text}>{t('serverUrl')}</Text>
+       59 │ + ··········<Text·nativeID="urlLabel"·style={styles.text}>
+       60 │ + ············{t('serverUrl')}
+       61 │ + ··········</Text>
+    50 62 │             <TextInput
+    51 63 │               accessibilityLabelledBy="urlLabel"
+    52 64 │               style={styles.input}
+    53 65 │               value={url}
+    54    │ - ············onChangeText={(v)·=>·{·setUrl(v);·setSaved(false);·}}
+       66 │ + ············onChangeText={(v)·=>·{
+       67 │ + ··············setUrl(v);
+       68 │ + ··············setSaved(false);
+       69 │ + ············}}
+    55 70 │               autoCapitalize="none"
+    56 71 │               keyboardType="url"
+    ····· │ 
+    61 76 │               onPress={() => void AsyncStorage.setItem(KEY, url).then(() => setSaved(true))}
+    62 77 │             />
+    63    │ - ··········{saved·&&·<Text·accessibilityLiveRegion="polite"·style={styles.text}>{t('saved')}</Text>}
+       78 │ + ··········{saved·&&·(
+       79 │ + ············<Text·accessibilityLiveRegion="polite"·style={styles.text}>
+       80 │ + ··············{t('saved')}
+       81 │ + ············</Text>
+       82 │ + ··········)}
+    64 83 │           </View>
+    65 84 │         )}
+  
+
+apps/server/package.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+     3  3 │     "private": true,
+     4  4 │     "type": "module",
+     5    │ - ··"scripts":·{·"build":·"nest·build",·"lint":·"eslint·src·test",·"test":·"vitest·run"·},
+        5 │ + ··"scripts":·{
+        6 │ + ····"build":·"nest·build",
+        7 │ + ····"lint":·"eslint·src·test",
+        8 │ + ····"test":·"vitest·run"
+        9 │ + ··},
+     6 10 │     "dependencies": {
+     7 11 │       "@area/shared": "workspace:*",
+    ····· │ 
+    15 19 │       "zod": "4.6.7"
+    16 20 │     },
+    17    │ - ··"devDependencies":·{·"@nestjs/cli":·"12.0.15",·"@types/node":·"24.19.4",·"typescript":·"6.0.3"·}
+       21 │ + ··"devDependencies":·{
+       22 │ + ····"@nestjs/cli":·"12.0.15",
+       23 │ + ····"@types/node":·"24.19.4",
+       24 │ + ····"typescript":·"6.0.3"
+       25 │ + ··}
+    18 26 │   }
+    19 27 │   
+  
+
+apps/server/tsconfig.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    10 10 │       "emitDecoratorMetadata": true,
+    11 11 │       "skipLibCheck": true,
+    12    │ - ····"types":·[
+    13    │ - ······"node"
+    14    │ - ····]
+       12 │ + ····"types":·["node"]
+    15 13 │     },
+    16    │ - ··"include":·[
+    17    │ - ····"src",
+    18    │ - ····"test"
+    19    │ - ··]
+    20    │ - }
+       14 │ + ··"include":·["src",·"test"]
+       15 │ + }
+       16 │ + 
+  
+
+apps/web/package.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+     3  3 │     "private": true,
+     4  4 │     "type": "module",
+     5    │ - ··"scripts":·{·"build":·"vite·build",·"lint":·"eslint·src·test",·"test":·"vitest·run"·},
+        5 │ + ··"scripts":·{
+        6 │ + ····"build":·"vite·build",
+        7 │ + ····"lint":·"eslint·src·test",
+        8 │ + ····"test":·"vitest·run"
+        9 │ + ··},
+     6 10 │     "dependencies": {
+     7 11 │       "@area/shared": "workspace:*",
+  
+
+apps/web/tsconfig.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    1  1 │   {
+    2  2 │     "compilerOptions": {
+    3    │ - ····"target":·"es2023",·"module":·"esnext",·"moduleResolution":·"bundler",·"jsx":·"react-jsx",
+    4    │ - ····"lib":·["es2023",·"dom"],·"strict":·true,·"noEmit":·true,·"skipLibCheck":·true,·"types":·[]
+       3 │ + ····"target":·"es2023",
+       4 │ + ····"module":·"esnext",
+       5 │ + ····"moduleResolution":·"bundler",
+       6 │ + ····"jsx":·"react-jsx",
+       7 │ + ····"lib":·["es2023",·"dom"],
+       8 │ + ····"strict":·true,
+       9 │ + ····"noEmit":·true,
+      10 │ + ····"skipLibCheck":·true,
+      11 │ + ····"types":·[]
+    5 12 │     },
+    6 13 │     "include": ["src", "test", "seeds"]
+  
+
+packages/shared/package.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+     6  6 │     "main": "./dist/index.js",
+     7  7 │     "types": "./dist/index.d.ts",
+     8    │ - ··"exports":·{·".":·{·"types":·"./dist/index.d.ts",·"default":·"./dist/index.js"·}·},
+     9    │ - ··"scripts":·{·"build":·"tsc·-p·tsconfig.build.json",·"lint":·"eslint·src·test",·"test":·"vitest·run"·},
+    10    │ - ··"dependencies":·{·"zod":·"4.6.7"·},
+    11    │ - ··"devDependencies":·{·"typescript":·"6.0.3"·}
+        8 │ + ··"exports":·{
+        9 │ + ····".":·{
+       10 │ + ······"types":·"./dist/index.d.ts",
+       11 │ + ······"default":·"./dist/index.js"
+       12 │ + ····}
+       13 │ + ··},
+       14 │ + ··"scripts":·{
+       15 │ + ····"build":·"tsc·-p·tsconfig.build.json",
+       16 │ + ····"lint":·"eslint·src·test",
+       17 │ + ····"test":·"vitest·run"
+       18 │ + ··},
+       19 │ + ··"dependencies":·{
+       20 │ + ····"zod":·"4.6.7"
+       21 │ + ··},
+       22 │ + ··"devDependencies":·{
+       23 │ + ····"typescript":·"6.0.3"
+       24 │ + ··}
+    12 25 │   }
+    13 26 │   
+  
+
+packages/shared/test/schemas.test.ts format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+     4  4 │   describe('shared', () => {
+     5  5 │     it('accepts a valid workflow', () => {
+     6    │ - ····expect(WorkflowSchema.parse({·id:·'wf_1',·name:·'a',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).id).toBe('wf_1');
+        6 │ + ····expect(
+        7 │ + ······WorkflowSchema.parse({·id:·'wf_1',·name:·'a',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).id,
+        8 │ + ····).toBe('wf_1');
+     7  9 │     });
+     8 10 │     it('rejects an empty name', () => {
+     9    │ - ····expect(WorkflowSchema.safeParse({·id:·'wf_1',·name:·'',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success).toBe(false);
+       11 │ + ····expect(
+       12 │ + ······WorkflowSchema.safeParse({·id:·'wf_1',·name:·'',·enabled:·true,·createdAt:·'2026-01-01T00:00:00.000Z'·}).success,
+       13 │ + ····).toBe(false);
+    10 14 │     });
+    11 15 │     it('parses API responses with the schema', async () => {
+    12    │ - ····const·fake·=·(()·=>·Promise.resolve(new·Response(JSON.stringify({·userId:·'u1'·}),·{·status:·200·})))·as·typeof·fetch;
+       16 │ + ····const·fake·=·(()·=>
+       17 │ + ······Promise.resolve(new·Response(JSON.stringify({·userId:·'u1'·}),·{·status:·200·})))·as·typeof·fetch;
+    13 18 │       await expect(createApiClient('http://x', 't', fake).getMe()).resolves.toEqual({ userId: 'u1' });
+    14 19 │     });
+  
+
+packages/shared/tsconfig.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+    1  1 │   {
+    2  2 │     "compilerOptions": {
+    3    │ - ····"target":·"es2023",·"module":·"nodenext",·"moduleResolution":·"nodenext",
+    4    │ - ····"strict":·true,·"declaration":·true,·"skipLibCheck":·true,·"outDir":·"dist",·"rootDir":·".",·"types":·[]
+       3 │ + ····"target":·"es2023",
+       4 │ + ····"module":·"nodenext",
+       5 │ + ····"moduleResolution":·"nodenext",
+       6 │ + ····"strict":·true,
+       7 │ + ····"declaration":·true,
+       8 │ + ····"skipLibCheck":·true,
+       9 │ + ····"outDir":·"dist",
+      10 │ + ····"rootDir":·".",
+      11 │ + ····"types":·[]
+    5 12 │     },
+    6 13 │     "include": ["src", "test"]
+  
+
+The number of diagnostics exceeds the limit allowed. Use --max-diagnostics to increase it.
+Diagnostics not shown: 164.
+Checked 227 files in 13ms. No fixes applied.
+Found 184 errors.
+format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Some errors were emitted while running checks.
+  
+

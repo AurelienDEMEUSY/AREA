@@ -8,11 +8,11 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 V3.0 Signer: certificate DN: CN=AREA PoC expo, O=Epitech, C=FR
-V3.0 Signer: certificate SHA-256 digest: 965f398fe4b84cdbb8086ef1d0195e6781992075947ca55dfc96990b67c15ab5
-V3.0 Signer: certificate SHA-1 digest: 0d9ff2f0d09983b4dd406c47985c26d34febd51f
-V3.0 Signer: certificate MD5 digest: 54c01b4aa56ff33dc6bd2a5ae573399b
+V3.0 Signer: certificate SHA-256 digest: a92c7dd0f9490684d615b090ddadb9a63aeacd62f449167c23d464ba440c8cc9
+V3.0 Signer: certificate SHA-1 digest: 0043c4c18a18e9015fca0c46adab75839c0696b3
+V3.0 Signer: certificate MD5 digest: d59fb80ad44ca051112707f7aab9064b
 V3.0 Signer: key algorithm: RSA
 V3.0 Signer: key size (bits): 2048
-V3.0 Signer: public key SHA-256 digest: 2580463b998c341581c89b3c705e867ecba3bc8034234a6e19ea4062444e25f4
-V3.0 Signer: public key SHA-1 digest: 3bbcea145ae9f3a95371093d43594d6264db1780
-V3.0 Signer: public key MD5 digest: 7ab177c9d39dd67a364360df5142f578
+V3.0 Signer: public key SHA-256 digest: 9a6702780b59bddb379069b15889b5bd7ac670908da1c77bda653c1a0c01da1a
+V3.0 Signer: public key SHA-1 digest: 8f6bc399d061e6a402d925cf211dbb26c7120a37
+V3.0 Signer: public key MD5 digest: 8bb29dc6e39dbc5ddaad715cbe87bd4f

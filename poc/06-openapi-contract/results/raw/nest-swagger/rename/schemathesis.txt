@@ -1,7 +1,7 @@
 Schemathesis v4.34.4
 ━━━━━━━━━━━━━━━━━━━━
 
- ✅  Loaded specification from http://127.0.0.1:44011/openapi.json (in 1.29s)
+ ✅  Loaded specification from http://127.0.0.1:44011/openapi.json (in 1.02s)
 
      Base URL:         http://127.0.0.1:44011/
      Specification:    Open API 3.0.0
@@ -16,15 +16,15 @@ Schemathesis v4.34.4
 
      ⏭  3 skipped
 
- ❌  Coverage (in 2.20s)
+ ❌  Coverage (in 1.78s)
 
      ❌ 3 failed
 
- ❌  Fuzzing (in 0.54s)
+ ❌  Fuzzing (in 0.37s)
 
      ✅ 1 passed  ❌ 2 failed
 
- ❌  Stateful (in 1.38s)
+ ❌  Stateful (in 0.89s)
 
      Scenarios:    31
      API Links:    1 covered / 1 selected / 1 total (1 inferred)
@@ -33,7 +33,7 @@ Schemathesis v4.34.4
 
 =================================== FAILURES ===================================
 _____________________________ GET /workflows/{id} ______________________________
-1. Test Case ID: pB8YRq
+1. Test Case ID: 7DV8SH
 
 - ST108 Response violates schema
 
@@ -70,22 +70,22 @@ _____________________________ GET /workflows/{id} ______________________________
         {
             "id": "wf_4",
             "enabled": false,
-            "createdAt": "2026-12-02T00:17:43.896Z",
+            "createdAt": "2026-12-02T04:56:19.093Z",
             "title": "0"
         }
 
 [200] OK:
 
-    `{"id":"wf_4","enabled":false,"createdAt":"2026-12-02T00:17:43.896Z","title":"0"}`
+    `{"id":"wf_4","enabled":false,"createdAt":"2026-12-02T04:56:19.093Z","title":"0"}`
 
 Reproduce with:
 
     curl -X GET -H 'Authorization: [Filtered]' http://127.0.0.1:44011/workflows/wf_4
 
-    st replay pB8YRq
+    st replay 7DV8SH
 
 _______________________________ POST /workflows ________________________________
-1. Test Case ID: X0Gzok
+1. Test Case ID: L5pKkW
 
 - ST108 Response violates schema
 
@@ -122,21 +122,21 @@ _______________________________ POST /workflows ________________________________
         {
             "id": "wf_4",
             "enabled": false,
-            "createdAt": "2026-12-02T00:17:43.896Z",
+            "createdAt": "2026-12-02T04:56:19.093Z",
             "title": "0"
         }
 
 [201] Created:
 
-    `{"id":"wf_4","enabled":false,"createdAt":"2026-12-02T00:17:43.896Z","title":"0"}`
+    `{"id":"wf_4","enabled":false,"createdAt":"2026-12-02T04:56:19.093Z","title":"0"}`
 
 Reproduce with:
 
     curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "0", "enabled": false}' http://127.0.0.1:44011/workflows
 
-    st replay X0Gzok
+    st replay L5pKkW
 
-2. Test Case ID: 6REUAS
+2. Test Case ID: ZR3hKQ
 
 - ST202 Schema-valid request rejected
 
@@ -152,10 +152,10 @@ Reproduce with:
 
     curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"": null, "enabled": false, "name": "0"}' http://127.0.0.1:44011/workflows
 
-    st replay 6REUAS
+    st replay ZR3hKQ
 
 __________________________________ TRACE /me ___________________________________
-1. Test Case ID: RtJzTg
+1. Test Case ID: XiRJ5i
 
 - ST204 Wrong response to undeclared method
 
@@ -171,7 +171,7 @@ Reproduce with:
 
     curl -X TRACE -H 'Authorization: [Filtered]' http://127.0.0.1:44011/me
 
-    st replay RtJzTg
+    st replay XiRJ5i
 
 =================================== SUMMARY ====================================
 
@@ -210,4 +210,4 @@ Reports:
 
 Seed: 42
 
-============================= 4 failures in 4.31s ==============================
+============================= 4 failures in 3.21s ==============================

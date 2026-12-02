@@ -1,0 +1,120 @@
+
+added 237 packages in 3s
+npm notice run npx
+npm notice run 'prisma' generate
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 27ms
+
+ Volume poc-04-pg Creating 
+ Network poc-04_default Creating 
+ Volume poc-04-pg Created 
+ Network poc-04_default Created 
+ Container poc-04-postgres Creating 
+ Container poc-04-postgres Created 
+ Container poc-04-postgres Starting 
+ Container poc-04-postgres Started 
+ Container poc-04-postgres Waiting 
+ Container poc-04-postgres Healthy 
+05:11:59 == raw
+05:12:00    dedup on_conflict_do_nothing_returning: correct=true winners=100/100/100 errors=0 
+05:12:00    enqueue: {"pass":true,"rolledBack":{"events":0,"jobs":0},"committed":{"events":1,"jobs":1}}
+05:12:03    bench: {"insertRowsPerSec":37553,"selectByPkPerSec":25855,"jsonFilterPerSec":13032,"runs":[{"insertRowsPerSec":37553,"selectByPkPerSec":21537,"jsonFilterPerSec":12103},{"insertRowsPerSec":34062,"selectByPkPerSec":25855,"jsonFil
+05:12:03    json: {"api":"SQL brut : config @> $1::jsonb","rowsReturned":10,"expectedRows":10,"sql":"SELECT id, workflow_id, kind, config FROM nodes WHERE config @> $1::jsonb","indexUsed":true,"plan":"Bitmap Heap Scan on nodes  (cost=12.8
+05:12:03 == drizzle
+05:12:04    dedup onConflictDoNothing_returning: correct=true winners=100/100/100 errors=0 
+05:12:04    enqueue: {"pass":true,"rolledBack":{"events":0,"jobs":0},"committed":{"events":1,"jobs":1}}
+05:12:08    bench: {"insertRowsPerSec":31326,"selectByPkPerSec":15460,"jsonFilterPerSec":9584,"runs":[{"insertRowsPerSec":31326,"selectByPkPerSec":13064,"jsonFilterPerSec":9828},{"insertRowsPerSec":31020,"selectByPkPerSec":15460,"jsonFilte
+05:12:08    json: {"api":"sql`${nodes.config} @> ${json}::jsonb` (pas d'opérateur JSON typé)","rowsReturned":10,"expectedRows":10,"sql":"select \"id\", \"workflow_id\", \"kind\", \"config\" from \"nodes\" where \"nodes\".\"config\" @> $1:
+05:12:08 == prisma
+05:12:11    dedup upsert: correct=false winners=0/0/0 errors=14660 P2002 Invalid `prisma.hookEvent.upsert()` invocation: | Unique constraint failed on the constraint: `hook_events_dedup_key_key`
+05:12:25    dedup upsert_nonEmptyUpdate: correct=true winners=0/0/0 errors=0 
+05:12:34    dedup create_catch_P2002: correct=true winners=100/100/100 errors=0 
+05:12:40    dedup createManyAndReturn_skipDuplicates: correct=true winners=100/100/100 errors=0 
+05:12:48    dedup queryRaw_on_conflict: correct=true winners=100/100/100 errors=0 
+05:12:48    enqueue: {"pass":true,"rolledBack":{"events":0,"jobs":0},"committed":{"events":1,"jobs":1}}
+05:13:04    bench: {"insertRowsPerSec":16093,"selectByPkPerSec":8505,"jsonFilterPerSec":317,"runs":[{"insertRowsPerSec":7553,"selectByPkPerSec":8505,"jsonFilterPerSec":321},{"insertRowsPerSec":17085,"selectByPkPerSec":8738,"jsonFilterPerSe
+05:13:04    json: {"api":"findMany({ where: { config: { path: ['trigger','repo'], equals } } })","rowsReturned":10,"expectedRows":10,"sql":"SELECT \"public\".\"nodes\".\"id\", \"public\".\"nodes\".\"workflow_id\", \"public\".\"nodes\".\"k
+05:13:04 == typeorm
+05:13:05    dedup insert_catch_23505: correct=true winners=100/100/100 errors=0 
+05:13:36    dedup upsert_skipUpdateIfNoValuesChanged: correct=true winners=100/100/100 errors=0 
+05:13:38    dedup qb_orIgnore_returning: correct=true winners=100/100/100 errors=0 
+05:13:38    enqueue: {"pass":true,"rolledBack":{"events":0,"jobs":0},"committed":{"events":1,"jobs":1}}
+05:13:44    bench: {"insertRowsPerSec":11313,"selectByPkPerSec":11932,"jsonFilterPerSec":6917,"runs":[{"insertRowsPerSec":17720,"selectByPkPerSec":10333,"jsonFilterPerSec":6280},{"insertRowsPerSec":11313,"selectByPkPerSec":11932,"jsonFilte
+05:13:44    json: {"api":"find({ where: { config: JsonContains({ trigger: { repo } }) } })","rowsReturned":10,"expectedRows":10,"sql":"SELECT \"Node\".\"id\" AS \"Node_id\", \"Node\".\"workflow_id\" AS \"Node_workflow_id\", \"Node\".\"kin
+05:13:44 == kysely
+05:13:49    dedup onConflict_doNothing_returning: correct=true winners=100/100/100 errors=0 
+05:13:49    enqueue: {"pass":true,"rolledBack":{"events":0,"jobs":0},"committed":{"events":1,"jobs":1}}
+05:13:52    bench: {"insertRowsPerSec":34979,"selectByPkPerSec":20488,"jsonFilterPerSec":10353,"runs":[{"insertRowsPerSec":34979,"selectByPkPerSec":19482,"jsonFilterPerSec":10797},{"insertRowsPerSec":27558,"selectByPkPerSec":20488,"jsonFil
+05:13:52    json: {"api":"where(sql`config @> ${json}::jsonb`) (pas d'opérateur @> typé)","rowsReturned":10,"expectedRows":10,"sql":"select * from \"nodes\" where config @> $1::jsonb","indexUsed":true,"plan":"Bitmap Heap Scan on nodes  (c
+05:13:52 == mikroorm
+05:13:54    dedup persist_flush_catch_unique: correct=true winners=100/100/100 errors=0 
+05:13:56    dedup em_upsert: correct=true winners=0/0/0 errors=0 
+05:13:57    dedup qb_insert_onConflict_ignore: correct=true winners=100/100/100 errors=0 
+05:13:57    enqueue: {"pass":true,"rolledBack":{"events":0,"jobs":0},"committed":{"events":1,"jobs":1}}
+05:14:04    bench: {"insertRowsPerSec":22912,"selectByPkPerSec":7570,"jsonFilterPerSec":4311,"runs":[{"insertRowsPerSec":22912,"selectByPkPerSec":6740,"jsonFilterPerSec":3576},{"insertRowsPerSec":19717,"selectByPkPerSec":7570,"jsonFilterPe
+05:14:04    json: {"api":"em.find(Node, { config: { trigger: { repo } } })","rowsReturned":10,"expectedRows":10,"sql":"select \"n0\".* from \"nodes\" as \"n0\" where \"n0\".\"config\"->'trigger'->>'repo' = 'org/repo-42'","indexUsed":true,
+05:14:04 == sequelize
+05:14:10    dedup findOrCreate: correct=true winners=100/100/100 errors=0 
+05:14:11    dedup create_catch_unique: correct=true winners=100/100/100 errors=0 
+05:14:13    dedup bulkCreate_ignoreDuplicates: correct=true winners=100/100/100 errors=0 
+05:14:13    enqueue: {"pass":true,"rolledBack":{"events":0,"jobs":0},"committed":{"events":1,"jobs":1}}
+05:14:22    bench: {"insertRowsPerSec":20538,"selectByPkPerSec":9146,"jsonFilterPerSec":741,"runs":[{"insertRowsPerSec":19654,"selectByPkPerSec":9012,"jsonFilterPerSec":736},{"insertRowsPerSec":21048,"selectByPkPerSec":9146,"jsonFilterPerS
+05:14:22    json: {"api":"findAll({ where: { config: { trigger: { repo } } } })","rowsReturned":10,"expectedRows":10,"sql":"SELECT \"id\", \"workflow_id\" AS \"workflowId\", \"kind\", \"config\" FROM \"nodes\" AS \"Node\" WHERE (\"Node\".
+05:14:22 écrit /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/04-orm/results/main.json
+{
+ "drizzle": {
+  "tool": "drizzle-kit generate",
+  "needsDb": false,
+  "generatesSql": true,
+  "file": "results/migrations/drizzle.sql",
+  "statements": 2
+ },
+ "prisma": {
+  "tool": "prisma migrate diff --from-schema --to-schema --script",
+  "needsDb": false,
+  "generatesSql": true,
+  "file": "results/migrations/prisma.sql",
+  "statements": 2
+ },
+ "typeorm": {
+  "tool": "typeorm migration:generate (SchemaBuilder.log)",
+  "needsDb": true,
+  "generatesSql": true,
+  "file": "results/migrations/typeorm.sql",
+  "statements": 2
+ },
+ "mikroorm": {
+  "tool": "SchemaGenerator.getUpdateSchemaSQL (= migration:create)",
+  "needsDb": true,
+  "generatesSql": true,
+  "file": "results/migrations/mikroorm.sql",
+  "statements": 2
+ },
+ "kysely": {
+  "generatesSql": false,
+  "tool": "Migrator : migrations écrites à la main (up/down en TS)",
+  "needsDb": false
+ },
+ "sequelize": {
+  "generatesSql": false,
+  "tool": "sequelize-cli : squelettes vides à remplir ; sync({ alter }) non relisible",
+  "needsDb": false
+ },
+ "raw": {
+  "generatesSql": false,
+  "tool": "aucun",
+  "needsDb": false
+ }
+}
+raw {"runtimePackages":["pg@8.23.1"],"runtime":{"mb":0.5,"packages":14},"coldStart":{"runs":5,"importMsMedian":1,"initAndFirstQueryMsMedian":10,"processStartToFirstQueryMsMedian":90},"codegen":"non"}
+drizzle {"runtimePackages":["drizzle-orm@0.45.4","pg@8.23.1"],"runtime":{"mb":11,"packages":15},"withTooling":{"mb":54.7,"packages":31},"coldStart":{"runs":5,"importMsMedian":206,"initAndFirstQueryMsMedian":12,"processStartToFirstQueryMsMedian":295},"codegen":"non"}
+prisma {"runtimePackages":["@prisma/client@7.10.1","@prisma/adapter-pg@7.10.1","pg@8.23.1"],"runtime":{"mb":78,"packages":23},"withTooling":{"mb":285.5,"packages":156},"coldStart":{"runs":5,"importMsMedian":17,"initAndFirstQueryMsMedian":58,"processStartToFirstQueryMsMedian":155},"codegen":"oui (prisma generate)","codegenMsMedian":584,"generatedClientKB":136}
+typeorm {"runtimePackages":["typeorm@1.1.3","pg@8.23.1"],"runtime":{"mb":24.2,"packages":42},"coldStart":{"runs":5,"importMsMedian":56,"initAndFirstQueryMsMedian":20,"processStartToFirstQueryMsMedian":155},"codegen":"non"}
+kysely {"runtimePackages":["kysely@0.29.9","pg@8.23.1"],"runtime":{"mb":2.2,"packages":15},"coldStart":{"runs":5,"importMsMedian":45,"initAndFirstQueryMsMedian":13,"processStartToFirstQueryMsMedian":135},"codegen":"non"}
+mikroorm {"runtimePackages":["@mikro-orm/core@7.2.13","@mikro-orm/postgresql@7.2.13"],"runtime":{"mb":5.2,"packages":22},"coldStart":{"runs":5,"importMsMedian":92,"initAndFirstQueryMsMedian":34,"processStartToFirstQueryMsMedian":205},"codegen":"non"}
+sequelize {"runtimePackages":["sequelize@6.37.8","pg@8.23.1","pg-hstore@2.3.4"],"runtime":{"mb":17.4,"packages":36},"coldStart":{"runs":5,"importMsMedian":50,"initAndFirstQueryMsMedian":35,"processStartToFirstQueryMsMedian":166},"codegen":"non"}
+RESULTS.md écrit
+PoC 04 terminé en 175 s

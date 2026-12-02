@@ -1,0 +1,29 @@
+# pgBackRest : archivage continu du WAL (archive_command) + sauvegardes complètes planifiées par un conteneur cron.
+# Dépôt dans ../backups/pgbackrest (dossier de l'hôte), hors du conteneur et du volume de la base.
+name: poc-16-pgbackrest
+x-pg: &pg
+  image: poc-16-pg-tools:18.7
+  volumes:
+    - pgdata:/var/lib/postgresql
+    - sock:/var/run/postgresql
+    - ./pgbackrest.conf:/etc/pgbackrest/pgbackrest.conf:ro
+    - ../backups:/backups
+    - ../initdb:/docker-entrypoint-initdb.d:ro
+services:
+  db:
+    <<: *pg
+    build: ../image
+    environment: { POSTGRES_PASSWORD: poc, POSTGRES_DB: area }
+    ports: ["127.0.0.1:48000:5432"]
+    # archive_timeout borne la perte de données quand le trafic est faible (20 s ici pour la mesure, 60 s conseillé).
+    command: [postgres, -c, wal_level=replica, -c, archive_mode=on, -c, "archive_command=pgbackrest --stanza=area archive-push %p", -c, archive_timeout=20]
+    healthcheck: { test: [CMD, pg_isready, -h, 127.0.0.1, -U, postgres, -d, area], interval: 1s, retries: 300 }
+  cron:
+    <<: *pg
+    depends_on: [db]
+    environment: { CRON_SCHEDULE: "${CRON_SCHEDULE:-0 3 * * *}" }
+    command:
+      - bash
+      - -c
+      - echo "$$CRON_SCHEDULE postgres pgbackrest --stanza=area --type=full backup >> /backups/pgbackrest-cron.log 2>&1" > /etc/cron.d/backup && exec cron -f
+volumes: { pgdata: {}, sock: {} }

@@ -1,0 +1,5 @@
+packages:
+  - apps/*
+  - packages/*
+# pnpm >= 11 fails the install on unreviewed dependency build scripts; skip them like Bun does by default.
+strictDepBuilds: false

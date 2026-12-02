@@ -1,7 +1,7 @@
 Schemathesis v4.34.4
 ━━━━━━━━━━━━━━━━━━━━
 
- ✅  Loaded specification from http://127.0.0.1:44016/openapi.json (in 1.26s)
+ ✅  Loaded specification from http://127.0.0.1:44016/openapi.json (in 1.03s)
 
      Base URL:         http://127.0.0.1:44016/
      Specification:    Open API 3.1.1
@@ -16,15 +16,15 @@ Schemathesis v4.34.4
 
      ⏭  3 skipped
 
- ❌  Coverage (in 2.27s)
+ ❌  Coverage (in 1.89s)
 
      ✅ 1 passed  ❌ 2 failed
 
- ❌  Fuzzing (in 0.47s)
+ ❌  Fuzzing (in 0.36s)
 
      ✅ 2 passed  ❌ 1 failed
 
- ❌  Stateful (in 1.38s)
+ ❌  Stateful (in 0.88s)
 
      Scenarios:    30
      API Links:    0 covered / 1 selected / 1 total (1 inferred)
@@ -33,7 +33,7 @@ Schemathesis v4.34.4
 
 =================================== FAILURES ===================================
 _______________________________ POST /workflows ________________________________
-1. Test Case ID: tIlc1L
+1. Test Case ID: 1vsbhH
 
 - ST101 Server error
 
@@ -50,10 +50,10 @@ Reproduce with:
 
     curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "0", "enabled": false}' http://127.0.0.1:44016/workflows
 
-    st replay tIlc1L
+    st replay 1vsbhH
 
 __________________________________ TRACE /me ___________________________________
-1. Test Case ID: tSEwlk
+1. Test Case ID: fesYVw
 
 - ST204 Wrong response to undeclared method
 
@@ -69,7 +69,7 @@ Reproduce with:
 
     curl -X TRACE -H 'Authorization: [Filtered]' http://127.0.0.1:44016/me
 
-    st replay tSEwlk
+    st replay fesYVw
 
 =================================== WARNINGS ===================================
 
@@ -119,4 +119,4 @@ Reports:
 
 Seed: 42
 
-======================== 3 failures, 1 warning in 4.30s ========================
+======================== 3 failures, 1 warning in 3.31s ========================

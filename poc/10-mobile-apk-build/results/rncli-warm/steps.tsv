@@ -1,0 +1,4 @@
+npm_ci	0.0	ok
+gradle_assembleRelease	16.2	ok
+keystore	0.3	ok
+apksigner_sign	0.4	ok

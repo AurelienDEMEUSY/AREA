@@ -1,0 +1,66 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 655B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for gcr.io/distroless/static-debian13:latest
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.27.4
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 159B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 3.56kB done
+#5 DONE 0.0s
+
+#6 [stage-1 1/5] FROM gcr.io/distroless/static-debian13:latest@sha256:4c2cd1dee442c9a99924a378c7c126fac8fef14771579ef567c3f2bdd7a5122a
+#6 resolve gcr.io/distroless/static-debian13:latest@sha256:4c2cd1dee442c9a99924a378c7c126fac8fef14771579ef567c3f2bdd7a5122a
+#6 resolve gcr.io/distroless/static-debian13:latest@sha256:4c2cd1dee442c9a99924a378c7c126fac8fef14771579ef567c3f2bdd7a5122a 0.0s done
+#6 DONE 0.0s
+
+#7 [build 1/6] FROM docker.io/library/golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5
+#7 resolve docker.io/library/golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5 0.0s done
+#7 DONE 0.0s
+
+#8 [build 3/6] COPY candidates/go-huma/go.mod candidates/go-huma/go.sum ./
+#8 CACHED
+
+#9 [build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /app .  && echo "{\"deps\": $(go list -deps -f '{{with .Module}}{{.Path}}{{end}}' . | sort -u | grep -vc '^poc/'), \"install_kb\": $(du -sk $(go env GOMODCACHE) | cut -f1)}" > /meta.json
+#9 CACHED
+
+#10 [build 2/6] WORKDIR /src
+#10 CACHED
+
+#11 [build 5/6] COPY candidates/go-huma/*.go ./
+#11 CACHED
+
+#12 [stage-1 3/5] COPY --from=build /app /app/server
+#12 CACHED
+
+#13 [stage-1 2/5] WORKDIR /app
+#13 CACHED
+
+#14 [build 4/6] RUN go mod download
+#14 CACHED
+
+#15 [stage-1 4/5] COPY --from=build /meta.json /meta.json
+#15 CACHED
+
+#16 [stage-1 5/5] COPY shared/about.json ./
+#16 CACHED
+
+#17 exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:a9f4ed5d3681fd83bb2152c10679f15810399e978f5074a6dc5b9a1e5b86ceaa 0.0s done
+#17 exporting config sha256:73a01bbd73178dae0ba3d117c2e7ffde2d4086451b30ae0a936e67b33c5af635 done
+#17 exporting attestation manifest sha256:84e607d3b300f54a0492e673710cf1b3ad982935a5783d5cf5495bf1885c57e9 0.0s done
+#17 exporting manifest list sha256:7dc254d08f5c0ba4a1e70fae513a709f5dcf955df58d627b642a5f2f312d2430 0.0s done
+#17 naming to docker.io/library/poc-01-go-huma:latest
+#17 naming to docker.io/library/poc-01-go-huma:latest done
+#17 unpacking to docker.io/library/poc-01-go-huma:latest 0.0s done
+#17 DONE 0.1s

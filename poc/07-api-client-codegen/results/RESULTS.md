@@ -1,15 +1,15 @@
 # Résultats PoC 07 : génération du client API
 
-Généré le 2026-12-02T00:22:04.973Z par `run.sh` (Node v24.22.3, charge machine `15.95 20.45 19.62 5/2687 459810` : temps indicatifs). Spec d'entrée : NestJS + nestjs-zod du PoC 06.
+Généré le 2026-12-02T04:55:47.096Z par `run.sh` (Node v24.22.3, charge machine `1.06 0.65 0.29 1/1979 700986` : temps indicatifs). Spec d'entrée : NestJS + nestjs-zod du PoC 06.
 
 | Outil | Génération (s) | Fichiers (.ts) | LOC | Taille (Ko) | Dépendances runtime | tsc --strict (DOM) | tsc --strict sans DOM | Appel Node 24 OK | Globals DOM | Bundle min+gzip (o) | Hooks TanStack | Erreurs typées |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| hey-api | 0.6 | 17 (17) | 1883 | 59.7 | @tanstack/react-query | oui | non | oui | 0 | 4014 | oui | oui (error: ErrorOutput) |
-| orval | 0.6 | 1 (1) | 299 | 13.4 | @tanstack/react-query | oui | oui | oui | 0 | 300 | oui | oui (union discriminée par status) |
-| openapi-typescript | 0.8 | 1 (1) | 174 | 4.3 | openapi-fetch | oui | oui | oui | 0 | 2729 | non | oui (error: ErrorOutput) |
-| openapi-generator | 33.4 | 17 (9) | 925 | 32.9 | aucune | oui | non | oui | 0 | 2149 | non | non (ResponseError + Response brute) |
-| kubb | 0.9 | 24 (24) | 2076 | 89.8 | @tanstack/react-query | oui | oui | oui | 0 | 6612 | oui | oui (ErrorOutput | EmptyErrorBody, throwOnError:false) |
-| swagger-typescript-api | 1.6 | 1 (1) | 332 | 9.9 | aucune | oui | oui | oui | 0 | 1355 | non | partiel (type généré, mais exception `unknown` : cast requis) |
+| hey-api | 0.4 | 17 (17) | 1883 | 59.7 | @tanstack/react-query | oui | non | oui | 0 | 4014 | oui | oui (error: ErrorOutput) |
+| orval | 0.4 | 1 (1) | 299 | 13.4 | @tanstack/react-query | oui | oui | oui | 0 | 300 | oui | oui (union discriminée par status) |
+| openapi-typescript | 0.4 | 1 (1) | 174 | 4.3 | openapi-fetch | oui | oui | oui | 0 | 2729 | non | oui (error: ErrorOutput) |
+| openapi-generator | 1.1 | 17 (9) | 925 | 32.9 | aucune | oui | non | oui | 0 | 2149 | non | non (ResponseError + Response brute) |
+| kubb | 0.3 | 24 (24) | 2076 | 89.8 | @tanstack/react-query | oui | oui | oui | 0 | 6612 | oui | oui (ErrorOutput | EmptyErrorBody, throwOnError:false) |
+| swagger-typescript-api | 0.6 | 1 (1) | 332 | 9.9 | aucune | oui | oui | oui | 0 | 1355 | non | partiel (type généré, mais exception `unknown` : cast requis) |
 
 ## Détails
 

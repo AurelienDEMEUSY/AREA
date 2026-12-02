@@ -1,0 +1,14 @@
+{
+  "name": "area-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": ["apps/*", "packages/*"],
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "nestjs-zod": { "@nestjs/common": "12.6.3", "@nestjs/swagger": "12.1.3" }
+  }
+}

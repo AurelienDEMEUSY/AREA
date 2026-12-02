@@ -1,0 +1,1692 @@
+=== 06:50:08 /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/node_modules/.bin/biome lint apps packages
+apps/server/src/app.controller.ts:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                ^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                                                            ^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    1 │ import·{·Body,·type·CanActivate,·ConflictException,·Controller,·type·ExecutionContext,·Get,·Injectable,·NotFoundException,·Param,·Post,·UnauthorizedException,·UseGuards·}·from·'@nestjs/common';
+      │                +++++                                            +++++                                                                                                                            
+
+apps/server/src/app.controller.ts:4:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! All these imports are only used as types.
+  
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  > 4 │ import { z } from 'zod';
+      │        ^^^^^^^^^^^^^^^^
+    5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+    6 │ 
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Use import type.
+  
+    4 │ import·type·{·z·}·from·'zod';
+      │        +++++                 
+
+apps/server/src/app.controller.ts:5:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │          ^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    5 │ import·{·type·CreateWorkflowDto,·ErrorDto,·MeDto,·type·Workflow·as·WorkflowSchema,·WorkflowDto·}·from·'./schemas.js';
+      │          +++++                                    +++++                                                              
+
+apps/server/src/modules/m01/controller.ts:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                ^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                                                            ^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    1 │ import·{·Body,·type·CanActivate,·ConflictException,·Controller,·type·ExecutionContext,·Get,·Injectable,·NotFoundException,·Param,·Post,·UnauthorizedException,·UseGuards·}·from·'@nestjs/common';
+      │                +++++                                            +++++                                                                                                                            
+
+apps/server/src/modules/m01/controller.ts:4:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! All these imports are only used as types.
+  
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  > 4 │ import { z } from 'zod';
+      │        ^^^^^^^^^^^^^^^^
+    5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+    6 │ 
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Use import type.
+  
+    4 │ import·type·{·z·}·from·'zod';
+      │        +++++                 
+
+apps/server/src/modules/m01/controller.ts:5:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │          ^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    5 │ import·{·type·CreateWorkflowDto,·ErrorDto,·MeDto,·type·Workflow·as·WorkflowSchema,·WorkflowDto·}·from·'./schemas.js';
+      │          +++++                                    +++++                                                              
+
+apps/server/src/modules/m02/controller.ts:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                ^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                                                            ^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    1 │ import·{·Body,·type·CanActivate,·ConflictException,·Controller,·type·ExecutionContext,·Get,·Injectable,·NotFoundException,·Param,·Post,·UnauthorizedException,·UseGuards·}·from·'@nestjs/common';
+      │                +++++                                            +++++                                                                                                                            
+
+apps/server/src/modules/m02/controller.ts:4:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! All these imports are only used as types.
+  
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  > 4 │ import { z } from 'zod';
+      │        ^^^^^^^^^^^^^^^^
+    5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+    6 │ 
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Use import type.
+  
+    4 │ import·type·{·z·}·from·'zod';
+      │        +++++                 
+
+apps/server/src/modules/m02/controller.ts:5:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │          ^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    5 │ import·{·type·CreateWorkflowDto,·ErrorDto,·MeDto,·type·Workflow·as·WorkflowSchema,·WorkflowDto·}·from·'./schemas.js';
+      │          +++++                                    +++++                                                              
+
+apps/server/src/modules/m03/controller.ts:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                ^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                                                            ^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    1 │ import·{·Body,·type·CanActivate,·ConflictException,·Controller,·type·ExecutionContext,·Get,·Injectable,·NotFoundException,·Param,·Post,·UnauthorizedException,·UseGuards·}·from·'@nestjs/common';
+      │                +++++                                            +++++                                                                                                                            
+
+apps/server/src/modules/m03/controller.ts:4:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! All these imports are only used as types.
+  
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  > 4 │ import { z } from 'zod';
+      │        ^^^^^^^^^^^^^^^^
+    5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+    6 │ 
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Use import type.
+  
+    4 │ import·type·{·z·}·from·'zod';
+      │        +++++                 
+
+apps/server/src/modules/m03/controller.ts:5:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │          ^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    5 │ import·{·type·CreateWorkflowDto,·ErrorDto,·MeDto,·type·Workflow·as·WorkflowSchema,·WorkflowDto·}·from·'./schemas.js';
+      │          +++++                                    +++++                                                              
+
+apps/server/src/modules/m04/controller.ts:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                ^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                                                            ^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    1 │ import·{·Body,·type·CanActivate,·ConflictException,·Controller,·type·ExecutionContext,·Get,·Injectable,·NotFoundException,·Param,·Post,·UnauthorizedException,·UseGuards·}·from·'@nestjs/common';
+      │                +++++                                            +++++                                                                                                                            
+
+apps/server/src/modules/m04/controller.ts:4:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! All these imports are only used as types.
+  
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  > 4 │ import { z } from 'zod';
+      │        ^^^^^^^^^^^^^^^^
+    5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+    6 │ 
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Use import type.
+  
+    4 │ import·type·{·z·}·from·'zod';
+      │        +++++                 
+
+apps/server/src/modules/m04/controller.ts:5:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │          ^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    5 │ import·{·type·CreateWorkflowDto,·ErrorDto,·MeDto,·type·Workflow·as·WorkflowSchema,·WorkflowDto·}·from·'./schemas.js';
+      │          +++++                                    +++++                                                              
+
+apps/server/src/modules/m05/controller.ts:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                ^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                                                            ^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    1 │ import·{·Body,·type·CanActivate,·ConflictException,·Controller,·type·ExecutionContext,·Get,·Injectable,·NotFoundException,·Param,·Post,·UnauthorizedException,·UseGuards·}·from·'@nestjs/common';
+      │                +++++                                            +++++                                                                                                                            
+
+apps/server/src/modules/m05/controller.ts:4:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! All these imports are only used as types.
+  
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  > 4 │ import { z } from 'zod';
+      │        ^^^^^^^^^^^^^^^^
+    5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+    6 │ 
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Use import type.
+  
+    4 │ import·type·{·z·}·from·'zod';
+      │        +++++                 
+
+apps/server/src/modules/m05/controller.ts:5:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │          ^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    5 │ import·{·type·CreateWorkflowDto,·ErrorDto,·MeDto,·type·Workflow·as·WorkflowSchema,·WorkflowDto·}·from·'./schemas.js';
+      │          +++++                                    +++++                                                              
+
+apps/server/src/modules/m06/controller.ts:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                ^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                                                            ^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    1 │ import·{·Body,·type·CanActivate,·ConflictException,·Controller,·type·ExecutionContext,·Get,·Injectable,·NotFoundException,·Param,·Post,·UnauthorizedException,·UseGuards·}·from·'@nestjs/common';
+      │                +++++                                            +++++                                                                                                                            
+
+apps/server/src/modules/m06/controller.ts:4:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! All these imports are only used as types.
+  
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  > 4 │ import { z } from 'zod';
+      │        ^^^^^^^^^^^^^^^^
+    5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+    6 │ 
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Use import type.
+  
+    4 │ import·type·{·z·}·from·'zod';
+      │        +++++                 
+
+The number of diagnostics exceeds the limit allowed. Use --max-diagnostics to increase it.
+Diagnostics not shown: 481.
+Checked 228 files in 354ms. No fixes applied.
+Found 68 errors.
+Found 432 warnings.
+Found 1 info.
+lint ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Some errors were emitted while running checks.
+  
+
+=== 06:50:26 /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/node_modules/.bin/biome lint apps packages
+apps/server/src/app.controller.ts:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                ^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                                                            ^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    1 │ import·{·Body,·type·CanActivate,·ConflictException,·Controller,·type·ExecutionContext,·Get,·Injectable,·NotFoundException,·Param,·Post,·UnauthorizedException,·UseGuards·}·from·'@nestjs/common';
+      │                +++++                                            +++++                                                                                                                            
+
+apps/server/src/app.controller.ts:4:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! All these imports are only used as types.
+  
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  > 4 │ import { z } from 'zod';
+      │        ^^^^^^^^^^^^^^^^
+    5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+    6 │ 
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Use import type.
+  
+    4 │ import·type·{·z·}·from·'zod';
+      │        +++++                 
+
+apps/server/src/modules/m01/controller.ts:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                ^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                                                            ^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    1 │ import·{·Body,·type·CanActivate,·ConflictException,·Controller,·type·ExecutionContext,·Get,·Injectable,·NotFoundException,·Param,·Post,·UnauthorizedException,·UseGuards·}·from·'@nestjs/common';
+      │                +++++                                            +++++                                                                                                                            
+
+apps/server/src/modules/m01/controller.ts:4:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! All these imports are only used as types.
+  
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  > 4 │ import { z } from 'zod';
+      │        ^^^^^^^^^^^^^^^^
+    5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+    6 │ 
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Use import type.
+  
+    4 │ import·type·{·z·}·from·'zod';
+      │        +++++                 
+
+apps/server/src/modules/m01/controller.ts:5:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │          ^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    5 │ import·{·type·CreateWorkflowDto,·ErrorDto,·MeDto,·type·Workflow·as·WorkflowSchema,·WorkflowDto·}·from·'./schemas.js';
+      │          +++++                                    +++++                                                              
+
+apps/server/src/modules/m02/controller.ts:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                ^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                                                            ^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    1 │ import·{·Body,·type·CanActivate,·ConflictException,·Controller,·type·ExecutionContext,·Get,·Injectable,·NotFoundException,·Param,·Post,·UnauthorizedException,·UseGuards·}·from·'@nestjs/common';
+      │                +++++                                            +++++                                                                                                                            
+
+apps/server/src/modules/m02/controller.ts:4:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! All these imports are only used as types.
+  
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  > 4 │ import { z } from 'zod';
+      │        ^^^^^^^^^^^^^^^^
+    5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+    6 │ 
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Use import type.
+  
+    4 │ import·type·{·z·}·from·'zod';
+      │        +++++                 
+
+apps/server/src/modules/m02/controller.ts:5:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │          ^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    5 │ import·{·type·CreateWorkflowDto,·ErrorDto,·MeDto,·type·Workflow·as·WorkflowSchema,·WorkflowDto·}·from·'./schemas.js';
+      │          +++++                                    +++++                                                              
+
+apps/server/src/modules/m03/controller.ts:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                ^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                                                            ^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    1 │ import·{·Body,·type·CanActivate,·ConflictException,·Controller,·type·ExecutionContext,·Get,·Injectable,·NotFoundException,·Param,·Post,·UnauthorizedException,·UseGuards·}·from·'@nestjs/common';
+      │                +++++                                            +++++                                                                                                                            
+
+apps/server/src/modules/m03/controller.ts:4:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! All these imports are only used as types.
+  
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  > 4 │ import { z } from 'zod';
+      │        ^^^^^^^^^^^^^^^^
+    5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+    6 │ 
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Use import type.
+  
+    4 │ import·type·{·z·}·from·'zod';
+      │        +++++                 
+
+apps/server/src/modules/m03/controller.ts:5:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │          ^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    5 │ import·{·type·CreateWorkflowDto,·ErrorDto,·MeDto,·type·Workflow·as·WorkflowSchema,·WorkflowDto·}·from·'./schemas.js';
+      │          +++++                                    +++++                                                              
+
+apps/server/src/modules/m04/controller.ts:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                ^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                                                            ^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    1 │ import·{·Body,·type·CanActivate,·ConflictException,·Controller,·type·ExecutionContext,·Get,·Injectable,·NotFoundException,·Param,·Post,·UnauthorizedException,·UseGuards·}·from·'@nestjs/common';
+      │                +++++                                            +++++                                                                                                                            
+
+apps/server/src/modules/m04/controller.ts:4:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! All these imports are only used as types.
+  
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  > 4 │ import { z } from 'zod';
+      │        ^^^^^^^^^^^^^^^^
+    5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+    6 │ 
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Use import type.
+  
+    4 │ import·type·{·z·}·from·'zod';
+      │        +++++                 
+
+apps/server/src/modules/m04/controller.ts:5:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │          ^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    5 │ import·{·type·CreateWorkflowDto,·ErrorDto,·MeDto,·type·Workflow·as·WorkflowSchema,·WorkflowDto·}·from·'./schemas.js';
+      │          +++++                                    +++++                                                              
+
+apps/server/src/modules/m05/controller.ts:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                ^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                                                            ^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    1 │ import·{·Body,·type·CanActivate,·ConflictException,·Controller,·type·ExecutionContext,·Get,·Injectable,·NotFoundException,·Param,·Post,·UnauthorizedException,·UseGuards·}·from·'@nestjs/common';
+      │                +++++                                            +++++                                                                                                                            
+
+apps/server/src/modules/m05/controller.ts:4:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! All these imports are only used as types.
+  
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  > 4 │ import { z } from 'zod';
+      │        ^^^^^^^^^^^^^^^^
+    5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+    6 │ 
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Use import type.
+  
+    4 │ import·type·{·z·}·from·'zod';
+      │        +++++                 
+
+apps/server/src/modules/m05/controller.ts:5:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │          ^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    5 │ import·{·type·CreateWorkflowDto,·ErrorDto,·MeDto,·type·Workflow·as·WorkflowSchema,·WorkflowDto·}·from·'./schemas.js';
+      │          +++++                                    +++++                                                              
+
+apps/server/src/modules/m06/controller.ts:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                ^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                                                            ^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    1 │ import·{·Body,·type·CanActivate,·ConflictException,·Controller,·type·ExecutionContext,·Get,·Injectable,·NotFoundException,·Param,·Post,·UnauthorizedException,·UseGuards·}·from·'@nestjs/common';
+      │                +++++                                            +++++                                                                                                                            
+
+apps/server/src/modules/m06/controller.ts:4:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! All these imports are only used as types.
+  
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  > 4 │ import { z } from 'zod';
+      │        ^^^^^^^^^^^^^^^^
+    5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+    6 │ 
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Use import type.
+  
+    4 │ import·type·{·z·}·from·'zod';
+      │        +++++                 
+
+apps/server/src/modules/m06/controller.ts:5:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │          ^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    5 │ import·{·type·CreateWorkflowDto,·ErrorDto,·MeDto,·type·Workflow·as·WorkflowSchema,·WorkflowDto·}·from·'./schemas.js';
+      │          +++++                                    +++++                                                              
+
+The number of diagnostics exceeds the limit allowed. Use --max-diagnostics to increase it.
+Diagnostics not shown: 481.
+Checked 228 files in 348ms. No fixes applied.
+Found 68 errors.
+Found 432 warnings.
+Found 1 info.
+lint ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Some errors were emitted while running checks.
+  
+
+=== 06:50:43 /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/node_modules/.bin/biome lint apps packages
+apps/server/src/app.controller.ts:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                ^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                                                            ^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    1 │ import·{·Body,·type·CanActivate,·ConflictException,·Controller,·type·ExecutionContext,·Get,·Injectable,·NotFoundException,·Param,·Post,·UnauthorizedException,·UseGuards·}·from·'@nestjs/common';
+      │                +++++                                            +++++                                                                                                                            
+
+apps/server/src/app.controller.ts:4:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! All these imports are only used as types.
+  
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  > 4 │ import { z } from 'zod';
+      │        ^^^^^^^^^^^^^^^^
+    5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+    6 │ 
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Use import type.
+  
+    4 │ import·type·{·z·}·from·'zod';
+      │        +++++                 
+
+apps/server/src/app.controller.ts:5:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │          ^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    5 │ import·{·type·CreateWorkflowDto,·ErrorDto,·MeDto,·type·Workflow·as·WorkflowSchema,·WorkflowDto·}·from·'./schemas.js';
+      │          +++++                                    +++++                                                              
+
+apps/server/src/modules/m01/controller.ts:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                ^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                                                            ^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    1 │ import·{·Body,·type·CanActivate,·ConflictException,·Controller,·type·ExecutionContext,·Get,·Injectable,·NotFoundException,·Param,·Post,·UnauthorizedException,·UseGuards·}·from·'@nestjs/common';
+      │                +++++                                            +++++                                                                                                                            
+
+apps/server/src/modules/m01/controller.ts:4:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! All these imports are only used as types.
+  
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  > 4 │ import { z } from 'zod';
+      │        ^^^^^^^^^^^^^^^^
+    5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+    6 │ 
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Use import type.
+  
+    4 │ import·type·{·z·}·from·'zod';
+      │        +++++                 
+
+apps/server/src/modules/m01/controller.ts:5:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │          ^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    5 │ import·{·type·CreateWorkflowDto,·ErrorDto,·MeDto,·type·Workflow·as·WorkflowSchema,·WorkflowDto·}·from·'./schemas.js';
+      │          +++++                                    +++++                                                              
+
+apps/server/src/modules/m02/controller.ts:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                ^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                                                            ^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    1 │ import·{·Body,·type·CanActivate,·ConflictException,·Controller,·type·ExecutionContext,·Get,·Injectable,·NotFoundException,·Param,·Post,·UnauthorizedException,·UseGuards·}·from·'@nestjs/common';
+      │                +++++                                            +++++                                                                                                                            
+
+apps/server/src/modules/m02/controller.ts:4:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! All these imports are only used as types.
+  
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  > 4 │ import { z } from 'zod';
+      │        ^^^^^^^^^^^^^^^^
+    5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+    6 │ 
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Use import type.
+  
+    4 │ import·type·{·z·}·from·'zod';
+      │        +++++                 
+
+apps/server/src/modules/m02/controller.ts:5:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │          ^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    5 │ import·{·type·CreateWorkflowDto,·ErrorDto,·MeDto,·type·Workflow·as·WorkflowSchema,·WorkflowDto·}·from·'./schemas.js';
+      │          +++++                                    +++++                                                              
+
+apps/server/src/modules/m03/controller.ts:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                ^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                                                            ^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    1 │ import·{·Body,·type·CanActivate,·ConflictException,·Controller,·type·ExecutionContext,·Get,·Injectable,·NotFoundException,·Param,·Post,·UnauthorizedException,·UseGuards·}·from·'@nestjs/common';
+      │                +++++                                            +++++                                                                                                                            
+
+apps/server/src/modules/m03/controller.ts:4:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! All these imports are only used as types.
+  
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  > 4 │ import { z } from 'zod';
+      │        ^^^^^^^^^^^^^^^^
+    5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+    6 │ 
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Use import type.
+  
+    4 │ import·type·{·z·}·from·'zod';
+      │        +++++                 
+
+apps/server/src/modules/m03/controller.ts:5:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │          ^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    5 │ import·{·type·CreateWorkflowDto,·ErrorDto,·MeDto,·type·Workflow·as·WorkflowSchema,·WorkflowDto·}·from·'./schemas.js';
+      │          +++++                                    +++++                                                              
+
+apps/server/src/modules/m04/controller.ts:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                ^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                                                            ^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    1 │ import·{·Body,·type·CanActivate,·ConflictException,·Controller,·type·ExecutionContext,·Get,·Injectable,·NotFoundException,·Param,·Post,·UnauthorizedException,·UseGuards·}·from·'@nestjs/common';
+      │                +++++                                            +++++                                                                                                                            
+
+apps/server/src/modules/m04/controller.ts:4:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! All these imports are only used as types.
+  
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  > 4 │ import { z } from 'zod';
+      │        ^^^^^^^^^^^^^^^^
+    5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+    6 │ 
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Use import type.
+  
+    4 │ import·type·{·z·}·from·'zod';
+      │        +++++                 
+
+apps/server/src/modules/m04/controller.ts:5:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │          ^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    5 │ import·{·type·CreateWorkflowDto,·ErrorDto,·MeDto,·type·Workflow·as·WorkflowSchema,·WorkflowDto·}·from·'./schemas.js';
+      │          +++++                                    +++++                                                              
+
+apps/server/src/modules/m05/controller.ts:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                ^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                                                            ^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    1 │ import·{·Body,·type·CanActivate,·ConflictException,·Controller,·type·ExecutionContext,·Get,·Injectable,·NotFoundException,·Param,·Post,·UnauthorizedException,·UseGuards·}·from·'@nestjs/common';
+      │                +++++                                            +++++                                                                                                                            
+
+apps/server/src/modules/m05/controller.ts:4:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! All these imports are only used as types.
+  
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  > 4 │ import { z } from 'zod';
+      │        ^^^^^^^^^^^^^^^^
+    5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+    6 │ 
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Use import type.
+  
+    4 │ import·type·{·z·}·from·'zod';
+      │        +++++                 
+
+apps/server/src/modules/m05/controller.ts:5:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │          ^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i This import is only used as a type.
+  
+    3 │ import { ZodResponse } from 'nestjs-zod';
+    4 │ import { z } from 'zod';
+  > 5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+      │                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 │ 
+    7 │ type Workflow = z.infer<typeof WorkflowSchema>;
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    5 │ import·{·type·CreateWorkflowDto,·ErrorDto,·MeDto,·type·Workflow·as·WorkflowSchema,·WorkflowDto·}·from·'./schemas.js';
+      │          +++++                                    +++++                                                              
+
+apps/server/src/modules/m06/controller.ts:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                ^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, NotFoundException, Param, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
+      │                                                            ^^^^^^^^^^^^^^^^
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    1 │ import·{·Body,·type·CanActivate,·ConflictException,·Controller,·type·ExecutionContext,·Get,·Injectable,·NotFoundException,·Param,·Post,·UnauthorizedException,·UseGuards·}·from·'@nestjs/common';
+      │                +++++                                            +++++                                                                                                                            
+
+apps/server/src/modules/m06/controller.ts:4:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━
+
+  ! All these imports are only used as types.
+  
+    2 │ import { ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+    3 │ import { ZodResponse } from 'nestjs-zod';
+  > 4 │ import { z } from 'zod';
+      │        ^^^^^^^^^^^^^^^^
+    5 │ import { CreateWorkflowDto, ErrorDto, MeDto, Workflow as WorkflowSchema, WorkflowDto } from './schemas.js';
+    6 │ 
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Use import type.
+  
+    4 │ import·type·{·z·}·from·'zod';
+      │        +++++                 
+
+The number of diagnostics exceeds the limit allowed. Use --max-diagnostics to increase it.
+Diagnostics not shown: 481.
+Checked 228 files in 353ms. No fixes applied.
+Found 68 errors.
+Found 432 warnings.
+Found 1 info.
+lint ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Some errors were emitted while running checks.
+  
+

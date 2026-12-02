@@ -9,40 +9,40 @@
       "imageSizeMB": 666,
       "startup": {
         "coldStartToFirstQueryMs": [
-          8153,
-          6533,
-          5649
+          2985,
+          3421,
+          3333
         ],
-        "medianMs": 6533,
+        "medianMs": 3333,
         "note": "docker compose up (volume vide, init incluse) -> première requête réussie"
       },
-      "idleRamMiB": 31,
+      "idleRamMiB": 33,
       "version": "18.7 (Debian 18.7-1.pgdg13+5)",
       "driver": "pg 8.23.1",
       "dedup": {
         "on_conflict_do_nothing_returning": {
           "correct": true,
-          "opsPerSecMedian": 7619,
+          "opsPerSecMedian": 14931,
           "runs": [
             {
-              "ms": 2601,
-              "opsPerSec": 7689,
+              "ms": 631,
+              "opsPerSec": 31695,
               "winners": 1000,
               "keysWithSeveralWinners": 0,
               "errors": {},
               "rowsInTable": 1000
             },
             {
-              "ms": 2625,
-              "opsPerSec": 7619,
+              "ms": 1359,
+              "opsPerSec": 14721,
               "winners": 1000,
               "keysWithSeveralWinners": 0,
               "errors": {},
               "rowsInTable": 1000
             },
             {
-              "ms": 6537,
-              "opsPerSec": 3060,
+              "ms": 1339,
+              "opsPerSec": 14931,
               "winners": 1000,
               "keysWithSeveralWinners": 0,
               "errors": {},
@@ -91,11 +91,11 @@
           "expectedRows": 10,
           "plan": "[{\"QUERY PLAN\":\"Bitmap Heap Scan on nodes  (cost=12.82..20.44 rows=2 width=8)\"},{\"QUERY PLAN\":\"  Recheck Cond: (config @> '{\\\"trigger\\\": {\\\"repo\\\": \\\"org/repo-42\\\"}}'::jsonb)\"},{\"QUERY PLAN\":\"  ->  Bitmap Index Scan on nodes_cfg_idx  (cost=0.00..12.82 rows=2 width=0)\"},{\"QUERY PLAN\":\"        Index Cond: (config @> '{\\\"trigger\\\": {\\\"repo\\\": \\\"org/repo-42\\\"}}'::jsonb)\"}]",
           "opsPerSecRuns": [
-            3642,
-            3116,
-            2532
+            10192,
+            11101,
+            10893
           ],
-          "opsPerSecMedian": 3116
+          "opsPerSecMedian": 10893
         }
       },
       "cascade": {
@@ -124,14 +124,1171 @@
           "jobs": 1000,
           "claimed": 1000,
           "unique": 1000,
-          "ms": 1122,
+          "ms": 636,
+          "errors": {}
+        }
+      }
+    },
+    "mysql84": {
+      "image": "mysql:8.4.13",
+      "licence": "GPLv2 (Community Edition ; licence commerciale Oracle disponible)",
+      "concurrency": 100,
+      "events": 1000,
+      "duplicatesPerEvent": 20,
+      "imageSizeMB": 1084,
+      "startup": {
+        "coldStartToFirstQueryMs": [
+          12779,
+          11086,
+          10693
+        ],
+        "medianMs": 11086,
+        "note": "docker compose up (volume vide, init incluse) -> première requête réussie"
+      },
+      "idleRamMiB": 430,
+      "version": "8.4.13",
+      "driver": "mysql2 3.26.0",
+      "dedup": {
+        "insert_ignore": {
+          "correct": false,
+          "opsPerSecMedian": 5019,
+          "runs": [
+            {
+              "ms": 2936,
+              "opsPerSec": 6813,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 3985,
+              "opsPerSec": 5019,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {
+                "ER_LOCK_DEADLOCK Deadlock found when trying to get lock; try restarting transaction": 41
+              },
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 5895,
+              "opsPerSec": 3393,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {
+                "ER_LOCK_DEADLOCK Deadlock found when trying to get lock; try restarting transaction": 57
+              },
+              "rowsInTable": 1000
+            }
+          ]
+        },
+        "odku_default_flags": {
+          "correct": false,
+          "opsPerSecMedian": 5765,
+          "runs": [
+            {
+              "ms": 3943,
+              "opsPerSec": 5072,
+              "winners": 20000,
+              "keysWithSeveralWinners": 1000,
+              "errors": {},
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 3338,
+              "opsPerSec": 5992,
+              "winners": 20000,
+              "keysWithSeveralWinners": 1000,
+              "errors": {},
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 3469,
+              "opsPerSec": 5765,
+              "winners": 20000,
+              "keysWithSeveralWinners": 1000,
+              "errors": {},
+              "rowsInTable": 1000
+            }
+          ]
+        },
+        "odku_no_found_rows": {
+          "correct": false,
+          "opsPerSecMedian": 5709,
+          "runs": [
+            {
+              "ms": 6696,
+              "opsPerSec": 2987,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 1315,
+              "opsPerSec": 15205,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 3503,
+              "opsPerSec": 5709,
+              "winners": 999,
+              "keysWithSeveralWinners": 0,
+              "errors": {
+                "ER_LOCK_DEADLOCK Deadlock found when trying to get lock; try restarting transaction": 39
+              },
+              "rowsInTable": 999
+            }
+          ]
+        }
+      },
+      "atomicity": {
+        "pass": true,
+        "rolledBack": {
+          "events": 0,
+          "executions": 0,
+          "jobs": 0
+        },
+        "committed": {
+          "events": 1,
+          "executions": 1,
+          "jobs": 1
+        }
+      },
+      "transactionalDdl": {
+        "schemaRolledBack": false,
+        "tableExists": true,
+        "columnExists": true,
+        "steps": [
+          {
+            "sql": "CREATE TABLE ddl_probe(id INT PRIMARY KEY)",
+            "ok": true
+          },
+          {
+            "sql": "ALTER TABLE ddl_probe ADD COLUMN note VARCHAR(50)",
+            "ok": true
+          },
+          {
+            "sql": "SELECT * FROM table_that_does_not_exist",
+            "ok": false,
+            "error": "ER_NO_SUCH_TABLE Table 'poc.table_that_does_not_exist' doesn't exist"
+          }
+        ]
+      },
+      "json": {
+        "generated_column": {
+          "indexUsed": true,
+          "rowsReturned": 10,
+          "expectedRows": 10,
+          "plan": "[{\"id\":1,\"select_type\":\"SIMPLE\",\"table\":\"nodes\",\"partitions\":null,\"type\":\"ref\",\"possible_keys\":\"nodes_repo_idx\",\"key\":\"nodes_repo_idx\",\"key_len\":\"767\",\"ref\":\"const\",\"rows\":10,\"filtered\":100,\"Extra\":\"Using index\"}]",
+          "opsPerSecRuns": [
+            24578,
+            21390,
+            19802
+          ],
+          "opsPerSecMedian": 21390
+        },
+        "json_expression": {
+          "indexUsed": true,
+          "rowsReturned": 10,
+          "expectedRows": 10,
+          "plan": "[{\"id\":1,\"select_type\":\"SIMPLE\",\"table\":\"nodes\",\"partitions\":null,\"type\":\"ref\",\"possible_keys\":\"nodes_repo_idx\",\"key\":\"nodes_repo_idx\",\"key_len\":\"767\",\"ref\":\"const\",\"rows\":10,\"filtered\":100,\"Extra\":null}]",
+          "opsPerSecRuns": [
+            16561,
+            17003,
+            22846
+          ],
+          "opsPerSecMedian": 17003
+        }
+      },
+      "cascade": {
+        "pass": true,
+        "remainingForDeletedUser": {
+          "users": 0,
+          "oauth_tokens": 0,
+          "workflows": 0,
+          "nodes": 0,
+          "hook_events": 0,
+          "executions": 0
+        },
+        "otherUserIntact": true
+      },
+      "skipLocked": {
+        "supported": true,
+        "pass": true,
+        "twoWorkers": {
+          "idA": "3",
+          "idB": "4",
+          "distinct": true,
+          "waitMs": 0
+        },
+        "workers": {
+          "workers": 10,
+          "jobs": 1000,
+          "claimed": 1000,
+          "unique": 1000,
+          "ms": 6818,
+          "errors": {
+            "ER_LOCK_DEADLOCK Deadlock found when trying to get lock; try restarting transaction": 1009
+          }
+        }
+      }
+    },
+    "mysql97": {
+      "image": "mysql:9.7.4",
+      "licence": "GPLv2 (Community Edition ; licence commerciale Oracle disponible)",
+      "concurrency": 100,
+      "events": 1000,
+      "duplicatesPerEvent": 20,
+      "imageSizeMB": 1242,
+      "startup": {
+        "coldStartToFirstQueryMs": [
+          8686,
+          12920,
+          12618
+        ],
+        "medianMs": 12618,
+        "note": "docker compose up (volume vide, init incluse) -> première requête réussie"
+      },
+      "idleRamMiB": 434,
+      "version": "9.7.4",
+      "driver": "mysql2 3.26.0",
+      "dedup": {
+        "insert_ignore": {
+          "correct": false,
+          "opsPerSecMedian": 5931,
+          "runs": [
+            {
+              "ms": 2172,
+              "opsPerSec": 9207,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 3372,
+              "opsPerSec": 5931,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {
+                "ER_LOCK_DEADLOCK Deadlock found when trying to get lock; try restarting transaction": 128
+              },
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 4111,
+              "opsPerSec": 4865,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {
+                "ER_LOCK_DEADLOCK Deadlock found when trying to get lock; try restarting transaction": 57
+              },
+              "rowsInTable": 1000
+            }
+          ]
+        },
+        "odku_default_flags": {
+          "correct": false,
+          "opsPerSecMedian": 5527,
+          "runs": [
+            {
+              "ms": 5353,
+              "opsPerSec": 3736,
+              "winners": 20000,
+              "keysWithSeveralWinners": 1000,
+              "errors": {},
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 2179,
+              "opsPerSec": 9178,
+              "winners": 20000,
+              "keysWithSeveralWinners": 1000,
+              "errors": {},
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 3618,
+              "opsPerSec": 5527,
+              "winners": 20000,
+              "keysWithSeveralWinners": 1000,
+              "errors": {},
+              "rowsInTable": 1000
+            }
+          ]
+        },
+        "odku_no_found_rows": {
+          "correct": true,
+          "opsPerSecMedian": 3257,
+          "runs": [
+            {
+              "ms": 4258,
+              "opsPerSec": 4697,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 6140,
+              "opsPerSec": 3257,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 6876,
+              "opsPerSec": 2909,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            }
+          ]
+        }
+      },
+      "atomicity": {
+        "pass": true,
+        "rolledBack": {
+          "events": 0,
+          "executions": 0,
+          "jobs": 0
+        },
+        "committed": {
+          "events": 1,
+          "executions": 1,
+          "jobs": 1
+        }
+      },
+      "transactionalDdl": {
+        "schemaRolledBack": false,
+        "tableExists": true,
+        "columnExists": true,
+        "steps": [
+          {
+            "sql": "CREATE TABLE ddl_probe(id INT PRIMARY KEY)",
+            "ok": true
+          },
+          {
+            "sql": "ALTER TABLE ddl_probe ADD COLUMN note VARCHAR(50)",
+            "ok": true
+          },
+          {
+            "sql": "SELECT * FROM table_that_does_not_exist",
+            "ok": false,
+            "error": "ER_NO_SUCH_TABLE Table 'poc.table_that_does_not_exist' doesn't exist"
+          }
+        ]
+      },
+      "json": {
+        "generated_column": {
+          "indexUsed": true,
+          "rowsReturned": 10,
+          "expectedRows": 10,
+          "plan": "[{\"EXPLAIN\":\"-> Covering index lookup on nodes using nodes_repo_idx (trigger_repo = 'org/repo-42')  (cost=2.78 rows=10)\\n\"}]",
+          "opsPerSecRuns": [
+            19145,
+            20574,
+            23489
+          ],
+          "opsPerSecMedian": 20574
+        },
+        "json_expression": {
+          "indexUsed": true,
+          "rowsReturned": 10,
+          "expectedRows": 10,
+          "plan": "[{\"EXPLAIN\":\"-> Index lookup on nodes using nodes_repo_idx (trigger_repo = 'org/repo-42')  (cost=3.5 rows=10)\\n\"}]",
+          "opsPerSecRuns": [
+            21538,
+            23234,
+            24695
+          ],
+          "opsPerSecMedian": 23234
+        }
+      },
+      "cascade": {
+        "pass": false,
+        "remainingForDeletedUser": {
+          "users": 0,
+          "oauth_tokens": 0,
+          "workflows": 0,
+          "nodes": 0,
+          "hook_events": 4,
+          "executions": 0
+        },
+        "otherUserIntact": true
+      },
+      "skipLocked": {
+        "supported": true,
+        "pass": true,
+        "twoWorkers": {
+          "idA": "3",
+          "idB": "4",
+          "distinct": true,
+          "waitMs": 0
+        },
+        "workers": {
+          "workers": 10,
+          "jobs": 1000,
+          "claimed": 1000,
+          "unique": 1000,
+          "ms": 1434,
+          "errors": {
+            "ER_LOCK_DEADLOCK Deadlock found when trying to get lock; try restarting transaction": 1009
+          }
+        }
+      }
+    },
+    "mariadb": {
+      "image": "mariadb:11.8.10",
+      "licence": "GPLv2",
+      "concurrency": 100,
+      "events": 1000,
+      "duplicatesPerEvent": 20,
+      "imageSizeMB": 452,
+      "startup": {
+        "coldStartToFirstQueryMs": [
+          9019,
+          6152,
+          8012
+        ],
+        "medianMs": 8012,
+        "note": "docker compose up (volume vide, init incluse) -> première requête réussie"
+      },
+      "idleRamMiB": 125,
+      "version": "11.8.10-MariaDB-ubu2404",
+      "driver": "mysql2 3.26.0",
+      "dedup": {
+        "insert_ignore": {
+          "correct": false,
+          "opsPerSecMedian": 17827,
+          "runs": [
+            {
+              "ms": 517,
+              "opsPerSec": 38677,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 1311,
+              "opsPerSec": 15261,
+              "winners": 995,
+              "keysWithSeveralWinners": 0,
+              "errors": {
+                "ER_LOCK_DEADLOCK Deadlock found when trying to get lock; try restarting transaction": 7712
+              },
+              "rowsInTable": 995
+            },
+            {
+              "ms": 1122,
+              "opsPerSec": 17827,
+              "winners": 999,
+              "keysWithSeveralWinners": 0,
+              "errors": {
+                "ER_LOCK_DEADLOCK Deadlock found when trying to get lock; try restarting transaction": 4371
+              },
+              "rowsInTable": 999
+            }
+          ]
+        },
+        "odku_default_flags": {
+          "correct": false,
+          "opsPerSecMedian": 22236,
+          "runs": [
+            {
+              "ms": 920,
+              "opsPerSec": 21731,
+              "winners": 19677,
+              "keysWithSeveralWinners": 988,
+              "errors": {
+                "ER_LOCK_DEADLOCK Deadlock found when trying to get lock; try restarting transaction": 323
+              },
+              "rowsInTable": 993
+            },
+            {
+              "ms": 899,
+              "opsPerSec": 22236,
+              "winners": 19788,
+              "keysWithSeveralWinners": 994,
+              "errors": {
+                "ER_LOCK_DEADLOCK Deadlock found when trying to get lock; try restarting transaction": 212
+              },
+              "rowsInTable": 996
+            },
+            {
+              "ms": 822,
+              "opsPerSec": 24337,
+              "winners": 19560,
+              "keysWithSeveralWinners": 985,
+              "errors": {
+                "ER_LOCK_DEADLOCK Deadlock found when trying to get lock; try restarting transaction": 440
+              },
+              "rowsInTable": 993
+            }
+          ]
+        },
+        "odku_no_found_rows": {
+          "correct": false,
+          "opsPerSecMedian": 23631,
+          "runs": [
+            {
+              "ms": 856,
+              "opsPerSec": 23369,
+              "winners": 990,
+              "keysWithSeveralWinners": 0,
+              "errors": {
+                "ER_LOCK_DEADLOCK Deadlock found when trying to get lock; try restarting transaction": 501
+              },
+              "rowsInTable": 990
+            },
+            {
+              "ms": 846,
+              "opsPerSec": 23631,
+              "winners": 992,
+              "keysWithSeveralWinners": 0,
+              "errors": {
+                "ER_LOCK_DEADLOCK Deadlock found when trying to get lock; try restarting transaction": 344
+              },
+              "rowsInTable": 992
+            },
+            {
+              "ms": 799,
+              "opsPerSec": 25038,
+              "winners": 991,
+              "keysWithSeveralWinners": 0,
+              "errors": {
+                "ER_LOCK_DEADLOCK Deadlock found when trying to get lock; try restarting transaction": 359
+              },
+              "rowsInTable": 991
+            }
+          ]
+        },
+        "insert_ignore_returning": {
+          "correct": false,
+          "opsPerSecMedian": 20312,
+          "runs": [
+            {
+              "ms": 1086,
+              "opsPerSec": 18418,
+              "winners": 992,
+              "keysWithSeveralWinners": 0,
+              "errors": {
+                "ER_LOCK_DEADLOCK Deadlock found when trying to get lock; try restarting transaction": 4827
+              },
+              "rowsInTable": 992
+            },
+            {
+              "ms": 561,
+              "opsPerSec": 35656,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {
+                "ER_LOCK_DEADLOCK Deadlock found when trying to get lock; try restarting transaction": 702
+              },
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 985,
+              "opsPerSec": 20312,
+              "winners": 993,
+              "keysWithSeveralWinners": 0,
+              "errors": {
+                "ER_LOCK_DEADLOCK Deadlock found when trying to get lock; try restarting transaction": 4624
+              },
+              "rowsInTable": 993
+            }
+          ]
+        }
+      },
+      "atomicity": {
+        "pass": true,
+        "rolledBack": {
+          "events": 0,
+          "executions": 0,
+          "jobs": 0
+        },
+        "committed": {
+          "events": 1,
+          "executions": 1,
+          "jobs": 1
+        }
+      },
+      "transactionalDdl": {
+        "schemaRolledBack": false,
+        "tableExists": true,
+        "columnExists": true,
+        "steps": [
+          {
+            "sql": "CREATE TABLE ddl_probe(id INT PRIMARY KEY)",
+            "ok": true
+          },
+          {
+            "sql": "ALTER TABLE ddl_probe ADD COLUMN note VARCHAR(50)",
+            "ok": true
+          },
+          {
+            "sql": "SELECT * FROM table_that_does_not_exist",
+            "ok": false,
+            "error": "ER_NO_SUCH_TABLE Table 'poc.table_that_does_not_exist' doesn't exist"
+          }
+        ]
+      },
+      "json": {
+        "generated_column": {
+          "indexUsed": true,
+          "rowsReturned": 10,
+          "expectedRows": 10,
+          "plan": "[{\"id\":1,\"select_type\":\"SIMPLE\",\"table\":\"nodes\",\"type\":\"ref\",\"possible_keys\":\"nodes_repo_idx\",\"key\":\"nodes_repo_idx\",\"key_len\":\"767\",\"ref\":\"const\",\"rows\":\"10\",\"Extra\":\"Using where; Using index\"}]",
+          "opsPerSecRuns": [
+            25842,
+            27592,
+            18119
+          ],
+          "opsPerSecMedian": 25842
+        },
+        "json_expression": {
+          "indexUsed": false,
+          "rowsReturned": 10,
+          "expectedRows": 10,
+          "plan": "[{\"id\":1,\"select_type\":\"SIMPLE\",\"table\":\"nodes\",\"type\":\"ALL\",\"possible_keys\":null,\"key\":null,\"key_len\":null,\"ref\":null,\"rows\":\"19921\",\"Extra\":\"Using where\"}]",
+          "opsPerSecRuns": [
+            122,
+            123,
+            121
+          ],
+          "opsPerSecMedian": 122
+        }
+      },
+      "cascade": {
+        "pass": true,
+        "remainingForDeletedUser": {
+          "users": 0,
+          "oauth_tokens": 0,
+          "workflows": 0,
+          "nodes": 0,
+          "hook_events": 0,
+          "executions": 0
+        },
+        "otherUserIntact": true
+      },
+      "skipLocked": {
+        "supported": true,
+        "pass": true,
+        "twoWorkers": {
+          "idA": "3",
+          "idB": "4",
+          "distinct": true,
+          "waitMs": 0
+        },
+        "workers": {
+          "workers": 10,
+          "jobs": 1000,
+          "claimed": 1000,
+          "unique": 1000,
+          "ms": 670,
+          "errors": {
+            "ER_LOCK_DEADLOCK Deadlock found when trying to get lock; try restarting transaction": 9
+          }
+        }
+      }
+    },
+    "mongo": {
+      "image": "mongo:8.0.38",
+      "licence": "SSPL v1 (Server Side Public License, non OSI)",
+      "concurrency": 100,
+      "events": 1000,
+      "duplicatesPerEvent": 20,
+      "imageSizeMB": 1284,
+      "startup": {
+        "coldStartToFirstQueryMs": [
+          953,
+          944,
+          1043
+        ],
+        "medianMs": 953,
+        "note": "docker compose up (volume vide, init incluse) -> première requête réussie"
+      },
+      "idleRamMiB": 132,
+      "version": "8.0.38",
+      "driver": "mongodb 7.9.1",
+      "dedup": {
+        "insert_unique_index": {
+          "correct": true,
+          "opsPerSecMedian": 8501,
+          "runs": [
+            {
+              "ms": 1884,
+              "opsPerSec": 10614,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 2353,
+              "opsPerSec": 8501,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 2476,
+              "opsPerSec": 8077,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            }
+          ]
+        },
+        "upsert_setOnInsert": {
+          "correct": true,
+          "opsPerSecMedian": 9080,
+          "runs": [
+            {
+              "ms": 2203,
+              "opsPerSec": 9080,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 2195,
+              "opsPerSec": 9110,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 2593,
+              "opsPerSec": 7714,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            }
+          ]
+        }
+      },
+      "atomicity": {
+        "pass": true,
+        "rolledBack": {
+          "events": 0,
+          "executions": 0,
+          "jobs": 0
+        },
+        "committed": {
+          "events": 1,
+          "executions": 1,
+          "jobs": 1
+        }
+      },
+      "transactionalDdl": {
+        "schemaRolledBack": true,
+        "tableExists": false,
+        "indexes": [],
+        "steps": [
+          {
+            "op": "createCollection ddl_probe",
+            "ok": true
+          },
+          {
+            "op": "createIndex {note:1}",
+            "ok": true
+          },
+          {
+            "op": "insert _id:1",
+            "ok": true
+          },
+          {
+            "op": "insert _id:1 (doublon -> échec)",
+            "ok": false,
+            "error": "11000 E11000 duplicate key error collection: poc.ddl_probe index: _id_ dup key: { _id: 1 }"
+          }
+        ]
+      },
+      "json": {
+        "dotted_path_index": {
+          "indexUsed": true,
+          "rowsReturned": 10,
+          "expectedRows": 10,
+          "plan": "{\"isCached\":false,\"stage\":\"FETCH\",\"inputStage\":{\"stage\":\"IXSCAN\",\"keyPattern\":{\"config.trigger.repo\":1},\"indexName\":\"config.trigger.repo_1\",\"isMultiKey\":false,\"multiKeyPaths\":{\"config.trigger.repo\":[]},\"isUnique\":false,\"isSparse\":false,\"isPartial\":false,\"indexVersion\":2,\"direction\":\"forward\",\"indexBounds\":{\"config.trigger.repo\":[\"[\\\"org/repo-42\\\", \\\"org/repo-42\\\"]\"]}}}",
+          "opsPerSecRuns": [
+            5790,
+            5335,
+            6834
+          ],
+          "opsPerSecMedian": 5790
+        }
+      },
+      "cascade": {
+        "pass": false,
+        "nativeCascade": false,
+        "remainingAfterUserDeleteOnly": {
+          "users": 0,
+          "oauth_tokens": 2,
+          "workflows": 3,
+          "nodes": 12,
+          "hook_events": 6,
+          "executions": 6
+        },
+        "manualTransaction": {
+          "remaining": {
+            "users": 0,
+            "oauth_tokens": 0,
+            "workflows": 0,
+            "nodes": 0,
+            "hook_events": 0,
+            "executions": 0
+          },
+          "otherUserIntact": true,
+          "pass": true,
+          "queries": 7
+        }
+      },
+      "skipLocked": {
+        "supported": false,
+        "note": "pas de SKIP LOCKED ; findOneAndUpdate atomique utilisé à la place",
+        "workers": {
+          "workers": 10,
+          "jobs": 1000,
+          "claimed": 1000,
+          "unique": 1000,
+          "ms": 1311,
+          "errors": {}
+        },
+        "pass": true
+      }
+    },
+    "sqlite": {
+      "image": null,
+      "licence": "Domaine public",
+      "concurrency": 100,
+      "events": 1000,
+      "duplicatesPerEvent": 20,
+      "imageSizeMB": 0,
+      "startup": {
+        "note": "bibliothèque embarquée (node:sqlite), pas de serveur"
+      },
+      "idleRamMiB": null,
+      "version": "3.54.1",
+      "driver": "node:sqlite (Node v24.22.3)",
+      "pragmas": {
+        "journal_mode": "wal",
+        "synchronous": 2,
+        "busy_timeout_ms": 10000
+      },
+      "dedup": {
+        "on_conflict_do_nothing_returning": {
+          "correct": true,
+          "opsPerSecMedian": 13056,
+          "runs": [
+            {
+              "ms": 3234,
+              "opsPerSec": 6185,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 1331,
+              "opsPerSec": 15022,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 1532,
+              "opsPerSec": 13056,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            }
+          ]
+        },
+        "begin_immediate_on_conflict_returning": {
+          "correct": true,
+          "opsPerSecMedian": 4509,
+          "runs": [
+            {
+              "ms": 4437,
+              "opsPerSec": 4508,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 4436,
+              "opsPerSec": 4509,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 4336,
+              "opsPerSec": 4613,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            }
+          ]
+        }
+      },
+      "atomicity": {
+        "pass": true,
+        "rolledBack": {
+          "events": 0,
+          "executions": 0,
+          "jobs": 0
+        },
+        "committed": {
+          "events": 1,
+          "executions": 1,
+          "jobs": 1
+        }
+      },
+      "transactionalDdl": {
+        "schemaRolledBack": true,
+        "tableExists": false,
+        "columnExists": false,
+        "steps": [
+          {
+            "sql": "CREATE TABLE ddl_probe(id INT PRIMARY KEY)",
+            "ok": true
+          },
+          {
+            "sql": "ALTER TABLE ddl_probe ADD COLUMN note TEXT",
+            "ok": true
+          },
+          {
+            "sql": "SELECT * FROM table_that_does_not_exist",
+            "ok": false,
+            "error": "ERR_SQLITE_ERROR no such table: table_that_does_not_exist"
+          }
+        ]
+      },
+      "json": {
+        "expression_index": {
+          "indexUsed": true,
+          "rowsReturned": 10,
+          "expectedRows": 10,
+          "plan": "[{\"id\":3,\"parent\":0,\"notused\":50,\"detail\":\"SEARCH nodes USING COVERING INDEX nodes_repo_idx (<expr>=?)\"}]",
+          "opsPerSecRuns": [
+            179802,
+            171562,
+            171506
+          ],
+          "opsPerSecMedian": 171562
+        }
+      },
+      "cascadeForeignKeysPragmaOff": {
+        "pass": false,
+        "remainingForDeletedUser": {
+          "users": 0,
+          "oauth_tokens": 2,
+          "workflows": 3,
+          "nodes": 12,
+          "hook_events": 6,
+          "executions": 6
+        },
+        "otherUserIntact": true
+      },
+      "cascade": {
+        "pass": true,
+        "remainingForDeletedUser": {
+          "users": 0,
+          "oauth_tokens": 0,
+          "workflows": 0,
+          "nodes": 0,
+          "hook_events": 0,
+          "executions": 0
+        },
+        "otherUserIntact": true
+      },
+      "skipLocked": {
+        "supported": false,
+        "skipLockedSyntax": "ERR_SQLITE_ERROR near \"FOR\": syntax error",
+        "note": "UPDATE ... RETURNING atomique (un seul écrivain à la fois)",
+        "workers": {
+          "workers": 10,
+          "jobs": 1000,
+          "claimed": 1000,
+          "unique": 1000,
+          "ms": 1331,
+          "errors": {}
+        },
+        "pass": true
+      }
+    },
+    "cockroach": {
+      "image": "cockroachdb/cockroach:v26.4.1",
+      "licence": "CockroachDB Software License (propriétaire, source disponible ; gratuit sous conditions, télémétrie obligatoire en version gratuite)",
+      "concurrency": 100,
+      "events": 1000,
+      "duplicatesPerEvent": 20,
+      "imageSizeMB": 683,
+      "startup": {
+        "coldStartToFirstQueryMs": [
+          1456,
+          1111,
+          1806
+        ],
+        "medianMs": 1456,
+        "note": "docker compose up (volume vide, init incluse) -> première requête réussie"
+      },
+      "idleRamMiB": 299,
+      "version": "CockroachDB CCL v26.4.1 (x86_64-pc-linux-gnu, built 2026/11/12 19:17:49, go1.26.10)",
+      "driver": "pg 8.23.1",
+      "dedup": {
+        "on_conflict_do_nothing_returning": {
+          "correct": true,
+          "opsPerSecMedian": 5734,
+          "runs": [
+            {
+              "ms": 3966,
+              "opsPerSec": 5042,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 3488,
+              "opsPerSec": 5734,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 3241,
+              "opsPerSec": 6172,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            }
+          ]
+        }
+      },
+      "atomicity": {
+        "pass": true,
+        "rolledBack": {
+          "events": 0,
+          "executions": 0,
+          "jobs": 0
+        },
+        "committed": {
+          "events": 1,
+          "executions": 1,
+          "jobs": 1
+        }
+      },
+      "transactionalDdl": {
+        "schemaRolledBack": false,
+        "tableExists": true,
+        "columnExists": true,
+        "steps": [
+          {
+            "sql": "CREATE TABLE ddl_probe(id INT PRIMARY KEY)",
+            "ok": true
+          },
+          {
+            "sql": "ALTER TABLE ddl_probe ADD COLUMN note TEXT",
+            "ok": true
+          },
+          {
+            "sql": "SELECT * FROM table_that_does_not_exist",
+            "ok": false,
+            "error": "42P01 relation \"table_that_does_not_exist\" does not exist"
+          }
+        ]
+      },
+      "transactionalDdlAutocommitBeforeDdlOff": {
+        "schemaRolledBack": true,
+        "tableExists": false,
+        "columnExists": false,
+        "steps": [
+          {
+            "sql": "CREATE TABLE ddl_probe(id INT PRIMARY KEY)",
+            "ok": true
+          },
+          {
+            "sql": "ALTER TABLE ddl_probe ADD COLUMN note TEXT",
+            "ok": true
+          },
+          {
+            "sql": "SELECT * FROM table_that_does_not_exist",
+            "ok": false,
+            "error": "42P01 relation \"table_that_does_not_exist\" does not exist"
+          }
+        ]
+      },
+      "json": {
+        "containment": {
+          "indexUsed": true,
+          "rowsReturned": 10,
+          "expectedRows": 10,
+          "plan": "[{\"info\":\"distribution: local\"},{\"info\":\"\"},{\"info\":\"• scan\"},{\"info\":\"  estimated row count: 1 (<0.01% of the table; stats collected 0 seconds ago)\"},{\"info\":\"  table: nodes@nodes_cfg_idx\"},{\"info\":\"  spans: 1 span\"}]",
+          "opsPerSecRuns": [
+            3016,
+            2876,
+            3218
+          ],
+          "opsPerSecMedian": 3016
+        }
+      },
+      "cascade": {
+        "pass": true,
+        "remainingForDeletedUser": {
+          "users": 0,
+          "oauth_tokens": 0,
+          "workflows": 0,
+          "nodes": 0,
+          "hook_events": 0,
+          "executions": 0
+        },
+        "otherUserIntact": true
+      },
+      "skipLocked": {
+        "supported": true,
+        "pass": true,
+        "twoWorkers": {
+          "idA": "1232465207950147585",
+          "idB": "1232465207950213121",
+          "distinct": true,
+          "waitMs": 0
+        },
+        "workers": {
+          "workers": 10,
+          "jobs": 1000,
+          "claimed": 1000,
+          "unique": 1000,
+          "ms": 2749,
           "errors": {}
         }
       }
     }
   },
   "meta": {
-    "date": "2026-12-02T00:19:26.545Z",
+    "date": "2026-12-02T05:14:55.480Z",
     "node": "v24.22.3",
     "host": "16 CPU Intel(R) Core(TM) 7 240H, 15 GiB",
     "docker": "29.10.1",

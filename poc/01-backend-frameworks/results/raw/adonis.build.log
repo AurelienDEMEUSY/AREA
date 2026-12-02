@@ -1,0 +1,66 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 924B done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/node:24.23.0-slim
+#2 DONE 0.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 159B done
+#3 DONE 0.1s
+
+#4 [build 1/8] FROM docker.io/library/node:24.23.0-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#4 resolve docker.io/library/node:24.23.0-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.1s done
+#4 DONE 0.2s
+
+#5 [internal] load build context
+#5 transferring context: 327.52kB 0.0s done
+#5 DONE 0.1s
+
+#6 [build 3/8] COPY candidates/adonis/package.json candidates/adonis/package-lock.json ./
+#6 CACHED
+
+#7 [build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#7 CACHED
+
+#8 [build 7/8] COPY shared/count-node-deps.mjs /tmp/
+#8 CACHED
+
+#9 [stage-1 3/5] COPY --from=build /src/build /app
+#9 CACHED
+
+#10 [build 5/8] COPY candidates/adonis/ ./
+#10 CACHED
+
+#11 [build 6/8] RUN node ace build && cd build && npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+#11 CACHED
+
+#12 [stage-1 4/5] COPY --from=build /meta.json /meta.json
+#12 CACHED
+
+#13 [build 2/8] WORKDIR /src
+#13 CACHED
+
+#14 [build 8/8] RUN cd build && node /tmp/count-node-deps.mjs > /meta.json
+#14 CACHED
+
+#15 [build 2/8] WORKDIR /app
+#15 CACHED
+
+#16 [stage-1 5/5] COPY shared/about.json ./
+#16 CACHED
+
+#17 exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:c408bcd95ffc7edd80da00d1638ac0fbac466b1444490f228336aade9ed2d9f9 done
+#17 exporting config sha256:3b677a51cece09a3d65853dc55bb532845a93777479e17fc505dc1d44f7b468e done
+#17 exporting attestation manifest sha256:8410189177538f0a343c93af174172a2cac5d84d9eb9358b176ab5045a25ef58 0.0s done
+#17 exporting manifest list sha256:52ad7964926c2f8328280475e34da86a8dd26136277ccdec322e0402a9db330b done
+#17 naming to docker.io/library/poc-01-adonis:latest done
+#17 unpacking to docker.io/library/poc-01-adonis:latest done
+#17 DONE 0.1s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "APP_KEY") (line 17)

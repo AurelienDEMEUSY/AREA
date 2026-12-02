@@ -1,0 +1,21 @@
+{
+  "name": "@area/web",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "vite build", "lint": "eslint src test", "test": "vitest run" },
+  "dependencies": {
+    "@area/shared": "workspace:*",
+    "i18next": "27.2.10",
+    "react": "19.3.0",
+    "react-aria-components": "1.22.1",
+    "react-dom": "19.3.0",
+    "react-i18next": "18.0.3"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "typescript": "6.0.3",
+    "vite": "8.4.0"
+  }
+}

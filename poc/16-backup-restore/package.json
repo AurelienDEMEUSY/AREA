@@ -1,0 +1,8 @@
+{
+  "name": "poc-16-backup-restore",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg-boss": "12.40.1"
+  }
+}

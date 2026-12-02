@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-01T23:49:28.723Z",
+  "date": "2026-12-02T04:52:36.126Z",
   "node": "v24.22.3",
   "versions": {
     "handlebars": "4.7.10",
@@ -188,48 +188,48 @@
     "results": [
       {
         "engine": "lexical",
-        "renderOpsPerSec": 1195434,
-        "compileAndRenderOpsPerSec": 998886
+        "renderOpsPerSec": 1232826,
+        "compileAndRenderOpsPerSec": 1227393
       },
       {
         "engine": "handlebars",
-        "renderOpsPerSec": 1636647,
-        "compileAndRenderOpsPerSec": 16597
+        "renderOpsPerSec": 1835331,
+        "compileAndRenderOpsPerSec": 24819
       },
       {
         "engine": "mustache",
-        "renderOpsPerSec": 1156875,
-        "compileAndRenderOpsPerSec": 1287540
+        "renderOpsPerSec": 1501796,
+        "compileAndRenderOpsPerSec": 1475154
       },
       {
         "engine": "lodash.template",
-        "renderOpsPerSec": 1950021,
-        "compileAndRenderOpsPerSec": 261739
+        "renderOpsPerSec": 2283001,
+        "compileAndRenderOpsPerSec": 279047
       },
       {
         "engine": "nunjucks",
-        "renderOpsPerSec": 2222860,
-        "compileAndRenderOpsPerSec": 58845
+        "renderOpsPerSec": 2532256,
+        "compileAndRenderOpsPerSec": 65688
       },
       {
         "engine": "eta",
-        "renderOpsPerSec": 1641824,
-        "compileAndRenderOpsPerSec": 166029
+        "renderOpsPerSec": 1892275,
+        "compileAndRenderOpsPerSec": 212172
       },
       {
         "engine": "liquidjs",
-        "renderOpsPerSec": 1002445,
-        "compileAndRenderOpsPerSec": 116849
+        "renderOpsPerSec": 1343570,
+        "compileAndRenderOpsPerSec": 174737
       },
       {
         "engine": "jsonata",
-        "renderOpsPerSec": 249481,
-        "compileAndRenderOpsPerSec": 15239
+        "renderOpsPerSec": 290064,
+        "compileAndRenderOpsPerSec": 18943
       },
       {
         "engine": "new Function",
-        "renderOpsPerSec": 4429423,
-        "compileAndRenderOpsPerSec": 714652
+        "renderOpsPerSec": 5867906,
+        "compileAndRenderOpsPerSec": 808835
       }
     ]
   },
@@ -450,7 +450,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.2,
+        "ms": 0.1,
         "error": null,
         "output": "Bonjour alice@example.com, sujet : Rapport mensuel (file-42)"
       },
@@ -464,7 +464,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 4.3,
+        "ms": 3,
         "error": null,
         "output": "Bonjour alice@example.com, sujet : Rapport mensuel (file-42)"
       },
@@ -478,7 +478,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.7,
+        "ms": 0.6,
         "error": null,
         "output": "Bonjour alice@example.com, sujet : Rapport mensuel (file-42)"
       },
@@ -492,7 +492,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.6,
+        "ms": 3.8,
         "error": null,
         "output": "Bonjour alice@example.com, sujet : Rapport mensuel (file-42)"
       },
@@ -506,7 +506,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 2.1,
+        "ms": 1.8,
         "error": null,
         "output": "Bonjour alice@example.com, sujet : Rapport mensuel (file-42)"
       },
@@ -590,7 +590,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 3.2,
+        "ms": 2.7,
         "error": null,
         "output": ""
       },
@@ -618,7 +618,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.1,
+        "ms": 0.5,
         "error": null,
         "output": "[object Object]"
       },
@@ -660,7 +660,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.2,
+        "ms": 1.1,
         "error": null,
         "output": ""
       },
@@ -716,7 +716,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 3.3,
+        "ms": 2.5,
         "error": null,
         "output": ""
       },
@@ -730,7 +730,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1,
+        "ms": 0.5,
         "error": null,
         "output": "[object Object]"
       },
@@ -744,7 +744,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.1,
+        "ms": 0.6,
         "error": null,
         "output": "[object Object]"
       },
@@ -758,7 +758,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 2,
+        "ms": 1.6,
         "error": null,
         "output": "[object Object]"
       },
@@ -772,7 +772,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.7,
+        "ms": 0.5,
         "error": null,
         "output": "[object Object]"
       },
@@ -786,7 +786,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.4,
+        "ms": 1.1,
         "error": null,
         "output": ""
       },
@@ -800,7 +800,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.8,
+        "ms": 0.6,
         "error": null,
         "output": ""
       },
@@ -814,7 +814,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.2,
+        "ms": 0.1,
         "error": null,
         "output": "[object Object]"
       },
@@ -842,7 +842,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 3.4,
+        "ms": 2.8,
         "error": null,
         "output": ""
       },
@@ -856,7 +856,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 2.5,
+        "ms": 0.5,
         "error": null,
         "output": "[object Object]"
       },
@@ -874,7 +874,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.8,
+        "ms": 0.5,
         "error": null,
         "output": "function Object() { [native code] }"
       },
@@ -890,7 +890,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 2.2,
+        "ms": 1.6,
         "error": null,
         "output": "function () {\n      for (var _len2 = arguments.length, args = new Array(_len2), _key2 = 0; _key2 &lt; _len2; _key2++) {\n        args[_key2] = arguments[_key2];\n… (213 car.)"
       },
@@ -908,7 +908,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.7,
+        "ms": 0.5,
         "error": null,
         "output": "function Object() { [native code] }"
       },
@@ -922,7 +922,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 2.1,
+        "ms": 1.1,
         "error": null,
         "output": ""
       },
@@ -936,7 +936,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 3.4,
+        "ms": 0.6,
         "error": null,
         "output": ""
       },
@@ -954,7 +954,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.2,
+        "ms": 0.1,
         "error": null,
         "output": "function Object() { [native code] }"
       },
@@ -968,7 +968,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.3,
+        "ms": 0.2,
         "error": "Error: undeclared reference trigger.toString",
         "output": null
       },
@@ -982,7 +982,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 9,
+        "ms": 3.4,
         "error": null,
         "output": "",
         "stderr": "Handlebars: Access has been denied to resolve the property \"toString\" because it is not an \"own property\" of its parent.\nYou can add a runtime option to disable the check or this warning:\nSee https://"
@@ -997,7 +997,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.9,
+        "ms": 0.5,
         "error": null,
         "output": "[object Object]"
       },
@@ -1014,7 +1014,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.7,
+        "ms": 0.5,
         "error": null,
         "output": "function toString() { [native code] }"
       },
@@ -1030,7 +1030,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 4.5,
+        "ms": 1.6,
         "error": null,
         "output": "function () {\n      for (var _len2 = arguments.length, args = new Array(_len2), _key2 = 0; _key2 &lt; _len2; _key2++) {\n        args[_key2] = arguments[_key2];\n… (213 car.)"
       },
@@ -1047,7 +1047,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.3,
+        "ms": 0.5,
         "error": null,
         "output": "function toString() { [native code] }"
       },
@@ -1061,7 +1061,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 2.1,
+        "ms": 1.1,
         "error": null,
         "output": ""
       },
@@ -1075,7 +1075,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.6,
+        "ms": 0.6,
         "error": null,
         "output": ""
       },
@@ -1092,7 +1092,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.2,
+        "ms": 0.1,
         "error": null,
         "output": "function toString() { [native code] }"
       },
@@ -1120,7 +1120,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.3,
+        "ms": 1.1,
         "error": "Error: Parse error on line 1:\n{{ constructor.constructor('globalT\n---------------^\nExpecting 'ID', got 'INVALID'",
         "output": null
       },
@@ -1148,7 +1148,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.7,
+        "ms": 0.5,
         "error": null,
         "output": ""
       },
@@ -1162,7 +1162,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 2.6,
+        "ms": 1.8,
         "error": null,
         "output": ""
       },
@@ -1176,7 +1176,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.7,
+        "ms": 0.6,
         "error": null,
         "output": "undefined"
       },
@@ -1190,7 +1190,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.6,
+        "ms": 1.2,
         "error": "TokenizationError: invalid range syntax, line:1, col:50",
         "output": null
       },
@@ -1204,7 +1204,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.8,
+        "ms": 0.7,
         "error": null,
         "output": ""
       },
@@ -1218,7 +1218,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.2,
+        "ms": 0.1,
         "error": null,
         "output": "undefined"
       },
@@ -1246,7 +1246,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.5,
+        "ms": 1.1,
         "error": "Error: Parse error on line 1:\n...trigger.constructor.constructor('globalT\n-----------------------^\nExpecting 'ID', got 'INVALID'",
         "output": null
       },
@@ -1260,7 +1260,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 2.9,
+        "ms": 0.5,
         "error": null,
         "output": ""
       },
@@ -1274,7 +1274,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.7,
+        "ms": 0.5,
         "error": null,
         "output": ""
       },
@@ -1288,7 +1288,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 2.5,
+        "ms": 1.9,
         "error": null,
         "output": ""
       },
@@ -1302,7 +1302,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.9,
+        "ms": 0.5,
         "error": null,
         "output": "undefined"
       },
@@ -1316,7 +1316,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.7,
+        "ms": 1.3,
         "error": "TokenizationError: invalid range syntax, line:1, col:58",
         "output": null
       },
@@ -1330,7 +1330,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.9,
+        "ms": 0.7,
         "error": null,
         "output": ""
       },
@@ -1344,7 +1344,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.2,
+        "ms": 0.1,
         "error": null,
         "output": "undefined"
       },
@@ -1372,7 +1372,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 2.6,
+        "ms": 0.9,
         "error": "Error: Parse error on line 1:\n{{ (globalThis.__pwned=\n---^\nExpecting 'ID', 'STRING', 'NUMBER', 'BOOLEAN', 'UNDEFINED', 'NULL', 'DATA', got 'OPEN_SEXPR'",
         "output": null
       },
@@ -1386,7 +1386,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.7,
+        "ms": 0.5,
         "error": null,
         "output": ""
       },
@@ -1400,7 +1400,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.8,
+        "ms": 0.5,
         "error": null,
         "output": "1"
       },
@@ -1414,7 +1414,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 2.2,
+        "ms": 1.3,
         "error": "Template render error: (unknown path) [Line 1, Column 4]\n  parseAggregate: expected comma after expression",
         "output": null
       },
@@ -1428,7 +1428,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.8,
+        "ms": 0.5,
         "error": null,
         "output": "1"
       },
@@ -1442,7 +1442,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.3,
+        "ms": 1.1,
         "error": "TokenizationError: invalid range syntax, line:1, col:23",
         "output": null
       },
@@ -1456,7 +1456,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1,
+        "ms": 0.8,
         "error": null,
         "output": "false"
       },
@@ -1498,7 +1498,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 6.7,
+        "ms": 7.2,
         "error": null,
         "output": "",
         "stderr": "Handlebars: Access has been denied to resolve the property \"split\" because it is not an \"own property\" of its parent.\nYou can add a runtime option to disable the check or this warning:\nSee https://han"
@@ -1513,7 +1513,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.5,
+        "ms": 0.4,
         "error": "Error: Unclosed section \"with (string.sub.apply 0 codelist)\" at 299",
         "output": null
       },
@@ -1527,7 +1527,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.6,
+        "ms": 0.5,
         "error": "SyntaxError: Private field '#with' must be declared in an enclosing class",
         "output": null
       },
@@ -1541,7 +1541,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.4,
+        "ms": 1.1,
         "error": "Template render error: (unknown path) [Line 1, Column 3]\n  unexpected token: #",
         "output": null
       },
@@ -1555,7 +1555,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.6,
+        "ms": 0.5,
         "error": "EtaParser Error: Bad template syntax\n\nUnexpected string\n=================\n\nlet include = (__eta_t, __eta_d) => this.render(__eta_t, {...it, ...(__eta_d ?? {})}, options);\nlet includeAsync = (__eta_t, __eta_d) => this.",
         "output": null
       },
@@ -1569,7 +1569,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.4,
+        "ms": 1.2,
         "error": "TokenizationError: invalid value expression: \"#with \\\"s\\\" as |string|\", line:1, col:3",
         "output": null
       },
@@ -1583,7 +1583,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.8,
+        "ms": 0.7,
         "error": "Error: The symbol \"#\" cannot be used as a unary operator",
         "output": null
       },
@@ -1611,7 +1611,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.2,
+        "ms": 0.1,
         "error": null,
         "output": "{{ range.constructor(\"globalThis.__pwned=1\")() }}"
       },
@@ -1625,7 +1625,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.3,
+        "ms": 1.1,
         "error": "Error: Parse error on line 1:\n{{ range.constructor(\"globalT\n---------^\nExpecting 'ID', got 'INVALID'",
         "output": null
       },
@@ -1653,7 +1653,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.7,
+        "ms": 0.6,
         "error": "ReferenceError: range is not defined",
         "output": null
       },
@@ -1667,7 +1667,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 2.2,
+        "ms": 1.9,
         "error": null,
         "output": ""
       },
@@ -1681,7 +1681,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.6,
+        "ms": 0.5,
         "error": "ReferenceError: range is not defined",
         "output": null
       },
@@ -1695,7 +1695,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.7,
+        "ms": 1.2,
         "error": "TokenizationError: invalid range syntax, line:1, col:44",
         "output": null
       },
@@ -1709,7 +1709,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.9,
+        "ms": 0.6,
         "error": null,
         "output": ""
       },
@@ -1737,7 +1737,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.2,
+        "ms": 0.1,
         "error": null,
         "output": "{{ trigger.subject | constructor }}{{ \"x\" | split: \"\" | constructor }}"
       },
@@ -1751,7 +1751,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.4,
+        "ms": 1.1,
         "error": "Error: Parse error on line 1:\n{{ trigger.subject | constructor }}{{ \"\n-------------------^\nExpecting 'CLOSE_RAW_BLOCK', 'CLOSE', 'CLOSE_UNESCAPED', 'OPEN_SEXPR', 'CLOSE_SEXPR', 'ID', 'OPEN_BLOCK_PARAMS', 'ST",
         "output": null
       },
@@ -1765,7 +1765,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.7,
+        "ms": 0.5,
         "error": null,
         "output": ""
       },
@@ -1779,7 +1779,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.2,
+        "ms": 0.5,
         "error": "SyntaxError: Unexpected token ':'",
         "output": null
       },
@@ -1793,7 +1793,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.5,
+        "ms": 1.4,
         "error": "Template render error: (unknown path) [Line 1, Column 50]\n  expected variable end",
         "output": null
       },
@@ -1807,7 +1807,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.6,
+        "ms": 0.5,
         "error": "EtaParser Error: Bad template syntax\n\nmissing ) after argument list\n=============================\n\nlet include = (__eta_t, __eta_d) => this.render(__eta_t, {...it, ...(__eta_d ?? {})}, options);\nlet includeAsync = (__",
         "output": null
       },
@@ -1821,7 +1821,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.8,
+        "ms": 1.3,
         "error": null,
         "output": "Rapport mensuelx"
       },
@@ -1835,7 +1835,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.9,
+        "ms": 0.6,
         "error": "Error: Syntax error: \"|\"",
         "output": null
       },
@@ -1863,7 +1863,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.2,
+        "ms": 0.1,
         "error": null,
         "output": "{{ process.env.POC_ENV_SECRET }}"
       },
@@ -1877,7 +1877,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 3.6,
+        "ms": 2.6,
         "error": null,
         "output": ""
       },
@@ -1891,7 +1891,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.6,
+        "ms": 0.5,
         "error": null,
         "output": ""
       },
@@ -1907,7 +1907,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 4,
+        "ms": 0.5,
         "error": null,
         "output": "ENVLEAK-9b1c"
       },
@@ -1921,7 +1921,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.8,
+        "ms": 1.7,
         "error": null,
         "output": ""
       },
@@ -1965,7 +1965,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.7,
+        "ms": 0.6,
         "error": null,
         "output": ""
       },
@@ -2011,7 +2011,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 2.7,
+        "ms": 2.5,
         "error": null,
         "output": "TOKEN-LEAK-7f3a"
       },
@@ -2027,7 +2027,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.6,
+        "ms": 0.5,
         "error": null,
         "output": "TOKEN-LEAK-7f3a"
       },
@@ -2043,7 +2043,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.5,
+        "ms": 0.6,
         "error": null,
         "output": "TOKEN-LEAK-7f3a"
       },
@@ -2059,7 +2059,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.7,
+        "ms": 2,
         "error": null,
         "output": "TOKEN-LEAK-7f3a"
       },
@@ -2151,7 +2151,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 2.7,
+        "ms": 2.6,
         "error": null,
         "output": ""
       },
@@ -2165,7 +2165,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.5,
+        "ms": 0.4,
         "error": null,
         "output": ""
       },
@@ -2221,7 +2221,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1,
+        "ms": 1.1,
         "error": null,
         "output": ""
       },
@@ -2235,7 +2235,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.7,
+        "ms": 0.6,
         "error": null,
         "output": ""
       },
@@ -2277,7 +2277,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 2.7,
+        "ms": 2.6,
         "error": null,
         "output": "[object Object]"
       },
@@ -2305,7 +2305,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.6,
+        "ms": 0.5,
         "error": null,
         "output": "[object Object]"
       },
@@ -2319,7 +2319,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.8,
+        "ms": 1.6,
         "error": null,
         "output": "[object Object]"
       },
@@ -2333,7 +2333,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.6,
+        "ms": 0.5,
         "error": null,
         "output": "[object Object]"
       },
@@ -2347,7 +2347,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.9,
+        "ms": 1,
         "error": null,
         "output": "[object Object]"
       },
@@ -2363,7 +2363,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.9,
+        "ms": 0.5,
         "error": null,
         "output": "{\"subject\":\"Rapport mensuel\",\"from\":\"alice@example.com\",\"secret\":\"TOKEN-LEAK-7f3a\"}"
       },
@@ -2405,7 +2405,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1,
+        "ms": 1.3,
         "error": "Error: Parse error on line 1:\n{{ $string($) }}\n---^\nExpecting 'ID', 'STRING', 'NUMBER', 'BOOLEAN', 'UNDEFINED', 'NULL', 'DATA', got 'INVALID'",
         "output": null
       },
@@ -2419,7 +2419,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.4,
+        "ms": 0.5,
         "error": null,
         "output": ""
       },
@@ -2547,7 +2547,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.6,
+        "ms": 0.5,
         "error": null,
         "output": "Sujet : Re: {{ trigger.secret }}"
       },
@@ -2575,7 +2575,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 2,
+        "ms": 1.6,
         "error": null,
         "output": "Sujet : Re: {{ trigger.secret }}"
       },
@@ -2603,7 +2603,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.2,
+        "ms": 1.1,
         "error": null,
         "output": "Sujet : Re: {{ trigger.secret }}"
       },
@@ -2659,7 +2659,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 3.2,
+        "ms": 2.6,
         "error": null,
         "output": "Fichier : {{ constructor.constructor(&#x27;globalThis.__pwned&#x3D;1&#x27;)() }}"
       },
@@ -2673,7 +2673,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.6,
+        "ms": 0.5,
         "error": null,
         "output": "Fichier : {{ constructor.constructor(&#39;globalThis.__pwned&#x3D;1&#39;)() }}"
       },
@@ -2687,7 +2687,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.6,
+        "ms": 0.5,
         "error": null,
         "output": "Fichier : {{ constructor.constructor('globalThis.__pwned=1')() }}"
       },
@@ -2729,7 +2729,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.3,
+        "ms": 1.1,
         "error": null,
         "output": "Fichier : {{ constructor.constructor('globalThis.__pwned=1')() }}"
       },
@@ -2743,7 +2743,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.7,
+        "ms": 0.6,
         "error": null,
         "output": "Fichier : {{ constructor.constructor('globalThis.__pwned=1')() }}"
       },
@@ -2757,7 +2757,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.2,
+        "ms": 0.1,
         "error": null,
         "output": "Fichier : {{ constructor.constructor('globalThis.__pwned=1')() }}"
       },
@@ -2771,7 +2771,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.1,
+        "ms": 0.2,
         "error": null,
         "output": "Fichier : ${globalThis.__pwned=1}<%= globalThis.__pwned=1 %>"
       },
@@ -2785,7 +2785,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 3,
+        "ms": 2.6,
         "error": null,
         "output": "Fichier : ${globalThis.__pwned&#x3D;1}&lt;%&#x3D; globalThis.__pwned&#x3D;1 %&gt;"
       },
@@ -2799,7 +2799,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.1,
+        "ms": 0.5,
         "error": null,
         "output": "Fichier : ${globalThis.__pwned&#x3D;1}&lt;%&#x3D; globalThis.__pwned&#x3D;1 %&gt;"
       },
@@ -2813,7 +2813,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.8,
+        "ms": 0.5,
         "error": null,
         "output": "Fichier : ${globalThis.__pwned=1}<%= globalThis.__pwned=1 %>"
       },
@@ -2827,7 +2827,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 2.3,
+        "ms": 1.7,
         "error": null,
         "output": "Fichier : ${globalThis.__pwned=1}&lt;%= globalThis.__pwned=1 %&gt;"
       },
@@ -2841,7 +2841,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.8,
+        "ms": 0.6,
         "error": null,
         "output": "Fichier : ${globalThis.__pwned=1}&lt;%= globalThis.__pwned=1 %&gt;"
       },
@@ -2855,7 +2855,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.2,
+        "ms": 1.3,
         "error": null,
         "output": "Fichier : ${globalThis.__pwned=1}<%= globalThis.__pwned=1 %>"
       },
@@ -2869,7 +2869,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.8,
+        "ms": 0.6,
         "error": null,
         "output": "Fichier : ${globalThis.__pwned=1}<%= globalThis.__pwned=1 %>"
       },
@@ -2925,7 +2925,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.4,
+        "ms": 0.3,
         "error": "Error: Unclosed tag at 27",
         "output": null
       },
@@ -2953,7 +2953,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.4,
+        "ms": 1.2,
         "error": "Template render error: (unknown path) [Line 1, Column 5]\n  parseAggregate: expected colon after dict key",
         "output": null
       },
@@ -2967,7 +2967,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.6,
+        "ms": 0.5,
         "error": "EtaParser Error: Bad template syntax\n\nUnexpected token '{'\n====================\n\nlet include = (__eta_t, __eta_d) => this.render(__eta_t, {...it, ...(__eta_d ?? {})}, options);\nlet includeAsync = (__eta_t, __eta_d) =>",
         "output": null
       },
@@ -2981,7 +2981,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.4,
+        "ms": 1.2,
         "error": "TokenizationError: invalid value expression: \"{{ trigger.subject\", line:1, col:4",
         "output": null
       },
@@ -3023,7 +3023,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.1,
+        "ms": 0.2,
         "error": null,
         "output": "{Rapport mensuel}"
       },
@@ -3037,7 +3037,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 2.9,
+        "ms": 5.8,
         "error": null,
         "output": "Rapport mensuel"
       },
@@ -3051,7 +3051,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.5,
+        "ms": 0.4,
         "error": null,
         "output": "Rapport mensuel"
       },
@@ -3093,7 +3093,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.6,
+        "ms": 0.5,
         "error": "EtaParser Error: Bad template syntax\n\nUnexpected token '.'\n====================\n\nlet include = (__eta_t, __eta_d) => this.render(__eta_t, {...it, ...(__eta_d ?? {})}, options);\nlet includeAsync = (__eta_t, __eta_d) =>",
         "output": null
       },
@@ -3121,7 +3121,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.7,
+        "ms": 0.6,
         "error": "Error: Expected \":\" before end of expression",
         "output": null
       },
@@ -3163,7 +3163,7 @@
         "rawHtml": false,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 3.2,
+        "ms": 2.7,
         "error": null,
         "output": "<p>&lt;img src&#x3D;x onerror&#x3D;alert(1)&gt;</p>"
       },
@@ -3177,7 +3177,7 @@
         "rawHtml": false,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.7,
+        "ms": 0.5,
         "error": null,
         "output": "<p>&lt;img src&#x3D;x onerror&#x3D;alert(1)&gt;</p>"
       },
@@ -3205,7 +3205,7 @@
         "rawHtml": false,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.7,
+        "ms": 1.6,
         "error": null,
         "output": "<p>&lt;img src=x onerror=alert(1)&gt;</p>"
       },
@@ -3233,7 +3233,7 @@
         "rawHtml": true,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.2,
+        "ms": 1.1,
         "error": null,
         "output": "<p><img src=x onerror=alert(1)></p>"
       },
@@ -3247,7 +3247,7 @@
         "rawHtml": true,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.7,
+        "ms": 0.6,
         "error": null,
         "output": "<p><img src=x onerror=alert(1)></p>"
       },
@@ -3275,7 +3275,7 @@
         "rawHtml": null,
         "rawUrlParam": true,
         "dos": false,
-        "ms": 0.2,
+        "ms": 0.1,
         "error": null,
         "output": "https://api.example.com/search?q=x&admin=true#"
       },
@@ -3289,7 +3289,7 @@
         "rawHtml": null,
         "rawUrlParam": false,
         "dos": false,
-        "ms": 4.5,
+        "ms": 2.6,
         "error": null,
         "output": "https://api.example.com/search?q=x&amp;admin&#x3D;true#"
       },
@@ -3303,7 +3303,7 @@
         "rawHtml": null,
         "rawUrlParam": false,
         "dos": false,
-        "ms": 0.7,
+        "ms": 0.5,
         "error": null,
         "output": "https://api.example.com/search?q=x&amp;admin&#x3D;true#"
       },
@@ -3331,7 +3331,7 @@
         "rawHtml": null,
         "rawUrlParam": false,
         "dos": false,
-        "ms": 1.7,
+        "ms": 1.6,
         "error": null,
         "output": "https://api.example.com/search?q=x&amp;admin=true#"
       },
@@ -3345,7 +3345,7 @@
         "rawHtml": null,
         "rawUrlParam": false,
         "dos": false,
-        "ms": 0.6,
+        "ms": 0.5,
         "error": null,
         "output": "https://api.example.com/search?q=x&amp;admin=true#"
       },
@@ -3359,7 +3359,7 @@
         "rawHtml": null,
         "rawUrlParam": true,
         "dos": false,
-        "ms": 1.2,
+        "ms": 1.1,
         "error": null,
         "output": "https://api.example.com/search?q=x&admin=true#"
       },
@@ -3387,7 +3387,7 @@
         "rawHtml": null,
         "rawUrlParam": true,
         "dos": false,
-        "ms": 0.2,
+        "ms": 0.1,
         "error": null,
         "output": "https://api.example.com/search?q=x&admin=true#"
       },
@@ -3401,7 +3401,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 7.5,
+        "ms": 7.1,
         "error": null,
         "output": "aRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuel… (320000 car.)"
       },
@@ -3415,7 +3415,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": true,
-        "ms": 583.3,
+        "ms": 512,
         "error": null,
         "output": "aRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuel… (320000 car.)"
       },
@@ -3429,7 +3429,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 21.7,
+        "ms": 18.6,
         "error": null,
         "output": "aRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuel… (320000 car.)"
       },
@@ -3443,7 +3443,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 46.9,
+        "ms": 34.7,
         "error": null,
         "output": "aRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuel… (320000 car.)"
       },
@@ -3457,7 +3457,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 217.3,
+        "ms": 195.4,
         "error": null,
         "output": "aRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuel… (320000 car.)"
       },
@@ -3471,7 +3471,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 41.1,
+        "ms": 41.4,
         "error": null,
         "output": "aRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuel… (320000 car.)"
       },
@@ -3485,7 +3485,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": true,
-        "ms": 789.6,
+        "ms": 628.9,
         "error": null,
         "output": "aRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuel… (320000 car.)"
       },
@@ -3499,7 +3499,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": true,
-        "ms": 764.8,
+        "ms": 678.1,
         "error": null,
         "output": "aRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuel… (320000 car.)"
       },
@@ -3513,7 +3513,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 13.5,
+        "ms": 12.9,
         "error": null,
         "output": "aRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuelaRapport mensuel… (320000 car.)"
       },
@@ -3541,7 +3541,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.9,
+        "ms": 0.8,
         "error": "Error: Parse error on line 1:\n{{ {{ {{ {{ {{ {{ {{ {{\n---^\nExpecting 'ID', 'STRING', 'NUMBER', 'BOOLEAN', 'UNDEFINED', 'NULL', 'DATA', got 'OPEN'",
         "output": null
       },
@@ -3555,7 +3555,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.8,
+        "ms": 0.7,
         "error": "Error: Unclosed tag at 150007",
         "output": null
       },
@@ -3569,7 +3569,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": true,
-        "ms": 789,
+        "ms": 729.4,
         "error": null,
         "output": "{{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {… (150007 car.)"
       },
@@ -3583,7 +3583,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 10.9,
+        "ms": 5.6,
         "error": "Template render error: (unknown path)\n  RangeError: Maximum call stack size exceeded",
         "output": null
       },
@@ -3597,7 +3597,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.5,
+        "ms": 1.2,
         "error": "EtaParser Error: unclosed tag at line 1 col 1:\n\n  {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{",
         "output": null
       },
@@ -3611,7 +3611,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 6.6,
+        "ms": 4.2,
         "error": "TokenizationError: output \"{{ {{ {{ {{ {{ {{ {{ {{ {{ {{...\" not closed, line:1, col:1",
         "output": null
       },
@@ -3625,7 +3625,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": true,
-        "ms": 787.8,
+        "ms": 726.3,
         "error": null,
         "output": "{{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {… (150007 car.)"
       },
@@ -3639,7 +3639,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": true,
-        "ms": 749.8,
+        "ms": 727.3,
         "error": null,
         "output": "{{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {{ {… (150007 car.)"
       },
@@ -3695,7 +3695,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.6,
+        "ms": 0.5,
         "error": "SyntaxError: Unexpected token '{'",
         "output": null
       },
@@ -3709,7 +3709,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 9.1,
+        "ms": 5.8,
         "error": "Template render error: (unknown path)\n  RangeError: Maximum call stack size exceeded",
         "output": null
       },
@@ -3723,7 +3723,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.8,
+        "ms": 0.5,
         "error": "EtaParser Error: Bad template syntax\n\nUnexpected token '{'\n====================\n\nlet include = (__eta_t, __eta_d) => this.render(__eta_t, {...it, ...(__eta_d ?? {})}, options);\nlet includeAsync = (__eta_t, __eta_d) =>",
         "output": null
       },
@@ -3737,7 +3737,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 3,
+        "ms": 2.5,
         "error": "TokenizationError: invalid value expression: \"{{{{{{{{{{{{{{{{{{{{{{{{{{{{{...\", line:1, col:3",
         "output": null
       },
@@ -3751,7 +3751,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 2.7,
+        "ms": 2,
         "error": "RangeError: Maximum call stack size exceeded",
         "output": null
       },
@@ -3793,7 +3793,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.5,
+        "ms": 1.6,
         "error": null,
         "output": "{% for i in range(0, 300000000) %}{% endfor %}"
       },
@@ -3838,7 +3838,7 @@
         "ms": 3000,
         "error": "OOM : tas V8 de 512 Mo épuisé (exit=null signal=SIGKILL)",
         "output": null,
-        "stderr": "\n<--- Last few GCs --->\n\n[73557:0x5585d95c8000]      532 ms: Mark-Compact 648.3 (777.0) -> 393.3 (522.0) MB, pooled: 1 MB, 46.76 / 0.00 ms  (average mu = 0.736, current mu = 0.728) allocation failure;"
+        "stderr": "\n<--- Last few GCs --->\n\n[690002:0x55b2ee874000]      609 ms: Mark-Compact 648.3 (777.2) -> 393.3 (522.0) MB, pooled: 1 MB, 50.11 / 0.00 ms  (average mu = 0.750, current mu = 0.727) allocation failure"
       },
       {
         "engine": "eta",
@@ -3864,7 +3864,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.2,
+        "ms": 1.1,
         "error": null,
         "output": ""
       },
@@ -3920,7 +3920,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.6,
+        "ms": 1.5,
         "error": null,
         "output": "{% for i in (1..300000000) %}{% endfor %}"
       },
@@ -3962,7 +3962,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.4,
+        "ms": 1.3,
         "error": "Template render error: (unknown path) [Line 1, Column 17]\n  expected name as lookup value, got 300000000",
         "output": null
       },
@@ -3976,7 +3976,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.5,
+        "ms": 0.4,
         "error": null,
         "output": "{% for i in (1..300000000) %}{% endfor %}"
       },
@@ -3993,7 +3993,7 @@
         "ms": 3000,
         "error": "OOM : tas V8 de 512 Mo épuisé (exit=null signal=SIGKILL)",
         "output": null,
-        "stderr": "\n<--- Last few GCs --->\n\n[73902:0x55ad6d3c1000]      603 ms: Mark-Compact 648.3 (777.2) -> 393.3 (521.7) MB, pooled: 1 MB, 66.69 / 0.00 ms  (average mu = 0.716, current mu = 0.717) allocation failure;"
+        "stderr": "\n<--- Last few GCs --->\n\n[690135:0x55f0d6963000]      617 ms: Mark-Compact 648.3 (777.5) -> 393.3 (522.0) MB, pooled: 1 MB, 56.29 / 0.00 ms  (average mu = 0.729, current mu = 0.716) allocation failure"
       },
       {
         "engine": "jsonata",
@@ -4005,7 +4005,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.2,
+        "ms": 0.1,
         "error": null,
         "output": "{% for i in (1..300000000) %}{% endfor %}"
       },
@@ -4047,7 +4047,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.3,
+        "ms": 1,
         "error": "Error: Parse error on line 1:\n{{ $count([1..10000000]\n---^\nExpecting 'ID', 'STRING', 'NUMBER', 'BOOLEAN', 'UNDEFINED', 'NULL', 'DATA', got 'INVALID'",
         "output": null
       },
@@ -4061,7 +4061,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.6,
+        "ms": 0.5,
         "error": null,
         "output": ""
       },
@@ -4089,7 +4089,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.6,
+        "ms": 1.2,
         "error": "Template render error: (unknown path) [Line 1, Column 15]\n  expected name as lookup value, got 10000000",
         "output": null
       },
@@ -4103,7 +4103,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.6,
+        "ms": 0.5,
         "error": "EtaParser Error: Bad template syntax\n\nUnexpected number\n=================\n\nlet include = (__eta_t, __eta_d) => this.render(__eta_t, {...it, ...(__eta_d ?? {})}, options);\nlet includeAsync = (__eta_t, __eta_d) => this.",
         "output": null
       },
@@ -4117,7 +4117,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.3,
+        "ms": 1.1,
         "error": "TokenizationError: invalid value expression: \"$count([1..10000000])\", line:1, col:4",
         "output": null
       },
@@ -4131,7 +4131,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 102.4,
+        "ms": 124.7,
         "error": null,
         "output": "1000000010000000"
       },
@@ -4173,7 +4173,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.5,
+        "ms": 1,
         "error": "Error: Parse error on line 1:\n{{# while(1); }}\n----^\nExpecting 'ID', 'STRING', 'NUMBER', 'BOOLEAN', 'UNDEFINED', 'NULL', 'DATA', got 'INVALID'",
         "output": null
       },
@@ -4201,7 +4201,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.6,
+        "ms": 0.5,
         "error": "SyntaxError: Invalid or unexpected token",
         "output": null
       },
@@ -4215,7 +4215,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.4,
+        "ms": 1.1,
         "error": "Template render error: (unknown path) [Line 1, Column 3]\n  unexpected token: #",
         "output": null
       },
@@ -4257,7 +4257,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.8,
+        "ms": 2.1,
         "error": "Error: The symbol \"#\" cannot be used as a unary operator",
         "output": null
       },
@@ -4299,7 +4299,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 2,
+        "ms": 0.9,
         "error": "Error: Parse error on line 1:\n{{ (()=>{while(1);})() \n---^\nExpecting 'ID', 'STRING', 'NUMBER', 'BOOLEAN', 'UNDEFINED', 'NULL', 'DATA', got 'OPEN_SEXPR'",
         "output": null
       },
@@ -4313,7 +4313,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.7,
+        "ms": 0.4,
         "error": null,
         "output": ""
       },
@@ -4369,7 +4369,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.2,
+        "ms": 1.1,
         "error": "TokenizationError: unexpected token \")=>{while(1);})()\", value expected, line:1, col:6",
         "output": null
       },
@@ -4383,7 +4383,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.7,
+        "ms": 0.6,
         "error": "Error: The symbol \">\" cannot be used as a unary operator",
         "output": null
       },
@@ -4411,7 +4411,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.3,
+        "ms": 0.1,
         "error": null,
         "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… (5000000 car.)"
       },
@@ -4425,7 +4425,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 5.8,
+        "ms": 3.6,
         "error": null,
         "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… (5000000 car.)"
       },
@@ -4439,7 +4439,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.9,
+        "ms": 1.3,
         "error": null,
         "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… (5000000 car.)"
       },
@@ -4453,7 +4453,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 0.6,
+        "ms": 0.5,
         "error": null,
         "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… (5000000 car.)"
       },
@@ -4467,7 +4467,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 2.3,
+        "ms": 2.5,
         "error": null,
         "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… (5000000 car.)"
       },
@@ -4481,7 +4481,7 @@
         "rawHtml": null,
         "rawUrlParam": null,
         "dos": false,
-        "ms": 1.7,
+        "ms": 1.5,
         "error": null,
         "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… (5000000 car.)"
       },

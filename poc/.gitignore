@@ -8,3 +8,5 @@ __pycache__/
 .expo/
 android/
 ios/
+_rerun/results-backup-parallel.tgz
+.cache/

@@ -1,7 +1,7 @@
 Schemathesis v4.34.4
 ━━━━━━━━━━━━━━━━━━━━
 
- ✅  Loaded specification from http://127.0.0.1:44011/openapi.json (in 1.41s)
+ ✅  Loaded specification from http://127.0.0.1:44011/openapi.json (in 1.00s)
 
      Base URL:         http://127.0.0.1:44011/
      Specification:    Open API 3.0.0
@@ -16,15 +16,15 @@ Schemathesis v4.34.4
 
      ⏭  3 skipped
 
- ❌  Coverage (in 2.41s)
+ ❌  Coverage (in 1.77s)
 
      ❌ 3 failed
 
- ❌  Fuzzing (in 0.56s)
+ ❌  Fuzzing (in 0.39s)
 
      ✅ 1 passed  ❌ 2 failed
 
- ❌  Stateful (in 1.39s)
+ ❌  Stateful (in 1.01s)
 
      Scenarios:    33
      API Links:    1 covered / 1 selected / 1 total (1 inferred)
@@ -33,7 +33,7 @@ Schemathesis v4.34.4
 
 =================================== FAILURES ===================================
 _____________________________ GET /workflows/{id} ______________________________
-1. Test Case ID: 54f17q
+1. Test Case ID: EW0iqq
 
 - ST108 Response violates schema
 
@@ -81,10 +81,10 @@ Reproduce with:
 
     curl -X GET -H 'Authorization: [Filtered]' http://127.0.0.1:44011/workflows/wf_4
 
-    st replay 54f17q
+    st replay EW0iqq
 
 _______________________________ POST /workflows ________________________________
-1. Test Case ID: xADVtB
+1. Test Case ID: vOfXBA
 
 - ST108 Response violates schema
 
@@ -132,9 +132,9 @@ Reproduce with:
 
     curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "0", "enabled": false}' http://127.0.0.1:44011/workflows
 
-    st replay xADVtB
+    st replay vOfXBA
 
-2. Test Case ID: Xw1S8s
+2. Test Case ID: QiotYv
 
 - ST202 Schema-valid request rejected
 
@@ -150,10 +150,10 @@ Reproduce with:
 
     curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"": null, "enabled": false, "name": "0"}' http://127.0.0.1:44011/workflows
 
-    st replay Xw1S8s
+    st replay QiotYv
 
 __________________________________ TRACE /me ___________________________________
-1. Test Case ID: cnf5Mj
+1. Test Case ID: 3rfIJU
 
 - ST204 Wrong response to undeclared method
 
@@ -169,7 +169,7 @@ Reproduce with:
 
     curl -X TRACE -H 'Authorization: [Filtered]' http://127.0.0.1:44011/me
 
-    st replay cnf5Mj
+    st replay 3rfIJU
 
 =================================== SUMMARY ====================================
 
@@ -208,4 +208,4 @@ Reports:
 
 Seed: 42
 
-============================= 4 failures in 4.53s ==============================
+============================= 4 failures in 3.32s ==============================

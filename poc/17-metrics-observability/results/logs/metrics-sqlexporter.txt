@@ -1,0 +1,20 @@
+# HELP area_run_duration_seconds_bucket Durée des runs terminés, buckets cumulés
+# TYPE area_run_duration_seconds_bucket counter
+area_run_duration_seconds_bucket{le="+Inf"} 200600
+area_run_duration_seconds_bucket{le="0.01"} 1
+area_run_duration_seconds_bucket{le="0.025"} 23833
+area_run_duration_seconds_bucket{le="0.05"} 43561
+area_run_duration_seconds_bucket{le="0.1"} 60303
+area_run_duration_seconds_bucket{le="0.25"} 85372
+area_run_duration_seconds_bucket{le="0.5"} 109056
+area_run_duration_seconds_bucket{le="1"} 138031
+area_run_duration_seconds_bucket{le="2.5"} 188288
+area_run_duration_seconds_bucket{le="5"} 200600
+# HELP area_run_duration_seconds_count Nombre de runs terminés
+# TYPE area_run_duration_seconds_count counter
+area_run_duration_seconds_count 200600
+# HELP area_run_duration_seconds_sum Somme des durées
+# TYPE area_run_duration_seconds_sum counter
+area_run_duration_seconds_sum 154310.1273980002
+# HELP area_runs_total Runs terminés (lus dans executions)
+# TYPE area_runs_total counter

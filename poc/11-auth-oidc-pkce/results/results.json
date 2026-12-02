@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-02T00:24:12.133Z",
+  "date": "2026-12-02T04:54:07.496Z",
   "node": "v24.22.3",
   "keycloak": "Keycloak 26.8.2",
   "tests": {
@@ -84,7 +84,7 @@
               "expected": "accepté",
               "observed": "accepté",
               "pass": true,
-              "detail": "sub=6dcbd61f-127b-4631-8915-2ef19aaefb15",
+              "detail": "sub=5c2e7f5d-cf5d-44ff-bf0e-5755178bc129",
               "authRequest": {
                 "code_challenge_method": "S256",
                 "state": true,
@@ -219,7 +219,7 @@
               "expected": "accepté",
               "observed": "accepté",
               "pass": true,
-              "detail": "sub=6dcbd61f-127b-4631-8915-2ef19aaefb15",
+              "detail": "sub=5c2e7f5d-cf5d-44ff-bf0e-5755178bc129",
               "authRequest": {
                 "code_challenge_method": "S256",
                 "state": false,
@@ -624,7 +624,7 @@
               "expected": "accepté",
               "observed": "accepté",
               "pass": true,
-              "detail": "sub=6dcbd61f-127b-4631-8915-2ef19aaefb15",
+              "detail": "sub=5c2e7f5d-cf5d-44ff-bf0e-5755178bc129",
               "authRequest": {
                 "code_challenge_method": "S256",
                 "state": true,
@@ -1431,7 +1431,7 @@
       },
       "logs": {
         "rateLimitedLines": 7,
-        "example": "{\"t\":\"2026-12-02T00:23:53.389Z\",\"instance\":46033,\"event\":\"login_rate_limited\",\"ip\":\"203.0.113.7\",\"route\":\"/auth/login\",\"retryAfterS\":10}",
+        "example": "{\"t\":\"2026-12-02T04:53:41.669Z\",\"instance\":46033,\"event\":\"login_rate_limited\",\"ip\":\"203.0.113.7\",\"route\":\"/auth/login\",\"retryAfterS\":10}",
         "passwordsFoundInLogs": 0
       }
     }
@@ -1466,7 +1466,7 @@
         "archived": false,
         "pushedAt": "2024-08-16T21:56:14Z",
         "openIssues": 400,
-        "stars": 23514
+        "stars": 23515
       }
     },
     {
@@ -1497,7 +1497,7 @@
         "repo": "better-auth/better-auth",
         "archived": false,
         "pushedAt": "2026-12-01T17:05:04Z",
-        "openIssues": 1008,
+        "openIssues": 1011,
         "stars": 30954
       }
     },
@@ -1514,7 +1514,7 @@
         "archived": false,
         "pushedAt": "2026-07-22T19:42:19Z",
         "openIssues": 612,
-        "stars": 28390
+        "stars": 28391
       }
     },
     {
@@ -1544,9 +1544,9 @@
       "github": {
         "repo": "nestjs/nest",
         "archived": false,
-        "pushedAt": "2026-12-01T07:46:59Z",
-        "openIssues": 48,
-        "stars": 77237
+        "pushedAt": "2026-12-02T00:52:53Z",
+        "openIssues": 49,
+        "stars": 77245
       }
     },
     {
@@ -1578,7 +1578,7 @@
         "archived": false,
         "pushedAt": "2026-11-29T13:08:51Z",
         "openIssues": 10,
-        "stars": 3605
+        "stars": 3606
       }
     },
     {

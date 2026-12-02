@@ -2,19 +2,18 @@
 
 #1 [internal] load build definition from rncli.Dockerfile
 #1 transferring dockerfile: 1.42kB done
-#1 DONE 0.6s
+#1 DONE 0.0s
 
 #2 [internal] load metadata for docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble
-#2 DONE 0.4s
+#2 DONE 0.6s
 
 #3 [internal] load .dockerignore
 #3 transferring context: 2B done
-#3 DONE 0.1s
+#3 DONE 0.0s
 
-#4 [1/4] FROM docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble@sha256:8d221db369c64062a041ae21724057fcd59ddfecb74acf0d15302521816412cb
-#4 resolve docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble@sha256:8d221db369c64062a041ae21724057fcd59ddfecb74acf0d15302521816412cb
-#4 resolve docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble@sha256:8d221db369c64062a041ae21724057fcd59ddfecb74acf0d15302521816412cb 0.1s done
-#4 DONE 0.2s
+#4 [1/4] FROM docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble@sha256:a8d2e593820537e92c1f34bb2e3b6a9b90fe51054f22b58fe9cb862b35a8455e
+#4 resolve docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble@sha256:a8d2e593820537e92c1f34bb2e3b6a9b90fe51054f22b58fe9cb862b35a8455e 0.0s done
+#4 DONE 0.0s
 
 #5 [2/4] RUN apt-get update && apt-get install -y --no-install-recommends unzip xz-utils git && rm -rf /var/lib/apt/lists/*
 #5 CACHED
@@ -27,14 +26,10 @@
 
 #8 exporting to image
 #8 exporting layers done
-#8 exporting manifest sha256:c8da202edb9f4f8af7f638b2db73ea09cfb1bd9d2110a9c98dd7dd62a6f56f2f 0.0s done
-#8 exporting config sha256:18d62ff038ec8685f14170559caee48cad6ba00d4b68b2c1fc830ad5cfbe3825
-#8 exporting config sha256:18d62ff038ec8685f14170559caee48cad6ba00d4b68b2c1fc830ad5cfbe3825 0.1s done
-#8 exporting attestation manifest sha256:958e3fabd7b92320ce206a59ef0638d7d27a38f2ab8fa433e7b9d9647704a499
-#8 exporting attestation manifest sha256:958e3fabd7b92320ce206a59ef0638d7d27a38f2ab8fa433e7b9d9647704a499 1.0s done
-#8 exporting manifest list sha256:69720b359a6e473b8b36c3c5f85372165cbbb4450aa45132c847007d901b5a31
-#8 exporting manifest list sha256:69720b359a6e473b8b36c3c5f85372165cbbb4450aa45132c847007d901b5a31 0.4s done
-#8 naming to docker.io/library/poc-10-rncli:latest
-#8 naming to docker.io/library/poc-10-rncli:latest 0.0s done
-#8 unpacking to docker.io/library/poc-10-rncli:latest 0.1s done
-#8 DONE 1.8s
+#8 exporting manifest sha256:c8da202edb9f4f8af7f638b2db73ea09cfb1bd9d2110a9c98dd7dd62a6f56f2f done
+#8 exporting config sha256:18d62ff038ec8685f14170559caee48cad6ba00d4b68b2c1fc830ad5cfbe3825 done
+#8 exporting attestation manifest sha256:6896ceddc63f390e23c53bf9f892d016025457efc522edc1e806ee9b1b36808b done
+#8 exporting manifest list sha256:efc3dec2b50545025ffc3971e36d0c6f3efb9026068920f9276da9aecbd63c98 0.0s done
+#8 naming to docker.io/library/poc-10-rncli:latest done
+#8 unpacking to docker.io/library/poc-10-rncli:latest 0.0s done
+#8 DONE 0.1s

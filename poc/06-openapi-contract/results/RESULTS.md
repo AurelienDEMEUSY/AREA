@@ -1,6 +1,6 @@
 # Résultats PoC 06 : contrat OpenAPI
 
-Généré le 2026-12-02T00:18:30.790Z par `run.sh`. Charge machine au lancement : `22.98 19.21 18.25 21/2845 359654` (autres PoC en parallèle, les temps sont indicatifs).
+Généré le 2026-12-02T04:56:42.921Z par `run.sh`. Charge machine au lancement : `1.06 0.65 0.29 5/1966 701001` (autres PoC en parallèle, les temps sont indicatifs).
 
 ## Spécifications générées
 
@@ -19,30 +19,30 @@ Cellule = dérive détectée (nouvel échec par rapport à la version correcte).
 
 | Implémentation | Outil | FP (correct) | rename | omit | 409 non documenté | Temps (s) |
 |---|---|---|---|---|---|---|
-| nest-swagger | vitest | 0 | oui | oui | oui | 1.0 |
-| nest-swagger | prism | 0 | oui | oui | oui | 23.0 |
-| nest-swagger | schemathesis | 3 | oui | oui | oui | 33.8 |
-| nest-swagger | dredd | n/a | n/a | n/a | n/a | 3.1 |
-| nest-zod | vitest | 0 | oui | oui | oui | 1.1 |
-| nest-zod | prism | 0 | oui | oui | oui | 23.1 |
-| nest-zod | schemathesis | 2 | oui | oui | oui | 31.7 |
-| nest-zod | dredd | n/a | n/a | n/a | n/a | 5.2 |
-| fastify-typebox | vitest | 0 | oui | oui | oui | 1.4 |
-| fastify-typebox | prism | 0 | oui | oui | oui | 23.0 |
-| fastify-typebox | schemathesis | 4 | oui | oui | oui | 34.5 |
-| fastify-typebox | dredd | n/a | n/a | n/a | n/a | 3.1 |
-| hono-zod-openapi | vitest | 0 | oui | oui | oui | 1.8 |
-| hono-zod-openapi | prism | 0 | oui | oui | oui | 23.5 |
-| hono-zod-openapi | schemathesis | 3 | oui | oui | oui | 34.0 |
-| hono-zod-openapi | dredd | n/a | n/a | n/a | n/a | 3.1 |
-| fastapi | vitest | 0 | oui | oui | oui | 1.1 |
-| fastapi | prism | 0 | oui | oui | oui | 23.5 |
-| fastapi | schemathesis | 1 | oui | oui | oui | 34.0 |
-| fastapi | dredd | n/a | n/a | n/a | n/a | 2.9 |
-| orpc | vitest | 0 | oui | oui | oui | 1.8 |
-| orpc | prism | 0 | oui | oui | oui | 22.0 |
-| orpc | schemathesis | 2 | oui | oui | oui | 32.1 |
-| orpc | dredd | n/a | n/a | n/a | n/a | 6.2 |
+| nest-swagger | vitest | 0 | oui | oui | oui | 0.8 |
+| nest-swagger | prism | 0 | oui | oui | oui | 2.3 |
+| nest-swagger | schemathesis | 3 | oui | oui | oui | 8.1 |
+| nest-swagger | dredd | n/a | n/a | n/a | n/a | 0.7 |
+| nest-zod | vitest | 0 | oui | oui | oui | 0.8 |
+| nest-zod | prism | 0 | oui | oui | oui | 2.3 |
+| nest-zod | schemathesis | 2 | oui | oui | oui | 8.0 |
+| nest-zod | dredd | n/a | n/a | n/a | n/a | 0.8 |
+| fastify-typebox | vitest | 0 | oui | oui | oui | 0.8 |
+| fastify-typebox | prism | 0 | oui | oui | oui | 2.3 |
+| fastify-typebox | schemathesis | 4 | oui | oui | oui | 8.0 |
+| fastify-typebox | dredd | n/a | n/a | n/a | n/a | 0.7 |
+| hono-zod-openapi | vitest | 0 | oui | oui | oui | 0.8 |
+| hono-zod-openapi | prism | 0 | oui | oui | oui | 2.4 |
+| hono-zod-openapi | schemathesis | 3 | oui | oui | oui | 8.0 |
+| hono-zod-openapi | dredd | n/a | n/a | n/a | n/a | 0.7 |
+| fastapi | vitest | 0 | oui | oui | oui | 0.8 |
+| fastapi | prism | 0 | oui | oui | oui | 2.3 |
+| fastapi | schemathesis | 1 | oui | oui | oui | 7.8 |
+| fastapi | dredd | n/a | n/a | n/a | n/a | 0.7 |
+| orpc | vitest | 0 | oui | oui | oui | 0.8 |
+| orpc | prism | 0 | oui | oui | oui | 2.4 |
+| orpc | schemathesis | 2 | oui | oui | oui | 8.0 |
+| orpc | dredd | n/a | n/a | n/a | n/a | 0.7 |
 
 ## Détail des faux positifs (version correcte)
 

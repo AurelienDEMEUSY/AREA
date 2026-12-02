@@ -1,23 +1,23 @@
-FULLRUN-naive-9cf75336-START'
-2026-12-02 00:01:52.757 UTC [316] LOG:  execute <unnamed>: INSERT INTO run_tokens (user_id, provider, token_enc, key_version) VALUES ($1, 'google', '\x00', $2) RETURNING id
-2026-12-02 00:01:52.757 UTC [316] DETAIL:  Parameters: $1 = '1', $2 = '2'
-2026-12-02 00:01:52.759 UTC [316] LOG:  execute <unnamed>: UPDATE run_tokens SET token_enc = $1 WHERE id = $2
-2026-12-02 00:01:52.759 UTC [316] DETAIL:  Parameters: $1 = '\x010002134b3296c238e82a5ea487632f271d78c9e62d983bb478dfcf1361faf217a59d0f1b394e26833e15c982f7917ad3782a38d8895fa6c22a2be4b535b6d8f12f6b49ff4bc00dac3b67b44ce1e99ab13b2c292c5f7f8ddd27', $2 = '1'
-2026-12-02 00:01:52.762 UTC [316] LOG:  execute <unnamed>: INSERT INTO run_tokens (user_id, provider, token_enc, key_version) VALUES ($1, 'google', '\x00', $2) RETURNING id
-2026-12-02 00:01:52.762 UTC [316] DETAIL:  Parameters: $1 = '2', $2 = '2'
-2026-12-02 00:01:52.763 UTC [316] LOG:  execute <unnamed>: UPDATE run_tokens SET token_enc = $1 WHERE id = $2
-2026-12-02 00:01:52.763 UTC [316] DETAIL:  Parameters: $1 = '\x01000214bed4d78cedfb4af88038e32b22aadb284b3cf891a4c1d046bc0de3c07a5441e28a82c5649f3bdc836bfe23e95414274394297bbfedb67fee8caa6ed2fa7b04c72e7d0153f6597a9755194a9f698947a0c15899ad1c82', $2 = '2'
-2026-12-02 00:01:52.765 UTC [316] LOG:  execute <unnamed>: INSERT INTO run_tokens (user_id, provider, token_enc, key_version) VALUES ($1, 'google', '\x00', $2) RETURNING id
-2026-12-02 00:01:52.765 UTC [316] DETAIL:  Parameters: $1 = '3', $2 = '2'
-2026-12-02 00:01:52.766 UTC [316] LOG:  execute <unnamed>: UPDATE run_tokens SET token_enc = $1 WHERE id = $2
-2026-12-02 00:01:52.766 UTC [316] DETAIL:  Parameters: $1 = '\x010002e8cc54beff360c0a8927c62c1c74c5690faf443e0a448a9140a2a2f1298d41627ebf6d0e7587d0d1c2d7a4591a3b1cfc0ad761cad6b000328be2a0d97758f399d66c492863c392266070f778109017a6236ef46964bd52', $2 = '3'
-2026-12-02 00:01:52.768 UTC [316] LOG:  execute <unnamed>: INSERT INTO run_tokens (user_id, provider, token_enc, key_version) VALUES ($1, 'google', '\x00', $2) RETURNING id
-2026-12-02 00:01:52.768 UTC [316] DETAIL:  Parameters: $1 = '4', $2 = '2'
-2026-12-02 00:01:52.782 UTC [316] LOG:  execute <unnamed>: UPDATE run_tokens SET token_enc = $1 WHERE id = $2
-2026-12-02 00:01:52.782 UTC [316] DETAIL:  Parameters: $1 = '\x010002727ec04405e217a084ea894eae5aeb92ac78ba7a50d70e9cd1db304a7c9c68e5c624889cc7e84d9eef9e40b92c64e8d1767ef375b2d6abf996771122e0709a25e801cd596486f931903b2add1877457255802ea62804eb', $2 = '4'
-2026-12-02 00:01:52.785 UTC [316] LOG:  execute <unnamed>: INSERT INTO run_tokens (user_id, provider, token_enc, key_version) VALUES ($1, 'google', '\x00', $2) RETURNING id
-2026-12-02 00:01:52.785 UTC [316] DETAIL:  Parameters: $1 = '5', $2 = '2'
-2026-12-02 00:01:52.786 UTC [316] LOG:  execute <unnamed>: UPDATE run_tokens SET token_enc = $1 WHERE id = $2
-2026-12-02 00:01:52.786 UTC [316] DETAIL:  Parameters: $1 = '\x0100024b82acceaab80349495842a05386cf02dce4712730ab8d5a69c84c7f7db45a62d0c4e5d6d28d1da2f81a51f33ab2a5c8646255f5a504dad7e891530e3eb544ad12cd4416c1176db27dd0761e33a95f1a03e2e121d6f5b6', $2 = '5'
-2026-12-02 00:01:52.787 UTC [316] LOG:  statement: SELECT id, user_id, token_enc FROM run_tokens ORDER BY id
-2026-12-02 00:01:52.793 UTC [315] LOG:  statement: SELECT 'FULLRUN-naive-9cf75336-END
+FULLRUN-naive-406241ba-START'
+2026-12-02 04:52:48.035 UTC [110] LOG:  execute <unnamed>: INSERT INTO run_tokens (user_id, provider, token_enc, key_version) VALUES ($1, 'google', '\x00', $2) RETURNING id
+2026-12-02 04:52:48.035 UTC [110] DETAIL:  Parameters: $1 = '1', $2 = '2'
+2026-12-02 04:52:48.036 UTC [110] LOG:  execute <unnamed>: UPDATE run_tokens SET token_enc = $1 WHERE id = $2
+2026-12-02 04:52:48.036 UTC [110] DETAIL:  Parameters: $1 = '\x01000284c391a4541d7d6cd5287284de2e71924d127db952ffcf50aa991b7d4ac303e542eeaf4e3467d094ca301141d409d5864124e31936b773ee8858002eade8b3d993280ff62c210841f4ff06fc398c8bd4ee7cbb31261d8e', $2 = '1'
+2026-12-02 04:52:48.038 UTC [110] LOG:  execute <unnamed>: INSERT INTO run_tokens (user_id, provider, token_enc, key_version) VALUES ($1, 'google', '\x00', $2) RETURNING id
+2026-12-02 04:52:48.038 UTC [110] DETAIL:  Parameters: $1 = '2', $2 = '2'
+2026-12-02 04:52:48.039 UTC [110] LOG:  execute <unnamed>: UPDATE run_tokens SET token_enc = $1 WHERE id = $2
+2026-12-02 04:52:48.039 UTC [110] DETAIL:  Parameters: $1 = '\x0100021b26b50f54347d88f3e393fe0f424d65e9d1829b6525b375de28dd2241f5eef0be835b3bd100f9616eb3bd49b7a76fd48051878aac99c7740b2a823c81f674c6af3ba7b2682248d875f3c4929cdad6d7afe586a43f40dc', $2 = '2'
+2026-12-02 04:52:48.040 UTC [110] LOG:  execute <unnamed>: INSERT INTO run_tokens (user_id, provider, token_enc, key_version) VALUES ($1, 'google', '\x00', $2) RETURNING id
+2026-12-02 04:52:48.040 UTC [110] DETAIL:  Parameters: $1 = '3', $2 = '2'
+2026-12-02 04:52:48.041 UTC [110] LOG:  execute <unnamed>: UPDATE run_tokens SET token_enc = $1 WHERE id = $2
+2026-12-02 04:52:48.041 UTC [110] DETAIL:  Parameters: $1 = '\x010002554f65d1f82809cf3deb2a344851acf4b261bf9a54f14d3c8ad7345d526541975a1b6248f38050953d4f1c3a08e717ae7fa27cb7fbc131719b5f1a7f43e2dc9719345f8cf63b1d9e262ad42765347caa4b35935acfeb25', $2 = '3'
+2026-12-02 04:52:48.043 UTC [110] LOG:  execute <unnamed>: INSERT INTO run_tokens (user_id, provider, token_enc, key_version) VALUES ($1, 'google', '\x00', $2) RETURNING id
+2026-12-02 04:52:48.043 UTC [110] DETAIL:  Parameters: $1 = '4', $2 = '2'
+2026-12-02 04:52:48.043 UTC [110] LOG:  execute <unnamed>: UPDATE run_tokens SET token_enc = $1 WHERE id = $2
+2026-12-02 04:52:48.043 UTC [110] DETAIL:  Parameters: $1 = '\x01000269d635c23d21f8d95346c1b63516857c91d916f4abad23ad26db00a59b7e584fd46862a77d5a559a7d0c0289b37d26e79e0b4d5e9da9cbce3df535eccad45a306ad92be906442b1210e78bae065f17dad5ee6bb7af3ae6', $2 = '4'
+2026-12-02 04:52:48.045 UTC [110] LOG:  execute <unnamed>: INSERT INTO run_tokens (user_id, provider, token_enc, key_version) VALUES ($1, 'google', '\x00', $2) RETURNING id
+2026-12-02 04:52:48.045 UTC [110] DETAIL:  Parameters: $1 = '5', $2 = '2'
+2026-12-02 04:52:48.045 UTC [110] LOG:  execute <unnamed>: UPDATE run_tokens SET token_enc = $1 WHERE id = $2
+2026-12-02 04:52:48.045 UTC [110] DETAIL:  Parameters: $1 = '\x010002e4f071a5b93275f34240160a7980321decd784050bafd4aca1766e0c9b4e2bf4a547a26ff55d0b5a71f62b616b47fba1e87b0beb80e9515667520e899158a37f1b68c228a3150dc57bed73f6783c6e28258c4afd8e90d6', $2 = '5'
+2026-12-02 04:52:48.046 UTC [110] LOG:  statement: SELECT id, user_id, token_enc FROM run_tokens ORDER BY id
+2026-12-02 04:52:48.051 UTC [109] LOG:  statement: SELECT 'FULLRUN-naive-406241ba-END

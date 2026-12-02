@@ -1,0 +1,89 @@
+
+added 37 packages in 277ms
+05:14:55 == postgres
+05:14:58    cold start #1: 2985 ms
+05:15:02    cold start #2: 3421 ms
+05:15:06    cold start #3: 3333 ms
+05:15:23    version 18.7 (Debian 18.7-1.pgdg13+5)
+05:15:27    dedup on_conflict_do_nothing_returning: correct=true median=14931 ops/s winners=1000/1000/1000
+05:15:27    atomicity: {"pass":true,"rolledBack":{"events":0,"executions":0,"jobs":0},"committed":{"events":1,"executions":1,"jobs":1}}
+05:15:27    ddl: {"schemaRolledBack":true,"tableExists":false,"columnExists":false,"steps":[{"sql":"CREATE TABLE ddl_probe(id INT PRIMARY KEY)","ok":true},{"sql":"ALTER TABLE ddl_probe ADD COLUMN n
+05:15:28    json: {"containment":{"indexUsed":true,"rowsReturned":10,"expectedRows":10,"plan":"[{\"QUERY PLAN\":\"Bitmap Heap Scan on nodes  (cost=12.82..20.44 rows=2 width=8)\"},{\"QUERY PLAN\":\" 
+05:15:28    cascade: {"pass":true,"remainingForDeletedUser":{"users":0,"oauth_tokens":0,"workflows":0,"nodes":0,"hook_events":0,"executions":0},"otherUserIntact":true}
+05:15:29    skipLocked: {"supported":true,"pass":true,"twoWorkers":{"idA":"3","idB":"4","distinct":true,"waitMs":1},"workers":{"workers":10,"jobs":1000,"claimed":1000,"unique":1000,"ms":636,"errors":{}}}
+05:15:30 == mysql84
+05:15:42    cold start #1: 12779 ms
+05:15:56    cold start #2: 11086 ms
+05:16:09    cold start #3: 10693 ms
+05:16:26    version 8.4.13
+05:16:39    dedup insert_ignore: correct=false median=5019 ops/s winners=1000/1000/1000
+05:16:51    dedup odku_default_flags: correct=false median=5765 ops/s winners=20000/20000/20000
+05:17:03    dedup odku_no_found_rows: correct=false median=5709 ops/s winners=1000/1000/999
+05:17:03    atomicity: {"pass":true,"rolledBack":{"events":0,"executions":0,"jobs":0},"committed":{"events":1,"executions":1,"jobs":1}}
+05:17:03    ddl: {"schemaRolledBack":false,"tableExists":true,"columnExists":true,"steps":[{"sql":"CREATE TABLE ddl_probe(id INT PRIMARY KEY)","ok":true},{"sql":"ALTER TABLE ddl_probe ADD COLUMN no
+05:17:04    json: {"generated_column":{"indexUsed":true,"rowsReturned":10,"expectedRows":10,"plan":"[{\"id\":1,\"select_type\":\"SIMPLE\",\"table\":\"nodes\",\"partitions\":null,\"type\":\"ref\",\"p
+05:17:05    cascade: {"pass":true,"remainingForDeletedUser":{"users":0,"oauth_tokens":0,"workflows":0,"nodes":0,"hook_events":0,"executions":0},"otherUserIntact":true}
+05:17:11    skipLocked: {"supported":true,"pass":true,"twoWorkers":{"idA":"3","idB":"4","distinct":true,"waitMs":0},"workers":{"workers":10,"jobs":1000,"claimed":1000,"unique":1000,"ms":6818,"errors":{"ER
+05:17:14 == mysql97
+05:17:23    cold start #1: 8686 ms
+05:17:37    cold start #2: 12920 ms
+05:17:52    cold start #3: 12618 ms
+05:18:08    version 9.7.4
+05:18:18    dedup insert_ignore: correct=false median=5931 ops/s winners=1000/1000/1000
+05:18:31    dedup odku_default_flags: correct=false median=5527 ops/s winners=20000/20000/20000
+05:18:48    dedup odku_no_found_rows: correct=true median=3257 ops/s winners=1000/1000/1000
+05:18:48    atomicity: {"pass":true,"rolledBack":{"events":0,"executions":0,"jobs":0},"committed":{"events":1,"executions":1,"jobs":1}}
+05:18:48    ddl: {"schemaRolledBack":false,"tableExists":true,"columnExists":true,"steps":[{"sql":"CREATE TABLE ddl_probe(id INT PRIMARY KEY)","ok":true},{"sql":"ALTER TABLE ddl_probe ADD COLUMN no
+05:18:49    json: {"generated_column":{"indexUsed":true,"rowsReturned":10,"expectedRows":10,"plan":"[{\"EXPLAIN\":\"-> Covering index lookup on nodes using nodes_repo_idx (trigger_repo = 'org/repo-4
+05:18:49    cascade: {"pass":false,"remainingForDeletedUser":{"users":0,"oauth_tokens":0,"workflows":0,"nodes":0,"hook_events":4,"executions":0},"otherUserIntact":true}
+05:18:51    skipLocked: {"supported":true,"pass":true,"twoWorkers":{"idA":"3","idB":"4","distinct":true,"waitMs":0},"workers":{"workers":10,"jobs":1000,"claimed":1000,"unique":1000,"ms":1434,"errors":{"ER
+05:18:54 == mariadb
+05:19:03    cold start #1: 9019 ms
+05:19:10    cold start #2: 6152 ms
+05:19:19    cold start #3: 8012 ms
+05:19:36    version 11.8.10-MariaDB-ubu2404
+05:19:39    dedup insert_ignore: correct=false median=17827 ops/s winners=1000/995/999
+05:19:42    dedup odku_default_flags: correct=false median=22236 ops/s winners=19677/19788/19560
+05:19:45    dedup odku_no_found_rows: correct=false median=23631 ops/s winners=990/992/991
+05:19:48    dedup insert_ignore_returning: correct=false median=20312 ops/s winners=992/1000/993
+05:19:48    atomicity: {"pass":true,"rolledBack":{"events":0,"executions":0,"jobs":0},"committed":{"events":1,"executions":1,"jobs":1}}
+05:19:48    ddl: {"schemaRolledBack":false,"tableExists":true,"columnExists":true,"steps":[{"sql":"CREATE TABLE ddl_probe(id INT PRIMARY KEY)","ok":true},{"sql":"ALTER TABLE ddl_probe ADD COLUMN no
+05:20:21    json: {"generated_column":{"indexUsed":true,"rowsReturned":10,"expectedRows":10,"plan":"[{\"id\":1,\"select_type\":\"SIMPLE\",\"table\":\"nodes\",\"type\":\"ref\",\"possible_keys\":\"nod
+05:20:21    cascade: {"pass":true,"remainingForDeletedUser":{"users":0,"oauth_tokens":0,"workflows":0,"nodes":0,"hook_events":0,"executions":0},"otherUserIntact":true}
+05:20:22    skipLocked: {"supported":true,"pass":true,"twoWorkers":{"idA":"3","idB":"4","distinct":true,"waitMs":0},"workers":{"workers":10,"jobs":1000,"claimed":1000,"unique":1000,"ms":670,"errors":{"ER_
+05:20:22 == mongo
+05:20:23    cold start #1: 953 ms
+05:20:25    cold start #2: 944 ms
+05:20:26    cold start #3: 1043 ms
+05:20:51    dedup insert_unique_index: correct=true median=8501 ops/s winners=1000/1000/1000
+05:20:58    dedup upsert_setOnInsert: correct=true median=9080 ops/s winners=1000/1000/1000
+05:20:58    atomicity: {"pass":true,"rolledBack":{"events":0,"executions":0,"jobs":0},"committed":{"events":1,"executions":1,"jobs":1}}
+05:20:58    ddl: {"schemaRolledBack":true,"tableExists":false,"indexes":[],"steps":[{"op":"createCollection ddl_probe","ok":true},{"op":"createIndex {note:1}","ok":true},{"op":"insert _id:1","ok":t
+05:20:59    json: {"dotted_path_index":{"indexUsed":true,"rowsReturned":10,"expectedRows":10,"plan":"{\"isCached\":false,\"stage\":\"FETCH\",\"inputStage\":{\"stage\":\"IXSCAN\",\"keyPattern\":{\"co
+05:21:00    cascade: {"pass":false,"nativeCascade":false,"remainingAfterUserDeleteOnly":{"users":0,"oauth_tokens":2,"workflows":3,"nodes":12,"hook_events":6,"executions":6},"manualTransaction":{"remain
+05:21:01    skipLocked: {"supported":false,"note":"pas de SKIP LOCKED ; findOneAndUpdate atomique utilisé à la place","workers":{"workers":10,"jobs":1000,"claimed":1000,"unique":1000,"ms":1311,"errors":{}
+05:21:02 == sqlite
+05:21:02    version 3.54.1
+05:21:12    dedup on_conflict_do_nothing_returning: correct=true median=13056 ops/s winners=1000/1000/1000
+05:21:28    dedup begin_immediate_on_conflict_returning: correct=true median=4509 ops/s winners=1000/1000/1000
+05:21:28    atomicity: {"pass":true,"rolledBack":{"events":0,"executions":0,"jobs":0},"committed":{"events":1,"executions":1,"jobs":1}}
+05:21:28    ddl: {"schemaRolledBack":true,"tableExists":false,"columnExists":false,"steps":[{"sql":"CREATE TABLE ddl_probe(id INT PRIMARY KEY)","ok":true},{"sql":"ALTER TABLE ddl_probe ADD COLUMN n
+05:21:28    json: {"expression_index":{"indexUsed":true,"rowsReturned":10,"expectedRows":10,"plan":"[{\"id\":3,\"parent\":0,\"notused\":50,\"detail\":\"SEARCH nodes USING COVERING INDEX nodes_repo_i
+05:21:28    cascade (PRAGMA foreign_keys=OFF, défaut SQLite): {"pass":false,"remainingForDeletedUser":{"users":0,"oauth_tokens":2,"workflows":3,"nodes":12,"hook_events":6,"executions":6},"otherUserIntact":true}
+05:21:28    cascade: {"pass":true,"remainingForDeletedUser":{"users":0,"oauth_tokens":0,"workflows":0,"nodes":0,"hook_events":0,"executions":0},"otherUserIntact":true}
+05:21:30    skipLocked: {"supported":false,"skipLockedSyntax":"ERR_SQLITE_ERROR near \"FOR\": syntax error","note":"UPDATE ... RETURNING atomique (un seul écrivain à la fois)","workers":{"workers":10,"job
+05:21:30 == cockroach
+05:21:31    cold start #1: 1456 ms
+05:21:33    cold start #2: 1111 ms
+05:21:35    cold start #3: 1806 ms
+05:21:52    version CockroachDB CCL v26.4.1 (x86_64-pc-linux-gnu, built 2026/11/12 19:17:49, go1.26.10)
+05:22:08    dedup on_conflict_do_nothing_returning: correct=true median=5734 ops/s winners=1000/1000/1000
+05:22:08    atomicity: {"pass":true,"rolledBack":{"events":0,"executions":0,"jobs":0},"committed":{"events":1,"executions":1,"jobs":1}}
+05:22:09    ddl: {"schemaRolledBack":false,"tableExists":true,"columnExists":true,"steps":[{"sql":"CREATE TABLE ddl_probe(id INT PRIMARY KEY)","ok":true},{"sql":"ALTER TABLE ddl_probe ADD COLUMN no
+05:22:09    ddl (autocommit_before_ddl=false): {"schemaRolledBack":true,"tableExists":false,"columnExists":false,"steps":[{"sql":"CREATE TABLE ddl_probe(id INT PRIMARY KEY)","ok":true},{"sql":"ALTER TABLE ddl_probe ADD COLUMN n
+05:22:12    json: {"containment":{"indexUsed":true,"rowsReturned":10,"expectedRows":10,"plan":"[{\"info\":\"distribution: local\"},{\"info\":\"\"},{\"info\":\"• scan\"},{\"info\":\"  estimated row c
+05:22:12    cascade: {"pass":true,"remainingForDeletedUser":{"users":0,"oauth_tokens":0,"workflows":0,"nodes":0,"hook_events":0,"executions":0},"otherUserIntact":true}
+05:22:15    skipLocked: {"supported":true,"pass":true,"twoWorkers":{"idA":"1232465207950147585","idB":"1232465207950213121","distinct":true,"waitMs":0},"workers":{"workers":10,"jobs":1000,"claimed":1000,"
+05:22:17 results written to /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/03-database-dedup/results/results.json
+RESULTS.md écrit
+PoC 03 terminé en 442 s

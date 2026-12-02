@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<testsuites errors="0" failures="3" skipped="0" tests="4" time="4.126539">
-  <testsuite name="schemathesis" hostname="cachyos-x8664" errors="0" failures="3" skipped="0" tests="4" time="4.126539">
-    <testcase name="POST /workflows" time="2.744678">
-      <failure type="failure" message="ST108">1. Test Case ID: xaAWfy
+<testsuites errors="0" failures="3" skipped="0" tests="4" time="3.124448">
+  <testsuite name="schemathesis" hostname="cachyos-x8664" errors="0" failures="3" skipped="0" tests="4" time="3.124448">
+    <testcase name="POST /workflows" time="2.088569">
+      <failure type="failure" message="ST108">1. Test Case ID: SabydQ
 
 - ST108 Response violates schema
 
@@ -49,7 +49,7 @@
 Reproduce with:
 
     curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "0", "enabled": false}' http://127.0.0.1:44014/workflows</failure>
-      <failure type="failure" message="ST105">1. Test Case ID: LWXqKJ
+      <failure type="failure" message="ST105">1. Test Case ID: Uw5vVl
 
 - ST105 Undocumented Content-Type
 
@@ -66,8 +66,8 @@ Reproduce with:
 
     ⚠️  Request body contains non-printable characters. Actual value: b'\x00'</failure>
     </testcase>
-    <testcase name="GET /me" time="0.050068">
-      <failure type="failure" message="ST204">1. Test Case ID: VQQ0F7
+    <testcase name="GET /me" time="0.049018">
+      <failure type="failure" message="ST204">1. Test Case ID: 4qxvbG
 
 - ST204 Wrong response to undeclared method
 
@@ -83,8 +83,8 @@ Reproduce with:
 
     curl -X TRACE -H 'Authorization: [Filtered]' http://127.0.0.1:44014/me</failure>
     </testcase>
-    <testcase name="GET /workflows/{id}" time="0.092427">
-      <failure type="failure" message="ST108">1. Test Case ID: ppOfKN
+    <testcase name="GET /workflows/{id}" time="0.078098">
+      <failure type="failure" message="ST108">1. Test Case ID: AEoFNl
 
 - ST108 Response violates schema
 
@@ -132,6 +132,6 @@ Reproduce with:
 
     curl -X GET -H 'Authorization: [Filtered]' http://127.0.0.1:44014/workflows/wf_4</failure>
     </testcase>
-    <testcase name="Stateful tests" time="1.239367" />
+    <testcase name="Stateful tests" time="0.908763" />
   </testsuite>
 </testsuites>

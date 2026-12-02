@@ -1,0 +1,2 @@
+=== 06:42:40 run_script pnpm packages/shared build
+$ tsc -p tsconfig.build.json

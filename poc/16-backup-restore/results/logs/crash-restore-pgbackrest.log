@@ -1,0 +1,18 @@
+ Volume poc-16-pgbackrest_pgdata Creating 
+ Volume poc-16-pgbackrest_pgdata Created 
+ Container poc-16-pgbackrest-db-run-94105b73ca9d Creating 
+ Container poc-16-pgbackrest-db-run-94105b73ca9d Created 
+2026-12-02 05:59:04.926 P00   INFO: restore command begin 2.60.1: --delta --exec-id=1-157aec5b --lock-path=/tmp/pgbackrest --log-level-console=info --log-level-file=off --pg1-path=/var/lib/postgresql/18/docker --repo1-path=/backups/pgbackrest --stanza=area --type=default
+2026-12-02 05:59:04.927 P00   WARN: --delta or --force specified but unable to find 'PG_VERSION' or 'backup.manifest' in '/var/lib/postgresql/18/docker' to confirm that this is a valid $PGDATA directory. --delta and --force have been disabled and if any files exist in the destination directories the restore will be aborted.
+2026-12-02 05:59:04.931 P00   INFO: repo1: restore backup set 20261202-055835F, recovery will start at 2026-12-02 05:58:35
+2026-12-02 05:59:05.967 P00   INFO: write updated /var/lib/postgresql/18/docker/postgresql.auto.conf
+2026-12-02 05:59:05.972 P00   INFO: restore global/pg_control (performed last to ensure aborted restores cannot be started)
+2026-12-02 05:59:05.973 P00   INFO: restore size = 147.7MB, file total = 1394
+2026-12-02 05:59:05.973 P00   INFO: restore command end: completed successfully (1048ms)
+ Container poc-16-pgbackrest-db-1 Creating 
+ Container poc-16-pgbackrest-db-1 Created 
+ Container poc-16-pgbackrest-db-1 Starting 
+ Container poc-16-pgbackrest-db-1 Started 
+ Container poc-16-pgbackrest-db-1 Waiting 
+ Container poc-16-pgbackrest-db-1 Healthy 
+restauration terminée

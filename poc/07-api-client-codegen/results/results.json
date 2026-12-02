@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-02T00:22:04.973Z",
-  "load": "15.95 20.45 19.62 5/2687 459810",
+  "generatedAt": "2026-12-02T04:55:47.096Z",
+  "load": "1.06 0.65 0.29 1/1979 700986",
   "node": "v24.22.3",
   "versions": {
     "@hey-api/openapi-ts": "0.99.0",
@@ -22,7 +22,7 @@
   "results": {
     "hey-api": {
       "command": "npx openapi-ts -i openapi.json -o gen/hey-api -p @hey-api/client-fetch @tanstack/react-query --no-log-file -s",
-      "generationMs": 611,
+      "generationMs": 426,
       "generationOk": true,
       "files": 17,
       "tsFiles": 17,
@@ -49,7 +49,7 @@
     },
     "orval": {
       "command": "npx orval --config orval.config.ts",
-      "generationMs": 647,
+      "generationMs": 442,
       "generationOk": true,
       "files": 1,
       "tsFiles": 1,
@@ -75,7 +75,7 @@
     },
     "openapi-typescript": {
       "command": "npx openapi-typescript openapi.json -o gen/openapi-typescript/schema.d.ts",
-      "generationMs": 821,
+      "generationMs": 380,
       "generationOk": true,
       "files": 1,
       "tsFiles": 1,
@@ -101,7 +101,7 @@
     },
     "openapi-generator": {
       "command": "docker run --rm --name poc-07-openapi-generator --user 1000:1000 -v \"/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/07-api-client-codegen/:/local\" openapitools/openapi-generator-cli:v7.28.0 generate -i /local/openapi.json -g typescript-fetch -o /local/gen/openapi-generator --additional-properties=supportsES6=true",
-      "generationMs": 33396,
+      "generationMs": 1056,
       "generationOk": true,
       "files": 17,
       "tsFiles": 9,
@@ -126,7 +126,7 @@
     },
     "kubb": {
       "command": "npx kubb generate --config kubb.config.ts",
-      "generationMs": 905,
+      "generationMs": 320,
       "generationOk": true,
       "files": 24,
       "tsFiles": 24,
@@ -152,7 +152,7 @@
     },
     "swagger-typescript-api": {
       "command": "npx swagger-typescript-api generate --path openapi.json --output gen/swagger-typescript-api --name api.ts",
-      "generationMs": 1621,
+      "generationMs": 635,
       "generationOk": true,
       "files": 1,
       "tsFiles": 1,

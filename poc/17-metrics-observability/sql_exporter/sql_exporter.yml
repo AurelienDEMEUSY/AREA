@@ -1,0 +1,11 @@
+# (4) sql_exporter : métriques calculées au scrape par des requêtes SQL, sans code applicatif.
+global:
+  scrape_timeout: 10s
+  scrape_timeout_offset: 500ms
+  min_interval: 0s
+  max_connections: 3
+  max_idle_connections: 3
+target:
+  data_source_name: 'postgres://area_metrics:poc-metrics@127.0.0.1:48010/area?sslmode=disable'
+  collectors: [area]
+collector_files: ['/config/*.collector.yml']

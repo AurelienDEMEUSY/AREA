@@ -118,12 +118,12 @@ doc.addPageTemplates([
 P("<b>Comment lire ce document.</b> Chaque choix est remis en cause face à <b>au moins quatre concurrents</b>, avec deux "
   "types de preuves : (1) une recherche documentaire sur sources primaires (documentations, dépôts, registres npm/PyPI et "
   "API GitHub interrogés les 1er et 2 décembre 2026, synthèse dans " + c("reports/Meilleure stack AREA comparatif.md") +
-  ") ; (2) <b>13 PoC exécutés</b>, un dossier par question dans " + c("poc/") + ", chacun avec son " + c("run.sh") +
-  ", son code et ses résultats bruts. <b>Avertissement sur les chiffres :</b> les 13 PoC ont tourné <b>en parallèle sur "
-  "la même machine</b> (16 CPU, 16 Go, charge moyenne 15 à 30). Les durées et débits sont donc <b>indicatifs</b> : ils "
-  "servent à comparer des ordres de grandeur, pas des valeurs absolues. Les résultats fonctionnels (passe / échoue, "
-  "détecté / non détecté, perte / pas de perte) ne dépendent pas de la charge. Trois PoC ont été écourtés (01, 04, 05) : "
-  "les cases non mesurées sont indiquées comme telles.", note)
+  ") ; (2) <b>17 PoC exécutés</b>, un dossier par question dans " + c("poc/") + ", chacun avec son " + c("run.sh") +
+  ", son code et ses résultats bruts. <b>Conditions de mesure :</b> les PoC ont d'abord été développés en parallèle, "
+  "puis <b>tous remesurés un par un sur la machine au repos</b> (16 CPU, 16 Go, charge &lt; 2) le 02/12/2026 entre 05h51 "
+  "et 06h37 : 12 " + c("run.sh") + " sur 12 terminés sans erreur (journal dans " + c("poc/_rerun/") + "). Les PoC 14 à "
+  "17, ajoutés ensuite, ont tourné ensemble juste après ; le PoC 10 (builds Android) a été remesuré seul pour Expo et "
+  "React Native CLI. Les chiffres restent ceux d'une seule machine : ils comparent des ordres de grandeur.", note)
 
 # ---------------------------------------------------------------- 01 synthèse
 H1("La stack retenue en une page")
@@ -144,7 +144,9 @@ T([["Couche", "Retenu (version au 02/12/2026)", "Preuve décisive", "Concurrents
    ["Rate limiting", "@nestjs/throttler 6.8 + rate-limiter-flexible 11.6 (PG)", "PoC 11 : 5/5 tentatives exactes sur 2 instances, Retry-After standard", "Stockage mémoire, express-rate-limit, limiteur better-auth"],
    ["Substitution {{ }}", "Résolveur lexical maison (~85 lignes)", "PoC 12 : 0 exécution, 0 fuite sur 32 attaques", "lodash.template, Nunjucks, Eta, Handlebars, Liquid, JSONata"],
    ["Chiffrement", "AES-256-GCM (node:crypto), AAD par ligne", "PoC 13 : 100 % des altérations détectées ; pgcrypto fuit la clé dans les logs", "pgcrypto, AES-CBC, libsodium, @noble/ciphers"],
-   ["Exploitation", "GitHub Actions + GHCR, git-cliff, Compose + kind, Prometheus + Grafana, pnpm + Turborepo", "Recherche (section 15)", "GitLab CI, release-please, k3d, VictoriaMetrics, Nx, npm"]],
+   ["SSRF", "safeFetch maison sur undici 8.14 + ipaddr.js", "PoC 14 : 0 attaque sur 25, rebinding bloqué, lenteur et taille bornées", "request-filtering-agent, ssrf-req-filter, contrôle DNS, fetch nu"],
+   ["Monorepo et lint", "pnpm 12 + Turborepo 2.11, ESLint 10 (+ oxlint en pré-commit)", "PoC 15 : pnpm seul rapide et strict ; Turbo 0,05 s en cache ; ESLint 6/6 sans bruit", "npm, Yarn, Bun, Nx, Biome, oxlint seul"],
+   ["Exploitation", "GitHub Actions + GHCR, git-cliff, Compose + kind, Prometheus + Grafana", "Recherche, PoC 16 et 17", "GitLab CI, release-please, k3d, VictoriaMetrics"]],
   [0.12, 0.22, 0.4, 0.26])
 P("<b>Fil conducteur.</b> TypeScript partout permet de partager le client Orval, les schémas Zod et les traductions "
   "i18next entre web et mobile. PostgreSQL seul porte les données, la file, les compteurs et les verrous : la "
@@ -155,19 +157,23 @@ P("<b>Fil conducteur.</b> TypeScript partout permet de partager le client Orval,
 # ---------------------------------------------------------------- 02 méthode
 H1("Méthode, preuves et limites")
 T([["PoC", "Question testée", "Candidats", "Statut"],
-   ["01", "Même API (catalogue, validation, OpenAPI) dans 12 frameworks", "NestJS ×2, Fastify, Hono, Express, Adonis, Elysia, FastAPI, Spring, ASP.NET, Huma, Axum", "Tous construits ; charge mesurée pour 2 seulement (interrompu)"],
-   ["02", "Runtimes : débit, mémoire, compatibilité NestJS / pg / pg-boss / Drizzle", "Node 22, 24, 26, Bun, Deno", "Complet (1 run court)"],
-   ["03", "Dédoublonnage concurrent, atomicité, DDL transactionnel, JSON, cascade, SKIP LOCKED", "PostgreSQL, MySQL 8.4 / 9.7, MariaDB, MongoDB, SQLite, CockroachDB", "PostgreSQL complet ; autres à taille réduite"],
-   ["04", "ORM : dédoublonnage, enfilement transactionnel, JSONB, migrations, empreinte", "Drizzle, Prisma, TypeORM, Kysely, MikroORM, Sequelize, pg brut", "Partiel : fonctionnel complet, bench non concluant"],
-   ["05", "Files : transaction, crash, redémarrage, retries, DLQ, cron multi-réplicas, débit", "pg-boss, BullMQ PG, BullMQ Valkey, Graphile, RabbitMQ, SQL maison", "Run de développement complet (617 s)"],
+   ["01", "Même API (catalogue, validation, OpenAPI) dans 12 frameworks", "NestJS ×2, Fastify, Hono, Express, Adonis, Elysia, FastAPI, Spring, ASP.NET, Huma, Axum", "Complet (3 × 10 s, 914 s)"],
+   ["02", "Runtimes : débit, mémoire, compatibilité NestJS / pg / pg-boss / Drizzle", "Node 22, 24, 26, Bun, Deno", "Complet (3 × 10 s)"],
+   ["03", "Dédoublonnage concurrent, atomicité, DDL transactionnel, JSON, cascade, SKIP LOCKED", "PostgreSQL, MySQL 8.4 / 9.7, MariaDB, MongoDB, SQLite, CockroachDB", "Complet (1000 × 20, 3 runs)"],
+   ["04", "ORM : dédoublonnage, enfilement transactionnel, JSONB, migrations, empreinte", "Drizzle, Prisma, TypeORM, Kysely, MikroORM, Sequelize, pg brut", "Complet (100 clés, 3 runs)"],
+   ["05", "Files : transaction, crash, redémarrage, retries, DLQ, cron multi-réplicas, débit", "pg-boss, BullMQ PG, BullMQ Valkey, Graphile, RabbitMQ, SQL maison", "Complet (3 × 20 000 jobs)"],
    ["06", "Contrat OpenAPI et détection de dérive", "6 implémentations × Vitest, Prism, Schemathesis, Dredd", "Complet"],
    ["07", "Génération du client typé", "6 générateurs", "Complet"],
    ["08", "Même builder dans 6 frameworks : poids, axe, parcours clavier", "React, Vue, Svelte, Solid, Angular, Preact", "Complet"],
    ["09", "Accessibilité des builders graphe vs liste", "React Flow, Svelte Flow, Vue Flow, Rete, liste", "Complet"],
-   ["10", "APK signé construit dans Docker", "Expo, Flutter, Kotlin, Capacitor, RN CLI", "4/5 (RN CLI interrompu)"],
+   ["10", "APK signé construit dans Docker", "Expo, Flutter, Kotlin, Capacitor, RN CLI", "5/5 (Expo et RN CLI remesurés seuls)"],
    ["11", "OIDC + PKCE : 8 attaques, liste de redirection, rate limiting", "openid-client, Passport, better-auth, Auth.js, Arctic × 2 IdP", "Complet (19/19 tests)"],
    ["12", "Substitution {{ }} face à 32 payloads", "9 moteurs", "Complet (15/15 tests)"],
-   ["13", "Chiffrement des tokens au repos", "AES-GCM, XChaCha20 ×2, pgcrypto, AES-CBC", "Complet (8/8 tests)"]],
+   ["13", "Chiffrement des tokens au repos", "AES-GCM, XChaCha20 ×2, pgcrypto, AES-CBC", "Complet (8/8 tests)"],
+   ["14", "SSRF : 25 attaques dont rebinding DNS et redirection", "fetch nu, contrôle DNS, request-filtering-agent, ssrf-req-filter, undici", "Complet (11/11 tests)"],
+   ["15", "Gestionnaire de paquets, orchestrateur, lint et format", "npm, pnpm, Yarn ×2, Bun ; Turbo, Nx ; ESLint, Biome, oxlint", "Complet (692 s)"],
+   ["16", "Sauvegarde et restauration", "pg_dump, pg_dumpall, postgres-backup-local, pgBackRest, WAL-G", "Complet"],
+   ["17", "Métriques depuis une seule source", "@prometheus-io/client, sql_exporter, prom-client, OpenTelemetry", "Complet"]],
   [0.05, 0.37, 0.36, 0.22])
 P("Chaque dossier " + c("poc/NN-*/") + " contient un README (question, versions, méthode, résultats, verdict, limites), un "
   + c("run.sh") + " non interactif et " + c("results/") + ". Les notes de recherche (5 volets) sont dans "
@@ -181,12 +187,12 @@ P("<b>PoC 08.</b> Le même builder (déclencheur, réactions ajoutées et suppri
   "clés, validation, bascule FR/EN) a été écrit dans six frameworks, avec la bibliothèque de composants accessibles de "
   "chaque écosystème.")
 T([["Application", "JS gzip", "Paquets", "node_modules", "Build (médiane 3)", "Violations axe WCAG 2.2 AA", "Parcours clavier"],
-   ["React 19.3.1 + react-aria-components + react-i18next", "138,8 Kio", "62", "77 Mo", "0,52 s", "0", "réussi"],
-   ["Vue 3.5.46 + reka-ui + vue-i18n", "78,1 Kio", "86", "75 Mo", "0,48 s", "0", "réussi"],
-   ["Svelte 5.59.2 + bits-ui + svelte-i18n", "68,7 Kio", "159", "60 Mo", "1,62 s", "0", "réussi"],
-   ["Solid 2.0.4 + Kobalte 2.0.0", "57,4 Kio", "101", "73 Mo", "0,33 s", "0", "réussi"],
-   ["Angular 22.3.2 + @angular/aria + ngx-translate", "62,4 Kio", "395", "244 Mo", "1,97 s", "0", "réussi"],
-   ["Preact 11.2.0", "26,6 Kio", "119", "52 Mo", "0,31 s", "0", "réussi"]],
+   ["React 19.3.1 + react-aria-components + react-i18next", "138,8 Kio", "62", "77 Mo", "0,27 s", "0", "réussi"],
+   ["Vue 3.5.46 + reka-ui + vue-i18n", "78,1 Kio", "86", "75 Mo", "0,30 s", "0", "réussi"],
+   ["Svelte 5.59.2 + bits-ui + svelte-i18n", "68,7 Kio", "159", "60 Mo", "1,08 s", "0", "réussi"],
+   ["Solid 2.0.4 + Kobalte 2.0.0", "57,4 Kio", "101", "73 Mo", "0,24 s", "0", "réussi"],
+   ["Angular 22.3.2 + @angular/aria + ngx-translate", "62,4 Kio", "395", "244 Mo", "1,31 s", "0", "réussi"],
+   ["Preact 11.2.0", "26,6 Kio", "119", "52 Mo", "0,25 s", "0", "réussi"]],
   [0.36, 0.09, 0.08, 0.1, 0.12, 0.14, 0.11], hl=[1])
 P("<b>Lecture honnête.</b> L'accessibilité ne départage pas les frameworks : les six obtiennent 0 violation et passent le "
   "parcours clavier. React est le plus lourd (environ deux fois le JS de Vue, Svelte ou Angular) et le plus lent du "
@@ -247,16 +253,17 @@ P("<b>Besoin.</b> Android (iOS en bonus) : lister, activer et désactiver les wo
 P("<b>PoC 10.</b> Une application minimale (liste avec interrupteurs, écran de réglages avec URL persistée, bouton avec "
   "libellé d'accessibilité, FR/EN) a été construite en APK release signé dans Docker, sans aucun compte en ligne.")
 T([["Candidat", "Image", "Build froid", "Rebuild chaud", "Pic mémoire", "APK", "apksigner", "Bibliothèque OIDC/PKCE"],
-   ["Expo SDK 58.1.0 (RN 0.88.1)", "5,16 Go", "493 s", "237 s*", "4 936 Mio", "67,0 Mo (4 ABI)", "ok", "expo-auth-session 58.0.20 (officielle)"],
-   ["Flutter 3.50.1", "9,86 Go", "338 s", "110 s", "3 605 Mio", "48,2 Mo", "ok", "flutter_appauth 13.1.0"],
-   ["Kotlin + Compose", "1,98 Go", "127 s", "99 s", "3 115 Mio", "1,6 Mo", "ok", "AppAuth-Android 0.11.1 (12/2021)"],
-   ["Capacitor 9.0.0", "2,36 Go", "112 s", "33 s", "2 366 Mio", "1,2 Mo", "ok", "plugins communautaires (7.1.0)"],
-   ["React Native CLI 0.88.1", "5,41 Go", "interrompu", "—", "—", "—", "—", "react-native-app-auth 9.1.0"]],
+   ["Expo SDK 58.1.0 (RN 0.88.1)", "5,41 Go", "236 s", "60 s", "5 645 Mio", "67,0 Mo (4 ABI)", "ok", "expo-auth-session 58.0.20 (officielle)"],
+   ["React Native CLI 0.88.1", "5,41 Go", "194 s", "18 s", "4 572 Mio", "60,4 Mo (4 ABI)", "ok", "react-native-app-auth 9.1.0"],
+   ["Flutter 3.50.1*", "9,86 Go", "338 s", "110 s", "3 605 Mio", "48,2 Mo", "ok", "flutter_appauth 13.1.0"],
+   ["Kotlin + Compose*", "1,98 Go", "127 s", "99 s", "3 115 Mio", "1,6 Mo", "ok", "AppAuth-Android 0.11.1 (12/2021)"],
+   ["Capacitor 9.0.0*", "2,36 Go", "112 s", "33 s", "2 366 Mio", "1,2 Mo", "ok", "plugins communautaires (7.1.0)"]],
   [0.2, 0.08, 0.09, 0.1, 0.1, 0.12, 0.08, 0.23], hl=[1])
-P("* rebuild Expo mesuré sans cache Gradle (313 tâches sur 341 relancées), donc pessimiste. Un seul run par candidat, "
-  "machine partagée. Aucune application n'a été lancée sur appareil.", tiny)
-P("<b>Lecture honnête.</b> Expo est le candidat le plus lourd à construire (8 min à froid, ~4,9 Gio de pic, APK de 67 Mo "
-  "avec quatre ABI). Ce coût est payé une fois en CI avec cache, et l'APK peut être réduit en ne gardant que l'ABI "
+P("Expo et React Native CLI remesurés seuls, machine au repos, rebuild avec cache Gradle. * Flutter, Kotlin et "
+  "Capacitor : un run pendant que d'autres PoC tournaient, durées donc pessimistes. Aucune application n'a été lancée "
+  "sur appareil.", tiny)
+P("<b>Lecture honnête.</b> Expo reste le candidat le plus lourd (4 min à froid, ~5,6 Gio de pic, APK de 67 Mo avec "
+  "quatre ABI), mais un rebuild avec cache ne prend qu'une minute, et l'APK peut être réduit en ne gardant que l'ABI "
   "arm64-v8a (à vérifier). Expo est retenu parce qu'il est le seul candidat qui réunit à la fois : du code partagé avec le "
   "web (client Orval, schémas Zod, i18next, TanStack Query), des widgets natifs lus par TalkBack, et une bibliothèque "
   "OIDC officielle, versionnée avec le SDK, qui charge la découverte OIDC à l'exécution (indispensable puisque l'adresse "
@@ -267,7 +274,7 @@ VERDICT("Expo SDK 58 (React Native 0.88.1), expo-auth-session 58.0.20, image de 
 REJ([["Capacitor 9", "Build le plus rapide et APK le plus léger (PoC 10), mais l'interface est une WebView : TalkBack annonce le conteneur et perd le focus (workarounds documentés par Ionic) ; aucun plugin OIDC officiel ; exige JDK 21."],
      ["Flutter 3.50", "Image la plus lourde (9,86 Go, PoC 10) ; Dart, donc rien de partagé avec le web ; la 3.50 déprécie flutter_localizations ; l'image Docker de référence s'arrête à 3.44 ; APK sans permission INTERNET par défaut."],
      ["Kotlin + Compose", "Build et APK les plus légers (PoC 10), meilleure fidélité TalkBack, mais nouveau langage, aucun code partagé, et AppAuth-Android n'a rien publié depuis 12/2021."],
-     ["React Native CLI nu", "Perd expo-auth-session, les config plugins et prebuild, qui rendent le build reproductible ; même image que Expo, build interrompu."],
+     ["React Native CLI nu", "Build un peu plus rapide (194 s, PoC 10), mais perd expo-auth-session, les config plugins et prebuild ; son OIDC dépend d'AppAuth-Android, sans version depuis 12/2021."],
      [".NET MAUI / KMP / NativeScript / Lynx / Tauri", "C#, Kotlin ou Rust sans partage ; MAUI supporté ~18 mois par version ; Lynx et Tauri mobile trop jeunes ou sans OAuth mobile officiel."]])
 
 # ---------------------------------------------------------------- 06 serveur
@@ -275,56 +282,64 @@ H1("Serveur : NestJS 12 sur l'adaptateur Express")
 P("<b>Besoin.</b> OpenAPI complète, erreurs comprises, et testée ; connecteurs enregistrés au démarrage sans toucher au "
   "moteur (ENG-EXT) ; OAuth2/OIDC ; hooks autonomes ; charge dominée par les entrées-sorties vers les API tierces.")
 P("<b>PoC 01.</b> La même API (catalogue de ~23 Ko, " + c("POST /workflows") + " validé, " + c("/openapi.json") + ") a été "
-  "écrite dans 12 frameworks. Tous se construisent et renvoient 201 / 400 structuré. Le banc de charge complet a été "
-  "interrompu ; seuls Hono (≈ 20 900 req/s GET) et Huma/Go (≈ 10 900 req/s) ont été mesurés sur un essai court.")
-T([["Framework", "Construit, 201/400", "OpenAPI servie", "Erreur 400 documentée seule", "Remarque mesurée"],
-   ["NestJS 12 Express / Fastify + nestjs-zod", "oui", "oui (3.0 par défaut)", "non (201 seulement)", "nestjs-zod exige --legacy-peer-deps (peer Nest ≤ 11)"],
-   ["Fastify 5 + TypeBox", "oui", "oui", "non", "handler d'erreur à écrire"],
-   ["Hono 4 + zod-openapi", "oui", "oui", "non", "≈ 20 900 req/s GET, 8 dépendances"],
-   ["Express 5 + Zod", "oui", "document écrit à la main", "non", "aucune génération"],
-   ["AdonisJS 7.7", "oui", "<b>non</b> (aucun outil officiel)", "—", "380 paquets, image 500 Mo"],
-   ["Elysia 1.4 (Bun)", "oui", "oui", "non", "422 à convertir en 400"],
-   ["FastAPI 0.165", "oui", "oui", "422 documenté mais 400 renvoyé", "dérive spec / serveur"],
-   ["Spring Boot 4.2", "oui", "oui (springdoc)", "non", "image 543 Mo"],
-   ["ASP.NET Core 11", "oui", "oui", "non", "ProblemDetails natif, image 391 Mo"],
-   ["Huma 2.41 (Go)", "oui", "oui", "« default » seulement", "≈ 10 900 req/s, 9 Mo de RAM"],
-   ["Axum 0.8 + utoipa", "oui", "oui", "non", "erreur rapportée sous le nom Rust kind au lieu de type"]],
-  [0.24, 0.1, 0.17, 0.19, 0.3], hl=[1])
+  "écrite dans 12 frameworks, puis chargée avec oha (50 connexions, 3 × 10 s, médiane ; serveur épinglé sur 2 CPU). Le "
+  "contrat vérifie 201 avec id, et 400 listant les champs fautifs sous leur nom JSON.")
+T([["Framework", "GET req/s", "POST req/s", "p99 POST", "RSS repos", "Image", "Dép.", "LOC", "DI / modules", "Contrat"],
+   ["NestJS 12.6.3 (Express) + nestjs-zod", "17 019", "37 705", "1,83 ms", "120 Mo", "408 Mo", "105", "45", "oui", "OK"],
+   ["NestJS 12.6.3 (Fastify) + nestjs-zod", "24 394", "64 886", "1,03 ms", "121 Mo", "420 Mo", "86", "46", "oui", "OK"],
+   ["Fastify 5.12.8 + TypeBox", "25 603", "84 908", "0,85 ms", "115 Mo", "355 Mo", "58", "29", "non", "OK"],
+   ["Hono 4.13.23 + zod-openapi", "25 120", "63 999", "1,01 ms", "101 Mo", "344 Mo", "8", "30", "non", "OK"],
+   ["Express 5.3.0 + Zod + zod-openapi", "18 531", "46 563", "1,45 ms", "98 Mo", "343 Mo", "67", "40", "non", "OK"],
+   ["AdonisJS 7.7.2 + VineJS", "12 850", "16 047", "3,73 ms", "138 Mo", "501 Mo", "380", "74", "oui", "OK, <b>pas de spec</b>"],
+   ["Elysia 1.4.32 (Bun 1.4.5)", "59 137", "149 885", "0,54 ms", "51 Mo", "335 Mo", "20", "29", "non", "OK"],
+   ["FastAPI 0.165 (uvicorn, 1 worker)", "985", "11 217", "4,78 ms", "56 Mo", "248 Mo", "20", "29", "partiel", "OK, 422 documenté"],
+   ["Huma 2.41 (Go 1.27)", "15 551", "49 242", "3,07 ms", "13 Mo", "18 Mo", "2", "59", "non", "OK"],
+   ["Spring Boot 4.2 + springdoc", "23 261", "72 219", "1,40 ms", "208 Mo", "543 Mo", "49", "56", "oui", "OK"],
+   ["ASP.NET Core 11 minimal API", "41 854", "85 600", "1,48 ms", "78 Mo", "391 Mo", "2", "21", "oui", "<b>KO</b>"],
+   ["Axum 0.8.9 + utoipa", "14 069", "147 021", "0,55 ms", "5 Mo", "120 Mo", "97", "68", "non", "OK"]],
+  [0.26, 0.07, 0.08, 0.07, 0.07, 0.07, 0.05, 0.05, 0.08, 0.2], hl=[1])
+P("Aucun des 12 ne documente seul l'erreur 400 dans sa spec. ASP.NET échoue au contrat parce qu'il rapporte les "
+  "champs fautifs sous leur nom C# (" + c("Name") + ", " + c("Nodes[0].Type") + ") et non sous leur nom JSON ; Axum "
+  "rapporte " + c("kind") + " au lieu de " + c("type") + ". nestjs-zod 5.6 ne s'installe qu'avec " + c("--legacy-peer-deps") +
+  " (peer déclaré Nest ≤ 11).", small)
 P("<b>Lecture honnête.</b> Aucun framework ne documente seul les réponses d'erreur : c'est un schéma " + c("ErrorResponse") +
-  " commun et un décorateur composite qu'il faudra écrire, quel que soit le choix. Le débit ne départage rien : même le "
-  "pire chiffre TechEmpower de NestJS (5 384 mises à jour/s, round 23, dernier round avant l'archivage du projet en mars "
-  "2026) dépasse de loin la charge d'AREA. NestJS est retenu pour ses modules et son injection de dépendances : un type de "
-  "nœud est un provider qui implémente une interface et s'enregistre au démarrage, exactement ce que demande ENG-EXT. "
-  "L'adaptateur Express est gardé car, avec Fastify ≥ 5.12.1, un " + c("trustProxy") + " numérique ne fait confiance à "
-  "aucun proxy et fausse le rate limiting.")
+  " commun et un décorateur composite qu'il faudra écrire, quel que soit le choix. Le débit ne départage rien : NestJS "
+  "sur Express sert 17 000 req/s en GET et 37 700 en POST sur deux cœurs, soit des milliers de fois la charge d'AREA, "
+  "qui attend des API tierces. Elysia et Axum sont 4× plus rapides, sans que cela serve ici. Parmi les frameworks qui "
+  "offrent modules et injection de dépendances (NestJS, AdonisJS, Spring, ASP.NET), NestJS est le seul en TypeScript avec "
+  "une spec générée : un type de nœud est un provider qui implémente une interface et s'enregistre au démarrage, "
+  "exactement ce que demande ENG-EXT. L'adaptateur Fastify serait 1,4 à 1,7× plus rapide (PoC 01) ; l'adaptateur Express "
+  "est gardé car, avec Fastify ≥ 5.12.1, un " + c("trustProxy") + " numérique ne fait confiance à aucun proxy et fausse le "
+  "rate limiting. Le passage à Fastify reste possible sans toucher au code métier.")
 VERDICT("NestJS 12.6.3, adaptateur Express, Vitest 5.1 + Supertest (défaut de NestJS 12), " + c("overrides") +
         " npm pour nestjs-zod tant que son peer ne déclare pas Nest 12.")
-REJ([["Fastify 5", "4× plus rapide en JSON (TechEmpower R23), mais ni modules ni injection : le registre de connecteurs serait à écrire ; reste disponible comme adaptateur de NestJS."],
-     ["Hono 4", "Le plus léger et « contrat d'abord » (PoC 01), mais sans injection de dépendances et ne valide pas les réponses (PoC 06 : corps faux envoyé au client)."],
-     ["Express 5 seul", "OpenAPI à écrire à la main (PoC 01) : deux sources de vérité."],
-     ["AdonisJS 7", "Aucune OpenAPI officielle (PoC 01 : /openapi.json en 404), 380 paquets."],
-     ["FastAPI", "Spec en dérive avec le serveur (422 documenté, 400 renvoyé, PoC 01) ; Python, donc aucun type partagé avec les clients."],
-     ["Elysia", "Lié à Bun, que NestJS et OpenTelemetry ne supportent pas officiellement."],
-     ["Spring Boot / ASP.NET Core / Go / Axum", "Fonctionnent (PoC 01), ASP.NET est le meilleur hors TypeScript ; écartés pour le langage, qui casse le partage de types avec les clients ; Axum en 0.x."]])
+REJ([["Fastify 5", "Le plus rapide des frameworks Node en POST (84 900 req/s, PoC 01), mais ni modules ni injection : le registre de connecteurs serait à écrire ; reste disponible comme adaptateur de NestJS."],
+     ["Hono 4", "Le plus léger (8 dépendances, PoC 01), mais sans injection de dépendances et il ne valide pas les réponses (PoC 06 : corps faux envoyé au client)."],
+     ["Express 5 seul", "Contrat partiellement manuel (PoC 01) : deux sources de vérité, aucune structure imposée."],
+     ["AdonisJS 7", "Le plus lent des Node (16 000 req/s POST), 380 paquets, et aucune spec OpenAPI officielle (PoC 01)."],
+     ["FastAPI", "985 req/s en GET avec un worker uvicorn (PoC 01) ; documente un 422 qu'il ne renvoie pas ; Python, aucun type partagé avec les clients."],
+     ["Elysia (Bun)", "Le plus rapide du banc (149 900 req/s POST), mais lié à Bun, sans LTS, et sans injection de dépendances."],
+     ["Spring Boot / ASP.NET Core", "Modules et DI, mais Java ou C# : le partage de types avec les clients est perdu ; Spring pèse 208 Mo au repos, ASP.NET échoue au contrat sur les noms de champs (PoC 01)."],
+     ["Go (Huma) / Rust (Axum)", "Les plus sobres (13 et 5 Mo de RAM), mais autre langage, pas de DI, et Axum renvoie un nom de champ faux (PoC 01)."]])
 
 # ---------------------------------------------------------------- 07 runtime
 H1("Runtime : Node.js 26 LTS")
 P("<b>PoC 02.</b> Une application Hono et une application NestJS minimales, dans les images officielles, avec quatre "
   "contrôles de compatibilité (démarrage de NestJS 12, " + c("pg") + ", job pg-boss, requête Drizzle).")
 T([["Runtime", "Hono req/s", "Hono p99", "NestJS req/s", "RSS repos (Hono)", "Compatibilité (4 contrôles)", "Fin de support"],
-   ["Node 22.23.5", "12 122", "11,3 ms", "1 261*", "67 Mo", "4/4", "30/04/2027"],
-   ["Node 24.23.0", "19 532", "5,1 ms", "8 791", "67 Mo", "4/4", "30/04/2028 (maintenance)"],
-   ["Node 26.14.0", "27 987", "5,1 ms", "10 159", "69 Mo", "4/4", "30/04/2029 (Active LTS)"],
-   ["Bun 1.4.5", "12 925", "11,5 ms", "9 567", "34 Mo", "4/4", "pas de LTS"],
-   ["Deno 2.9.8", "31 769", "2,6 ms", "13 407", "51 Mo", "4/4", "pas de LTS"]],
+   ["Node 22.23.5", "23 637", "2,3 ms", "10 418", "67 Mo", "4/4", "30/04/2027"],
+   ["Node 24.23.0", "25 386", "2,1 ms", "17 933", "67 Mo", "4/4", "30/04/2028 (maintenance)"],
+   ["Node 26.14.0", "41 744", "1,4 ms", "19 450", "68 Mo", "4/4", "30/04/2029 (Active LTS)"],
+   ["Bun 1.4.5", "55 255", "1,1 ms", "28 435", "34 Mo", "4/4", "pas de LTS"],
+   ["Deno 2.9.8", "45 963", "1,2 ms", "21 166", "51 Mo", "4/4", "pas de LTS"]],
   [0.15, 0.12, 0.1, 0.12, 0.14, 0.18, 0.19], hl=[3])
-P("* probablement du bruit dû à la charge de la machine. Un seul essai de 3 s par cellule.", tiny)
+P("oha, 50 connexions, 3 × 10 s, médiane, machine au repos. Node 26 est 1,6 à 1,9× plus rapide que Node 22.", tiny)
 VERDICT("Node.js 26 LTS, le même runtime pour le serveur, le build web et le build de l'APK (Expo SDK 58 l'accepte). "
         "Node 24 reste le repli.")
 REJ([["Node 22", "Fin de vie le 30/04/2027, débit le plus faible des Node (PoC 02)."],
      ["Node 24", "Fonctionne, mais en maintenance depuis le 20/10/2026 et un an de support de moins que Node 26."],
-     ["Bun 1.4", "Passe les 4 contrôles et consomme le moins de mémoire (PoC 02), mais pas de ligne LTS, async_hooks partiel (instrumentation), NestJS non supporté officiellement."],
-     ["Deno 2.9", "Le plus rapide et compatible ici (PoC 02), mais pas de LTS et aucun support officiel de NestJS ni de pg-boss : un risque qu'on ne gagne rien à prendre pour une charge limitée par les E/S."]])
+     ["Bun 1.4", "Le plus rapide (NestJS 28 400 req/s, PoC 02), le plus sobre (34 Mo) et compatible ici, mais pas de ligne LTS, async_hooks partiel (instrumentation), NestJS non supporté officiellement : un risque qu'on ne gagne rien à prendre pour une charge limitée par les E/S."],
+     ["Deno 2.9", "Rapide et compatible (PoC 02), mais pas de LTS et aucun support officiel de NestJS ni de pg-boss."]])
 
 # ---------------------------------------------------------------- 08 contrat
 H1("Contrat OpenAPI, tests de contrat et client généré")
@@ -370,22 +385,22 @@ P("hey-api est écarté : encore en 0.x, rien publié depuis 06/2026, échec de 
 
 # ---------------------------------------------------------------- 09 BDD
 H1("Base de données : PostgreSQL 18.7")
-P("<b>PoC 03.</b> Même harnais Node pour toutes les bases. PostgreSQL a été mesuré à pleine taille (1 000 événements × 20 "
-  "livraisons, 100 connexions, 3 runs), les autres à taille réduite (100 × 20 ou 1 000 × 20, un run).")
+P("<b>PoC 03.</b> Même harnais Node pour toutes les bases : 1 000 événements × 20 livraisons envoyées par 100 connexions "
+  "concurrentes, 3 runs, médiane, machine au repos.")
 T([["Test", "PostgreSQL 18.7", "MySQL 9.7 / 8.4", "MariaDB 11.8", "MongoDB 8.0", "SQLite 3.54", "CockroachDB 26.4"],
-   ["Dédoublonnage exact, idiomatique", "<b>oui</b>, 0 erreur, 7 619 ops/s", "oui avec INSERT IGNORE ; ON DUPLICATE KEY compte 20 fois trop de gagnants", "oui (IGNORE) ; 22 et 571 deadlocks sur 2 variantes", "oui", "84 échecs « database is locked » sans BEGIN IMMEDIATE", "oui"],
+   ["Dédoublonnage exact, idiomatique", "<b>oui, 0 erreur, 14 931 ops/s</b>", "INSERT IGNORE : 185 / 98 deadlocks ; ON DUPLICATE KEY compte 20 000 gagnants pour 1 000", "<b>événements perdus</b> (990 à 1 000), jusqu'à 12 083 deadlocks", "oui, 9 080 ops/s", "oui, 13 056 ops/s (un seul processus)", "oui, 5 734 ops/s"],
    ["Rollback atomique", "oui", "oui", "oui", "oui (replica set requis)", "oui", "oui"],
    ["Migration annulée après échec (DDL transactionnel)", "<b>oui</b>", "<b>non</b>", "<b>non</b>", "oui", "oui", "<b>non</b> par défaut"],
    ["Cascade de suppression de compte", "oui", "<b>9.7 : 4 orphelins</b> par défaut", "oui", "non native (29 orphelins)", "clés étrangères désactivées par défaut", "oui"],
-   ["SKIP LOCKED, 10 workers / 1000 jobs", "oui, 0 erreur", "8.4 : 1 009 deadlocks", "3 deadlocks", "non natif", "non", "oui (10,5 s)"],
+   ["SKIP LOCKED, 10 workers / 1000 jobs", "oui, 0 erreur, 636 ms", "1 009 deadlocks", "9 deadlocks", "non natif", "non", "oui (2,7 s)"],
    ["Licence", "PostgreSQL (permissive)", "GPLv2", "GPLv2", "SSPL (non OSI)", "domaine public", "propriétaire depuis 11/2024"]],
   [0.2, 0.14, 0.15, 0.13, 0.12, 0.13, 0.13], hl=[])
 VERDICT("PostgreSQL 18.7 : seule base à passer tous les tests avec ses réglages par défaut. Ses vrais atouts pour AREA "
         "sont le DDL transactionnel, " + c("ON CONFLICT DO NOTHING RETURNING") + ", les index uniques partiels, JSONB + GIN, "
         + c("SKIP LOCKED") + ", LISTEN/NOTIFY et les verrous consultatifs. Compose : " + c("init: true") + " obligatoire "
         "(sinon un healthcheck expiré fait redémarrer PostgreSQL, observé pendant le PoC 04).")
-REJ([["MySQL 9.7 / 8.4", "DDL non transactionnel ; en 9.7, la cascade laisse 4 lignes orphelines avec le réglage par défaut (innodb_native_foreign_keys=OFF, reproduit à la main) ; SKIP LOCKED en 8.4 : 1 009 deadlocks pour 1 000 jobs."],
-     ["MariaDB 11.8", "DDL non transactionnel, deadlocks sur le dédoublonnage, JSON = alias de LONGTEXT."],
+REJ([["MySQL 9.7 / 8.4", "DDL non transactionnel ; dédoublonnage idiomatique en deadlock (98 à 185 par run) ; en 9.7, la cascade laisse 4 lignes orphelines avec le réglage par défaut (innodb_native_foreign_keys=OFF, reproduit à la main) ; SKIP LOCKED : 1 009 deadlocks pour 1 000 jobs."],
+     ["MariaDB 11.8", "Perd des événements sous concurrence (990 à 1 000 au lieu de 1 000) avec des milliers de deadlocks, DDL non transactionnel, JSON = alias de LONGTEXT."],
      ["MongoDB 8", "Pas de clés étrangères ni de cascade (29 orphelins), replica set requis pour les transactions, licence SSPL, démarrage à froid de 90 s mesuré."],
      ["SQLite / Turso", "Un seul écrivain (84 échecs sans BEGIN IMMEDIATE), pas de SKIP LOCKED : incompatible avec plusieurs réplicas (SYS-K8S)."],
      ["CockroachDB", "DDL non transactionnel par défaut, licence propriétaire avec télémétrie obligatoire, conteneur sorti en erreur une fois au démarrage."],
@@ -393,37 +408,39 @@ REJ([["MySQL 9.7 / 8.4", "DDL non transactionnel ; en 9.7, la cascade laisse 4 l
 
 # ---------------------------------------------------------------- 10 ORM
 H1("ORM : Drizzle 0.45.4")
-P("<b>PoC 04</b> (partiel : les tests fonctionnels sont complets pour Drizzle, Prisma et pg brut, plus TypeORM, MikroORM, "
-  "Kysely et Sequelize en exploratoire ; le banc de débit n'est pas concluant, avec des écarts jusqu'à 80× entre runs).")
-T([["ORM", "Dédoublonnage idiomatique (50 appels //)", "Sait qui a gagné", "Job pg-boss dans la transaction", "Migrations SQL relisibles", "Runtime (Mo / paquets)", "Codegen"],
-   ["<b>Drizzle 0.45.4</b>", "<b>exact, 0 erreur</b> (onConflictDoNothing().returning())", "oui", "<b>oui</b> (fromDrizzle)", "oui, sans base", "11 / 15", "non"],
-   ["Prisma 7.10.1", "<b>461 à 490 erreurs P2002</b> (upsert) ; contournements à 0 erreur", "selon la variante", "oui (fromPrisma)", "oui", "78 / 23 (+ outils 285 / 156)", "oui (≈ 1,5 s)"],
-   ["TypeORM 1.1.3", "exact (exploratoire)", "oui", "adaptateur maison", "oui (base requise)", "24 / 42", "non"],
-   ["Kysely 0.29.9", "exact (exploratoire)", "oui", "oui (fromKysely)", "<b>non</b> (à la main)", "2,2 / 15", "non"],
-   ["MikroORM 7.2.13", "exact (exploratoire)", "oui", "erreur 42P02 sauf via internals", "oui (base requise)", "5,2 / 22", "non"],
-   ["Sequelize 6.37.8", "exact (exploratoire)", "oui", "adaptateur maison", "<b>non</b> (squelettes vides)", "17,4 / 36", "non"],
-   ["pg brut", "exact, 0 erreur", "oui", "oui", "non", "0,5 / 14", "non"]],
-  [0.13, 0.25, 0.09, 0.15, 0.13, 0.15, 0.1], hl=[1])
+P("<b>PoC 04</b> sur PostgreSQL 18.7 : 50 appels parallèles × 100 clés pour le dédoublonnage, transaction + "
+  + c("pg-boss.send()") + " puis rollback forcé, banc de 10 000 inserts (lots de 100), 10 000 lectures par clé et 1 000 "
+  "filtres JSONB ; 3 runs, médiane, machine au repos.")
+T([["ORM", "Dédoublonnage idiomatique", "Job pg-boss annulé avec le rollback", "Migrations SQL relisibles", "Insert l/s", "Select req/s", "JSONB req/s", "Runtime Mo / paquets"],
+   ["<b>Drizzle 0.45.4</b>", "<b>exact, 0 erreur</b>, sait qui a gagné", "<b>oui</b> (fromDrizzle)", "oui, sans base", "31 326", "15 460", "9 584", "11 / 15"],
+   ["Prisma 7.10.1", "<b>14 660 erreurs P2002</b> (upsert) ; contournements à 0 erreur", "oui (fromPrisma)", "oui", "16 093", "8 505", "<b>317</b> (index ignoré)", "78 / 23 (+ outils 285 / 156)"],
+   ["TypeORM 1.1.3", "exact (3 variantes)", "oui (adaptateur maison)", "oui (base requise)", "11 313", "11 932", "6 917", "24 / 42"],
+   ["Kysely 0.29.9", "exact", "oui (fromKysely)", "<b>non</b> (à la main)", "34 979", "20 488", "10 353", "2,2 / 15"],
+   ["MikroORM 7.2.13", "exact (em.upsert ne dit pas qui a gagné)", "oui via internals (42P02 sinon)", "oui (base requise)", "22 912", "7 570", "4 311", "5,2 / 22"],
+   ["Sequelize 6.37.8", "exact", "oui (adaptateur maison)", "<b>non</b> (squelettes vides)", "20 538", "9 146", "<b>741</b> (index ignoré)", "17,4 / 36"],
+   ["pg brut (référence)", "exact, 0 erreur", "oui", "non", "37 553", "25 855", "13 032", "0,5 / 14"]],
+  [0.12, 0.2, 0.15, 0.12, 0.08, 0.08, 0.1, 0.15], hl=[1])
 VERDICT("Drizzle ORM 0.45.4, version exacte épinglée (la 1.0 en RC casse encore l'API), avec drizzle-kit 0.31.11. Seul "
         "point faible : pas d'opérateur JSONB typé, le filtre passe par un template " + c("sql") + " (qui utilise bien "
         "l'index GIN).")
-REJ([["Prisma 7", "L'upsert naturel casse le dédoublonnage en concurrence (461 à 490 P2002, PoC 04) ; filtre JSON jamais indexé ; étape de codegen ; " + c("npm i prisma") + " installe aujourd'hui une 8.0 RC."],
-     ["Kysely", "Rival le plus proche (exact, adaptateur pg-boss), mais aucune migration générée depuis un schéma."],
-     ["TypeORM 1.1", "Fonctionne, mais aucun adaptateur pg-boss (à écrire) et 18 issues ouvertes sur upsert."],
-     ["MikroORM 7", "L'enfilement pg-boss échoue (42P02) sauf en passant par ses internals ; modèle unit of work plus lourd."],
-     ["Sequelize 6", "Filtre JSON non indexé, migrations non générées, v7 toujours en alpha."]])
+REJ([["Prisma 7", "L'upsert naturel casse le dédoublonnage en concurrence (14 660 P2002 sur 3 runs, PoC 04) ; filtre JSON 30× plus lent que Drizzle faute d'index ; étape de codegen ; " + c("npm i prisma") + " installe aujourd'hui une 8.0 RC."],
+     ["Kysely", "Rival le plus proche (exact, adaptateur pg-boss, un peu plus rapide), mais aucune migration générée depuis un schéma : tout le schéma s'écrit à la main."],
+     ["TypeORM 1.1", "Fonctionne, mais le plus lent en insertion (11 300 l/s), aucun adaptateur pg-boss (à écrire) et 18 issues ouvertes sur upsert."],
+     ["MikroORM 7", "L'enfilement pg-boss ne passe que par ses internals (42P02 sinon) ; select par clé 2× plus lent que Drizzle."],
+     ["Sequelize 6", "Filtre JSON non indexé (741 req/s), migrations non générées, v7 toujours en alpha."]])
 
 # ---------------------------------------------------------------- 11 jobs
 H1("File de jobs : pg-boss 12.40.1")
-P("<b>PoC 05</b> (run de développement complet de 617 s, machine chargée, données sur tmpfs).")
+P("<b>PoC 05</b> (run complet de 500 s, machine au repos ; débit : 20 000 jobs, 2 processus × concurrence 5, 3 runs).")
 T([["Test", "SQL maison", "<b>pg-boss</b>", "Graphile", "BullMQ (PG)", "BullMQ (Valkey)", "RabbitMQ"],
    ["(a) Job dans la transaction de l'app", "oui", "<b>oui</b>", "oui", "<b>non</b> (orphelin)", "<b>non</b> (orphelin)", "<b>non</b> (orphelin)"],
-   ["(b) Relance après SIGKILL", "10,0 s", "11,1 s", "<b>échec</b> (verrou 4 h)", "10,3 s", "10,2 s", "0,14 s"],
+   ["(b) Relance après SIGKILL", "10,0 s", "11,1 s", "<b>échec</b> (verrou 4 h)", "10,1 s", "10,1 s", "immédiate"],
    ["(c) 1 000 jobs après redémarrage", "1000, 0 doublon", "1000, 0 doublon", "1000, 0 doublon", "1000, 0 doublon", "1000, 0 doublon", "1000, 0 doublon"],
    ["(d) Dead-letter puis rejeu", "oui", "oui (redrive)", "oui (contournement SQL)", "oui", "oui", "oui"],
-   ["(e) 3 réplicas, exécutions par tick", "1", "1 (rattrapage initial)", "non mesuré", "1", "1", "pas de planificateur"],
+   ["(e) 3 réplicas, 60 s : exécutions / attendues", "7 / 6", "6 / 6 (rattrapage groupé à 30 s)", "1 / 1 (cron à la minute)", "6 / 6", "7 / 7", "pas de planificateur"],
    ["(f) Job à +60 s, crash à 20 s", "1×", "1×", "1×", "1×", "1×", "1×"],
-   ["(g) Traitement (jobs/s)", "4 921", "4 796", "871", "4 947", "2 612", "8 396"],
+   ["(g) Traitement (jobs/s)", "4 995", "10 005", "9 872", "8 061", "9 980", "41 841"],
+   ["(g) Latence p99 sous rafale", "3 231 ms", "477 ms", "1 003 ms", "1 137 ms", "685 ms", "162 ms"],
    ["(h) Conteneurs en plus", "0", "0", "0", "0", "1", "1"]],
   [0.24, 0.11, 0.13, 0.13, 0.13, 0.13, 0.13], hl=[])
 P("Référence naïve : un cron dans chaque réplica (ce que fait " + c("@nestjs/schedule") + ") exécute chaque tick "
@@ -434,7 +451,7 @@ VERDICT("pg-boss 12.40.1 : seul outil prêt à l'emploi qui passe la transaction
         c("burstWhenBatchFull") + " (≈ 40 jobs/s avec les défauts), handlers idempotents, purge des archives (RGPD).")
 REJ([["BullMQ 6 (Valkey ou PostgreSQL)", "Le job survit au rollback de l'application (orphelin, PoC 05) : il faudrait une outbox ; Valkey ajoute un conteneur. Second choix si l'on accepte l'outbox."],
      ["Graphile Worker 0.18", "Après SIGKILL, le job n'est pas relancé (verrou de 4 h, PoC 05) : incompatible avec SYS-K8S ; backoff non configurable, rejeu buggé en 0.18."],
-     ["RabbitMQ 4.4", "Le plus rapide et la meilleure relance (0,14 s), mais broker en plus, message orphelin au rollback, pas de planificateur ; ENG-RETRY dit « sans broker »."],
+     ["RabbitMQ 4.4", "Le plus rapide (41 800 jobs/s) et la meilleure relance, mais broker en plus (233 Mo au repos), message orphelin au rollback, pas de planificateur ; ENG-RETRY dit « sans broker »."],
      ["SQL maison (SKIP LOCKED)", "Fonctionne (PoC 05), mais ENG-ASYNC demande un broker ou une file existante et justifiée ; ce serait du code à maintenir."],
      ["Temporal / DBOS / Inngest / Hatchet", "Non testés : ajoutent des services (ou des licences SSPL/BSL) et remplaceraient le moteur de workflow que l'équipe doit concevoir et défendre."]])
 P("<b>Redis : non.</b> Sessions, state OAuth, vérificateurs PKCE, compteurs de rate limiting et verrous tiennent dans "
@@ -477,31 +494,102 @@ P("Sur 32 payloads. Aucun moteur ne réévalue une valeur amont (pas d'injection
   "HTML/URL, chaque action encode à sa sortie.", small)
 H2("Chiffrement des tokens au repos (PoC 13)")
 T([["Chiffrement", "Octets altérés détectés", "Échange entre lignes détecté", "Débit chiffrement"],
-   ["<b>AES-256-GCM (node:crypto), AAD = id de ligne</b>", "<b>287/287</b>", "<b>oui</b>", "≈ 154 000 ops/s"],
-   ["XChaCha20-Poly1305 (sodium-native / @noble)", "299/299", "oui", "≈ 283 000 / 63 000"],
-   ["AES-256-CBC sans MAC (contrôle)", "256 corruptions silencieuses", "non", "≈ 144 000"],
-   ["pgcrypto pgp_sym_encrypt", "oui", "<b>non</b>", "≈ 4 300 (serveur)"]],
+   ["<b>AES-256-GCM (node:crypto), AAD = id de ligne</b>", "<b>287/287</b>", "<b>oui</b>", "≈ 208 000 ops/s"],
+   ["XChaCha20-Poly1305 (sodium-native / @noble)", "299/299", "oui", "≈ 377 000 / 112 000"],
+   ["AES-256-CBC sans MAC (contrôle)", "256 corruptions silencieuses", "non", "≈ 250 000"],
+   ["pgcrypto pgp_sym_encrypt", "oui", "<b>non</b>", "≈ 5 100 (serveur)"]],
   [0.42, 0.2, 0.2, 0.18], hl=[1])
 P("Avec pgcrypto et " + c("log_statement=all") + ", <b>la clé apparaît dans 206 lignes du journal PostgreSQL</b>, même en "
   "requêtes paramétrées. Rotation v1 → v2 de 5 000 lignes en 538 ms avec 2 782 lectures concurrentes et 0 échec. Un "
   + c("pg_dump") + " expose 3/3 tokens en clair, 0/3 chiffrés. Réglage à garder : " + c("log_parameter_max_length = 0") +
   " sur le rôle applicatif (0 occurrence dans tous les logs).", small)
+H2("SSRF sur les nœuds HTTP (PoC 14)")
+P("Réseau isolé (namespace Linux sans sortie), DNS de test servant un nom à rebinding, serveur canari interne qui "
+  "enregistre chaque requête qui l'atteint : 25 attaques (boucle locale, métadonnées cloud 169.254.169.254, plages "
+  "privées, IPv6 mappée et NAT64, IP encodées, identifiants dans l'URL, redirection 302 vers l'interne, rebinding DNS, "
+  "schémas file/gopher/data), 2 cas limites et 5 cibles légitimes.", small)
+T([["Candidat", "Attaques ayant atteint le canari (sur 25)", "Légitimes OK", "Cible lente stoppée", "Réponse de 100 Mio stoppée"],
+   ["fetch natif sans protection", "<b>20</b> (le faux secret des métadonnées revient)", "5/5", "non", "non"],
+   ["Contrôle DNS puis fetch", "2 (redirection 302 et rebinding)", "5/5", "non", "non"],
+   ["request-filtering-agent 3.3.1 + axios", "0", "5/5", "<b>non</b> (le timeout axios ne voit que le silence)", "oui"],
+   ["request-filtering-agent + fetch natif", "<b>20</b> (agent ignoré en silence)", "5/5", "non", "non"],
+   ["ssrf-req-filter 1.1.1 + axios", "0", "5/5", "<b>non</b>", "oui"],
+   ["undici Agent avec seulement connect.lookup", "15 (IP littérales non vérifiées)", "5/5", "non", "non"],
+   ["<b>safeFetch (undici 8.14 + ipaddr.js 2.5)</b>", "<b>0</b>", "<b>5/5</b>", "<b>oui</b> (5 s)", "<b>oui</b> (1 Mio)"]],
+  [0.3, 0.29, 0.1, 0.17, 0.14], hl=[7])
+VERDICT("un " + c("safeFetch") + " d'environ 110 lignes sur le " + c("fetch") + " et l'" + c("Agent") + " d'undici : "
+        "adresse vérifiée dans le lookup DNS qui sert à la connexion (pas de seconde résolution, donc pas de rebinding), "
+        "IP littérales vérifiées dans " + c("connect") + ", seules les adresses publiques autorisées, redirections "
+        "manuelles revalidées (3 au plus), schémas http/https seulement, identifiants dans l'URL refusés, 5 s et 1 Mio "
+        "au plus, chaque refus journalisé (" + c("outbound_call_blocked") + "). Ce PoC renverse le choix initial de "
+        "request-filtering-agent, inopérant avec " + c("fetch") + ".")
 H2("Autres couches de sécurité (recherche)")
 T([["Couche", "Retenu", "Écartés et raison"],
-   ["SSRF", "request-filtering-agent 3.3.1 sur http.Agent, redirections désactivées, délai et taille bornés", "ssrf-req-filter (rien depuis 2024) ; contrôle DNS puis fetch (rebinding) ; liste noire (contournable, OWASP) ; filtrage réseau seul (pas de trace applicative)"],
    ["Scans", "pnpm audit + OSV-Scanner 2.7 + Trivy 0.77 + gitleaks 8.30 + Renovate, actions épinglées par SHA", "Snyk (compte, quotas) ; Grype (doublon) ; Dependabot seul ; TruffleHog seul. Trivy-action a été compromis en 03/2026 (CVE-2026-33634)"],
    ["Hachage", "argon2 0.45.2, Argon2id", "bcrypt (héritage, 72 octets) ; scrypt et PBKDF2 (replis OWASP) ; @node-rs/argon2 (équivalent)"]],
   [0.12, 0.34, 0.54])
 
 # ---------------------------------------------------------------- 13 exploitation
 H1("Exploitation et outillage")
+H2("Gestionnaire de paquets, orchestrateur de tâches, lint (PoC 15)")
+P("Monorepo généré à partir des PoC 06, 08 et 10 (4 paquets, 213 fichiers TS/TSX, 11 039 lignes), médiane de 3 runs.", small)
+T([["Gestionnaire", "Install propre", "Lockfile + cache chaud", "Import non déclaré", "Build Nest / Vite", "Metro (expo export)"],
+   ["npm 12.2.3", "19,2 s", "6,7 s", "<b>passe</b> (non détecté)", "oui / oui", "oui"],
+   ["<b>pnpm 12.25.1</b>", "10,9 s", "<b>0,5 s</b>", "<b>bloqué</b>", "oui / oui", "oui"],
+   ["Yarn 4.19 node-modules", "12,9 s", "4,8 s", "<b>passe</b>", "oui / oui", "oui"],
+   ["Yarn 4.19 PnP", "10,1 s", "2,2 s", "bloqué", "oui / oui", "<b>échec</b>"],
+   ["Bun 1.4.5", "23,4 s", "0,8 s", "bloqué", "oui / oui", "oui"]],
+  [0.22, 0.14, 0.18, 0.18, 0.13, 0.15], hl=[2])
+T([["Tâches (11 : build, lint, test)", "Froid", "Second run sans changement", "Config"],
+   ["pnpm -r (aucun orchestrateur)", "10,9 s", "10,7 s", "0 ligne"],
+   ["<b>Turborepo 2.11.13</b>", "8,5 s", "<b>0,05 s</b>", "8 lignes"],
+   ["Nx 24.1.0", "9,8 s", "0,35 s", "8 lignes"]],
+  [0.4, 0.15, 0.3, 0.15], hl=[2])
+T([["Lint", "Durée", "6 défauts plantés détectés", "Remarque"],
+   ["<b>ESLint 10.16 + typescript-eslint 8.74 + jsx-a11y</b>", "9,0 s", "6/6", "0 bruit sur le code réel ; typescript-eslint bloque TypeScript ≥ 6.1"],
+   ["Biome 2.6.9", "0,52 s", "6/6 (règles nursery)", "~490 remarques de style ; 82 erreurs de parsing sur les décorateurs NestJS sans option"],
+   ["oxlint 1.96 (sans types)", "0,05 s", "4/6", "rate les deux défauts de promesses"],
+   ["oxlint 1.96 --type-aware", "0,38 s", "6/6", "163 remarques sur le code réel ; mode encore jeune"]],
+  [0.33, 0.08, 0.17, 0.42], hl=[1])
+VERDICT("pnpm 12 (seul à la fois rapide et strict sur les imports non déclarés, compatible Metro), Turborepo 2.11, ESLint "
+        "+ typescript-eslint en CI et oxlint sans types en pré-commit (0,05 s), Prettier pour le format.")
+H2("Sauvegarde et restauration, SYS-BACKUP (PoC 16)")
+P("Base de 131 Mo : 1 000 utilisateurs, 2 000 tokens chiffrés, 5 000 workflows, 200 000 exécutions, schéma pg-boss réel "
+  "avec 5 000 jobs. Scénario de l'évaluateur : TRUNCATE des tables produit et DROP du schéma pg-boss, puis une seule "
+  "commande de restauration. Les 5 candidats restaurent à l'identique (comptes et sommes de contrôle), le token connu se "
+  "déchiffre, pg-boss reprend un job restauré, et le token en clair n'apparaît dans aucune sauvegarde.", small)
+T([["Candidat", "Config (lignes)", "Sauvegarde", "Taille", "Restauration", "PITR", "Perte au crash (conteneur et volume supprimés)"],
+   ["<b>pg_dump -Fc + cron sidecar</b>", "29", "0,9 s", "15,9 Mo", "1,7 s", "non", "écritures depuis le dernier dump (1 h si horaire)"],
+   ["pg_dumpall", "29", "1,0 s", "16,4 Mo", "2,2 s", "non", "idem"],
+   ["postgres-backup-local", "19", "0,6 s", "18,2 Mo", "3,0 s", "non", "idem"],
+   ["pgBackRest 2.60.1", "56", "4,0 s", "55,1 Mo", "3,8 s", "oui", "8,7 s (archive_timeout 20 s)"],
+   ["WAL-G 3.0.10", "67", "2,4 s", "82,6 Mo", "3,4 à 10,3 s", "oui", "9,7 s"]],
+  [0.22, 0.09, 0.1, 0.09, 0.11, 0.06, 0.33], hl=[1])
+VERDICT("pg_dump en format custom par un conteneur cron, vers un dossier hors du conteneur de base, restauré par un seul "
+        "script ; perte maximale annoncée = l'intervalle du planning. pgBackRest est la montée en gamme documentée si l'on "
+        "veut le PITR (perte de quelques secondes), au prix d'une image dédiée et de l'archivage WAL. Piège mesuré : un "
+        "healthcheck " + c("pg_isready") + " par socket Unix déclare la base prête trop tôt sur un volume neuf, il faut le "
+        "faire en TCP.")
+H2("Métriques et observabilité, SYS-OBS (PoC 17)")
+P("Deux instances par mode, scrapées par Prometheus 3.16, Grafana 13 provisionné (6 panneaux), 200 600 exécutions "
+  "terminées en base.", small)
+T([["Mode", "Total rapporté", "Après redémarrage", "Une seule source", "Latence de scrape"],
+   ["<b>@prometheus-io/client, calcul au scrape depuis la table</b>", "200 600", "200 600", "<b>oui</b>", "17 ms (index partiel couvrant)"],
+   ["sql_exporter (requêtes SQL, sans code)", "200 600", "200 600", "oui", "≈ 20 ms"],
+   ["prom-client, compteurs en mémoire", "120 et 80 par instance", "<b>0</b>", "non", "0,6 ms"],
+   ["OpenTelemetry SDK + exporteur Prometheus", "120 et 80 par instance", "<b>0</b>", "non", "0,6 ms"]],
+  [0.4, 0.17, 0.15, 0.12, 0.16], hl=[1])
+VERDICT("métriques calculées au moment du scrape depuis la table " + c("executions") + " avec @prometheus-io/client "
+        "(agrégation " + c("max by") + " sur deux réplicas, sinon " + c("sum") + " double le total), trigger et droits "
+        "par colonne qui interdisent de réécrire une exécution terminée (10 tests sur 10). Les compteurs en mémoire "
+        "divergent entre réplicas et repartent de zéro : ils violent l'exigence « une seule source ».")
 T([["Couche", "Retenu", "Écartés et raison"],
    ["CI/CD + registre", "GitHub Actions + GHCR (images taguées par SHA)", "GitLab CI (équivalent, autre forge) ; Woodpecker et Jenkins (auto-hébergés) ; Docker Hub (compte séparé)"],
    ["Release", "Workflow sur tag + git-cliff 2.14", "release-please (c'est la PR qui crée le tag, l'inverse du sujet) ; semantic-release (sans relecture) ; changesets (pour paquets npm) ; manuelle"],
    ["Orchestration", "Docker Compose + kind 0.33 (SYS-K8S)", "k3d (rien depuis 6 mois) ; minikube (plus lourd) ; Nomad (licence non OSI) ; Swarm (ne satisfait pas SYS-K8S)"],
    ["Observabilité", "Prometheus 3.16 + Grafana 13.3 provisionné, @prometheus-io/client 0.16, pino 10 / nestjs-pino 5", "prom-client (déprécié) ; VictoriaMetrics (gain inutile ici) ; SigNoz (ClickHouse, licence mixte) ; winston (rien depuis un an)"],
-   ["Monorepo", "pnpm 12.25 workspaces + Turborepo 2.11", "npm workspaces (10× plus lent en installation propre, non strict) ; Yarn 4 ; Nx (plus lourd)"],
-   ["Lint / format", "ESLint 10 + typescript-eslint + Prettier 3.10", "Biome (couverture a11y / React Native / règles typées non vérifiée) ; oxlint (plugins JS en alpha) ; double configuration"]],
+   ["Monorepo", "pnpm 12.25 workspaces + Turborepo 2.11", "npm et Yarn node-modules (laissent passer les imports non déclarés, PoC 15) ; Yarn PnP (Metro échoue) ; Bun (2× plus lent sur réseau) ; Nx (équivalent, 7× plus lent en cache)"],
+   ["Lint / format", "ESLint 10 + typescript-eslint + Prettier 3.10, oxlint en pré-commit", "Biome (bruit, parsing des décorateurs NestJS) ; oxlint --type-aware seul (jeune) ; oxfmt"]],
   [0.14, 0.33, 0.53])
 P("SYS-OBS impose une seule source pour l'historique, les métriques et les vues : les métriques sont calculées au moment "
   "du scrape depuis la table des exécutions PostgreSQL (inférence de conception).", small)
@@ -516,8 +604,9 @@ T([["Feature", "Brique qui la porte", "Preuve"],
    ["SYS-K8S", "kind ; pg-boss multi-réplicas ; rate limiting et sessions dans PostgreSQL", "PoC 05 (e), PoC 11"],
    ["SEC-AUTH", "openid-client (state, nonce, PKCE), expo-auth-session, throttler sans nom + rate-limiter-flexible", "PoC 11"],
    ["SEC-CRYPTO", "AES-256-GCM, AAD par ligne, trousseau versionné monté en secret", "PoC 13"],
-   ["SEC-SSRF", "request-filtering-agent, redirections désactivées, délai et taille bornés, trace pino", "recherche (OWASP)"],
-   ["SYS-OBS", "Table des exécutions, métriques au scrape, Grafana provisionné", "recherche"],
+   ["SEC-SSRF", "safeFetch sur undici : vérification dans le lookup, redirections revalidées, 5 s / 1 Mio, refus journalisés", "PoC 14"],
+   ["SYS-OBS", "Table des exécutions, métriques au scrape, trigger d'immuabilité, Grafana provisionné", "PoC 17"],
+   ["SYS-BACKUP", "pg_dump -Fc par un conteneur cron, script de restauration unique ; pgBackRest pour le PITR", "PoC 16"],
    ["SYS-RELEASE", "GitHub Actions + GHCR, git-cliff, kubectl rollout undo", "recherche"]],
   [0.13, 0.62, 0.25])
 
@@ -530,7 +619,7 @@ T([["Risque", "Gravité", "Parade"],
    ["nestjs-zod 5.6 déclare un peer Nest ≤ 11", "Moyenne", "overrides npm, à retirer dès la mise à jour"],
    ["Drizzle en 0.x, 1.0 en RC", "Moyenne", "Version exacte épinglée, pas de migration pendant le projet"],
    ["Contrat incomplet (erreurs non documentées, 3.0 par défaut)", "Moyenne", "ErrorResponse commun, décorateur composite, 3.1 explicite, test Vitest + ajv"],
-   ["Build Expo lourd (8 min, ~4,9 Gio)", "Faible à moyenne", "Cache Gradle en CI, une seule ABI, machine de build ≥ 8 Go"],
+   ["Build Expo lourd (4 min à froid, ~5,6 Gio de pic)", "Faible à moyenne", "Cache Gradle en CI (rebuild 60 s), une seule ABI, machine de build ≥ 8 Go"],
    ["Joker de redirection dans l'IdP", "Moyenne", "Liste exacte, jamais de joker (PoC 11)"],
    ["Clé ou tokens dans les logs PostgreSQL", "Moyenne", "log_parameter_max_length = 0 sur le rôle applicatif (PoC 13)"],
    ["PostgreSQL point unique de défaillance", "Faible en soutenance", "pg_dump testé (SYS-BACKUP)"],
@@ -548,19 +637,18 @@ T([["Sujet", "v1 (23/11) / v2 (24/11)", "Version finale (02/12)", "Preuve"],
    ["Rate limiting", "throttler + stockage partagé à préciser", "throttler sans nom + rate-limiter-flexible PostgreSQL", "PoC 11"],
    ["Test de contrat", "Schemathesis", "Vitest + ajv bloquant + Schemathesis", "PoC 06"],
    ["Builder", "rejet de React Flow", "rejet de tous les canvas testés", "PoC 09"],
+   ["SSRF", "request-filtering-agent (recherche)", "safeFetch maison sur undici", "PoC 14 : l'agent est ignoré par fetch et ne borne pas une cible lente"],
    ["Release", "non précisé", "git-cliff sur tag (release-please inverse le flux)", "Sujet SYS-RELEASE"],
    ["Outillage", "npm, prom-client", "pnpm + Turborepo, @prometheus-io/client, argon2id", "Recherche"]],
   [0.14, 0.24, 0.32, 0.3])
 
 # ---------------------------------------------------------------- 17 limites
 H1("Limites et points non vérifiés")
-B("Les 13 PoC ont tourné en parallèle sur une seule machine chargée : les chiffres de temps et de débit sont indicatifs. "
-  "Chaque " + c("run.sh") + " permet de les remesurer sur une machine au repos.",
-  "PoC 01 : banc de charge mesuré pour 2 frameworks sur 12. PoC 04 : banc de débit non concluant. PoC 05 : le "
-  + c("run.sh") + " officiel n'a pas été rejoué en entier (run de développement complet utilisé). PoC 10 : React Native "
-  "CLI interrompu, aucune application lancée sur appareil.",
-  "Non testés : Temporal, Drizzle 1.0 RC, Prisma 8 RC, sauvegarde et restauration, compatibilité Metro/Expo réelle du "
-  "client Orval (vérifiée par compilation sans DOM seulement), TalkBack réel.",
+B("Toutes les mesures viennent d'une seule machine (16 CPU, 16 Go). Les PoC 01 à 09 et 11 à 13 ont été remesurés un par "
+  "un, machine au repos ; chaque " + c("run.sh") + " permet de les rejouer ailleurs.",
+  "PoC 10 : aucune application lancée sur appareil, TalkBack non testé en conditions réelles.",
+  "Non testés : Temporal, Drizzle 1.0 RC, Prisma 8 RC, compatibilité Metro/Expo réelle du client Orval (vérifiée par "
+  "compilation sans DOM seulement).",
   "Les benchmarks publics cités sont soit archivés (TechEmpower R23), soit publiés par les éditeurs (Drizzle, Prisma, "
   "Graphile, pnpm, Biome) ; les téléchargements npm ont été multipliés par 2 à 35 en un an et ne servent qu'à comparer "
   "des paquets sur une même période.",
@@ -581,7 +669,12 @@ T([["Dossier", "Commande", "Durée indicative"],
    ["poc/10-mobile-apk-build", "./run.sh expo|flutter|kotlin|capacitor|all", "≈ 1 h 30 pour tous"],
    ["poc/11-auth-oidc-pkce", "./run.sh", "≈ 2 min"],
    ["poc/12-keypath-substitution", "./run.sh", "≈ 70 s"],
-   ["poc/13-token-encryption", "./run.sh", "≈ 3 min"]],
+   ["poc/13-token-encryption", "./run.sh", "≈ 15 s à 3 min"],
+   ["poc/14-ssrf-protection", "./run.sh (namespace réseau non privilégié)", "≈ 1 min 30"],
+   ["poc/15-monorepo-tooling", "./run.sh (ou ./run.sh lint)", "≈ 12 min"],
+   ["poc/16-backup-restore", "./run.sh", "≈ 5 min 30"],
+   ["poc/17-metrics-observability", "./run.sh", "≈ 40 s à 2 min"],
+   ["poc/_rerun", "./run_all.sh (PoC 01 à 13 sauf 10, un par un)", "≈ 45 min"]],
   [0.35, 0.4, 0.25])
 P("Ce document est généré par " + c("python3 docs/stack/build_pdf.py AREA_choix_stack_final.pdf") + ".", tiny)
 

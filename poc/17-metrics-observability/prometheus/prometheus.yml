@@ -1,0 +1,12 @@
+global:
+  scrape_interval: 2s       # court pour la mesure ; 15-30 s en production
+  evaluation_interval: 2s
+scrape_configs:
+  - job_name: area-pgscrape
+    static_configs: [{ targets: ['127.0.0.1:48021', '127.0.0.1:48022'] }]
+  - job_name: area-promclient
+    static_configs: [{ targets: ['127.0.0.1:48023', '127.0.0.1:48024'] }]
+  - job_name: area-otel
+    static_configs: [{ targets: ['127.0.0.1:48025', '127.0.0.1:48026'] }]
+  - job_name: area-sqlexporter
+    static_configs: [{ targets: ['127.0.0.1:48015'] }]

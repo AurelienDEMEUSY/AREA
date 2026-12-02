@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-02T00:18:30.790Z",
-  "load": "22.98 19.21 18.25 21/2845 359654",
+  "generatedAt": "2026-12-02T04:56:42.921Z",
+  "load": "1.06 0.65 0.29 5/1966 701001",
   "versions": {
     "node": "v24.22.3",
     "python": "Python 3.14.10",
@@ -84,26 +84,26 @@
         "vitest": {
           "none": {
             "ran": true,
-            "ms": 963,
+            "ms": 773,
             "failures": [],
             "falsePositives": 0
           },
           "rename": {
             "ran": true,
-            "ms": 3445,
+            "ms": 761,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: body of 200 does not match schema: data must have required property 'name' -- {\"id\":\"wf_1\",\"enabled\":true,\"createdAt\":\"2026-01-01T00:00:00.000Z\"",
-              "POST /workflows valid: AssertionError: body of 201 does not match schema: data must have required property 'name' -- {\"id\":\"wf_2\",\"enabled\":true,\"createdAt\":\"2026-12-02T00:17:22.504Z\""
+              "POST /workflows valid: AssertionError: body of 201 does not match schema: data must have required property 'name' -- {\"id\":\"wf_2\",\"enabled\":true,\"createdAt\":\"2026-12-02T04:56:11.550Z\""
             ],
             "detected": true,
             "newFailures": [
               "GET /workflows/{id} existing: AssertionError: body of 200 does not match schema: data must have required property 'name' -- {\"id\":\"wf_1\",\"enabled\":true,\"createdAt\":\"2026-01-01T00:00:00.000Z\"",
-              "POST /workflows valid: AssertionError: body of 201 does not match schema: data must have required property 'name' -- {\"id\":\"wf_2\",\"enabled\":true,\"createdAt\":\"2026-12-02T00:17:22.504Z\""
+              "POST /workflows valid: AssertionError: body of 201 does not match schema: data must have required property 'name' -- {\"id\":\"wf_2\",\"enabled\":true,\"createdAt\":\"2026-12-02T04:56:11.550Z\""
             ]
           },
           "omit": {
             "ran": true,
-            "ms": 858,
+            "ms": 809,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: body of 200 does not match schema: data must have required property 'createdAt' -- {\"id\":\"wf_1\",\"name\":\"Daily digest\",\"enabled\":true}: expected ",
               "POST /workflows valid: AssertionError: body of 201 does not match schema: data must have required property 'createdAt' -- {\"id\":\"wf_2\",\"name\":\"Morning mail\",\"enabled\":true}: expected "
@@ -116,7 +116,7 @@
           },
           "status409": {
             "ran": true,
-            "ms": 953,
+            "ms": 786,
             "failures": [
               "POST /workflows valid: AssertionError: undocumented status 409 for POST /workflows: {\"message\":\"Workflow already exists\",\"error\":\"Conflict\",\"statusCode\":409}: expected undefined to be"
             ],
@@ -129,13 +129,13 @@
         "prism": {
           "none": {
             "ran": true,
-            "ms": 22967,
+            "ms": 2269,
             "failures": [],
             "falsePositives": 0
           },
           "rename": {
             "ran": true,
-            "ms": 11889,
+            "ms": 2583,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: Prism violation on GET /workflows/{id} -> 200: expected [ { …(4) } ] to deeply equal []",
               "POST /workflows valid: AssertionError: Prism violation on POST /workflows -> 201: expected [ { …(4) } ] to deeply equal []"
@@ -148,7 +148,7 @@
           },
           "omit": {
             "ran": true,
-            "ms": 8704,
+            "ms": 2174,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: Prism violation on GET /workflows/{id} -> 200: expected [ { …(4) } ] to deeply equal []",
               "POST /workflows valid: AssertionError: Prism violation on POST /workflows -> 201: expected [ { …(4) } ] to deeply equal []"
@@ -161,7 +161,7 @@
           },
           "status409": {
             "ran": true,
-            "ms": 6087,
+            "ms": 2152,
             "failures": [
               "POST /workflows valid: AssertionError: Prism violation on POST /workflows -> 409: expected [ { location: [ 'response' ], …(2) } ] to deeply equal []"
             ],
@@ -174,7 +174,7 @@
         "schemathesis": {
           "none": {
             "ran": true,
-            "ms": 33815,
+            "ms": 8074,
             "failures": [
               "POST /workflows: ST204 Wrong response to undeclared method",
               "POST /workflows: ST202 Schema-valid request rejected",
@@ -184,7 +184,7 @@
           },
           "rename": {
             "ran": true,
-            "ms": 13499,
+            "ms": 6546,
             "failures": [
               "POST /workflows: ST108 Response violates schema",
               "POST /workflows: ST202 Schema-valid request rejected",
@@ -199,7 +199,7 @@
           },
           "omit": {
             "ran": true,
-            "ms": 10564,
+            "ms": 6456,
             "failures": [
               "POST /workflows: ST108 Response violates schema",
               "POST /workflows: ST202 Schema-valid request rejected",
@@ -214,7 +214,7 @@
           },
           "status409": {
             "ran": true,
-            "ms": 9955,
+            "ms": 6582,
             "failures": [
               "POST /workflows: ST103 Undocumented status code",
               "POST /workflows: ST202 Schema-valid request rejected",
@@ -229,27 +229,27 @@
         "dredd": {
           "none": {
             "ran": false,
-            "ms": 3102,
+            "ms": 697,
             "failures": null,
             "falsePositives": null
           },
           "rename": {
             "ran": false,
-            "ms": 694,
+            "ms": 612,
             "failures": null,
             "detected": null,
             "newFailures": null
           },
           "omit": {
             "ran": false,
-            "ms": 798,
+            "ms": 708,
             "failures": null,
             "detected": null,
             "newFailures": null
           },
           "status409": {
             "ran": false,
-            "ms": 1097,
+            "ms": 520,
             "failures": null,
             "detected": null,
             "newFailures": null
@@ -331,13 +331,13 @@
         "vitest": {
           "none": {
             "ran": true,
-            "ms": 1117,
+            "ms": 750,
             "failures": [],
             "falsePositives": 0
           },
           "rename": {
             "ran": true,
-            "ms": 3308,
+            "ms": 754,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: undocumented status 500 for GET /workflows/{id}: {\"message\":\"Internal Server Error\",\"statusCode\":500}: expected undefined to be defined",
               "POST /workflows valid: AssertionError: undocumented status 500 for POST /workflows: {\"message\":\"Internal Server Error\",\"statusCode\":500}: expected undefined to be defined"
@@ -350,7 +350,7 @@
           },
           "omit": {
             "ran": true,
-            "ms": 811,
+            "ms": 853,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: undocumented status 500 for GET /workflows/{id}: {\"message\":\"Internal Server Error\",\"statusCode\":500}: expected undefined to be defined",
               "POST /workflows valid: AssertionError: undocumented status 500 for POST /workflows: {\"message\":\"Internal Server Error\",\"statusCode\":500}: expected undefined to be defined"
@@ -363,7 +363,7 @@
           },
           "status409": {
             "ran": true,
-            "ms": 966,
+            "ms": 791,
             "failures": [
               "POST /workflows valid: AssertionError: undocumented status 409 for POST /workflows: {\"message\":\"Workflow already exists\",\"error\":\"Conflict\",\"statusCode\":409}: expected undefined to be"
             ],
@@ -376,13 +376,13 @@
         "prism": {
           "none": {
             "ran": true,
-            "ms": 23097,
+            "ms": 2310,
             "failures": [],
             "falsePositives": 0
           },
           "rename": {
             "ran": true,
-            "ms": 11330,
+            "ms": 2599,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: Prism violation on GET /workflows/{id} -> 500: expected [ { location: [ 'response' ], …(2) } ] to deeply equal []",
               "POST /workflows valid: AssertionError: Prism violation on POST /workflows -> 500: expected [ { location: [ 'response' ], …(2) } ] to deeply equal []"
@@ -395,7 +395,7 @@
           },
           "omit": {
             "ran": true,
-            "ms": 8763,
+            "ms": 1653,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: Prism violation on GET /workflows/{id} -> 500: expected [ { location: [ 'response' ], …(2) } ] to deeply equal []",
               "POST /workflows valid: AssertionError: Prism violation on POST /workflows -> 500: expected [ { location: [ 'response' ], …(2) } ] to deeply equal []"
@@ -408,7 +408,7 @@
           },
           "status409": {
             "ran": true,
-            "ms": 7099,
+            "ms": 2094,
             "failures": [
               "POST /workflows valid: AssertionError: Prism violation on POST /workflows -> 409: expected [ { location: [ 'response' ], …(2) } ] to deeply equal []"
             ],
@@ -421,7 +421,7 @@
         "schemathesis": {
           "none": {
             "ran": true,
-            "ms": 31699,
+            "ms": 8002,
             "failures": [
               "POST /workflows: ST204 Wrong response to undeclared method",
               "GET /me: ST204 Wrong response to undeclared method"
@@ -430,7 +430,7 @@
           },
           "rename": {
             "ran": true,
-            "ms": 14824,
+            "ms": 6697,
             "failures": [
               "POST /workflows: ST101 Server error",
               "POST /workflows: ST103 Undocumented status code",
@@ -444,7 +444,7 @@
           },
           "omit": {
             "ran": true,
-            "ms": 10544,
+            "ms": 6672,
             "failures": [
               "POST /workflows: ST101 Server error",
               "POST /workflows: ST103 Undocumented status code",
@@ -458,7 +458,7 @@
           },
           "status409": {
             "ran": true,
-            "ms": 9021,
+            "ms": 6349,
             "failures": [
               "POST /workflows: ST103 Undocumented status code",
               "GET /me: ST204 Wrong response to undeclared method"
@@ -472,27 +472,27 @@
         "dredd": {
           "none": {
             "ran": false,
-            "ms": 5191,
+            "ms": 753,
             "failures": null,
             "falsePositives": null
           },
           "rename": {
             "ran": false,
-            "ms": 703,
+            "ms": 682,
             "failures": null,
             "detected": null,
             "newFailures": null
           },
           "omit": {
             "ran": false,
-            "ms": 913,
+            "ms": 686,
             "failures": null,
             "detected": null,
             "newFailures": null
           },
           "status409": {
             "ran": false,
-            "ms": 1097,
+            "ms": 625,
             "failures": null,
             "detected": null,
             "newFailures": null
@@ -574,13 +574,13 @@
         "vitest": {
           "none": {
             "ran": true,
-            "ms": 1391,
+            "ms": 780,
             "failures": [],
             "falsePositives": 0
           },
           "rename": {
             "ran": true,
-            "ms": 2510,
+            "ms": 725,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: undocumented status 500 for GET /workflows/{id}: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"\\\"name\\\" is required!\"}: expected ",
               "POST /workflows valid: AssertionError: undocumented status 500 for POST /workflows: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"\\\"name\\\" is required!\"}: expected unde"
@@ -593,7 +593,7 @@
           },
           "omit": {
             "ran": true,
-            "ms": 730,
+            "ms": 777,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: undocumented status 500 for GET /workflows/{id}: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"\\\"createdAt\\\" is required!\"}: expe",
               "POST /workflows valid: AssertionError: undocumented status 500 for POST /workflows: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"\\\"createdAt\\\" is required!\"}: expected"
@@ -606,7 +606,7 @@
           },
           "status409": {
             "ran": true,
-            "ms": 969,
+            "ms": 796,
             "failures": [
               "POST /workflows valid: AssertionError: undocumented status 409 for POST /workflows: {\"statusCode\":409,\"message\":\"Workflow already exists\"}: expected undefined to be defined"
             ],
@@ -619,13 +619,13 @@
         "prism": {
           "none": {
             "ran": true,
-            "ms": 22968,
+            "ms": 2268,
             "failures": [],
             "falsePositives": 0
           },
           "rename": {
             "ran": true,
-            "ms": 14468,
+            "ms": 1842,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: Prism violation on GET /workflows/{id} -> 500: expected [ { location: [ 'response' ], …(2) } ] to deeply equal []",
               "POST /workflows valid: AssertionError: Prism violation on POST /workflows -> 500: expected [ { location: [ 'response' ], …(2) } ] to deeply equal []"
@@ -638,7 +638,7 @@
           },
           "omit": {
             "ran": true,
-            "ms": 9801,
+            "ms": 2161,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: Prism violation on GET /workflows/{id} -> 500: expected [ { location: [ 'response' ], …(2) } ] to deeply equal []",
               "POST /workflows valid: AssertionError: Prism violation on POST /workflows -> 500: expected [ { location: [ 'response' ], …(2) } ] to deeply equal []"
@@ -651,7 +651,7 @@
           },
           "status409": {
             "ran": true,
-            "ms": 6442,
+            "ms": 2093,
             "failures": [
               "POST /workflows valid: AssertionError: Prism violation on POST /workflows -> 409: expected [ { location: [ 'response' ], …(2) } ] to deeply equal []"
             ],
@@ -664,7 +664,7 @@
         "schemathesis": {
           "none": {
             "ran": true,
-            "ms": 34542,
+            "ms": 8044,
             "failures": [
               "POST /workflows: ST204 Wrong response to undeclared method",
               "POST /workflows: ST201 Schema-violating request accepted",
@@ -675,7 +675,7 @@
           },
           "rename": {
             "ran": true,
-            "ms": 13127,
+            "ms": 7177,
             "failures": [
               "POST /workflows: ST101 Server error",
               "POST /workflows: ST103 Undocumented status code",
@@ -690,7 +690,7 @@
           },
           "omit": {
             "ran": true,
-            "ms": 10409,
+            "ms": 6695,
             "failures": [
               "POST /workflows: ST101 Server error",
               "POST /workflows: ST103 Undocumented status code",
@@ -705,7 +705,7 @@
           },
           "status409": {
             "ran": true,
-            "ms": 9386,
+            "ms": 5972,
             "failures": [
               "POST /workflows: ST103 Undocumented status code",
               "GET /me: ST204 Wrong response to undeclared method",
@@ -720,27 +720,27 @@
         "dredd": {
           "none": {
             "ran": false,
-            "ms": 3124,
+            "ms": 713,
             "failures": null,
             "falsePositives": null
           },
           "rename": {
             "ran": false,
-            "ms": 1071,
+            "ms": 914,
             "failures": null,
             "detected": null,
             "newFailures": null
           },
           "omit": {
             "ran": false,
-            "ms": 781,
+            "ms": 690,
             "failures": null,
             "detected": null,
             "newFailures": null
           },
           "status409": {
             "ran": false,
-            "ms": 1607,
+            "ms": 703,
             "failures": null,
             "detected": null,
             "newFailures": null
@@ -820,26 +820,26 @@
         "vitest": {
           "none": {
             "ran": true,
-            "ms": 1750,
+            "ms": 753,
             "failures": [],
             "falsePositives": 0
           },
           "rename": {
             "ran": true,
-            "ms": 2682,
+            "ms": 723,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: body of 200 does not match schema: data must have required property 'name' -- {\"id\":\"wf_1\",\"enabled\":true,\"createdAt\":\"2026-01-01T00:00:00.000Z\"",
-              "POST /workflows valid: AssertionError: body of 201 does not match schema: data must have required property 'name' -- {\"id\":\"wf_2\",\"enabled\":true,\"createdAt\":\"2026-12-02T00:17:18.049Z\""
+              "POST /workflows valid: AssertionError: body of 201 does not match schema: data must have required property 'name' -- {\"id\":\"wf_2\",\"enabled\":true,\"createdAt\":\"2026-12-02T04:56:11.095Z\""
             ],
             "detected": true,
             "newFailures": [
               "GET /workflows/{id} existing: AssertionError: body of 200 does not match schema: data must have required property 'name' -- {\"id\":\"wf_1\",\"enabled\":true,\"createdAt\":\"2026-01-01T00:00:00.000Z\"",
-              "POST /workflows valid: AssertionError: body of 201 does not match schema: data must have required property 'name' -- {\"id\":\"wf_2\",\"enabled\":true,\"createdAt\":\"2026-12-02T00:17:18.049Z\""
+              "POST /workflows valid: AssertionError: body of 201 does not match schema: data must have required property 'name' -- {\"id\":\"wf_2\",\"enabled\":true,\"createdAt\":\"2026-12-02T04:56:11.095Z\""
             ]
           },
           "omit": {
             "ran": true,
-            "ms": 691,
+            "ms": 760,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: body of 200 does not match schema: data must have required property 'createdAt' -- {\"id\":\"wf_1\",\"name\":\"Daily digest\",\"enabled\":true}: expected ",
               "POST /workflows valid: AssertionError: body of 201 does not match schema: data must have required property 'createdAt' -- {\"id\":\"wf_2\",\"name\":\"Morning mail\",\"enabled\":true}: expected "
@@ -852,7 +852,7 @@
           },
           "status409": {
             "ran": true,
-            "ms": 959,
+            "ms": 802,
             "failures": [
               "POST /workflows valid: AssertionError: undocumented status 409 for POST /workflows: {\"statusCode\":409,\"message\":\"Workflow already exists\"}: expected undefined to be defined"
             ],
@@ -865,13 +865,13 @@
         "prism": {
           "none": {
             "ran": true,
-            "ms": 23482,
+            "ms": 2420,
             "failures": [],
             "falsePositives": 0
           },
           "rename": {
             "ran": true,
-            "ms": 15902,
+            "ms": 2543,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: Prism violation on GET /workflows/{id} -> 200: expected [ { …(4) } ] to deeply equal []",
               "POST /workflows valid: AssertionError: Prism violation on POST /workflows -> 201: expected [ { …(4) } ] to deeply equal []"
@@ -884,7 +884,7 @@
           },
           "omit": {
             "ran": true,
-            "ms": 9748,
+            "ms": 2107,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: Prism violation on GET /workflows/{id} -> 200: expected [ { …(4) } ] to deeply equal []",
               "POST /workflows valid: AssertionError: Prism violation on POST /workflows -> 201: expected [ { …(4) } ] to deeply equal []"
@@ -897,7 +897,7 @@
           },
           "status409": {
             "ran": true,
-            "ms": 5212,
+            "ms": 2095,
             "failures": [
               "POST /workflows valid: AssertionError: Prism violation on POST /workflows -> 409: expected [ { location: [ 'response' ], …(2) } ] to deeply equal []"
             ],
@@ -910,7 +910,7 @@
         "schemathesis": {
           "none": {
             "ran": true,
-            "ms": 34018,
+            "ms": 8035,
             "failures": [
               "POST /workflows: ST204 Wrong response to undeclared method",
               "POST /workflows: ST105 Undocumented Content-Type",
@@ -920,7 +920,7 @@
           },
           "rename": {
             "ran": true,
-            "ms": 13451,
+            "ms": 6926,
             "failures": [
               "POST /workflows: ST108 Response violates schema",
               "POST /workflows: ST105 Undocumented Content-Type",
@@ -935,7 +935,7 @@
           },
           "omit": {
             "ran": true,
-            "ms": 11268,
+            "ms": 7020,
             "failures": [
               "POST /workflows: ST108 Response violates schema",
               "POST /workflows: ST105 Undocumented Content-Type",
@@ -950,7 +950,7 @@
           },
           "status409": {
             "ran": true,
-            "ms": 11274,
+            "ms": 6434,
             "failures": [
               "POST /workflows: ST103 Undocumented status code",
               "POST /workflows: ST105 Undocumented Content-Type",
@@ -965,27 +965,27 @@
         "dredd": {
           "none": {
             "ran": false,
-            "ms": 3149,
+            "ms": 687,
             "failures": null,
             "falsePositives": null
           },
           "rename": {
             "ran": false,
-            "ms": 733,
+            "ms": 657,
             "failures": null,
             "detected": null,
             "newFailures": null
           },
           "omit": {
             "ran": false,
-            "ms": 957,
+            "ms": 711,
             "failures": null,
             "detected": null,
             "newFailures": null
           },
           "status409": {
             "ran": false,
-            "ms": 1091,
+            "ms": 626,
             "failures": null,
             "detected": null,
             "newFailures": null
@@ -1065,13 +1065,13 @@
         "vitest": {
           "none": {
             "ran": true,
-            "ms": 1077,
+            "ms": 806,
             "failures": [],
             "falsePositives": 0
           },
           "rename": {
             "ran": true,
-            "ms": 2319,
+            "ms": 737,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: undocumented status 500 for GET /workflows/{id}: Internal Server Error: expected undefined to be defined",
               "POST /workflows valid: AssertionError: undocumented status 500 for POST /workflows: Internal Server Error: expected undefined to be defined"
@@ -1084,7 +1084,7 @@
           },
           "omit": {
             "ran": true,
-            "ms": 724,
+            "ms": 853,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: undocumented status 500 for GET /workflows/{id}: Internal Server Error: expected undefined to be defined",
               "POST /workflows valid: AssertionError: undocumented status 500 for POST /workflows: Internal Server Error: expected undefined to be defined"
@@ -1097,7 +1097,7 @@
           },
           "status409": {
             "ran": true,
-            "ms": 856,
+            "ms": 784,
             "failures": [
               "POST /workflows valid: AssertionError: undocumented status 409 for POST /workflows: {\"detail\":\"Workflow already exists\"}: expected undefined to be defined"
             ],
@@ -1110,13 +1110,13 @@
         "prism": {
           "none": {
             "ran": true,
-            "ms": 23477,
+            "ms": 2274,
             "failures": [],
             "falsePositives": 0
           },
           "rename": {
             "ran": true,
-            "ms": 14578,
+            "ms": 1886,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: Prism violation on GET /workflows/{id} -> 500: expected [ { location: [ 'response' ], …(2) } ] to deeply equal []",
               "POST /workflows valid: AssertionError: Prism violation on POST /workflows -> 500: expected [ { location: [ 'response' ], …(2) } ] to deeply equal []"
@@ -1129,7 +1129,7 @@
           },
           "omit": {
             "ran": true,
-            "ms": 9110,
+            "ms": 1630,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: Prism violation on GET /workflows/{id} -> 500: expected [ { location: [ 'response' ], …(2) } ] to deeply equal []",
               "POST /workflows valid: AssertionError: Prism violation on POST /workflows -> 500: expected [ { location: [ 'response' ], …(2) } ] to deeply equal []"
@@ -1142,7 +1142,7 @@
           },
           "status409": {
             "ran": true,
-            "ms": 4254,
+            "ms": 2218,
             "failures": [
               "POST /workflows valid: AssertionError: Prism violation on POST /workflows -> 409: expected [ { location: [ 'response' ], …(2) } ] to deeply equal []"
             ],
@@ -1155,7 +1155,7 @@
         "schemathesis": {
           "none": {
             "ran": true,
-            "ms": 34011,
+            "ms": 7842,
             "failures": [
               "POST /workflows: ST201 Schema-violating request accepted"
             ],
@@ -1163,7 +1163,7 @@
           },
           "rename": {
             "ran": true,
-            "ms": 13592,
+            "ms": 7419,
             "failures": [
               "POST /workflows: ST101 Server error",
               "POST /workflows: ST103 Undocumented status code"
@@ -1176,7 +1176,7 @@
           },
           "omit": {
             "ran": true,
-            "ms": 10565,
+            "ms": 6824,
             "failures": [
               "POST /workflows: ST101 Server error",
               "POST /workflows: ST103 Undocumented status code"
@@ -1189,7 +1189,7 @@
           },
           "status409": {
             "ran": true,
-            "ms": 11864,
+            "ms": 6538,
             "failures": [
               "POST /workflows: ST103 Undocumented status code"
             ],
@@ -1202,27 +1202,27 @@
         "dredd": {
           "none": {
             "ran": false,
-            "ms": 2936,
+            "ms": 722,
             "failures": null,
             "falsePositives": null
           },
           "rename": {
             "ran": false,
-            "ms": 1938,
+            "ms": 647,
             "failures": null,
             "detected": null,
             "newFailures": null
           },
           "omit": {
             "ran": false,
-            "ms": 767,
+            "ms": 697,
             "failures": null,
             "detected": null,
             "newFailures": null
           },
           "status409": {
             "ran": false,
-            "ms": 1087,
+            "ms": 485,
             "failures": null,
             "detected": null,
             "newFailures": null
@@ -1303,13 +1303,13 @@
         "vitest": {
           "none": {
             "ran": true,
-            "ms": 1793,
+            "ms": 762,
             "failures": [],
             "falsePositives": 0
           },
           "rename": {
             "ran": true,
-            "ms": 3311,
+            "ms": 728,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: undocumented status 500 for GET /workflows/{id}: {\"defined\":false,\"code\":\"INTERNAL_SERVER_ERROR\",\"status\":500,\"message\":\"Output validation faile",
               "POST /workflows valid: AssertionError: undocumented status 500 for POST /workflows: {\"defined\":false,\"code\":\"INTERNAL_SERVER_ERROR\",\"status\":500,\"message\":\"Output validation failed\"}:"
@@ -1322,7 +1322,7 @@
           },
           "omit": {
             "ran": true,
-            "ms": 739,
+            "ms": 756,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: undocumented status 500 for GET /workflows/{id}: {\"defined\":false,\"code\":\"INTERNAL_SERVER_ERROR\",\"status\":500,\"message\":\"Output validation faile",
               "POST /workflows valid: AssertionError: undocumented status 500 for POST /workflows: {\"defined\":false,\"code\":\"INTERNAL_SERVER_ERROR\",\"status\":500,\"message\":\"Output validation failed\"}:"
@@ -1335,7 +1335,7 @@
           },
           "status409": {
             "ran": true,
-            "ms": 1084,
+            "ms": 758,
             "failures": [
               "POST /workflows valid: AssertionError: undocumented status 409 for POST /workflows: {\"defined\":false,\"code\":\"CONFLICT\",\"status\":409,\"message\":\"Workflow already exists\"}: expected unde"
             ],
@@ -1348,13 +1348,13 @@
         "prism": {
           "none": {
             "ran": true,
-            "ms": 22021,
+            "ms": 2401,
             "failures": [],
             "falsePositives": 0
           },
           "rename": {
             "ran": true,
-            "ms": 15876,
+            "ms": 2494,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: Prism violation on GET /workflows/{id} -> 500: expected [ { location: [ 'response' ], …(2) } ] to deeply equal []",
               "POST /workflows valid: AssertionError: Prism violation on POST /workflows -> 500: expected [ { location: [ 'response' ], …(2) } ] to deeply equal []"
@@ -1367,7 +1367,7 @@
           },
           "omit": {
             "ran": true,
-            "ms": 9770,
+            "ms": 2109,
             "failures": [
               "GET /workflows/{id} existing: AssertionError: Prism violation on GET /workflows/{id} -> 500: expected [ { location: [ 'response' ], …(2) } ] to deeply equal []",
               "POST /workflows valid: AssertionError: Prism violation on POST /workflows -> 500: expected [ { location: [ 'response' ], …(2) } ] to deeply equal []"
@@ -1380,7 +1380,7 @@
           },
           "status409": {
             "ran": true,
-            "ms": 4083,
+            "ms": 2082,
             "failures": [
               "POST /workflows valid: AssertionError: Prism violation on POST /workflows -> 409: expected [ { location: [ 'response' ], …(2) } ] to deeply equal []"
             ],
@@ -1393,7 +1393,7 @@
         "schemathesis": {
           "none": {
             "ran": true,
-            "ms": 32067,
+            "ms": 8046,
             "failures": [
               "POST /workflows: ST204 Wrong response to undeclared method",
               "GET /me: ST204 Wrong response to undeclared method"
@@ -1402,7 +1402,7 @@
           },
           "rename": {
             "ran": true,
-            "ms": 13917,
+            "ms": 6990,
             "failures": [
               "POST /workflows: ST101 Server error",
               "POST /workflows: ST103 Undocumented status code",
@@ -1416,7 +1416,7 @@
           },
           "omit": {
             "ran": true,
-            "ms": 10649,
+            "ms": 6966,
             "failures": [
               "POST /workflows: ST101 Server error",
               "POST /workflows: ST103 Undocumented status code",
@@ -1430,7 +1430,7 @@
           },
           "status409": {
             "ran": true,
-            "ms": 12135,
+            "ms": 6406,
             "failures": [
               "POST /workflows: ST103 Undocumented status code",
               "GET /me: ST204 Wrong response to undeclared method"
@@ -1444,27 +1444,27 @@
         "dredd": {
           "none": {
             "ran": false,
-            "ms": 6244,
+            "ms": 725,
             "failures": null,
             "falsePositives": null
           },
           "rename": {
             "ran": false,
-            "ms": 735,
+            "ms": 684,
             "failures": null,
             "detected": null,
             "newFailures": null
           },
           "omit": {
             "ran": false,
-            "ms": 844,
+            "ms": 711,
             "failures": null,
             "detected": null,
             "newFailures": null
           },
           "status409": {
             "ran": false,
-            "ms": 1483,
+            "ms": 668,
             "failures": null,
             "detected": null,
             "newFailures": null

@@ -1,0 +1,64 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 660B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:25.0.5.1_2-jre
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/maven:3.9.16-eclipse-temurin-25
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 159B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 4.10kB done
+#5 DONE 0.0s
+
+#6 [stage-1 1/5] FROM docker.io/library/eclipse-temurin:25.0.5.1_2-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa
+#6 resolve docker.io/library/eclipse-temurin:25.0.5.1_2-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa 0.1s done
+#6 DONE 0.1s
+
+#7 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-25@sha256:93b8a14ea2f412782e4e842651273b4d903e35cc496284f178fbbe2d67d00976
+#7 resolve docker.io/library/maven:3.9.16-eclipse-temurin-25@sha256:93b8a14ea2f412782e4e842651273b4d903e35cc496284f178fbbe2d67d00976 0.1s done
+#7 DONE 0.1s
+
+#8 [stage-1 2/5] WORKDIR /app
+#8 CACHED
+
+#9 [stage-1 3/5] COPY --from=build /src/target/area-spring-1.0.jar app.jar
+#9 CACHED
+
+#10 [stage-1 4/5] COPY --from=build /meta.json /meta.json
+#10 CACHED
+
+#11 [build 3/6] COPY candidates/spring/pom.xml ./
+#11 CACHED
+
+#12 [build 6/6] RUN mvn -q -B -DskipTests package && mkdir /x && cd /x && jar xf /src/target/area-spring-1.0.jar  && echo "{\"deps\": $(ls BOOT-INF/lib | wc -l), \"install_kb\": $(du -sk BOOT-INF/lib | cut -f1)}" > /meta.json
+#12 CACHED
+
+#13 [build 2/6] WORKDIR /src
+#13 CACHED
+
+#14 [build 4/6] RUN mvn -q -B dependency:go-offline
+#14 CACHED
+
+#15 [build 5/6] COPY candidates/spring/src src
+#15 CACHED
+
+#16 [stage-1 5/5] COPY shared/about.json ./
+#16 CACHED
+
+#17 exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:87e73f7764adb8c230da4bed10f8e1f1cd29cea16f505e22f596d57cc8fb2bad done
+#17 exporting config sha256:96139cf572bb72a70867c112cc46e3322891ee55c7385e5c7fe1c8fbb57b30f7 done
+#17 exporting attestation manifest sha256:3ffd8fdf113b0f8f6086290bcd9dbab96d9d6ad6a97032e60207d790e87d9424 0.0s done
+#17 exporting manifest list sha256:4166c7b47ae029cf5ae9076269ed1e85174de07955dc48b7e97be41fa1854085 0.0s done
+#17 naming to docker.io/library/poc-01-spring:latest done
+#17 unpacking to docker.io/library/poc-01-spring:latest 0.0s done
+#17 DONE 0.2s

@@ -1,7 +1,7 @@
 Schemathesis v4.34.4
 ━━━━━━━━━━━━━━━━━━━━
 
- ✅  Loaded specification from http://127.0.0.1:44013/openapi.json (in 1.19s)
+ ✅  Loaded specification from http://127.0.0.1:44013/openapi.json (in 1.00s)
 
      Base URL:         http://127.0.0.1:44013/
      Specification:    Open API 3.0.3
@@ -16,15 +16,15 @@ Schemathesis v4.34.4
 
      ⏭  3 skipped
 
- ❌  Coverage (in 2.36s)
+ ❌  Coverage (in 1.75s)
 
      ❌ 3 failed
 
- ❌  Fuzzing (in 0.52s)
+ ❌  Fuzzing (in 0.33s)
 
      ✅ 2 passed  ❌ 1 failed
 
- ❌  Stateful (in 0.82s)
+ ❌  Stateful (in 0.60s)
 
      Scenarios:    28
      API Links:    0 covered / 1 selected / 1 total (1 inferred)
@@ -33,7 +33,7 @@ Schemathesis v4.34.4
 
 =================================== FAILURES ===================================
 _______________________________ POST /workflows ________________________________
-1. Test Case ID: LpFmfA
+1. Test Case ID: z7CDLC
 
 - ST103 Undocumented status code
 
@@ -48,10 +48,10 @@ Reproduce with:
 
     curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"enabled": false, "name": "0"}' http://127.0.0.1:44013/workflows
 
-    st replay LpFmfA
+    st replay z7CDLC
 
 ____________________________ QUERY /workflows/{id} _____________________________
-1. Test Case ID: ZsfqHj
+1. Test Case ID: 8wv4xy
 
 - ST204 Wrong response to undeclared method
 
@@ -67,10 +67,10 @@ Reproduce with:
 
     curl -X QUERY -H 'Authorization: [Filtered]' http://127.0.0.1:44013/workflows/0
 
-    st replay ZsfqHj
+    st replay 8wv4xy
 
 __________________________________ TRACE /me ___________________________________
-1. Test Case ID: kUNzME
+1. Test Case ID: 3ZggiP
 
 - ST204 Wrong response to undeclared method
 
@@ -86,7 +86,7 @@ Reproduce with:
 
     curl -X TRACE -H 'Authorization: [Filtered]' http://127.0.0.1:44013/me
 
-    st replay kUNzME
+    st replay 3ZggiP
 
 =================================== WARNINGS ===================================
 
@@ -135,4 +135,4 @@ Reports:
 
 Seed: 42
 
-======================== 3 failures, 1 warning in 3.94s ========================
+======================== 3 failures, 1 warning in 2.84s ========================

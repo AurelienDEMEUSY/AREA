@@ -1,0 +1,3 @@
+time=2026-12-02T06:02:29.970Z level=WARN source=main.go:101 msg="Starting SQL exporter" versionInfo="(version=0.24.14, branch=HEAD, revision=cce243693a7865068e3247725ec087d809310025)" buildContext="(go=go1.26.11, platform=linux/amd64, user=root@buildkitsandbox, date=20261116-14:35:21, tags=netgo)"
+time=2026-12-02T06:02:29.970Z level=INFO source=tls_config.go:395 msg="Listening on" address=127.0.0.1:48015
+time=2026-12-02T06:02:29.970Z level=INFO source=tls_config.go:398 msg="TLS is disabled." http2=false address=127.0.0.1:48015

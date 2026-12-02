@@ -1,6 +1,6 @@
 # Résultats PoC 09 — accessibilité des builders
 
-2026-12-02T00:06:51.492Z — Node v24.22.3, Playwright 1.65.2, axe-core 4.14.1 (tags wcag2a/aa, wcag21a/aa, wcag22aa), Chromium headless.
+2026-12-02T04:54:44.107Z — Node v24.22.3, Playwright 1.65.2, axe-core 4.14.1 (tags wcag2a/aa, wcag21a/aa, wcag22aa), Chromium headless.
 
 ## Matrice pass/fail
 

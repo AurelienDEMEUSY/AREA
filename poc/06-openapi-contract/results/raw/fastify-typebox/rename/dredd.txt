@@ -1,8 +1,8 @@
 npm notice run npx
 npm notice run 'dredd' /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/fastify-typebox.json http://127.0.0.1:44013 --reporter=xunit --output=/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/raw/fastify-typebox/rename/dredd.xml
-(node:392015) Warning: Accessing non-existent property 'padLevels' of module exports inside circular dependency
+(node:707556) Warning: Accessing non-existent property 'padLevels' of module exports inside circular dependency
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:392015) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+(node:707556) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
 [33mwarn[39m: API description parser warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/fastify-typebox.json:29 (from line 29 column 13 to column 24): 'Schema Object' contains unsupported key 'minLength' (5 occurances)
 [33mwarn[39m: API description parser warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/fastify-typebox.json:30 (from line 30 column 13 to column 24): 'Schema Object' contains unsupported key 'maxLength' (5 occurances)
 [33mwarn[39m: API description parser warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/fastify-typebox.json:37 (from line 37 column 13 to column 21): 'Schema Object' contains unsupported key 'format' (3 occurances)

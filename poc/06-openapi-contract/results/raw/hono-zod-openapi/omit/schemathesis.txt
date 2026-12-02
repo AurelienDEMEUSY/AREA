@@ -1,7 +1,7 @@
 Schemathesis v4.34.4
 ━━━━━━━━━━━━━━━━━━━━
 
- ✅  Loaded specification from http://127.0.0.1:44014/openapi.json (in 1.52s)
+ ✅  Loaded specification from http://127.0.0.1:44014/openapi.json (in 0.99s)
 
      Base URL:         http://127.0.0.1:44014/
      Specification:    Open API 3.0.3
@@ -16,15 +16,15 @@ Schemathesis v4.34.4
 
      ⏭  3 skipped
 
- ❌  Coverage (in 2.37s)
+ ❌  Coverage (in 1.80s)
 
      ❌ 3 failed
 
- ❌  Fuzzing (in 0.53s)
+ ❌  Fuzzing (in 0.43s)
 
      ✅ 1 passed  ❌ 2 failed
 
- ❌  Stateful (in 1.41s)
+ ❌  Stateful (in 1.04s)
 
      Scenarios:    37
      API Links:    1 covered / 1 selected / 1 total (1 inferred)
@@ -33,7 +33,7 @@ Schemathesis v4.34.4
 
 =================================== FAILURES ===================================
 _____________________________ GET /workflows/{id} ______________________________
-1. Test Case ID: ppOfKN
+1. Test Case ID: AEoFNl
 
 - ST108 Response violates schema
 
@@ -81,10 +81,10 @@ Reproduce with:
 
     curl -X GET -H 'Authorization: [Filtered]' http://127.0.0.1:44014/workflows/wf_4
 
-    st replay ppOfKN
+    st replay AEoFNl
 
 _______________________________ POST /workflows ________________________________
-1. Test Case ID: xaAWfy
+1. Test Case ID: SabydQ
 
 - ST108 Response violates schema
 
@@ -132,9 +132,9 @@ Reproduce with:
 
     curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "0", "enabled": false}' http://127.0.0.1:44014/workflows
 
-    st replay xaAWfy
+    st replay SabydQ
 
-2. Test Case ID: LWXqKJ
+2. Test Case ID: Uw5vVl
 
 - ST105 Undocumented Content-Type
 
@@ -151,10 +151,10 @@ Reproduce with:
 
     ⚠️  Request body contains non-printable characters. Actual value: b'\x00'
 
-    st replay LWXqKJ
+    st replay Uw5vVl
 
 __________________________________ TRACE /me ___________________________________
-1. Test Case ID: VQQ0F7
+1. Test Case ID: 4qxvbG
 
 - ST204 Wrong response to undeclared method
 
@@ -170,7 +170,7 @@ Reproduce with:
 
     curl -X TRACE -H 'Authorization: [Filtered]' http://127.0.0.1:44014/me
 
-    st replay VQQ0F7
+    st replay 4qxvbG
 
 =================================== SUMMARY ====================================
 
@@ -209,4 +209,4 @@ Reports:
 
 Seed: 42
 
-============================= 4 failures in 4.52s ==============================
+============================= 4 failures in 3.42s ==============================

@@ -9,9 +9,9 @@
     },
     "coldStart": {
       "runs": 5,
-      "importMsMedian": 18,
-      "initAndFirstQueryMsMedian": 12,
-      "processStartToFirstQueryMsMedian": 64
+      "importMsMedian": 1,
+      "initAndFirstQueryMsMedian": 10,
+      "processStartToFirstQueryMsMedian": 90
     },
     "codegen": "non"
   },
@@ -30,9 +30,9 @@
     },
     "coldStart": {
       "runs": 5,
-      "importMsMedian": 1167,
-      "initAndFirstQueryMsMedian": 58,
-      "processStartToFirstQueryMsMedian": 1305
+      "importMsMedian": 206,
+      "initAndFirstQueryMsMedian": 12,
+      "processStartToFirstQueryMsMedian": 295
     },
     "codegen": "non"
   },
@@ -52,12 +52,12 @@
     },
     "coldStart": {
       "runs": 5,
-      "importMsMedian": 190,
-      "initAndFirstQueryMsMedian": 95,
-      "processStartToFirstQueryMsMedian": 356
+      "importMsMedian": 17,
+      "initAndFirstQueryMsMedian": 58,
+      "processStartToFirstQueryMsMedian": 155
     },
     "codegen": "oui (prisma generate)",
-    "codegenMsMedian": 1544,
+    "codegenMsMedian": 584,
     "generatedClientKB": 136
   },
   "typeorm": {
@@ -71,9 +71,9 @@
     },
     "coldStart": {
       "runs": 5,
-      "importMsMedian": 133,
-      "initAndFirstQueryMsMedian": 33,
-      "processStartToFirstQueryMsMedian": 206
+      "importMsMedian": 56,
+      "initAndFirstQueryMsMedian": 20,
+      "processStartToFirstQueryMsMedian": 155
     },
     "codegen": "non"
   },
@@ -88,9 +88,9 @@
     },
     "coldStart": {
       "runs": 5,
-      "importMsMedian": 192,
-      "initAndFirstQueryMsMedian": 20,
-      "processStartToFirstQueryMsMedian": 273
+      "importMsMedian": 45,
+      "initAndFirstQueryMsMedian": 13,
+      "processStartToFirstQueryMsMedian": 135
     },
     "codegen": "non"
   },
@@ -105,9 +105,9 @@
     },
     "coldStart": {
       "runs": 5,
-      "importMsMedian": 196,
-      "initAndFirstQueryMsMedian": 46,
-      "processStartToFirstQueryMsMedian": 271
+      "importMsMedian": 92,
+      "initAndFirstQueryMsMedian": 34,
+      "processStartToFirstQueryMsMedian": 205
     },
     "codegen": "non"
   },
@@ -123,9 +123,9 @@
     },
     "coldStart": {
       "runs": 5,
-      "importMsMedian": 82,
-      "initAndFirstQueryMsMedian": 39,
-      "processStartToFirstQueryMsMedian": 161
+      "importMsMedian": 50,
+      "initAndFirstQueryMsMedian": 35,
+      "processStartToFirstQueryMsMedian": 166
     },
     "codegen": "non"
   }

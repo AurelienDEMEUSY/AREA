@@ -1,4 +1,4 @@
-total_s=237
+total_s=60
 exit_code=0
-peak_mem_mib=4119
+peak_mem_mib=3279
 oom_killed=false

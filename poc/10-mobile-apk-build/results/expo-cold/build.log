@@ -1,6 +1,6 @@
 ::step npm_ci :: npm_install
 
-added 458 packages in 8s
+added 458 packages in 3s
 ::step expo_prebuild :: npx expo prebuild -p android --no-install
 - Creating native directory (./android)
 ✔ Created native directory
@@ -29,10 +29,10 @@ Daemon will be stopped at the end of the build
 > Task :gradle-plugin:shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :expo-gradle-plugin:expo-autolinking-plugin-shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :expo-gradle-plugin:expo-autolinking-settings-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :gradle-plugin:settings-plugin:pluginDescriptors
 > Task :expo-gradle-plugin:expo-autolinking-settings-plugin:pluginDescriptors
-> Task :expo-gradle-plugin:expo-autolinking-settings-plugin:processResources
+> Task :gradle-plugin:settings-plugin:pluginDescriptors
 > Task :gradle-plugin:settings-plugin:processResources
+> Task :expo-gradle-plugin:expo-autolinking-settings-plugin:processResources
 > Task :gradle-plugin:shared:processResources NO-SOURCE
 > Task :expo-gradle-plugin:expo-autolinking-plugin-shared:processResources NO-SOURCE
 > Task :gradle-plugin:shared:compileKotlin
@@ -53,8 +53,8 @@ Daemon will be stopped at the end of the build
 > Task :expo-gradle-plugin:expo-autolinking-settings-plugin:jar
 > Task :expo-gradle-plugin:expo-autolinking-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :expo-gradle-plugin:expo-max-sdk-override-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :gradle-plugin:react-native-gradle-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :expo-module-gradle-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :gradle-plugin:react-native-gradle-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :expo-module-gradle-plugin:pluginDescriptors
 > Task :expo-module-gradle-plugin:processResources
 > Task :expo-gradle-plugin:expo-max-sdk-override-plugin:pluginDescriptors
@@ -147,24 +147,9 @@ Using expo modules
   - [33m[📦][0m [32mexpo-localization[0m (58.0.5)
   - [33m[📦][0m [32mexpo-status-bar[0m (58.0.5)
 
-[=========                              ] 25%                                   
-Checking the license for package Android SDK Platform-Tools in /opt/android-sdk/licenses
-License for package Android SDK Platform-Tools accepted.
-Preparing "Install Android SDK Platform-Tools v.37.0.3".
-"Install Android SDK Platform-Tools v.37.0.3" ready.
-Installing Android SDK Platform-Tools in /opt/android-sdk/platform-tools
-"Install Android SDK Platform-Tools v.37.0.3" complete.
-"Install Android SDK Platform-Tools v.37.0.3" finished.
-Checking the license for package Android SDK Build-Tools 36 in /opt/android-sdk/licenses
-License for package Android SDK Build-Tools 36 accepted.
-Preparing "Install Android SDK Build-Tools 36 v.36.0.0".
-"Install Android SDK Build-Tools 36 v.36.0.0" ready.
-Installing Android SDK Build-Tools 36 in /opt/android-sdk/build-tools/36.0.0
-"Install Android SDK Build-Tools 36 v.36.0.0" complete.
-"Install Android SDK Build-Tools 36 v.36.0.0" finished.
-[=========                              ] 25%                                   
-> Task :expo-dom-webview:preBuild UP-TO-DATE
+
 > Task :expo-constants:preBuild UP-TO-DATE
+> Task :expo-dom-webview:preBuild UP-TO-DATE
 > Task :expo-log-box:preBuild UP-TO-DATE
 > Task :app:generateAutolinkingNewArchitectureFiles
 > Task :app:generateAutolinkingPackageList
@@ -180,66 +165,66 @@ Installing Android SDK Build-Tools 36 in /opt/android-sdk/build-tools/36.0.0
 > Task :expo:copyReleaseJniLibsProjectOnly
 > Task :expo-dom-webview:preReleaseBuild UP-TO-DATE
 > Task :expo-dom-webview:mergeReleaseJniLibFolders
-> Task :expo-dom-webview:mergeReleaseNativeLibs NO-SOURCE
-> Task :expo-dom-webview:copyReleaseJniLibsProjectOnly
-> Task :expo-log-box:preReleaseBuild UP-TO-DATE
-> Task :expo-log-box:mergeReleaseJniLibFolders
-> Task :expo-log-box:mergeReleaseNativeLibs NO-SOURCE
-> Task :expo-log-box:copyReleaseJniLibsProjectOnly
-> Task :expo:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :expo:generateReleaseResources
-> Task :expo:packageReleaseResources
-> Task :expo:processReleaseNavigationResources
 > Task :expo-constants:createReleaseExpoConfig
 > Task :expo-constants:preReleaseBuild
+> Task :expo-dom-webview:mergeReleaseNativeLibs NO-SOURCE
+> Task :expo-dom-webview:copyReleaseJniLibsProjectOnly
+> Task :react-native-async-storage_async-storage:generateCodegenSchemaFromJavaScript
+> Task :expo-log-box:preReleaseBuild UP-TO-DATE
 > Task :expo-constants:mergeReleaseJniLibFolders
 > Task :expo-constants:mergeReleaseNativeLibs NO-SOURCE
+> Task :expo-log-box:mergeReleaseJniLibFolders
 > Task :expo-constants:copyReleaseJniLibsProjectOnly
+> Task :expo:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :expo-log-box:mergeReleaseNativeLibs NO-SOURCE
+> Task :expo-log-box:copyReleaseJniLibsProjectOnly
 > Task :expo-constants:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :expo-constants:generateReleaseResources
+> Task :expo:generateReleaseResources
+> Task :expo-constants:generateReleaseResources FROM-CACHE
 > Task :expo-constants:packageReleaseResources
+> Task :expo:packageReleaseResources
 > Task :expo-constants:processReleaseNavigationResources
-> Task :expo-modules-core:decompressPrebuiltNativeLibs
-> Task :expo-modules-core:preBuild
-> Task :expo-modules-core:preReleaseBuild
-> Task :react-native-async-storage_async-storage:generateCodegenSchemaFromJavaScript
+> Task :expo:processReleaseNavigationResources
 > Task :react-native-async-storage_async-storage:generateCodegenArtifactsFromSchema
 > Task :react-native-async-storage_async-storage:preBuild
-> Task :app:preBuild
-> Task :app:preReleaseBuild
-> Task :expo-modules-core:unpackExpoModulesV2Cpp
-> Task :expo-constants:parseReleaseLocalResources
 > Task :react-native-async-storage_async-storage:preReleaseBuild
 > Task :react-native-async-storage_async-storage:mergeReleaseJniLibFolders
 > Task :react-native-async-storage_async-storage:mergeReleaseNativeLibs NO-SOURCE
 > Task :react-native-async-storage_async-storage:copyReleaseJniLibsProjectOnly
 > Task :react-native-async-storage_async-storage:generateReleaseBuildConfig
-> Task :react-native-async-storage_async-storage:generateReleaseResources
+> Task :react-native-async-storage_async-storage:generateReleaseResources FROM-CACHE
 > Task :react-native-async-storage_async-storage:packageReleaseResources
-> Task :react-native-async-storage_async-storage:processReleaseNavigationResources
-> Task :react-native-async-storage_async-storage:parseReleaseLocalResources
+> Task :react-native-async-storage_async-storage:processReleaseNavigationResources FROM-CACHE
+> Task :expo-modules-core:decompressPrebuiltNativeLibs
+> Task :expo-modules-core:preBuild
+> Task :app:preBuild
+> Task :app:preReleaseBuild
+> Task :expo-constants:parseReleaseLocalResources
+> Task :expo-modules-core:preReleaseBuild
 > Task :expo:parseReleaseLocalResources
-> Task :react-native-async-storage_async-storage:generateReleaseRFile
-> Task :expo:generateReleaseRFile
+> Task :expo-modules-core:unpackExpoModulesV2Cpp
 > Task :react-native-async-storage_async-storage:javaPreCompileRelease
+> Task :expo:generateReleaseRFile
+> Task :react-native-async-storage_async-storage:parseReleaseLocalResources
 > Task :expo-constants:generateReleaseRFile
-> Task :expo-constants:javaPreCompileRelease
+> Task :expo-constants:javaPreCompileRelease FROM-CACHE
 > Task :expo-dom-webview:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :expo-dom-webview:generateReleaseResources
+> Task :expo-dom-webview:generateReleaseResources FROM-CACHE
 > Task :expo-dom-webview:packageReleaseResources
-> Task :expo-dom-webview:processReleaseNavigationResources
-> Task :expo-dom-webview:parseReleaseLocalResources
+> Task :expo-dom-webview:processReleaseNavigationResources FROM-CACHE
+> Task :expo-dom-webview:parseReleaseLocalResources FROM-CACHE
 > Task :expo-dom-webview:generateReleaseRFile
-> Task :expo-dom-webview:javaPreCompileRelease
+> Task :expo-dom-webview:javaPreCompileRelease FROM-CACHE
 > Task :expo-log-box:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :expo-log-box:generateReleaseBuildConfig
-> Task :expo-log-box:generateReleaseResources
+> Task :expo-log-box:generateReleaseResources FROM-CACHE
 > Task :expo-log-box:packageReleaseResources
-> Task :expo-log-box:processReleaseNavigationResources
-> Task :expo-log-box:parseReleaseLocalResources
+> Task :expo-log-box:processReleaseNavigationResources FROM-CACHE
+> Task :expo-log-box:parseReleaseLocalResources FROM-CACHE
+> Task :react-native-async-storage_async-storage:generateReleaseRFile
 > Task :expo-log-box:generateReleaseRFile
-> Task :expo-log-box:javaPreCompileRelease
-> Task :expo:javaPreCompileRelease
+> Task :expo-log-box:javaPreCompileRelease FROM-CACHE
+> Task :expo:javaPreCompileRelease FROM-CACHE
 > Task :expo:prepareReleaseArtProfile
 > Task :expo-constants:prepareReleaseArtProfile
 > Task :expo-dom-webview:prepareReleaseArtProfile
@@ -250,20 +235,20 @@ Installing Android SDK Build-Tools 36 in /opt/android-sdk/build-tools/36.0.0
 > Task :expo-log-box:writeReleaseAarMetadata
 > Task :expo:extractDeepLinksRelease
 > Task :expo:processReleaseManifest
-> Task :expo-constants:extractDeepLinksRelease
+> Task :expo-constants:extractDeepLinksRelease FROM-CACHE
 > Task :expo-constants:processReleaseManifest
-> Task :expo-dom-webview:extractDeepLinksRelease
+> Task :expo-dom-webview:extractDeepLinksRelease FROM-CACHE
 > Task :expo-dom-webview:processReleaseManifest
-> Task :expo-log-box:extractDeepLinksRelease
+> Task :expo-log-box:extractDeepLinksRelease FROM-CACHE
 > Task :expo-log-box:processReleaseManifest
 > Task :expo:mapReleaseSourceSetPaths
 > Task :expo:compileReleaseLibraryResources
 > Task :expo-constants:mapReleaseSourceSetPaths
-> Task :expo-constants:compileReleaseLibraryResources
+> Task :expo-constants:compileReleaseLibraryResources FROM-CACHE
 > Task :expo-dom-webview:mapReleaseSourceSetPaths
-> Task :expo-dom-webview:compileReleaseLibraryResources
+> Task :expo-dom-webview:compileReleaseLibraryResources FROM-CACHE
 > Task :expo-log-box:mapReleaseSourceSetPaths
-> Task :expo-log-box:compileReleaseLibraryResources
+> Task :expo-log-box:compileReleaseLibraryResources FROM-CACHE
 > Task :expo:generateReleaseAssets UP-TO-DATE
 > Task :expo:mergeReleaseAssets
 > Task :expo-constants:generateReleaseAssets UP-TO-DATE
@@ -292,10 +277,11 @@ Note: Recompile with -Xlint:unchecked for details.
 
 > Task :react-native-async-storage_async-storage:mergeReleaseGeneratedProguardFiles
 > Task :react-native-async-storage_async-storage:exportReleaseConsumerProguardFiles
-> Task :react-native-async-storage_async-storage:bundleLibCompileToJarRelease
+> Task :expo-log-box:checkReleaseAarMetadata
 > Task :react-native-async-storage_async-storage:prepareReleaseArtProfile
 > Task :react-native-async-storage_async-storage:writeReleaseAarMetadata
-> Task :react-native-async-storage_async-storage:extractDeepLinksRelease
+> Task :react-native-async-storage_async-storage:extractDeepLinksRelease FROM-CACHE
+> Task :react-native-async-storage_async-storage:bundleLibCompileToJarRelease
 
 > Task :react-native-async-storage_async-storage:processReleaseManifest
 package="com.reactnativecommunity.asyncstorage" found in source AndroidManifest.xml: /work/node_modules/@react-native-async-storage/async-storage/android/src/main/AndroidManifest.xml.
@@ -303,27 +289,24 @@ Setting the namespace via the package attribute in the source AndroidManifest.xm
 Recommendation: remove package="com.reactnativecommunity.asyncstorage" from the source AndroidManifest.xml: /work/node_modules/@react-native-async-storage/async-storage/android/src/main/AndroidManifest.xml.
 
 > Task :react-native-async-storage_async-storage:mapReleaseSourceSetPaths
-> Task :react-native-async-storage_async-storage:compileReleaseLibraryResources
-> Task :react-native-async-storage_async-storage:bundleLibRuntimeToJarRelease
-> Task :react-native-async-storage_async-storage:processReleaseJavaRes NO-SOURCE
-> Task :react-native-async-storage_async-storage:generateReleaseAssets UP-TO-DATE
-> Task :react-native-async-storage_async-storage:mergeReleaseAssets
-> Task :react-native-async-storage_async-storage:createFullJarRelease
-> Task :react-native-async-storage_async-storage:extractProguardFiles
-> Task :app:configureCMakeRelWithDebInfo[arm64-v8a]
-> Task :expo-modules-core:configureCMakeRelWithDebInfo[arm64-v8a]
-> Task :expo-log-box:checkReleaseAarMetadata
 > Task :expo-log-box:stripReleaseDebugSymbols NO-SOURCE
 > Task :expo-log-box:copyReleaseJniLibsProjectAndLocalJars
-> Task :expo-log-box:extractDeepLinksForAarRelease
+> Task :react-native-async-storage_async-storage:compileReleaseLibraryResources FROM-CACHE
+> Task :expo-log-box:extractDeepLinksForAarRelease FROM-CACHE
+> Task :react-native-async-storage_async-storage:processReleaseJavaRes NO-SOURCE
+> Task :react-native-async-storage_async-storage:generateReleaseAssets UP-TO-DATE
+> Task :react-native-async-storage_async-storage:bundleLibRuntimeToJarRelease
 > Task :expo-dom-webview:checkReleaseAarMetadata
+> Task :react-native-async-storage_async-storage:mergeReleaseAssets
 > Task :expo-dom-webview:stripReleaseDebugSymbols NO-SOURCE
 > Task :expo-dom-webview:copyReleaseJniLibsProjectAndLocalJars
-> Task :expo-dom-webview:extractDeepLinksForAarRelease
+> Task :react-native-async-storage_async-storage:createFullJarRelease
+> Task :expo-dom-webview:extractDeepLinksForAarRelease FROM-CACHE
+> Task :react-native-async-storage_async-storage:extractProguardFiles
 > Task :expo-constants:checkReleaseAarMetadata
 > Task :expo-constants:stripReleaseDebugSymbols NO-SOURCE
 > Task :expo-constants:copyReleaseJniLibsProjectAndLocalJars
-> Task :expo-constants:extractDeepLinksForAarRelease
+> Task :expo-constants:extractDeepLinksForAarRelease FROM-CACHE
 > Task :expo-constants:writeReleaseLintModelMetadata
 > Task :expo-dom-webview:writeReleaseLintModelMetadata
 > Task :expo-log-box:writeReleaseLintModelMetadata
@@ -333,31 +316,21 @@ Recommendation: remove package="com.reactnativecommunity.asyncstorage" from the 
 > Task :expo-dom-webview:mergeReleaseResources
 > Task :expo-dom-webview:verifyReleaseResources
 > Task :expo-log-box:mergeReleaseResources
-> Task :react-native-async-storage_async-storage:generateReleaseLintModel
-> Task :react-native-async-storage_async-storage:prepareLintJarForPublish
-> Task :react-native-async-storage_async-storage:checkReleaseAarMetadata
-> Task :react-native-async-storage_async-storage:stripReleaseDebugSymbols NO-SOURCE
-> Task :react-native-async-storage_async-storage:copyReleaseJniLibsProjectAndLocalJars
-> Task :react-native-async-storage_async-storage:extractDeepLinksForAarRelease
+> Task :expo-modules-core:configureCMakeRelWithDebInfo[arm64-v8a]
+> Task :app:configureCMakeRelWithDebInfo[arm64-v8a]
 > Task :expo-log-box:verifyReleaseResources
 
 > Task :app:buildCMakeRelWithDebInfo[arm64-v8a]
 C/C++: Hard link from '/cache/gradle/caches/9.4.1/transforms/a77dc4b011111027b82d3e3ac09f3426/transformed/react-android-0.88.1-release/prefab/modules/reactnative/libs/android.arm64-v8a/libreactnative.so' to '/work/android/app/build/intermediates/cxx/RelWithDebInfo/5c4x2z3z/obj/arm64-v8a/libreactnative.so' failed. Doing a slower copy instead.
 C/C++: Hard link from '/cache/gradle/caches/9.4.1/transforms/a77dc4b011111027b82d3e3ac09f3426/transformed/react-android-0.88.1-release/prefab/modules/reactnative/libs/android.arm64-v8a/libreactnative.so' to '/work/android/app/build/intermediates/cxx/RelWithDebInfo/5c4x2z3z/obj/arm64-v8a/libreactnative.so' failed. Doing a slower copy instead.
 
-> Task :react-native-async-storage_async-storage:extractReleaseAnnotations
-> Task :react-native-async-storage_async-storage:mergeReleaseConsumerProguardFiles
-> Task :react-native-async-storage_async-storage:lintVitalAnalyzeRelease SKIPPED
-> Task :react-native-async-storage_async-storage:writeReleaseLintModelMetadata
-> Task :react-native-async-storage_async-storage:generateReleaseLintVitalModel
-> Task :react-native-async-storage_async-storage:mergeReleaseJavaResource
+> Task :react-native-async-storage_async-storage:generateReleaseLintModel
+> Task :react-native-async-storage_async-storage:prepareLintJarForPublish
+> Task :react-native-async-storage_async-storage:stripReleaseDebugSymbols NO-SOURCE
+> Task :react-native-async-storage_async-storage:copyReleaseJniLibsProjectAndLocalJars
+> Task :react-native-async-storage_async-storage:checkReleaseAarMetadata
+> Task :react-native-async-storage_async-storage:extractDeepLinksForAarRelease FROM-CACHE
 > Task :app:configureCMakeRelWithDebInfo[armeabi-v7a]
-> Task :react-native-async-storage_async-storage:mergeReleaseResources
-> Task :react-native-async-storage_async-storage:syncReleaseLibJars
-> Task :react-native-async-storage_async-storage:bundleReleaseLocalLintAar
-> Task :react-native-async-storage_async-storage:bundleReleaseAar
-> Task :react-native-async-storage_async-storage:verifyReleaseResources
-> Task :react-native-async-storage_async-storage:assembleRelease
 
 > Task :app:buildCMakeRelWithDebInfo[armeabi-v7a]
 C/C++: Hard link from '/cache/gradle/caches/9.4.1/transforms/a77dc4b011111027b82d3e3ac09f3426/transformed/react-android-0.88.1-release/prefab/modules/reactnative/libs/android.armeabi-v7a/libreactnative.so' to '/work/android/app/build/intermediates/cxx/RelWithDebInfo/5c4x2z3z/obj/armeabi-v7a/libreactnative.so' failed. Doing a slower copy instead.
@@ -366,14 +339,24 @@ C/C++: Hard link from '/cache/gradle/caches/9.4.1/transforms/a77dc4b011111027b82
 > Task :expo-modules-core:buildCMakeRelWithDebInfo[arm64-v8a]
 > Task :app:configureCMakeRelWithDebInfo[x86]
 > Task :expo-modules-core:configureCMakeRelWithDebInfo[armeabi-v7a]
+> Task :react-native-async-storage_async-storage:extractReleaseAnnotations
+> Task :react-native-async-storage_async-storage:mergeReleaseConsumerProguardFiles
+> Task :react-native-async-storage_async-storage:lintVitalAnalyzeRelease SKIPPED
+> Task :react-native-async-storage_async-storage:writeReleaseLintModelMetadata
+> Task :react-native-async-storage_async-storage:generateReleaseLintVitalModel
+> Task :react-native-async-storage_async-storage:mergeReleaseJavaResource
+> Task :react-native-async-storage_async-storage:mergeReleaseResources
+> Task :react-native-async-storage_async-storage:syncReleaseLibJars
+> Task :react-native-async-storage_async-storage:bundleReleaseLocalLintAar
+> Task :react-native-async-storage_async-storage:bundleReleaseAar
+> Task :react-native-async-storage_async-storage:verifyReleaseResources
+> Task :react-native-async-storage_async-storage:assembleRelease
 
 > Task :app:buildCMakeRelWithDebInfo[x86]
 C/C++: Hard link from '/cache/gradle/caches/9.4.1/transforms/a77dc4b011111027b82d3e3ac09f3426/transformed/react-android-0.88.1-release/prefab/modules/reactnative/libs/android.x86/libreactnative.so' to '/work/android/app/build/intermediates/cxx/RelWithDebInfo/5c4x2z3z/obj/x86/libreactnative.so' failed. Doing a slower copy instead.
 C/C++: Hard link from '/cache/gradle/caches/9.4.1/transforms/a77dc4b011111027b82d3e3ac09f3426/transformed/react-android-0.88.1-release/prefab/modules/reactnative/libs/android.x86/libreactnative.so' to '/work/android/app/build/intermediates/cxx/RelWithDebInfo/5c4x2z3z/obj/x86/libreactnative.so' failed. Doing a slower copy instead.
 
-> Task :expo-modules-core:buildCMakeRelWithDebInfo[armeabi-v7a]
 > Task :app:configureCMakeRelWithDebInfo[x86_64]
-> Task :expo-modules-core:configureCMakeRelWithDebInfo[x86]
 
 > Task :app:buildCMakeRelWithDebInfo[x86_64]
 C/C++: Hard link from '/cache/gradle/caches/9.4.1/transforms/a77dc4b011111027b82d3e3ac09f3426/transformed/react-android-0.88.1-release/prefab/modules/reactnative/libs/android.x86_64/libreactnative.so' to '/work/android/app/build/intermediates/cxx/RelWithDebInfo/5c4x2z3z/obj/x86_64/libreactnative.so' failed. Doing a slower copy instead.
@@ -381,77 +364,78 @@ C/C++: Hard link from '/cache/gradle/caches/9.4.1/transforms/a77dc4b011111027b82
 
 > Task :app:mergeReleaseJniLibFolders
 > Task :app:buildKotlinToolingMetadata
+> Task :expo-modules-core:buildCMakeRelWithDebInfo[armeabi-v7a]
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :app:generateReleaseBuildConfig
 > Task :app:checkReleaseDuplicateClasses
-> Task :expo-modules-core:buildCMakeRelWithDebInfo[x86]
+> Task :expo-modules-core:configureCMakeRelWithDebInfo[x86]
 
 > Task :app:createBundleReleaseJsAndAssets
 Starting Metro Bundler
 
-
-> Task :expo-modules-core:configureCMakeRelWithDebInfo[x86_64]
-> Task :expo-modules-core:buildCMakeRelWithDebInfo[x86_64]
-
-> Task :app:createBundleReleaseJsAndAssets
-Android Bundled 19016ms index.ts (625 modules)
+Android Bundled 2770ms index.ts (625 modules)
 Writing bundle output to: /work/android/app/build/generated/assets/react/release/index.android.bundle
 Writing sourcemap output to: /work/android/app/build/intermediates/sourcemaps/react/release/index.android.bundle.packager.map
 Done writing bundle output
 Done writing sourcemap output
 
-> Task :expo-modules-core:mergeReleaseJniLibFolders
-> Task :expo-modules-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :expo-modules-core:generateReleaseBuildConfig
-> Task :expo-modules-core:generateReleaseResources
-> Task :expo-modules-core:packageReleaseResources
-> Task :expo-modules-core:processReleaseNavigationResources
-> Task :expo-modules-core:mergeReleaseNativeLibs
-> Task :expo-modules-core:parseReleaseLocalResources
-> Task :expo-modules-core:generateReleaseRFile
-> Task :expo-modules-core:copyReleaseJniLibsProjectOnly
-> Task :expo:mergeReleaseResources
+> Task :expo-modules-core:buildCMakeRelWithDebInfo[x86]
+> Task :expo-modules-core:configureCMakeRelWithDebInfo[x86_64]
 > Task :app:generateReleaseResValues
 > Task :app:generateReleaseResources
 > Task :app:packageReleaseResources
-> Task :app:processReleaseNavigationResources
-> Task :app:javaPreCompileRelease
+> Task :app:javaPreCompileRelease FROM-CACHE
 > Task :app:mapReleaseSourceSetPaths
-> Task :app:compileReleaseNavigationResources
-> Task :app:parseReleaseLocalResources
-> Task :app:generateReleaseRFile
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease
 > Task :app:extractProguardFiles
 > Task :app:mergeReleaseStartupProfile
 > Task :app:generateReleaseAssets UP-TO-DATE
-> Task :app:mergeReleaseResources
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:collectReleaseDependencies
 > Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
-> Task :expo-modules-core:javaPreCompileRelease
+> Task :expo-modules-core:buildCMakeRelWithDebInfo[x86_64]
+> Task :expo-modules-core:mergeReleaseJniLibFolders
+> Task :expo-modules-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :expo-modules-core:generateReleaseBuildConfig
+> Task :expo-modules-core:generateReleaseResources FROM-CACHE
+> Task :expo-modules-core:packageReleaseResources
+> Task :expo-modules-core:processReleaseNavigationResources FROM-CACHE
+> Task :expo-modules-core:parseReleaseLocalResources FROM-CACHE
+> Task :expo-modules-core:mergeReleaseNativeLibs
+> Task :expo-modules-core:generateReleaseRFile
+> Task :expo-modules-core:copyReleaseJniLibsProjectOnly
+> Task :expo:mergeReleaseResources
+> Task :app:processReleaseNavigationResources
+> Task :app:parseReleaseLocalResources
+> Task :app:generateReleaseRFile
+> Task :app:compileReleaseNavigationResources
+> Task :app:mergeReleaseResources
+> Task :app:mergeReleaseNativeLibs
+> Task :app:stripReleaseDebugSymbols
+> Task :app:extractReleaseNativeSymbolTables
+> Task :expo-modules-core:javaPreCompileRelease FROM-CACHE
 > Task :expo-modules-core:prepareReleaseArtProfile
 > Task :expo-modules-core:writeReleaseAarMetadata
-> Task :expo-modules-core:extractDeepLinksRelease
+> Task :expo-modules-core:extractDeepLinksRelease FROM-CACHE
 
 > Task :expo-modules-core:processReleaseManifest
 /work/node_modules/expo-modules-core/android/src/main/AndroidManifest.xml:8:9-11:45 Warning:
 	meta-data#com.facebook.soloader.enabled@android:value was tagged at AndroidManifest.xml:8 to replace other declarations but no other declaration present
 
 > Task :expo-modules-core:mapReleaseSourceSetPaths
-> Task :expo-modules-core:compileReleaseLibraryResources
+> Task :app:mergeReleaseArtProfile
+> Task :expo-modules-core:compileReleaseLibraryResources FROM-CACHE
 > Task :expo-modules-core:generateReleaseAssets UP-TO-DATE
 > Task :expo-modules-core:mergeReleaseAssets
 > Task :expo-modules-core:extractProguardFiles
+> Task :app:checkReleaseAarMetadata
 > Task :expo-modules-core:prepareLintJarForPublish
 > Task :expo:checkReleaseAarMetadata
-> Task :app:mergeReleaseArtProfile
 > Task :expo-modules-core:checkReleaseAarMetadata
-> Task :app:checkReleaseAarMetadata
-> Task :expo-modules-core:stripReleaseDebugSymbols
 
 > Task :app:processReleaseMainManifest
 /work/android/app/src/main/AndroidManifest.xml Warning:
@@ -462,22 +446,21 @@ Done writing sourcemap output
 [32m>>> No 'android:maxSdkVersion' conflicts found[0m
 [33m--------------------------------------------------[0m
 
+> Task :expo-modules-core:stripReleaseDebugSymbols
 > Task :app:processReleaseManifest
 > Task :app:processReleaseManifestForPackage
 > Task :expo-modules-core:copyReleaseJniLibsProjectAndLocalJars
-> Task :expo-modules-core:extractDeepLinksForAarRelease
+> Task :expo-modules-core:extractDeepLinksForAarRelease FROM-CACHE
 > Task :expo-modules-core:writeReleaseLintModelMetadata
-> Task :expo:verifyReleaseResources
+> Task :app:mergeReleaseNativeDebugMetadata
 > Task :app:mergeReleaseAssets
+> Task :expo:verifyReleaseResources
 > Task :app:compressReleaseAssets
 > Task :app:processReleaseResources
 > Task :app:optimizeReleaseResources
 > Task :expo-modules-core:mergeReleaseResources
 > Task :expo-modules-core:verifyReleaseResources
-> Task :app:mergeReleaseNativeLibs
-> Task :app:stripReleaseDebugSymbols
-> Task :app:extractReleaseNativeSymbolTables
-> Task :app:mergeReleaseNativeDebugMetadata
+
 > Task :expo-modules-core:compileReleaseKotlin
 w: file:///work/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/jni/CppType.kt:42:23 'class NativeArrayBuffer : Destructible' is deprecated. Use ArrayBuffer instead.
 w: file:///work/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/jni/JavaCallback.kt:38:10 'class NativeArrayBuffer : Destructible' is deprecated. Use ArrayBuffer instead.
@@ -512,8 +495,8 @@ Note: Recompile with -Xlint:deprecation for details.
 
 > Task :expo-modules-core:mergeReleaseGeneratedProguardFiles
 > Task :expo-modules-core:exportReleaseConsumerProguardFiles
-> Task :expo-modules-core:processReleaseJavaRes
 > Task :expo-modules-core:bundleLibCompileToJarRelease
+> Task :expo-modules-core:processReleaseJavaRes
 > Task :expo-modules-core:bundleLibRuntimeToJarRelease
 > Task :expo-modules-core:createFullJarRelease
 > Task :expo-modules-core:generateReleaseLintModel
@@ -545,6 +528,23 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :expo-constants:bundleReleaseAar
 > Task :expo-constants:assembleRelease
 > Task :expo-log-box:compileReleaseKotlin
+> Task :expo-log-box:compileReleaseJavaWithJavac
+> Task :expo-log-box:bundleLibCompileToJarRelease
+> Task :expo-log-box:mergeReleaseGeneratedProguardFiles
+> Task :expo-log-box:exportReleaseConsumerProguardFiles
+> Task :expo-log-box:bundleLibRuntimeToJarRelease
+> Task :expo-log-box:processReleaseJavaRes
+> Task :expo-log-box:createFullJarRelease
+> Task :expo-log-box:generateReleaseLintModel
+> Task :expo-log-box:extractReleaseAnnotations
+> Task :expo-log-box:mergeReleaseConsumerProguardFiles
+> Task :expo-log-box:lintVitalAnalyzeRelease SKIPPED
+> Task :expo-log-box:mergeReleaseJavaResource
+> Task :expo-log-box:generateReleaseLintVitalModel
+> Task :expo-log-box:syncReleaseLibJars
+> Task :expo-log-box:bundleReleaseLocalLintAar
+> Task :expo-log-box:bundleReleaseAar
+> Task :expo-log-box:assembleRelease
 
 > Task :expo-dom-webview:compileReleaseKotlin
 w: file:///work/node_modules/@expo/dom-webview/android/src/main/java/expo/modules/webview/DomWebView.kt:200:16 'var allowFileAccessFromFileURLs: Boolean' is deprecated. Deprecated in Java.
@@ -552,10 +552,10 @@ w: file:///work/node_modules/@expo/dom-webview/android/src/main/java/expo/module
 
 > Task :expo-dom-webview:compileReleaseJavaWithJavac NO-SOURCE
 > Task :expo-dom-webview:mergeReleaseGeneratedProguardFiles
-> Task :expo-dom-webview:bundleLibCompileToJarRelease
 > Task :expo-dom-webview:exportReleaseConsumerProguardFiles
-> Task :expo-dom-webview:bundleLibRuntimeToJarRelease
+> Task :expo-dom-webview:bundleLibCompileToJarRelease
 > Task :expo-dom-webview:processReleaseJavaRes
+> Task :expo-dom-webview:bundleLibRuntimeToJarRelease
 > Task :expo-dom-webview:createFullJarRelease
 > Task :expo-dom-webview:generateReleaseLintModel
 > Task :expo-dom-webview:extractReleaseAnnotations
@@ -567,23 +567,6 @@ w: file:///work/node_modules/@expo/dom-webview/android/src/main/java/expo/module
 > Task :expo-dom-webview:bundleReleaseLocalLintAar
 > Task :expo-dom-webview:bundleReleaseAar
 > Task :expo-dom-webview:assembleRelease
-> Task :expo-log-box:compileReleaseJavaWithJavac
-> Task :expo-log-box:mergeReleaseGeneratedProguardFiles
-> Task :expo-log-box:exportReleaseConsumerProguardFiles
-> Task :expo-log-box:processReleaseJavaRes
-> Task :expo-log-box:bundleLibRuntimeToJarRelease
-> Task :expo-log-box:bundleLibCompileToJarRelease
-> Task :expo-log-box:generateReleaseLintModel
-> Task :expo-log-box:createFullJarRelease
-> Task :expo-log-box:extractReleaseAnnotations
-> Task :expo-log-box:mergeReleaseConsumerProguardFiles
-> Task :expo-log-box:lintVitalAnalyzeRelease SKIPPED
-> Task :expo-log-box:mergeReleaseJavaResource
-> Task :expo-log-box:generateReleaseLintVitalModel
-> Task :expo-log-box:syncReleaseLibJars
-> Task :expo-log-box:bundleReleaseLocalLintAar
-> Task :expo-log-box:bundleReleaseAar
-> Task :expo-log-box:assembleRelease
 
 > Task :expo:compileReleaseKotlin
 w: file:///work/node_modules/expo/android/src/main/java/expo/modules/ExpoModulesPackage.kt:34:16 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
@@ -603,8 +586,8 @@ w: file:///work/node_modules/expo/android/src/main/java/expo/modules/fetch/Nativ
 > Task :expo:processReleaseJavaRes
 > Task :expo:bundleLibCompileToJarRelease
 > Task :expo:bundleLibRuntimeToJarRelease
-> Task :expo:createFullJarRelease
 > Task :expo:generateReleaseLintModel
+> Task :expo:createFullJarRelease
 > Task :expo:extractReleaseAnnotations
 > Task :expo:mergeReleaseConsumerProguardFiles
 > Task :expo:lintVitalAnalyzeRelease SKIPPED
@@ -641,8 +624,8 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.4.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 7m 25s
-341 actionable tasks: 341 executed
+BUILD SUCCESSFUL in 3m 48s
+341 actionable tasks: 308 executed, 33 from cache
 ::step keystore :: keytool -genkeypair -keystore /tmp/release.jks -alias area -keyalg RSA -keysize 2048 -validity 10000 -storepass:env KS_PASS -keypass:env KS_PASS -dname CN=AREA PoC expo, O=Epitech, C=FR
 Generating 2,048 bit RSA key pair and self-signed certificate (SHA256withRSA) with a validity of 10,000 days
 	for: CN=AREA PoC expo, O=Epitech, C=FR

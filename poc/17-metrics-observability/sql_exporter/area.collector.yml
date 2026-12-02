@@ -1,0 +1,34 @@
+collector_name: area
+metrics:
+  - metric_name: area_runs_total
+    type: counter
+    help: 'Runs terminés (lus dans executions)'
+    key_labels: [area_id, status]
+    values: [n]
+    query: |
+      SELECT area_id::text AS area_id, status, count(*) AS n FROM executions WHERE status <> 'running' GROUP BY 1, 2
+  - metric_name: area_run_duration_seconds_bucket
+    type: counter
+    help: 'Durée des runs terminés, buckets cumulés'
+    value_label: le
+    values: ['0.01', '0.025', '0.05', '0.1', '0.25', '0.5', '1', '2.5', '5', '+Inf']
+    query_ref: hist
+  - metric_name: area_run_duration_seconds_sum
+    type: counter
+    help: 'Somme des durées'
+    values: [s]
+    query_ref: hist
+  - metric_name: area_run_duration_seconds_count
+    type: counter
+    help: 'Nombre de runs terminés'
+    values: ['+Inf']
+    query_ref: hist
+queries:
+  - query_name: hist
+    query: |
+      SELECT count(*) FILTER (WHERE duration_s <= 0.01) AS "0.01", count(*) FILTER (WHERE duration_s <= 0.025) AS "0.025",
+             count(*) FILTER (WHERE duration_s <= 0.05) AS "0.05", count(*) FILTER (WHERE duration_s <= 0.1) AS "0.1",
+             count(*) FILTER (WHERE duration_s <= 0.25) AS "0.25", count(*) FILTER (WHERE duration_s <= 0.5) AS "0.5",
+             count(*) FILTER (WHERE duration_s <= 1) AS "1", count(*) FILTER (WHERE duration_s <= 2.5) AS "2.5",
+             count(*) FILTER (WHERE duration_s <= 5) AS "5", count(*) AS "+Inf", coalesce(sum(duration_s), 0) AS s
+      FROM executions WHERE status <> 'running'

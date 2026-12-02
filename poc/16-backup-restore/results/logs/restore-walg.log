@@ -1,0 +1,17 @@
+ Container poc-16-walg-db-1 Stopping 
+ Container poc-16-walg-db-1 Stopped 
+ Container poc-16-walg-db-run-1d690e5fee57 Creating 
+ Container poc-16-walg-db-run-1d690e5fee57 Created 
+INFO: 2026/12/02 06:00:28.055868 Selecting the latest backup...
+INFO: 2026/12/02 06:00:28.055954 Backup to fetch will be searched in storages: [default]
+INFO: 2026/12/02 06:00:28.055984 LATEST backup is: 'base_00000001000000000000000B'
+INFO: 2026/12/02 06:00:33.751681 Finished extraction of part_001.tar.lz4
+INFO: 2026/12/02 06:00:33.756973 Finished extraction of pg_control.tar.lz4
+INFO: 2026/12/02 06:00:33.759273 Finished extraction of backup_label.tar.lz4
+INFO: 2026/12/02 06:00:33.759282 
+Backup extraction complete.
+ Container poc-16-walg-db-1 Starting 
+ Container poc-16-walg-db-1 Started 
+ Container poc-16-walg-db-1 Waiting 
+ Container poc-16-walg-db-1 Healthy 
+restauration terminée

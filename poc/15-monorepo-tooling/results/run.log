@@ -1,0 +1,235 @@
+################ npm
+  pm/npm/version = 12.2.3
+[pm/npm/clean] 20309 ms exit=0
+[pm/npm/clean] 19207 ms exit=0
+[pm/npm/clean] 18971 ms exit=0
+  pm/npm/install = OK
+[pm/npm/lock-cold] 15173 ms exit=0
+[pm/npm/lock-cold] 13868 ms exit=0
+[pm/npm/lock-cold] 7668 ms exit=0
+[pm/npm/lock-warm] 6866 ms exit=0
+[pm/npm/lock-warm] 6688 ms exit=0
+[pm/npm/lock-warm] 4825 ms exit=0
+  pm/npm/project_bytes = 453785040
+  pm/npm/project_files = 43442
+  pm/npm/cache_bytes = 159604186
+  pm/npm/lockfile_lines = 9840
+  pm/npm/layout = hoisted
+  pm/npm/phantom = PHANTOM_RESOLVED
+[pm/npm/build-shared] 574 ms exit=0
+[pm/npm/build-server] 1217 ms exit=0
+  pm/npm/nest_build = PASS
+[pm/npm/build-web] 453 ms exit=0
+  pm/npm/vite_build = PASS
+[pm/npm/expo-export] 7747 ms exit=0
+  pm/npm/metro = PASS
+  pm/npm/metro_bundle_bytes = 2368910
+################ pnpm
+  pm/pnpm/version = 12.25.1
+[pm/pnpm/clean] 9576 ms exit=0
+[pm/pnpm/clean] 16168 ms exit=0
+[pm/pnpm/clean] 10880 ms exit=0
+  pm/pnpm/install = OK
+[pm/pnpm/lock-cold] 8147 ms exit=0
+[pm/pnpm/lock-cold] 7908 ms exit=0
+[pm/pnpm/lock-cold] 8726 ms exit=0
+[pm/pnpm/lock-warm] 480 ms exit=0
+[pm/pnpm/lock-warm] 527 ms exit=0
+[pm/pnpm/lock-warm] 540 ms exit=0
+  pm/pnpm/project_bytes = 450753688
+  pm/pnpm/project_files = 44276
+  pm/pnpm/cache_bytes = 554588009
+  pm/pnpm/lockfile_lines = 6947
+  pm/pnpm/layout = isolated-pnpm
+  pm/pnpm/phantom = PHANTOM_BLOCKED ERR_MODULE_NOT_FOUND
+[pm/pnpm/build-shared] 573 ms exit=0
+[pm/pnpm/build-server] 1378 ms exit=0
+  pm/pnpm/nest_build = PASS
+[pm/pnpm/build-web] 407 ms exit=0
+  pm/pnpm/vite_build = PASS
+[pm/pnpm/expo-export] 7069 ms exit=0
+  pm/pnpm/metro = PASS
+  pm/pnpm/metro_bundle_bytes = 2368911
+################ yarn-nm
+  pm/yarn-nm/version = 4.19.0
+[pm/yarn-nm/clean] 12945 ms exit=0
+[pm/yarn-nm/clean] 14905 ms exit=0
+[pm/yarn-nm/clean] 12854 ms exit=0
+  pm/yarn-nm/install = OK
+[pm/yarn-nm/lock-cold] 8730 ms exit=0
+[pm/yarn-nm/lock-cold] 10967 ms exit=0
+[pm/yarn-nm/lock-cold] 8819 ms exit=0
+[pm/yarn-nm/lock-warm] 5384 ms exit=0
+[pm/yarn-nm/lock-warm] 4259 ms exit=0
+[pm/yarn-nm/lock-warm] 4762 ms exit=0
+  pm/yarn-nm/project_bytes = 463258175
+  pm/yarn-nm/project_files = 44732
+  pm/yarn-nm/cache_bytes = 495438117
+  pm/yarn-nm/lockfile_lines = 7495
+  pm/yarn-nm/layout = hoisted
+  pm/yarn-nm/phantom = PHANTOM_RESOLVED
+[pm/yarn-nm/build-shared] 846 ms exit=0
+[pm/yarn-nm/build-server] 1732 ms exit=0
+  pm/yarn-nm/nest_build = PASS
+[pm/yarn-nm/build-web] 611 ms exit=0
+  pm/yarn-nm/vite_build = PASS
+[pm/yarn-nm/expo-export] 4303 ms exit=0
+  pm/yarn-nm/metro = PASS
+  pm/yarn-nm/metro_bundle_bytes = 2368910
+################ yarn-pnp
+  pm/yarn-pnp/version = 4.19.0
+[pm/yarn-pnp/clean] 8881 ms exit=0
+[pm/yarn-pnp/clean] 10422 ms exit=0
+[pm/yarn-pnp/clean] 10056 ms exit=0
+  pm/yarn-pnp/install = OK
+[pm/yarn-pnp/lock-cold] 6675 ms exit=0
+[pm/yarn-pnp/lock-cold] 9549 ms exit=0
+[pm/yarn-pnp/lock-cold] 7608 ms exit=0
+[pm/yarn-pnp/lock-warm] 2136 ms exit=0
+[pm/yarn-pnp/lock-warm] 2212 ms exit=0
+[pm/yarn-pnp/lock-warm] 2687 ms exit=0
+  pm/yarn-pnp/project_bytes = 211108475
+  pm/yarn-pnp/project_files = 7380
+  pm/yarn-pnp/cache_bytes = 495438117
+  pm/yarn-pnp/lockfile_lines = 7495
+  pm/yarn-pnp/layout = pnp
+  pm/yarn-pnp/phantom = PHANTOM_BLOCKED MODULE_NOT_FOUND
+[pm/yarn-pnp/build-shared] 872 ms exit=0
+[pm/yarn-pnp/build-server] 1904 ms exit=0
+  pm/yarn-pnp/nest_build = PASS
+[pm/yarn-pnp/build-web] 1431 ms exit=0
+  pm/yarn-pnp/vite_build = PASS
+[pm/yarn-pnp/expo-export] 1258 ms exit=1
+  pm/yarn-pnp/metro = FAIL
+################ bun
+  pm/bun/version = 1.4.5
+[pm/bun/clean] 23062 ms exit=0
+[pm/bun/clean] 23378 ms exit=0
+[pm/bun/clean] 26732 ms exit=0
+  pm/bun/install = OK
+[pm/bun/lock-cold] 16047 ms exit=0
+[pm/bun/lock-cold] 18735 ms exit=0
+[pm/bun/lock-cold] 18693 ms exit=0
+[pm/bun/lock-warm] 824 ms exit=0
+[pm/bun/lock-warm] 841 ms exit=0
+[pm/bun/lock-warm] 822 ms exit=0
+  pm/bun/project_bytes = 446191250
+  pm/bun/project_files = 43095
+  pm/bun/cache_bytes = 446144594
+  pm/bun/lockfile_lines = 1503
+  pm/bun/layout = isolated-bun
+  pm/bun/phantom = PHANTOM_BLOCKED ERR_MODULE_NOT_FOUND
+[pm/bun/build-shared] 456 ms exit=0
+[pm/bun/build-server] 1139 ms exit=0
+  pm/bun/nest_build = PASS
+[pm/bun/build-web] 287 ms exit=0
+  pm/bun/vite_build = PASS
+[pm/bun/expo-export] 6221 ms exit=0
+  pm/bun/metro = PASS
+  pm/bun/metro_bundle_bytes = 2368910
+  runner/turbo/version = 2.11.13
+  runner/nx/version = 24.1.0
+  runner/turbo/config_loc = 8
+  runner/nx/config_loc = 8
+  runner/none/config_loc = 0
+  runner/turbo/install_bytes = 62806986
+  runner/nx/install_bytes = 50882478
+[runner/none/cold] 11093 ms exit=0
+[runner/none/cached] 10734 ms exit=0
+[runner/none/cold] 10932 ms exit=0
+[runner/none/cached] 10980 ms exit=0
+[runner/none/cold] 10446 ms exit=0
+[runner/none/cached] 10532 ms exit=0
+[runner/turbo/cold] 8440 ms exit=0
+[runner/turbo/cached] 48 ms exit=0
+[runner/turbo/cold] 8587 ms exit=0
+[runner/turbo/cached] 49 ms exit=0
+[runner/turbo/cold] 8514 ms exit=0
+[runner/turbo/cached] 52 ms exit=0
+[runner/nx/cold] 9809 ms exit=0
+[runner/nx/cached] 358 ms exit=0
+[runner/nx/cold] 9734 ms exit=0
+[runner/nx/cached] 346 ms exit=0
+[runner/nx/cold] 9976 ms exit=0
+[runner/nx/cached] 352 ms exit=0
+  runner/turbo/cache_proof = Cached: 11 cached, 11 total
+  runner/nx/cache_proof = Nx read the output from the cache instead of running the command for 11 out of 11 tasks
+  lint/eslint/version = 10.16.0
+  lint/biome/version = 2.6.9
+  lint/oxlint/version = 1.96.0
+  lint/prettier/version = 3.10.1
+  lint/oxfmt/version = 0.81.0
+  lint/tsgolint/version = 7.0.2009
+  lint/files = 213
+  lint/lines = 11039
+[lint/eslint] 8971 ms exit=1
+[lint/biome] 538 ms exit=1
+[lint/oxlint] 56 ms exit=1
+[lint/oxlint-type-aware] 386 ms exit=1
+[lint/oxlint+eslint-typed] 5979 ms exit=1
+[fmt/prettier] 1144 ms exit=1
+[fmt/biome] 114 ms exit=1
+[fmt/oxfmt] 38 ms exit=1
+[lint/eslint] 9347 ms exit=1
+[lint/biome] 518 ms exit=1
+[lint/oxlint] 47 ms exit=1
+[lint/oxlint-type-aware] 381 ms exit=1
+[lint/oxlint+eslint-typed] 5908 ms exit=1
+[fmt/prettier] 1085 ms exit=1
+[fmt/biome] 77 ms exit=1
+[fmt/oxfmt] 39 ms exit=1
+[lint/eslint] 9010 ms exit=1
+[lint/biome] 519 ms exit=1
+[lint/oxlint] 54 ms exit=1
+[lint/oxlint-type-aware] 374 ms exit=1
+[lint/oxlint+eslint-typed] 5724 ms exit=1
+[fmt/prettier] 1052 ms exit=1
+[fmt/biome] 76 ms exit=1
+[fmt/oxfmt] 41 ms exit=1
+# PoC 15 — résultats bruts (2026-12-02T05:50:53.628Z)
+
+Médiane de 3 exécutions ; « exit » signale un code de sortie non nul.
+
+## A. Gestionnaires de paquets
+
+| | version | disposition | install propre (sans cache ni lockfile) | lockfile + cache froid | lockfile + cache chaud | node_modules (projet) | fichiers | cache | lockfile (lignes) | dépendance fantôme | nest build | vite build | Metro (expo export android) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| npm | 12.2.3 | hoisted | 19.2 s | 13.9 s | 6.7 s | 454 MB | 43442 | 160 MB | 9840 | PHANTOM_RESOLVED | PASS (1.2 s) | PASS | PASS (7.7 s) |
+| pnpm | 12.25.1 | isolated-pnpm | 10.9 s | 8.1 s | 0.5 s | 451 MB | 44276 | 555 MB | 6947 | PHANTOM_BLOCKED ERR_MODULE_NOT_FOUND | PASS (1.4 s) | PASS | PASS (7.1 s) |
+| yarn-nm | 4.19.0 | hoisted | 12.9 s | 8.8 s | 4.8 s | 463 MB | 44732 | 495 MB | 7495 | PHANTOM_RESOLVED | PASS (1.7 s) | PASS | PASS (4.3 s) |
+| yarn-pnp | 4.19.0 | pnp | 10.1 s | 7.6 s | 2.2 s | 211 MB | 7380 | 495 MB | 7495 | PHANTOM_BLOCKED MODULE_NOT_FOUND | PASS (1.9 s) | PASS | FAIL (1.3 s (exit 1)) |
+| bun | 1.4.5 | isolated-bun | 23.4 s | 18.7 s | 0.8 s | 446 MB | 43095 | 446 MB | 1503 | PHANTOM_BLOCKED ERR_MODULE_NOT_FOUND | PASS (1.1 s) | PASS | PASS (6.2 s) |
+
+## B. Orchestrateurs (build + lint + test, 4 tâches en parallèle)
+
+| | version | lignes de config | à froid | 2e exécution (cache) | preuve de cache | taille installée |
+|---|---|---|---|---|---|---|
+| aucun (`pnpm -r`) | n/a | 0 | 10.9 s | 10.7 s | n/a | n/a |
+| turbo | 2.11.13 | 8 | 8.5 s | 0.0 s | Cached: 11 cached, 11 total | 63 MB |
+| nx | 24.1.0 | 8 | 9.8 s | 0.4 s | Nx read the output from the cache instead of running the command for 11 out of 11 tasks | 51 MB |
+
+## C. Lint et format (213 fichiers TS/TSX, 11039 lignes)
+
+| outil | version | temps |
+|---|---|---|
+| lint eslint | 10.16.0 | 9.0 s (exit 1) |
+| lint biome | 2.6.9 | 0.5 s (exit 1) |
+| lint oxlint | 1.96.0 | 0.1 s (exit 1) |
+| lint oxlint-type-aware | 1.96.0 + tsgolint 7.0.2009 | 0.4 s (exit 1) |
+| lint oxlint+eslint-typed | 1.96.0 + 10.16.0 | 5.9 s (exit 1) |
+| format prettier (--check) | 3.10.1 | 1.1 s (exit 1) |
+| format biome (--check) | 2.6.9 | 0.1 s (exit 1) |
+| format oxfmt (--check) | 0.81.0 | 0.0 s (exit 1) |
+
+### Couverture des règles (fixture `apps/web/seeds/seeded.tsx`)
+
+| défaut semé | ESLint + typescript-eslint + react-hooks + jsx-a11y | Biome | oxlint (sans types) | oxlint --type-aware | oxlint + ESLint typé seul (pré-passe) |
+|---|---|---|---|---|---|
+| floating (l. 9) | ✅ @typescript-eslint/no-floating-promises | ✅ lint/nursery/noFloatingPromises | ❌ | ✅ typescript(no-floating-promises) | ✅ @typescript-eslint/no-floating-promises |
+| misused (l. 13) | ✅ @typescript-eslint/no-misused-promises | ✅ lint/nursery/noMisusedPromises | ❌ | ✅ typescript(no-misused-promises) | ✅ @typescript-eslint/no-misused-promises |
+| unused (l. 20) | ✅ @typescript-eslint/no-unused-vars | ✅ lint/correctness/noUnusedVariables | ✅ eslint(no-unused-vars) | ✅ eslint(no-unused-vars) | ✅ eslint(no-unused-vars) |
+| hooks (l. 26) | ✅ react-hooks/rules-of-hooks | ✅ lint/correctness/useHookAtTopLevel | ✅ react-hooks(rules-of-hooks) | ✅ react-hooks(rules-of-hooks) | ✅ react-hooks(rules-of-hooks) |
+| img-alt (l. 32) | ✅ jsx-a11y/alt-text | ✅ lint/a11y/useAltText | ✅ jsx-a11y(alt-text) | ✅ jsx-a11y(alt-text) | ✅ jsx-a11y(alt-text) |
+| div-click (l. 36) | ✅ jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions | ✅ lint/a11y/noStaticElementInteractions, lint/a11y/useKeyWithClickEvents | ✅ jsx-a11y(click-events-have-key-events), jsx-a11y(no-static-element-interactions) | ✅ jsx-a11y(click-events-have-key-events), jsx-a11y(no-static-element-interactions) | ✅ jsx-a11y(click-events-have-key-events), jsx-a11y(no-static-element-interactions) |
+| autres diagnostics | 0 | 0 | 0 | 0 | 0 |
+

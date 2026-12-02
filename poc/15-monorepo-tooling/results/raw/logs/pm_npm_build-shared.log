@@ -1,0 +1,3 @@
+=== 06:41:20 run_script npm packages/shared build
+npm notice run @area/shared@0.0.0 build
+npm notice run tsc -p tsconfig.build.json

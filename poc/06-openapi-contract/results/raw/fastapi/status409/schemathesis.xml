@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<testsuites errors="0" failures="1" skipped="0" tests="4" time="4.093245">
-  <testsuite name="schemathesis" hostname="cachyos-x8664" errors="0" failures="1" skipped="0" tests="4" time="4.093245">
-    <testcase name="POST /workflows" time="2.609048">
-      <failure type="failure" message="ST103">1. Test Case ID: WYFXRb
+<testsuites errors="0" failures="1" skipped="0" tests="4" time="3.153645">
+  <testsuite name="schemathesis" hostname="cachyos-x8664" errors="0" failures="1" skipped="0" tests="4" time="3.153645">
+    <testcase name="POST /workflows" time="1.882494">
+      <failure type="failure" message="ST103">1. Test Case ID: SnnBFB
 
 - ST103 Undocumented status code
 
@@ -17,8 +17,8 @@ Reproduce with:
 
     curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "0", "enabled": false}' http://127.0.0.1:44015/workflows</failure>
     </testcase>
-    <testcase name="GET /me" time="0.076355" />
-    <testcase name="GET /workflows/{id}" time="0.400446" />
-    <testcase name="Stateful tests" time="1.007396" />
+    <testcase name="GET /me" time="0.054486" />
+    <testcase name="GET /workflows/{id}" time="0.298502" />
+    <testcase name="Stateful tests" time="0.918163" />
   </testsuite>
 </testsuites>

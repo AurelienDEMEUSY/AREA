@@ -1,0 +1,51 @@
+=== 06:42:37 install pnpm frozen
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-pnpm/store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 646, reused 646, downloaded 0, added 646, done
+Packages: +646 (100% reused)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+✓ Lockfile passes supply-chain policies
+· Lockfile is up to date, resolution step is skipped
+
+Packages awaiting approval:
+  @scarf/scarf  build
+
+Run "pnpm approve" to review the packages awaiting approval.
+Done in 423ms using pnpm v12.25.1
+=== 06:42:38 install pnpm frozen
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-pnpm/store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 646, reused 646, downloaded 0, added 646, done
+Packages: +646 (100% reused)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+✓ Lockfile passes supply-chain policies
+· Lockfile is up to date, resolution step is skipped
+
+Packages awaiting approval:
+  @scarf/scarf  build
+
+Run "pnpm approve" to review the packages awaiting approval.
+Done in 465ms using pnpm v12.25.1
+=== 06:42:39 install pnpm frozen
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-pnpm/store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 646, reused 646, downloaded 0, added 646, done
+Packages: +646 (100% reused)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+✓ Lockfile passes supply-chain policies
+· Lockfile is up to date, resolution step is skipped
+
+Packages awaiting approval:
+  @scarf/scarf  build
+
+Run "pnpm approve" to review the packages awaiting approval.
+Done in 484ms using pnpm v12.25.1

@@ -1,48 +1,1039 @@
 {
-  "status": "interrompu — essai court seulement (RUNS=1, DURATION=3s, hono + go-huma)",
-  "date": "2026-12-02",
+  "date": "2026-12-02 06:22",
+  "host": "16 CPU, Docker 29.10.1",
   "candidates": [
     {
-      "name": "hono",
-      "get_rps": 20945,
-      "get_p50_ms": 2.2,
-      "get_p99_ms": 4.06,
-      "post_rps": 39604,
-      "post_p50_ms": 1.13,
-      "post_p99_ms": 2.86,
-      "idle_rss_mb": 95.9,
-      "peak_rss_mb": 118.3,
-      "cold_start_s_incl_docker": 1.1,
-      "image_mb": 344.4,
-      "deps": 8,
-      "install_kb": 8729,
-      "loc": 30,
+      "name": "nest-express",
+      "label": "NestJS 12.6.3 (Express) + nestjs-zod 5.6.0",
+      "single_source": true,
+      "di": true,
+      "loc": 45,
+      "image_mb": 407.8,
+      "deps": 105,
+      "install_kb": 37739,
+      "cold_start_s": 1.093,
+      "cold_start_runs": [
+        1.127,
+        1.093,
+        0.356
+      ],
+      "about_status": 200,
+      "about_bytes": 23062,
+      "create_status": 201,
+      "create_has_id": true,
+      "invalid_status": 400,
+      "invalid_lists_fields": true,
+      "invalid_body_sample": "{\"statusCode\":400,\"message\":\"Validation failed\",\"errors\":[{\"origin\":\"string\",\"code\":\"too_small\",\"minimum\":1,\"inclusive\":true,\"path\":[\"name\"],\"message\":\"Too small: expected string to have >=1 characters\"},{\"code\":\"invalid_value\",\"values\":[\"trigger\",\"reaction\",\"condition\"],\"path\":[\"nodes\",0,\"type\"],\"m",
+      "openapi_status": 200,
+      "openapi_version": "3.0.0",
       "openapi_post_responses": [
         "201"
       ],
-      "contract_ok": true
+      "openapi_documents_400": false,
+      "openapi_has_request_body": true,
+      "contract_ok": true,
+      "idle_rss_mb": 119.6,
+      "get_about": {
+        "rps": 17019.027,
+        "p50_ms": 2.888,
+        "p99_ms": 3.54,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 17019.027115632518,
+            "p50_ms": 2.887537,
+            "p99_ms": 3.3522209999999997,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 16735.425068912446,
+            "p50_ms": 2.9061019999999997,
+            "p99_ms": 3.763716,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 17083.520097392757,
+            "p50_ms": 2.851306,
+            "p99_ms": 3.54008,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "post_workflows": {
+        "rps": 37704.74,
+        "p50_ms": 1.296,
+        "p99_ms": 1.826,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 37858.99095557949,
+            "p50_ms": 1.285179,
+            "p99_ms": 1.833371,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 37704.740160818685,
+            "p50_ms": 1.295984,
+            "p99_ms": 1.809221,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 37520.25557718245,
+            "p50_ms": 1.3004609999999999,
+            "p99_ms": 1.825593,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "peak_rss_mb": 193.4,
+      "build_s": 3.3
+    },
+    {
+      "name": "nest-fastify",
+      "label": "NestJS 12.6.3 (Fastify) + nestjs-zod 5.6.0",
+      "single_source": true,
+      "di": true,
+      "loc": 46,
+      "image_mb": 419.7,
+      "deps": 86,
+      "install_kb": 43993,
+      "cold_start_s": 1.086,
+      "cold_start_runs": [
+        1.089,
+        1.076,
+        1.086
+      ],
+      "about_status": 200,
+      "about_bytes": 23062,
+      "create_status": 201,
+      "create_has_id": true,
+      "invalid_status": 400,
+      "invalid_lists_fields": true,
+      "invalid_body_sample": "{\"statusCode\":400,\"message\":\"Validation failed\",\"errors\":[{\"origin\":\"string\",\"code\":\"too_small\",\"minimum\":1,\"inclusive\":true,\"path\":[\"name\"],\"message\":\"Too small: expected string to have >=1 characters\"},{\"code\":\"invalid_value\",\"values\":[\"trigger\",\"reaction\",\"condition\"],\"path\":[\"nodes\",0,\"type\"],\"m",
+      "openapi_status": 200,
+      "openapi_version": "3.0.0",
+      "openapi_post_responses": [
+        "201"
+      ],
+      "openapi_documents_400": false,
+      "openapi_has_request_body": true,
+      "contract_ok": true,
+      "idle_rss_mb": 120.6,
+      "get_about": {
+        "rps": 24394.344,
+        "p50_ms": 2.032,
+        "p99_ms": 2.259,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 24238.05028448405,
+            "p50_ms": 2.039333,
+            "p99_ms": 2.318146,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 24416.016855943744,
+            "p50_ms": 2.029345,
+            "p99_ms": 2.258963,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 24394.344360136864,
+            "p50_ms": 2.031746,
+            "p99_ms": 2.252034,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "post_workflows": {
+        "rps": 64885.763,
+        "p50_ms": 0.758,
+        "p99_ms": 1.029,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 64885.76286018609,
+            "p50_ms": 0.758275,
+            "p99_ms": 1.017842,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 65160.318049768306,
+            "p50_ms": 0.7535550000000001,
+            "p99_ms": 1.029277,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 64801.836275302565,
+            "p50_ms": 0.757917,
+            "p99_ms": 1.061451,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "peak_rss_mb": 195.5,
+      "build_s": 3.2
+    },
+    {
+      "name": "fastify",
+      "label": "Fastify 5.12.8 + TypeBox 1.4.7",
+      "single_source": true,
+      "di": false,
+      "loc": 29,
+      "image_mb": 354.6,
+      "deps": 58,
+      "install_kb": 11532,
+      "cold_start_s": 1.093,
+      "cold_start_runs": [
+        1.095,
+        1.093,
+        0.338
+      ],
+      "about_status": 200,
+      "about_bytes": 23062,
+      "create_status": 201,
+      "create_has_id": true,
+      "invalid_status": 400,
+      "invalid_lists_fields": true,
+      "invalid_body_sample": "{\"error\":\"validation_error\",\"issues\":[{\"instancePath\":\"/name\",\"schemaPath\":\"#/properties/name/minLength\",\"keyword\":\"minLength\",\"params\":{\"limit\":1},\"message\":\"must NOT have fewer than 1 characters\"},{\"instancePath\":\"/nodes/0/type\",\"schemaPath\":\"#/properties/nodes/items/properties/type/enum\",\"keyword",
+      "openapi_status": 200,
+      "openapi_version": "3.0.3",
+      "openapi_post_responses": [
+        "201"
+      ],
+      "openapi_documents_400": false,
+      "openapi_has_request_body": true,
+      "contract_ok": true,
+      "idle_rss_mb": 115.2,
+      "get_about": {
+        "rps": 25603.314,
+        "p50_ms": 1.932,
+        "p99_ms": 2.173,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 25563.866643379435,
+            "p50_ms": 1.932287,
+            "p99_ms": 2.179791,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 25643.98246497194,
+            "p50_ms": 1.930286,
+            "p99_ms": 2.170423,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 25603.314051889112,
+            "p50_ms": 1.933417,
+            "p99_ms": 2.1731849999999997,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "post_workflows": {
+        "rps": 84908.223,
+        "p50_ms": 0.579,
+        "p99_ms": 0.846,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 84787.67013650727,
+            "p50_ms": 0.579912,
+            "p99_ms": 0.843804,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 84990.78211983762,
+            "p50_ms": 0.5788650000000001,
+            "p99_ms": 0.846018,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 84908.22324852711,
+            "p50_ms": 0.579356,
+            "p99_ms": 0.845591,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "peak_rss_mb": 187.5,
+      "build_s": 3.2
+    },
+    {
+      "name": "hono",
+      "label": "Hono 4.13.23 (Node) + @hono/zod-openapi 1.6.3",
+      "single_source": true,
+      "di": false,
+      "loc": 30,
+      "image_mb": 344.4,
+      "deps": 8,
+      "install_kb": 8729,
+      "cold_start_s": 1.086,
+      "cold_start_runs": [
+        1.082,
+        1.086,
+        1.091
+      ],
+      "about_status": 200,
+      "about_bytes": 23062,
+      "create_status": 201,
+      "create_has_id": true,
+      "invalid_status": 400,
+      "invalid_lists_fields": true,
+      "invalid_body_sample": "{\"error\":\"validation_error\",\"issues\":[{\"origin\":\"string\",\"code\":\"too_small\",\"minimum\":1,\"inclusive\":true,\"path\":[\"name\"],\"message\":\"Too small: expected string to have >=1 characters\"},{\"code\":\"invalid_value\",\"values\":[\"trigger\",\"reaction\",\"condition\"],\"path\":[\"nodes\",0,\"type\"],\"message\":\"Invalid opt",
+      "openapi_status": 200,
+      "openapi_version": "3.0.0",
+      "openapi_post_responses": [
+        "201"
+      ],
+      "openapi_documents_400": false,
+      "openapi_has_request_body": true,
+      "contract_ok": true,
+      "idle_rss_mb": 100.9,
+      "get_about": {
+        "rps": 25120.316,
+        "p50_ms": 1.971,
+        "p99_ms": 2.196,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 25098.027447935096,
+            "p50_ms": 1.970586,
+            "p99_ms": 2.202708,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 25177.719287628584,
+            "p50_ms": 1.969255,
+            "p99_ms": 2.195631,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 25120.316424426554,
+            "p50_ms": 1.973272,
+            "p99_ms": 2.183095,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "post_workflows": {
+        "rps": 63999.458,
+        "p50_ms": 0.768,
+        "p99_ms": 1.013,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 64149.000760743016,
+            "p50_ms": 0.766953,
+            "p99_ms": 0.9994109999999999,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 63999.45845592338,
+            "p50_ms": 0.768288,
+            "p99_ms": 1.013261,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 63766.016894481574,
+            "p50_ms": 0.770794,
+            "p99_ms": 1.021906,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "peak_rss_mb": 185.1,
+      "build_s": 2.6
+    },
+    {
+      "name": "express",
+      "label": "Express 5.3.0 + Zod 4.6.7 + zod-openapi 6.0.3",
+      "single_source": "partiel",
+      "di": false,
+      "loc": 40,
+      "image_mb": 343.2,
+      "deps": 67,
+      "install_kb": 8461,
+      "cold_start_s": 1.08,
+      "cold_start_runs": [
+        1.08,
+        1.085,
+        0.203
+      ],
+      "about_status": 200,
+      "about_bytes": 23062,
+      "create_status": 201,
+      "create_has_id": true,
+      "invalid_status": 400,
+      "invalid_lists_fields": true,
+      "invalid_body_sample": "{\"error\":\"validation_error\",\"issues\":[{\"origin\":\"string\",\"code\":\"too_small\",\"minimum\":1,\"inclusive\":true,\"path\":[\"name\"],\"message\":\"Too small: expected string to have >=1 characters\"},{\"code\":\"invalid_value\",\"values\":[\"trigger\",\"reaction\",\"condition\"],\"path\":[\"nodes\",0,\"type\"],\"message\":\"Invalid opt",
+      "openapi_status": 200,
+      "openapi_version": "3.1.0",
+      "openapi_post_responses": [
+        "201"
+      ],
+      "openapi_documents_400": false,
+      "openapi_has_request_body": true,
+      "contract_ok": true,
+      "idle_rss_mb": 97.7,
+      "get_about": {
+        "rps": 18530.553,
+        "p50_ms": 2.645,
+        "p99_ms": 3.113,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 18530.552938308592,
+            "p50_ms": 2.644126,
+            "p99_ms": 3.208869,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 18628.63349776861,
+            "p50_ms": 2.644835,
+            "p99_ms": 2.9874549999999997,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 18417.429448120438,
+            "p50_ms": 2.6632700000000002,
+            "p99_ms": 3.113031,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "post_workflows": {
+        "rps": 46563.372,
+        "p50_ms": 1.045,
+        "p99_ms": 1.447,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 46680.75910019436,
+            "p50_ms": 1.0445529999999998,
+            "p99_ms": 1.447423,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 46556.5906788235,
+            "p50_ms": 1.046594,
+            "p99_ms": 1.444525,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 46563.37224188928,
+            "p50_ms": 1.044407,
+            "p99_ms": 1.5549629999999999,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "peak_rss_mb": 172.4,
+      "build_s": 1.7
+    },
+    {
+      "name": "adonis",
+      "label": "AdonisJS 7.7.2 (starter API) + VineJS 4",
+      "single_source": false,
+      "di": true,
+      "loc": 74,
+      "image_mb": 500.5,
+      "deps": 380,
+      "install_kb": 109870,
+      "cold_start_s": 0.452,
+      "cold_start_runs": [
+        0.452,
+        0.372,
+        1.093
+      ],
+      "about_status": 200,
+      "about_bytes": 23062,
+      "create_status": 201,
+      "create_has_id": true,
+      "invalid_status": 400,
+      "invalid_lists_fields": true,
+      "invalid_body_sample": "{\"error\":\"validation_error\",\"issues\":[{\"message\":\"The name field must be defined\",\"rule\":\"required\",\"field\":\"name\"},{\"message\":\"The selected type is invalid\",\"rule\":\"enum\",\"field\":\"nodes.0.type\",\"meta\":{\"choices\":[\"trigger\",\"reaction\",\"condition\"]}}]}",
+      "openapi_status": 404,
+      "openapi_version": null,
+      "openapi_post_responses": [],
+      "openapi_documents_400": false,
+      "openapi_has_request_body": false,
+      "contract_ok": true,
+      "idle_rss_mb": 137.6,
+      "get_about": {
+        "rps": 12849.582,
+        "p50_ms": 3.806,
+        "p99_ms": 4.575,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 12849.581890678877,
+            "p50_ms": 3.80585,
+            "p99_ms": 4.574915,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 12906.480812521711,
+            "p50_ms": 3.7929790000000003,
+            "p99_ms": 4.4095,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 12790.703412296989,
+            "p50_ms": 3.818127,
+            "p99_ms": 4.671026,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "post_workflows": {
+        "rps": 16046.671,
+        "p50_ms": 3.044,
+        "p99_ms": 3.731,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 16046.67143361743,
+            "p50_ms": 3.0447170000000003,
+            "p99_ms": 3.731415,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 16023.481507245919,
+            "p50_ms": 3.044423,
+            "p99_ms": 3.777008,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 16156.530525467278,
+            "p50_ms": 3.0274400000000004,
+            "p99_ms": 3.718008,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "peak_rss_mb": 295.1,
+      "build_s": 1.2
+    },
+    {
+      "name": "elysia",
+      "label": "Elysia 1.4.32 (Bun 1.4.5) + @elysiajs/openapi 1.4.17",
+      "single_source": true,
+      "di": false,
+      "loc": 29,
+      "image_mb": 335.2,
+      "deps": 20,
+      "install_kb": 34503,
+      "cold_start_s": 1.085,
+      "cold_start_runs": [
+        1.08,
+        1.085,
+        1.085
+      ],
+      "about_status": 200,
+      "about_bytes": 23062,
+      "create_status": 201,
+      "create_has_id": true,
+      "invalid_status": 400,
+      "invalid_lists_fields": true,
+      "invalid_body_sample": "{\"error\":\"validation_error\",\"issues\":[{\"summary\":\"Expected string length greater or equal to 1\",\"type\":52,\"schema\":{\"minLength\":1,\"maxLength\":100,\"type\":\"string\"},\"path\":\"/name\",\"value\":\"\",\"message\":\"Expected string length greater or equal to 1\",\"errors\":[]},{\"summary\":\"Expected kind 'UnionEnum'\",\"t",
+      "openapi_status": 200,
+      "openapi_version": "3.1.2",
+      "openapi_post_responses": [
+        "201"
+      ],
+      "openapi_documents_400": false,
+      "openapi_has_request_body": true,
+      "contract_ok": true,
+      "idle_rss_mb": 50.8,
+      "get_about": {
+        "rps": 59136.713,
+        "p50_ms": 0.817,
+        "p99_ms": 1.613,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 58668.3249153858,
+            "p50_ms": 0.819307,
+            "p99_ms": 1.662068,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 59136.71284035703,
+            "p50_ms": 0.816392,
+            "p99_ms": 1.612711,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 59209.10081644939,
+            "p50_ms": 0.8167610000000001,
+            "p99_ms": 1.596039,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "post_workflows": {
+        "rps": 149885.066,
+        "p50_ms": 0.319,
+        "p99_ms": 0.538,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 149885.06611694256,
+            "p50_ms": 0.31938099999999997,
+            "p99_ms": 0.537781,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 149669.42939131937,
+            "p50_ms": 0.319448,
+            "p99_ms": 0.5382279999999999,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 150502.83632777666,
+            "p50_ms": 0.31857199999999997,
+            "p99_ms": 0.5207620000000001,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "peak_rss_mb": 64.3,
+      "build_s": 3.4
+    },
+    {
+      "name": "fastapi",
+      "label": "FastAPI 0.165.0 + Pydantic 2.14.4 (uvicorn 0.55.0, Python 3.14)",
+      "single_source": true,
+      "di": "partiel",
+      "loc": 29,
+      "image_mb": 248.2,
+      "deps": 20,
+      "install_kb": 43512,
+      "cold_start_s": 0.349,
+      "cold_start_runs": [
+        1.079,
+        0.349,
+        0.349
+      ],
+      "about_status": 200,
+      "about_bytes": 23062,
+      "create_status": 201,
+      "create_has_id": true,
+      "invalid_status": 400,
+      "invalid_lists_fields": true,
+      "invalid_body_sample": "{\"error\":\"validation_error\",\"issues\":[{\"type\":\"string_too_short\",\"loc\":[\"body\",\"name\"],\"msg\":\"String should have at least 1 character\",\"input\":\"\",\"ctx\":{\"min_length\":1}},{\"type\":\"literal_error\",\"loc\":[\"body\",\"nodes\",0,\"type\"],\"msg\":\"Input should be 'trigger', 'reaction' or 'condition'\",\"input\":\"bogu",
+      "openapi_status": 200,
+      "openapi_version": "3.1.0",
+      "openapi_post_responses": [
+        "201",
+        "422"
+      ],
+      "openapi_documents_400": false,
+      "openapi_has_request_body": true,
+      "contract_ok": true,
+      "idle_rss_mb": 55.7,
+      "get_about": {
+        "rps": 985.067,
+        "p50_ms": 49.997,
+        "p99_ms": 99.928,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 985.0665503747409,
+            "p50_ms": 50.128574,
+            "p99_ms": 99.940542,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 986.3216702782332,
+            "p50_ms": 49.988492,
+            "p99_ms": 99.87112300000001,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 984.0627666412216,
+            "p50_ms": 49.997485000000005,
+            "p99_ms": 99.928021,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "post_workflows": {
+        "rps": 11217.375,
+        "p50_ms": 4.441,
+        "p99_ms": 4.779,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 11187.196784859294,
+            "p50_ms": 4.448945999999999,
+            "p99_ms": 4.779342,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 11217.37480216122,
+            "p50_ms": 4.440504,
+            "p99_ms": 4.697681,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 11219.979831367089,
+            "p50_ms": 4.430939,
+            "p99_ms": 4.813872,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "peak_rss_mb": 56.4,
+      "build_s": 5.7
     },
     {
       "name": "go-huma",
-      "get_rps": 10912,
-      "get_p50_ms": 3.99,
-      "get_p99_ms": 13.99,
-      "post_rps": 31780,
-      "post_p50_ms": 1.28,
-      "post_p99_ms": 5.66,
-      "idle_rss_mb": 8.9,
-      "peak_rss_mb": 15.3,
-      "cold_start_s_incl_docker": 2.11,
+      "label": "Huma 2.41.0 (Go 1.27.4, net/http)",
+      "single_source": true,
+      "di": false,
+      "loc": 59,
       "image_mb": 18.4,
       "deps": 2,
       "install_kb": 19908,
-      "loc": 59,
+      "cold_start_s": 1.08,
+      "cold_start_runs": [
+        1.08,
+        1.075,
+        1.086
+      ],
+      "about_status": 200,
+      "about_bytes": 23063,
+      "create_status": 201,
+      "create_has_id": true,
+      "invalid_status": 400,
+      "invalid_lists_fields": true,
+      "invalid_body_sample": "{\"$schema\":\"http://127.0.0.1:41009/schemas/ErrorModel.json\",\"title\":\"Bad Request\",\"status\":400,\"detail\":\"validation failed\",\"errors\":[{\"message\":\"expected length >= 1\",\"location\":\"body.name\",\"value\":\"\"},{\"message\":\"expected value to be one of \\\"trigger, reaction, condition\\\"\",\"location\":\"body.nodes[",
+      "openapi_status": 200,
+      "openapi_version": "3.1.0",
       "openapi_post_responses": [
         "201",
         "default"
       ],
-      "contract_ok": true
+      "openapi_documents_400": false,
+      "openapi_has_request_body": true,
+      "contract_ok": true,
+      "idle_rss_mb": 13.0,
+      "get_about": {
+        "rps": 15551.432,
+        "p50_ms": 2.856,
+        "p99_ms": 8.789,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 15544.731618966724,
+            "p50_ms": 2.853334,
+            "p99_ms": 8.788551,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 15563.191575220288,
+            "p50_ms": 2.856221,
+            "p99_ms": 8.770718,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 15551.432005966912,
+            "p50_ms": 2.8570599999999997,
+            "p99_ms": 8.798942,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "post_workflows": {
+        "rps": 49241.81,
+        "p50_ms": 0.855,
+        "p99_ms": 3.067,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 49265.68539834823,
+            "p50_ms": 0.8546279999999999,
+            "p99_ms": 3.057012,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 49241.809944435365,
+            "p50_ms": 0.854271,
+            "p99_ms": 3.067124,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 49166.04999558939,
+            "p50_ms": 0.856621,
+            "p99_ms": 3.0730419999999996,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "peak_rss_mb": 16.7,
+      "build_s": 0.6
+    },
+    {
+      "name": "spring",
+      "label": "Spring Boot 4.2.0 + springdoc 3.2.1 (Java 25)",
+      "single_source": true,
+      "di": true,
+      "loc": 56,
+      "image_mb": 543.3,
+      "deps": 49,
+      "install_kb": 23628,
+      "cold_start_s": 2.08,
+      "cold_start_runs": [
+        2.21,
+        2.043,
+        2.08
+      ],
+      "about_status": 200,
+      "about_bytes": 23062,
+      "create_status": 201,
+      "create_has_id": true,
+      "invalid_status": 400,
+      "invalid_lists_fields": true,
+      "invalid_body_sample": "{\"error\":\"validation_error\",\"issues\":[{\"path\":\"nodes[0].type\",\"message\":\"must match \\\"trigger|reaction|condition\\\"\"},{\"path\":\"name\",\"message\":\"size must be between 1 and 100\"}]}",
+      "openapi_status": 200,
+      "openapi_version": "3.1.0",
+      "openapi_post_responses": [
+        "201"
+      ],
+      "openapi_documents_400": false,
+      "openapi_has_request_body": true,
+      "contract_ok": true,
+      "idle_rss_mb": 208.3,
+      "get_about": {
+        "rps": 23260.641,
+        "p50_ms": 1.909,
+        "p99_ms": 8.943,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 13829.788500134999,
+            "p50_ms": 2.714321,
+            "p99_ms": 19.867583,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 23260.641473760217,
+            "p50_ms": 1.9090529999999999,
+            "p99_ms": 8.943416,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 24018.540010621145,
+            "p50_ms": 1.890952,
+            "p99_ms": 8.53326,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "post_workflows": {
+        "rps": 72218.727,
+        "p50_ms": 0.667,
+        "p99_ms": 1.399,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 67346.1516774225,
+            "p50_ms": 0.685752,
+            "p99_ms": 1.8966779999999999,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 72218.72713201604,
+            "p50_ms": 0.667029,
+            "p99_ms": 1.399179,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 72618.92094805418,
+            "p50_ms": 0.663037,
+            "p99_ms": 1.391284,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "peak_rss_mb": 445.7,
+      "build_s": 0.6
+    },
+    {
+      "name": "aspnet",
+      "label": "ASP.NET Core 11.0 minimal API + Microsoft.AspNetCore.OpenApi 11.0.0",
+      "single_source": true,
+      "di": true,
+      "loc": 21,
+      "image_mb": 391.2,
+      "deps": 2,
+      "install_kb": 856,
+      "cold_start_s": 0.291,
+      "cold_start_runs": [
+        0.291,
+        1.14,
+        0.229
+      ],
+      "about_status": 200,
+      "about_bytes": 23062,
+      "create_status": 201,
+      "create_has_id": true,
+      "invalid_status": 400,
+      "invalid_lists_fields": false,
+      "invalid_body_sample": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"Name\":[\"The Name field is required.\"],\"Nodes[0].Type\":[\"The Type field does not equal any of the values specified in AllowedValuesAttribute.\"]}}",
+      "openapi_status": 200,
+      "openapi_version": "3.2.0",
+      "openapi_post_responses": [
+        "201"
+      ],
+      "openapi_documents_400": false,
+      "openapi_has_request_body": true,
+      "contract_ok": false,
+      "idle_rss_mb": 77.8,
+      "get_about": {
+        "rps": 41853.733,
+        "p50_ms": 1.158,
+        "p99_ms": 2.853,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 37602.986322002835,
+            "p50_ms": 1.159509,
+            "p99_ms": 5.899705,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 41853.73344677799,
+            "p50_ms": 1.158067,
+            "p99_ms": 2.8533310000000003,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 41957.27482722224,
+            "p50_ms": 1.156676,
+            "p99_ms": 2.762588,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "post_workflows": {
+        "rps": 85599.629,
+        "p50_ms": 0.531,
+        "p99_ms": 1.482,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 85599.62890262123,
+            "p50_ms": 0.530705,
+            "p99_ms": 1.500763,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 85548.41796425369,
+            "p50_ms": 0.53188,
+            "p99_ms": 1.412651,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 85891.72686211245,
+            "p50_ms": 0.529742,
+            "p99_ms": 1.482124,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "peak_rss_mb": 112.8,
+      "build_s": 0.5
+    },
+    {
+      "name": "rust-axum",
+      "label": "Axum 0.8.9 + utoipa 6.0.0 + validator 0.21.0 (Rust 1.100.1)",
+      "single_source": "partiel",
+      "di": false,
+      "loc": 68,
+      "image_mb": 119.6,
+      "deps": 97,
+      "install_kb": 67484,
+      "cold_start_s": 1.076,
+      "cold_start_runs": [
+        1.083,
+        1.073,
+        1.076
+      ],
+      "about_status": 200,
+      "about_bytes": 23062,
+      "create_status": 201,
+      "create_has_id": true,
+      "invalid_status": 400,
+      "invalid_lists_fields": true,
+      "invalid_body_sample": "{\"error\":\"validation_error\",\"issues\":{\"name\":[{\"code\":\"length\",\"message\":null,\"params\":{\"max\":100,\"min\":1,\"value\":\"\"}}],\"nodes\":{\"0\":{\"kind\":[{\"code\":\"enum\",\"message\":null,\"params\":{\"value\":\"bogus\"}}]}}}}",
+      "openapi_status": 200,
+      "openapi_version": "3.1.0",
+      "openapi_post_responses": [
+        "201"
+      ],
+      "openapi_documents_400": false,
+      "openapi_has_request_body": true,
+      "contract_ok": true,
+      "idle_rss_mb": 5.0,
+      "get_about": {
+        "rps": 14069.288,
+        "p50_ms": 3.583,
+        "p99_ms": 5.396,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 14027.486443725431,
+            "p50_ms": 3.582915,
+            "p99_ms": 5.419039,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 14086.179411002226,
+            "p50_ms": 3.620994,
+            "p99_ms": 5.395619,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 14069.287655744885,
+            "p50_ms": 3.569423,
+            "p99_ms": 5.395073,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "post_workflows": {
+        "rps": 147021.035,
+        "p50_ms": 0.327,
+        "p99_ms": 0.545,
+        "ok_ratio": 1.0,
+        "runs": [
+          {
+            "rps": 145117.30761647466,
+            "p50_ms": 0.337474,
+            "p99_ms": 0.559966,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 147082.43221380218,
+            "p50_ms": 0.32518199999999997,
+            "p99_ms": 0.538951,
+            "ok_ratio": 1.0
+          },
+          {
+            "rps": 147021.03531642238,
+            "p50_ms": 0.326608,
+            "p99_ms": 0.544791,
+            "ok_ratio": 1.0
+          }
+        ]
+      },
+      "peak_rss_mb": 11.3,
+      "build_s": 0.4
     }
   ],
-  "not_measured": "nest-express nest-fastify fastify express adonis elysia fastapi spring aspnet rust-axum : non mesuré, interrompu"
+  "total_s": 913
 }

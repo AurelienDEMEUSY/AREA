@@ -1,2 +1,6 @@
-tsc 7.0.2
+npm notice run npx
+npm notice run 'tsc' --version
+tsc Version 7.0.2
+npm notice run npx
+npm notice run 'tsc' --noEmit -p .
 OK : 0 erreur

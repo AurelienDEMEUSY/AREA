@@ -1,0 +1,19 @@
+ Volume poc-16-walg_pgdata Creating 
+ Volume poc-16-walg_pgdata Created 
+ Container poc-16-walg-db-run-2451c3426afc Creating 
+ Container poc-16-walg-db-run-2451c3426afc Created 
+INFO: 2026/12/02 06:01:06.893490 Selecting the latest backup...
+INFO: 2026/12/02 06:01:06.893581 Backup to fetch will be searched in storages: [default]
+INFO: 2026/12/02 06:01:06.893615 LATEST backup is: 'base_00000002000000000000000D'
+INFO: 2026/12/02 06:01:07.553202 Finished extraction of part_001.tar.lz4
+INFO: 2026/12/02 06:01:07.554022 Finished extraction of pg_control.tar.lz4
+INFO: 2026/12/02 06:01:07.555253 Finished extraction of backup_label.tar.lz4
+INFO: 2026/12/02 06:01:07.555268 
+Backup extraction complete.
+ Container poc-16-walg-db-1 Creating 
+ Container poc-16-walg-db-1 Created 
+ Container poc-16-walg-db-1 Starting 
+ Container poc-16-walg-db-1 Started 
+ Container poc-16-walg-db-1 Waiting 
+ Container poc-16-walg-db-1 Healthy 
+restauration terminée

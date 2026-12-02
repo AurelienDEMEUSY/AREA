@@ -1,0 +1,64 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 635B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:11.0.0
+#2 DONE 0.0s
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:11.0.100
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 159B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.73kB done
+#5 DONE 0.0s
+
+#6 [build 1/6] FROM mcr.microsoft.com/dotnet/sdk:11.0.100@sha256:2794448a07118a6eaf00f29ab5d2bf44928517ce5ff86505a63a69230374f599
+#6 resolve mcr.microsoft.com/dotnet/sdk:11.0.100@sha256:2794448a07118a6eaf00f29ab5d2bf44928517ce5ff86505a63a69230374f599 0.0s done
+#6 DONE 0.0s
+
+#7 [stage-1 1/5] FROM mcr.microsoft.com/dotnet/aspnet:11.0.0@sha256:ca396ece3f2a2e62c7a03f1d7d710b8bc7e8c9dea5597d091178d9f5bfca13f0
+#7 resolve mcr.microsoft.com/dotnet/aspnet:11.0.0@sha256:ca396ece3f2a2e62c7a03f1d7d710b8bc7e8c9dea5597d091178d9f5bfca13f0 0.0s done
+#7 DONE 0.0s
+
+#8 [build 2/6] WORKDIR /src
+#8 CACHED
+
+#9 [build 3/6] COPY candidates/aspnet/aspnet.csproj ./
+#9 CACHED
+
+#10 [build 6/6] RUN dotnet publish -c Release --no-restore -o /out  && echo "{\"deps\": $(dotnet list package --include-transitive | grep -c '^\s*>'), \"install_kb\": $(du -sk --exclude='aspnet*' /out | cut -f1)}" > /meta.json
+#10 CACHED
+
+#11 [stage-1 3/5] COPY --from=build /out ./
+#11 CACHED
+
+#12 [stage-1 2/5] WORKDIR /app
+#12 CACHED
+
+#13 [stage-1 4/5] COPY --from=build /meta.json /meta.json
+#13 CACHED
+
+#14 [build 5/6] COPY candidates/aspnet/Program.cs ./
+#14 CACHED
+
+#15 [build 4/6] RUN dotnet restore
+#15 CACHED
+
+#16 [stage-1 5/5] COPY shared/about.json ./
+#16 CACHED
+
+#17 exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:71e0a216f43e7f9ec63808d10ffba24af767f5af395ba50203000b3d3448bada done
+#17 exporting config sha256:a4aa87289624d8f550f5908e4065ec38ead8556f112210237c0cdc2680b98c27 done
+#17 exporting attestation manifest sha256:3da1ecc442af7f2c2a7dd15d362d26ed342aa16c335f878cb75bb4bad2507d00 done
+#17 exporting manifest list sha256:f9151ba255b7cbd14458ce1b98c13d1aba54e4dcdfa05dc942f7e3cc25f83b64 done
+#17 naming to docker.io/library/poc-01-aspnet:latest done
+#17 unpacking to docker.io/library/poc-01-aspnet:latest 0.0s done
+#17 DONE 0.2s

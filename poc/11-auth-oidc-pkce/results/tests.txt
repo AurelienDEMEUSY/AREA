@@ -1,22 +1,22 @@
-✔ openid-client-direct × panva : login OK, rejeu/state/verifier/nonce/injection rejetés (121.573831ms)
-✔ openid-client-passport × panva : login OK, rejeu/state/verifier/nonce/injection rejetés (145.149758ms)
-✔ better-auth × panva : login OK, rejeu/state/verifier/nonce/injection rejetés (648.235335ms)
-✔ authjs × panva : login OK, rejeu/state/verifier/nonce/injection rejetés (136.672644ms)
-✔ arctic × panva : login OK, rejeu/state/verifier/nonce/injection rejetés (92.761842ms)
-✔ panva : redirect_uri, seule la valeur exacte est acceptée (10.644049ms)
-✔ panva : mobile, code intercepté inutilisable sans le verifier (18.615214ms)
-✔ openid-client-direct × keycloak : login OK, rejeu/state/verifier/nonce/injection rejetés (1464.835452ms)
-✔ openid-client-passport × keycloak : login OK, rejeu/state/verifier/nonce/injection rejetés (492.539824ms)
-✔ better-auth × keycloak : login OK, rejeu/state/verifier/nonce/injection rejetés (564.471857ms)
-✔ authjs × keycloak : login OK, rejeu/state/verifier/nonce/injection rejetés (813.813583ms)
-✔ arctic × keycloak : login OK, rejeu/state/verifier/nonce/injection rejetés (358.178797ms)
-✔ keycloak : redirect_uri, seule la valeur exacte est acceptée (134.573064ms)
-✔ keycloak : mobile, code intercepté inutilisable sans le verifier (157.685377ms)
-✔ Keycloak : un joker /* dans la liste accepte un chemin en plus (mauvaise configuration) (292.126647ms)
-✔ @nestjs/throttler non nommé : 429 + Retry-After standard, puis récupération (5158.760823ms)
-✔ @nestjs/throttler nommé : 429 avec Retry-After-<nom> et SANS Retry-After standard (4837.27411ms)
-✔ @nestjs/throttler en mémoire : 2 instances ne partagent pas la limite (452.813023ms)
-✔ rate-limiter-flexible + PostgreSQL : limite partagée entre 2 instances (21859.063794ms)
+✔ openid-client-direct × panva : login OK, rejeu/state/verifier/nonce/injection rejetés (90.986353ms)
+✔ openid-client-passport × panva : login OK, rejeu/state/verifier/nonce/injection rejetés (81.500947ms)
+✔ better-auth × panva : login OK, rejeu/state/verifier/nonce/injection rejetés (263.85576ms)
+✔ authjs × panva : login OK, rejeu/state/verifier/nonce/injection rejetés (92.222272ms)
+✔ arctic × panva : login OK, rejeu/state/verifier/nonce/injection rejetés (47.811048ms)
+✔ panva : redirect_uri, seule la valeur exacte est acceptée (10.363992ms)
+✔ panva : mobile, code intercepté inutilisable sans le verifier (18.40496ms)
+✔ openid-client-direct × keycloak : login OK, rejeu/state/verifier/nonce/injection rejetés (738.107784ms)
+✔ openid-client-passport × keycloak : login OK, rejeu/state/verifier/nonce/injection rejetés (315.031649ms)
+✔ better-auth × keycloak : login OK, rejeu/state/verifier/nonce/injection rejetés (345.604098ms)
+✔ authjs × keycloak : login OK, rejeu/state/verifier/nonce/injection rejetés (361.763592ms)
+✔ arctic × keycloak : login OK, rejeu/state/verifier/nonce/injection rejetés (280.9012ms)
+✔ keycloak : redirect_uri, seule la valeur exacte est acceptée (97.968936ms)
+✔ keycloak : mobile, code intercepté inutilisable sans le verifier (99.571155ms)
+✔ Keycloak : un joker /* dans la liste accepte un chemin en plus (mauvaise configuration) (159.855946ms)
+✔ @nestjs/throttler non nommé : 429 + Retry-After standard, puis récupération (4554.76089ms)
+✔ @nestjs/throttler nommé : 429 avec Retry-After-<nom> et SANS Retry-After standard (4524.612792ms)
+✔ @nestjs/throttler en mémoire : 2 instances ne partagent pas la limite (228.143203ms)
+✔ rate-limiter-flexible + PostgreSQL : limite partagée entre 2 instances (10739.037241ms)
 ℹ tests 19
 ℹ suites 0
 ℹ pass 19
@@ -24,4 +24,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 38450.8445
+ℹ duration_ms 23268.941221

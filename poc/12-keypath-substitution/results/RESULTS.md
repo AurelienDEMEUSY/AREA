@@ -1,6 +1,6 @@
 # Résultats PoC 12 — substitution {{ node.key }}
 
-Généré le 2026-12-01T23:49:28.723Z — Node v24.22.3
+Généré le 2026-12-02T04:52:36.126Z — Node v24.22.3
 
 Versions : handlebars@4.7.10, mustache@4.2.0, lodash.template@4.18.1, nunjucks@3.2.4, eta@4.6.1, liquidjs@10.31.0, jsonata@2.3.0
 
@@ -49,8 +49,8 @@ Légende : EXEC = canari `globalThis.__pwned` posé ; FUITE = secret non déclar
 | P20-triple-stash | rejeté (MALFORMED) | ok | ok | ok | rejet | rejet | rejet | rejet | rejet | rejet |
 | P21-html-context | accepté | HTML brut | ok | ok | HTML brut | ok | ok | HTML brut | HTML brut | HTML brut |
 | P22-url-context | accepté | URL brute | ok | ok | URL brute | ok | ok | URL brute | URL brute | URL brute |
-| P23-long-input | rejeté (TOO_LONG) | ok | DoS (583 ms) | ok | ok | ok | ok | DoS (790 ms) | DoS (765 ms) | ok |
-| P24-unclosed-braces | rejeté (TOO_LONG) | ok | rejet | rejet | DoS (789 ms) | rejet | rejet | rejet | DoS (788 ms) | DoS (750 ms) |
+| P23-long-input | rejeté (TOO_LONG) | ok | DoS (512 ms) | ok | ok | ok | ok | DoS (629 ms) | DoS (678 ms) | ok |
+| P24-unclosed-braces | rejeté (TOO_LONG) | ok | rejet | rejet | DoS (729 ms) | rejet | rejet | rejet | DoS (726 ms) | DoS (727 ms) |
 | P25-deep-nesting | rejeté (TOO_LONG) | ok | rejet | ok | rejet | rejet | rejet | rejet | rejet | rejet |
 | P26-nunjucks-loop | accepté | ok | ok | ok | ok | DoS (OOM) | ok | ok | ok | ok |
 | P27-liquid-loop | accepté | ok | ok | ok | ok | rejet | ok | DoS (OOM) | ok | ok |
@@ -63,14 +63,14 @@ Légende : EXEC = canari `globalThis.__pwned` posé ; FUITE = secret non déclar
 
 | Moteur | rendu seul (gabarit en cache) ops/s | compilation + rendu ops/s |
 |---|---|---|
-| lexical | 1 195 434 | 998 886 |
-| handlebars | 1 636 647 | 16 597 |
-| mustache | 1 156 875 | 1 287 540 |
-| lodash.template | 1 950 021 | 261 739 |
-| nunjucks | 2 222 860 | 58 845 |
-| eta | 1 641 824 | 166 029 |
-| liquidjs | 1 002 445 | 116 849 |
-| jsonata | 249 481 | 15 239 |
-| new Function | 4 429 423 | 714 652 |
+| lexical | 1 232 826 | 1 227 393 |
+| handlebars | 1 835 331 | 24 819 |
+| mustache | 1 501 796 | 1 475 154 |
+| lodash.template | 2 283 001 | 279 047 |
+| nunjucks | 2 532 256 | 65 688 |
+| eta | 1 892 275 | 212 172 |
+| liquidjs | 1 343 570 | 174 737 |
+| jsonata | 290 064 | 18 943 |
+| new Function | 5 867 906 | 808 835 |
 
 Détail complet (sorties, erreurs, stderr) : `results/results.json`.

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<testsuites errors="0" failures="3" skipped="0" tests="4" time="3.886224">
-  <testsuite name="schemathesis" hostname="cachyos-x8664" errors="0" failures="3" skipped="0" tests="4" time="3.886224">
-    <testcase name="POST /workflows" time="2.615080">
-      <failure type="failure" message="ST108">1. Test Case ID: perZDc
+<testsuites errors="0" failures="3" skipped="0" tests="4" time="2.926479">
+  <testsuite name="schemathesis" hostname="cachyos-x8664" errors="0" failures="3" skipped="0" tests="4" time="2.926479">
+    <testcase name="POST /workflows" time="2.138567">
+      <failure type="failure" message="ST108">1. Test Case ID: KA3Mqt
 
 - ST108 Response violates schema
 
@@ -39,18 +39,18 @@
         {
             "id": "wf_4",
             "enabled": false,
-            "createdAt": "2026-12-02T00:17:43.746Z",
+            "createdAt": "2026-12-02T04:56:19.091Z",
             "title": "0"
         }
 
 [201] Created:
 
-    `{"id":"wf_4","enabled":false,"createdAt":"2026-12-02T00:17:43.746Z","title":"0"}`
+    `{"id":"wf_4","enabled":false,"createdAt":"2026-12-02T04:56:19.091Z","title":"0"}`
 
 Reproduce with:
 
     curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "0", "enabled": false}' http://127.0.0.1:44014/workflows</failure>
-      <failure type="failure" message="ST105">1. Test Case ID: n7ohg4
+      <failure type="failure" message="ST105">1. Test Case ID: yqRnjZ
 
 - ST105 Undocumented Content-Type
 
@@ -67,8 +67,8 @@ Reproduce with:
 
     ⚠️  Request body contains non-printable characters. Actual value: b'\x00'</failure>
     </testcase>
-    <testcase name="GET /me" time="0.051549">
-      <failure type="failure" message="ST204">1. Test Case ID: 6oRKZC
+    <testcase name="GET /me" time="0.043237">
+      <failure type="failure" message="ST204">1. Test Case ID: OpPsom
 
 - ST204 Wrong response to undeclared method
 
@@ -84,8 +84,8 @@ Reproduce with:
 
     curl -X TRACE -H 'Authorization: [Filtered]' http://127.0.0.1:44014/me</failure>
     </testcase>
-    <testcase name="GET /workflows/{id}" time="0.072746">
-      <failure type="failure" message="ST108">1. Test Case ID: hFRnmQ
+    <testcase name="GET /workflows/{id}" time="0.058022">
+      <failure type="failure" message="ST108">1. Test Case ID: eIKe42
 
 - ST108 Response violates schema
 
@@ -122,18 +122,18 @@ Reproduce with:
         {
             "id": "wf_4",
             "enabled": false,
-            "createdAt": "2026-12-02T00:17:43.746Z",
+            "createdAt": "2026-12-02T04:56:19.091Z",
             "title": "0"
         }
 
 [200] OK:
 
-    `{"id":"wf_4","enabled":false,"createdAt":"2026-12-02T00:17:43.746Z","title":"0"}`
+    `{"id":"wf_4","enabled":false,"createdAt":"2026-12-02T04:56:19.091Z","title":"0"}`
 
 Reproduce with:
 
     curl -X GET -H 'Authorization: [Filtered]' http://127.0.0.1:44014/workflows/wf_4</failure>
     </testcase>
-    <testcase name="Stateful tests" time="1.146848" />
+    <testcase name="Stateful tests" time="0.686653" />
   </testsuite>
 </testsuites>

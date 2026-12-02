@@ -1,0 +1,10 @@
+pgscrape :48021
+pgscrape :48022
+promclient :48023
+promclient :48024
+otel :48025
+otel :48026
+pgscrape :48021
+promclient :48023
+otel :48025
+bench OK

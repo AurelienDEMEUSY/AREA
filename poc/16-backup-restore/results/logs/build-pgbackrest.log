@@ -1,0 +1,46 @@
+ Image poc-16-pg-tools:18.7 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 636B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 803B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/postgres:18.7
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [3/4] ADD --checksum=sha256:03ead332e08282be8e57dc10762fd2c418ba6a38262f6e3d096252ef45339fd5     https://github.com/wal-g/wal-g/releases/download/v3.0.10/wal-g-pg-24.04-amd64.tar.gz /tmp/walg.tgz
+#5 DONE 0.0s
+
+#6 [1/4] FROM docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+#6 resolve docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 0.0s done
+#6 DONE 0.0s
+
+#7 [2/4] RUN apt-get update  && apt-get install -y --no-install-recommends "pgbackrest=2.60.1-*" cron zstd lz4  && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [3/4] ADD --checksum=sha256:03ead332e08282be8e57dc10762fd2c418ba6a38262f6e3d096252ef45339fd5     https://github.com/wal-g/wal-g/releases/download/v3.0.10/wal-g-pg-24.04-amd64.tar.gz /tmp/walg.tgz
+#8 CACHED
+
+#9 [4/4] RUN mkdir /tmp/walg && tar -xzf /tmp/walg.tgz -C /tmp/walg && mv /tmp/walg/wal-g* /usr/local/bin/wal-g  && rm -rf /tmp/walg /tmp/walg.tgz && wal-g --version && pgbackrest version
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:fcf72bf9df01fbf8a6fc4040c4090382be2a02df0299a1f29aaad8627ce47925 done
+#10 exporting config sha256:0ff9011d428ea8f1907741529631bd3d5f3690b1a9ff4684c1938bb2469c86a2 done
+#10 exporting attestation manifest sha256:7bcaf6dbe6779c59f0eaa209421e294116da4bde66360287c246086fa37de5db
+#10 exporting attestation manifest sha256:7bcaf6dbe6779c59f0eaa209421e294116da4bde66360287c246086fa37de5db done
+#10 exporting manifest list sha256:eb1d2214d3b9d934d3c2eb180a26eee70cd9a4abb4fcc2f355a73e4094faf868 done
+#10 naming to docker.io/library/poc-16-pg-tools:18.7 done
+#10 unpacking to docker.io/library/poc-16-pg-tools:18.7 done
+#10 DONE 0.1s
+
+#11 resolving provenance for metadata file
+#11 DONE 0.0s
+ Image poc-16-pg-tools:18.7 Built 

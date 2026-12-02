@@ -1,0 +1,18 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V3.0 Signer: certificate DN: CN=AREA PoC rncli, O=Epitech, C=FR
+V3.0 Signer: certificate SHA-256 digest: f3725862b3c8fd0f1003fe32ffe9196876f6283c505a4274f3c6c597ed149272
+V3.0 Signer: certificate SHA-1 digest: 91e1157234b230af79d4c54b51bd48aab631d6bb
+V3.0 Signer: certificate MD5 digest: 1e53d84f9ad4d95e7b92f441ba830127
+V3.0 Signer: key algorithm: RSA
+V3.0 Signer: key size (bits): 2048
+V3.0 Signer: public key SHA-256 digest: 665f10f2f9d322a216aa9327acebe29258433f58f0597764b3cd9fb5127eeec0
+V3.0 Signer: public key SHA-1 digest: 95e9ac122a916639af1753e93a512d7b1705be67
+V3.0 Signer: public key MD5 digest: 893f361723bef6edd4d72d55e2419ed0

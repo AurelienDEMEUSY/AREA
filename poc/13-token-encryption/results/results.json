@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-02T00:02:01.621Z",
+  "date": "2026-12-02T04:52:49.710Z",
   "node": "v24.22.3",
   "openssl": "4.1.1",
   "versions": {
@@ -50,8 +50,8 @@
           "detected": true,
           "error": "error:1C800064:Provider routines::bad decrypt"
         },
-        "encryptOpsPerSec": 154484,
-        "decryptOpsPerSec": 258116
+        "encryptOpsPerSec": 208179,
+        "decryptOpsPerSec": 357491
       },
       {
         "cipher": "xchacha20-poly1305 (sodium-native)",
@@ -86,8 +86,8 @@
           "detected": true,
           "error": "could not verify data"
         },
-        "encryptOpsPerSec": 282882,
-        "decryptOpsPerSec": 438874
+        "encryptOpsPerSec": 377277,
+        "decryptOpsPerSec": 770534
       },
       {
         "cipher": "xchacha20-poly1305 (@noble/ciphers)",
@@ -122,8 +122,8 @@
           "detected": true,
           "error": "invalid tag"
         },
-        "encryptOpsPerSec": 62867,
-        "decryptOpsPerSec": 71931
+        "encryptOpsPerSec": 111750,
+        "decryptOpsPerSec": 121185
       },
       {
         "cipher": "aes-256-cbc sans MAC (contrôle négatif)",
@@ -153,8 +153,8 @@
           "detected": false,
           "decryptedAs": "token-of-alice"
         },
-        "encryptOpsPerSec": 143975,
-        "decryptOpsPerSec": 292869
+        "encryptOpsPerSec": 250434,
+        "decryptOpsPerSec": 414804
       }
     ]
   },
@@ -179,8 +179,8 @@
         "literalKeyLines": 1,
         "tokenPlaintextLines": 2,
         "examples": [
-          "2026-12-02 00:01:49.271 UTC [298] DETAIL:  Parameters: $1 = 'ya29.Ih9kH…[69 car.]', $2 = 'PGKEY-PARA…[28 car.]', $3 = 'token-of-bob'",
-          "2026-12-02 00:01:49.287 UTC [298] LOG:  statement: SELECT pgp_sym_decrypt(pgp_sym_encrypt('x', 'PGKEY-LITE…[30 car.]'), 'PGKEY-LITE…[30 car.]')"
+          "2026-12-02 04:52:46.806 UTC [92] DETAIL:  Parameters: $1 = 'ya29.3ZZ6C…[69 car.]', $2 = 'PGKEY-PARA…[28 car.]', $3 = 'token-of-bob'",
+          "2026-12-02 04:52:46.808 UTC [92] LOG:  statement: SELECT pgp_sym_decrypt(pgp_sym_encrypt('x', 'PGKEY-LITE…[30 car.]'), 'PGKEY-LITE…[30 car.]')"
         ]
       },
       "keyInPgStatStatements": {
@@ -188,14 +188,14 @@
         "literal": false,
         "sample": [
           "SELECT count(pgp_sym_decrypt(CASE WHEN g > $4 THEN $1::bytea END, $2)) FROM generate_series($5, $3) g",
-          "SELECT pgp_sym_decrypt($1::bytea, $2) AS t",
-          "SELECT pgp_sym_decrypt(token_enc, $1) AS t FROM pgc_tokens WHERE id = $2"
+          "SELECT pgp_sym_decrypt(token_enc, $1) AS t FROM pgc_tokens WHERE id = $2",
+          "SELECT count(pgp_sym_encrypt($1, $2, $4)) FROM generate_series($5, $3)"
         ]
       },
       "throughput": {
-        "serverEncryptOpsPerSec": 4265,
-        "serverDecryptOpsPerSec": 5509,
-        "clientRoundTripDecryptOpsPerSec": 2833
+        "serverEncryptOpsPerSec": 5141,
+        "serverDecryptOpsPerSec": 3618,
+        "clientRoundTripDecryptOpsPerSec": 2344
       }
     },
     "rotation": {
@@ -209,20 +209,20 @@
       "after": [
         {
           "key_version": 2,
-          "n": 5032
+          "n": 5030
         }
       ],
       "rotated": 5000,
       "batches": 20,
-      "rotationMs": 538,
+      "rotationMs": 121,
       "duringMigration": {
-        "reads": 2782,
+        "reads": 313,
         "readFailures": 0,
-        "concurrentInsertsV2": 32
+        "concurrentInsertsV2": 30
       },
       "v1RowWithKeyringV2Only_beforeRotation": "illisible : unknown key version 1",
       "afterRotation_keyringV2Only": {
-        "rowsChecked": 5032,
+        "rowsChecked": 5030,
         "failures": 0
       },
       "headerVersionOfRow1After": 2
@@ -235,7 +235,7 @@
       "encryptedTable": {
         "tokensFoundInDump": 0,
         "of": 3,
-        "rowExcerpt": "0\t\\\\x010001fbb77d8f3c6725407bc52061699511ee420e0ab5916ce2238c2868080d4980e56a3ac1dfa8c11c7…"
+        "rowExcerpt": "0\t\\\\x010001be681b5001ac6c9f51e0e1025678c2645425b1456f7a1d69920c41283d557161d70259ded86c8a3…"
       }
     },
     "fullRun": [
@@ -250,7 +250,7 @@
             "chiffré (hex bytea)": 0,
             "chiffré (base64)": 5
           },
-          "example": "{\"t\":\"2026-12-02T00:01:52.740Z\",\"msg\":\"provider issued token\",\"path\":\"/token\",\"access_token\":\"ya29.ZJjsfuj…\"}"
+          "example": "{\"t\":\"2026-12-02T04:52:48.025Z\",\"msg\":\"provider issued token\",\"path\":\"/token\",\"access_token\":\"ya29.k-6g2ju…\"}"
         },
         "postgresLog": {
           "lines": 23,
@@ -259,7 +259,7 @@
             "chiffré (hex bytea)": 5,
             "chiffré (base64)": 0
           },
-          "example": "2026-12-02 00:01:52.759 UTC [316] DETAIL:  Parameters: $1 = '\\x010002134b32…', $2 = '1'"
+          "example": "2026-12-02 04:52:48.036 UTC [110] DETAIL:  Parameters: $1 = '\\x01000284c391…', $2 = '1'"
         }
       },
       {
@@ -282,7 +282,7 @@
             "chiffré (hex bytea)": 5,
             "chiffré (base64)": 0
           },
-          "example": "2026-12-02 00:01:53.344 UTC [318] DETAIL:  Parameters: $1 = '\\x0100029cce6d…', $2 = '1'"
+          "example": "2026-12-02 04:52:48.595 UTC [112] DETAIL:  Parameters: $1 = '\\x0100027b7c0e…', $2 = '1'"
         }
       },
       {

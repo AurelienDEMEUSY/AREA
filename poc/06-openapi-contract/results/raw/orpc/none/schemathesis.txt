@@ -1,7 +1,7 @@
 Schemathesis v4.34.4
 ━━━━━━━━━━━━━━━━━━━━
 
- ✅  Loaded specification from http://127.0.0.1:44016/openapi.json (in 2.76s)
+ ✅  Loaded specification from http://127.0.0.1:44016/openapi.json (in 1.11s)
 
      Base URL:         http://127.0.0.1:44016/
      Specification:    Open API 3.1.1
@@ -12,19 +12,19 @@ Schemathesis v4.34.4
      Supports NULL byte in headers:                            ✘
      Accepts backslash and control characters in URL paths:    ✓
 
- ⏭   Examples (in 0.02s)
+ ⏭   Examples (in 0.01s)
 
      ⏭  3 skipped
 
- ❌  Coverage (in 4.95s)
+ ❌  Coverage (in 1.90s)
 
      ✅ 1 passed  ❌ 2 failed
 
- ✅  Fuzzing (in 2.03s)
+ ✅  Fuzzing (in 0.61s)
 
      ✅ 3 passed
 
- ✅  Stateful (in 4.28s)
+ ✅  Stateful (in 0.87s)
 
      Scenarios:    29
      API Links:    1 covered / 1 selected / 1 total (1 inferred)
@@ -33,7 +33,7 @@ Schemathesis v4.34.4
 
 =================================== FAILURES ===================================
 __________________________________ TRACE /me ___________________________________
-1. Test Case ID: lwQWOv
+1. Test Case ID: WetMNB
 
 - ST204 Wrong response to undeclared method
 
@@ -49,10 +49,10 @@ Reproduce with:
 
     curl -X TRACE -H 'Authorization: [Filtered]' http://127.0.0.1:44016/me
 
-    st replay lwQWOv
+    st replay WetMNB
 
 _______________________________ TRACE /workflows _______________________________
-1. Test Case ID: tEtTgK
+1. Test Case ID: I7BUdj
 
 - ST204 Wrong response to undeclared method
 
@@ -68,7 +68,7 @@ Reproduce with:
 
     curl -X TRACE -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "0", "enabled": false}' http://127.0.0.1:44016/workflows
 
-    st replay tEtTgK
+    st replay I7BUdj
 
 =================================== SUMMARY ====================================
 
@@ -105,4 +105,4 @@ Reports:
 
 Seed: 42
 
-============================= 2 failures in 11.82s =============================
+============================= 2 failures in 3.57s ==============================

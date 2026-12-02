@@ -1,0 +1,321 @@
+=== 06:49:38 r_nx
+
+ NX   Running targets build, lint, test for 4 projects:
+
+- @area/shared
+- @area/mobile
+- @area/server
+- @area/web
+
+
+
+> nx run @area/shared:build  [local cache]
+
+$ tsc -p tsconfig.build.json
+
+> nx run @area/shared:lint  [existing outputs match the cache, left as is]
+
+$ eslint src test
+
+> nx run @area/shared:test  [existing outputs match the cache, left as is]
+
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/packages/shared[39m
+
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 06:49:29
+[2m   Duration [22m 191ms[2m (import 52%, transform 25%, tests 19%, worker 3%)[22m
+
+
+> nx run @area/web:lint  [existing outputs match the cache, left as is]
+
+$ eslint src test
+
+> nx run @area/mobile:lint  [existing outputs match the cache, left as is]
+
+$ eslint App.tsx index.ts src
+
+> nx run @area/server:lint  [existing outputs match the cache, left as is]
+
+$ eslint src test
+
+> nx run @area/server:build  [local cache]
+
+$ nest build
+
+> nx run @area/mobile:build  [local cache]
+
+$ tsc --noEmit
+
+> nx run @area/web:test  [existing outputs match the cache, left as is]
+
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/apps/web[39m
+
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 06:49:32
+[2m   Duration [22m 190ms[2m (import 64%, transform 29%, tests 4%, worker 3%)[22m
+
+
+> nx run @area/web:build  [local cache]
+
+$ vite build
+[36mvite v8.4.0 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[0m 1549 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[0m[32mindex.html                 [0m[1;2m  0.36 kB[0m[2m │ gzip:   0.26 kB[0m
+[2mdist/[0m[2massets/[0m[35mindex-B0G6Bm9j.css  [0m[1;2m  1.40 kB[0m[2m │ gzip:   0.64 kB[0m
+[2mdist/[0m[2massets/[0m[36mindex-zGRsXtk9.js   [0m[33;1m765.48 kB[0m[2m │ gzip: 175.57 kB[0m
+
+[33m[plugin builtin:vite-reporter] [33;1m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[0m[39m
+[32m✓ built in 242ms[39m
+
+> nx run @area/server:test  [existing outputs match the cache, left as is]
+
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/apps/server[39m
+
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 06:49:30
+[2m   Duration [22m 138ms[2m (import 40%, transform 27%, worker 20%, tests 13%, environment 1%)[22m
+
+
+
+
+ NX   Successfully ran targets build, lint, test for 4 projects
+
+Nx read the output from the cache instead of running the command for 11 out of 11 tasks.
+
+  Run duration:      15ms
+  Cache:             11/11 hit (100%)
+  Critical path:     5ms (2 tasks)
+  Recoverable time:  <1ms
+=== 06:49:48 r_nx
+
+ NX   Running targets build, lint, test for 4 projects:
+
+- @area/shared
+- @area/mobile
+- @area/server
+- @area/web
+
+
+
+> nx run @area/shared:build  [local cache]
+
+$ tsc -p tsconfig.build.json
+
+> nx run @area/shared:lint  [existing outputs match the cache, left as is]
+
+$ eslint src test
+
+> nx run @area/shared:test  [existing outputs match the cache, left as is]
+
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/packages/shared[39m
+
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 06:49:39
+[2m   Duration [22m 189ms[2m (import 53%, transform 24%, tests 20%, worker 3%)[22m
+
+
+> nx run @area/web:lint  [existing outputs match the cache, left as is]
+
+$ eslint src test
+
+> nx run @area/mobile:lint  [existing outputs match the cache, left as is]
+
+$ eslint App.tsx index.ts src
+
+> nx run @area/server:lint  [existing outputs match the cache, left as is]
+
+$ eslint src test
+
+> nx run @area/server:build  [local cache]
+
+$ nest build
+
+> nx run @area/mobile:build  [local cache]
+
+$ tsc --noEmit
+
+> nx run @area/web:test  [existing outputs match the cache, left as is]
+
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/apps/web[39m
+
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 06:49:42
+[2m   Duration [22m 203ms[2m (import 65%, transform 28%, tests 4%, worker 3%)[22m
+
+
+> nx run @area/web:build  [local cache]
+
+$ vite build
+[36mvite v8.4.0 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[0m 1549 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[0m[32mindex.html                 [0m[1;2m  0.36 kB[0m[2m │ gzip:   0.26 kB[0m
+[2mdist/[0m[2massets/[0m[35mindex-B0G6Bm9j.css  [0m[1;2m  1.40 kB[0m[2m │ gzip:   0.64 kB[0m
+[2mdist/[0m[2massets/[0m[36mindex-zGRsXtk9.js   [0m[33;1m765.48 kB[0m[2m │ gzip: 175.57 kB[0m
+
+[33m[plugin builtin:vite-reporter] [33;1m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[0m[39m
+[32m✓ built in 207ms[39m
+
+> nx run @area/server:test  [existing outputs match the cache, left as is]
+
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/apps/server[39m
+
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 06:49:41
+[2m   Duration [22m 113ms[2m (import 46%, transform 24%, worker 15%, tests 13%, environment 1%)[22m
+
+
+
+
+ NX   Successfully ran targets build, lint, test for 4 projects
+
+Nx read the output from the cache instead of running the command for 11 out of 11 tasks.
+
+  Run duration:      16ms
+  Cache:             11/11 hit (100%)
+  Critical path:     5ms (2 tasks)
+  Recoverable time:  <1ms
+=== 06:49:58 r_nx
+
+ NX   Running targets build, lint, test for 4 projects:
+
+- @area/shared
+- @area/mobile
+- @area/server
+- @area/web
+
+
+
+> nx run @area/shared:build  [local cache]
+
+$ tsc -p tsconfig.build.json
+
+> nx run @area/shared:lint  [existing outputs match the cache, left as is]
+
+$ eslint src test
+
+> nx run @area/shared:test  [existing outputs match the cache, left as is]
+
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/packages/shared[39m
+
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 06:49:49
+[2m   Duration [22m 197ms[2m (import 55%, transform 24%, tests 19%, worker 2%)[22m
+
+
+> nx run @area/web:lint  [existing outputs match the cache, left as is]
+
+$ eslint src test
+
+> nx run @area/mobile:lint  [existing outputs match the cache, left as is]
+
+$ eslint App.tsx index.ts src
+
+> nx run @area/server:lint  [existing outputs match the cache, left as is]
+
+$ eslint src test
+
+> nx run @area/server:build  [local cache]
+
+$ nest build
+
+> nx run @area/mobile:build  [local cache]
+
+$ tsc --noEmit
+
+> nx run @area/web:test  [existing outputs match the cache, left as is]
+
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/apps/web[39m
+
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 06:49:52
+[2m   Duration [22m 186ms[2m (import 63%, transform 30%, tests 4%, worker 4%)[22m
+
+
+> nx run @area/server:test  [existing outputs match the cache, left as is]
+
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/apps/server[39m
+
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 06:49:51
+[2m   Duration [22m 132ms[2m (import 42%, transform 29%, worker 16%, tests 13%)[22m
+
+
+> nx run @area/web:build  [local cache]
+
+$ vite build
+[36mvite v8.4.0 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[0m 1549 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[0m[32mindex.html                 [0m[1;2m  0.36 kB[0m[2m │ gzip:   0.26 kB[0m
+[2mdist/[0m[2massets/[0m[35mindex-B0G6Bm9j.css  [0m[1;2m  1.40 kB[0m[2m │ gzip:   0.64 kB[0m
+[2mdist/[0m[2massets/[0m[36mindex-zGRsXtk9.js   [0m[33;1m765.48 kB[0m[2m │ gzip: 175.57 kB[0m
+
+[33m[plugin builtin:vite-reporter] [33;1m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[0m[39m
+[32m✓ built in 210ms[39m
+
+
+
+ NX   Successfully ran targets build, lint, test for 4 projects
+
+Nx read the output from the cache instead of running the command for 11 out of 11 tasks.
+
+  Run duration:      15ms
+  Cache:             11/11 hit (100%)
+  Critical path:     6ms (2 tasks)
+  Recoverable time:  <1ms

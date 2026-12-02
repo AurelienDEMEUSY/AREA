@@ -1,6 +1,6 @@
 # Résultats PoC 11 — OIDC + PKCE et limitation de débit
 
-Généré le 2026-12-02T00:24:12.133Z — Node v24.22.3 — Keycloak 26.8.2
+Généré le 2026-12-02T04:54:07.496Z — Node v24.22.3 — Keycloak 26.8.2
 
 Tests node:test : **19 réussis, 0 échoués**
 
@@ -122,7 +122,7 @@ Corps du 429 : `{"statusCode":429,"message":"ThrottlerException: Too Many Reques
 rate-limiter-flexible : après 10 s, login légitime → **200**. Lignes de journal `login_rate_limited` : 7 ; mots de passe retrouvés dans les journaux : **0**. Exemple :
 
 ```
-{"t":"2026-12-02T00:23:53.389Z","instance":46033,"event":"login_rate_limited","ip":"203.0.113.7","route":"/auth/login","retryAfterS":10}
+{"t":"2026-12-02T04:53:41.669Z","instance":46033,"event":"login_rate_limited","ip":"203.0.113.7","route":"/auth/login","retryAfterS":10}
 ```
 
 ## Versions et signaux de maintenance (registre npm, API GitHub, 2026-12-02)
@@ -135,7 +135,7 @@ rate-limiter-flexible : après 10 s, login légitime → **200**. Lignes de jour
 | better-auth | 1.7.29 | 2026-11-28 | 1.7.29 | 91 | 18 873 330 | false | 2026-12-01 |
 | @auth/core | 0.41.3 | 2026-07-20 | 0.41.3 | 2 | 6 529 102 | false | 2026-07-22 |
 | arctic | 3.7.0 | 2025-05-21 | 3.7.0 | 0 | 1 533 907 | false | 2026-11-10 |
-| @nestjs/core | 12.6.3 | 2026-11-26 | 12.6.3 | 58 | 23 357 511 | false | 2026-12-01 |
+| @nestjs/core | 12.6.3 | 2026-11-26 | 12.6.3 | 58 | 23 357 511 | false | 2026-12-02 |
 | @nestjs/throttler | 6.8.0 | 2026-11-16 | 6.8.0 | 5 | 6 426 635 | false | 2026-12-01 |
 | rate-limiter-flexible | 11.6.2 | 2026-11-29 | 11.6.2 | 21 | 4 651 668 | false | 2026-11-29 |
 | express-session | 1.19.0 | 2026-01-22 | 1.19.0 | 1 | 5 799 275 | false | 2026-11-28 |

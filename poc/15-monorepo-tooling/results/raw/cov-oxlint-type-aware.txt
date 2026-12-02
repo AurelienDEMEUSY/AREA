@@ -1,0 +1,10 @@
+::error file=apps/web/seeds/seeded.tsx,line=20,endLine=20,col=9,endColumn=20,title=eslint(no-unused-vars)::apps/web/seeds/seeded.tsx:20:9: Variable 'unusedValue' is declared but never used. Unused variables should start with a '_'.
+::error file=apps/web/seeds/seeded.tsx,line=26,endLine=26,col=5,endColumn=16,title=react-hooks(rules-of-hooks)::apps/web/seeds/seeded.tsx:26:5: React Hook "useState" is called conditionally. React Hooks must be called in the exact same order in every component render.
+::error file=apps/web/seeds/seeded.tsx,line=32,endLine=32,col=10,endColumn=33,title=jsx-a11y(alt-text)::apps/web/seeds/seeded.tsx:32:10: Missing `alt` attribute.
+::error file=apps/web/seeds/seeded.tsx,line=36,endLine=36,col=10,endColumn=31,title=jsx-a11y(click-events-have-key-events)::apps/web/seeds/seeded.tsx:36:10: Enforce a clickable non-interactive element has at least one keyboard event listener.
+::error file=apps/web/seeds/seeded.tsx,line=36,endLine=36,col=11,endColumn=14,title=jsx-a11y(no-static-element-interactions)::apps/web/seeds/seeded.tsx:36:11: Static HTML elements with event handlers require a role.
+::error file=apps/web/seeds/seeded.tsx,line=9,endLine=9,col=3,endColumn=14,title=typescript(no-floating-promises)::apps/web/seeds/seeded.tsx:9:3: Promises must be awaited, add void operator to ignore.
+::error file=apps/web/seeds/seeded.tsx,line=13,endLine=13,col=7,endColumn=18,title=typescript(no-misused-promises)::apps/web/seeds/seeded.tsx:13:7: Expected non-Promise value in a boolean conditional.
+
+Found 0 warnings and 7 errors.
+Finished in 79ms on 1 file with 152 rules using 16 threads.

@@ -1,0 +1,7 @@
+{
+  "WALG_FILE_PREFIX": "/backups/walg",
+  "WALG_COMPRESSION_METHOD": "lz4",
+  "PGHOST": "/var/run/postgresql",
+  "PGUSER": "postgres",
+  "PGDATABASE": "postgres"
+}

@@ -1,37 +1,37 @@
 {
   "expo": {
-    "image_bytes": 5160863057,
+    "image_bytes": 5410001626,
     "image_build_seconds": 1,
     "dockerfile_steps": 7,
     "cold": {
       "exit_code": 0,
-      "total_seconds": 493,
-      "peak_mem_mib": 4936,
+      "total_seconds": 236,
+      "peak_mem_mib": 5645,
       "oom_killed": "false",
       "steps": [
         {
           "step": "npm_ci",
-          "seconds": 8.4,
+          "seconds": 3.6,
           "status": "ok"
         },
         {
           "step": "expo_prebuild",
-          "seconds": 1.4,
+          "seconds": 1.1,
           "status": "ok"
         },
         {
           "step": "gradle_assembleRelease",
-          "seconds": 446.5,
+          "seconds": 229.2,
           "status": "ok"
         },
         {
           "step": "keystore",
-          "seconds": 0.9,
+          "seconds": 0.3,
           "status": "ok"
         },
         {
           "step": "apksigner_sign",
-          "seconds": 0.8,
+          "seconds": 0.4,
           "status": "ok"
         }
       ],
@@ -43,15 +43,12 @@
       "package": "com.area.poc.expo",
       "min_sdk": "24",
       "target_sdk": "36",
-      "sdk_autoinstalled": [
-        "Android SDK Platform-Tools",
-        "Android SDK Build-Tools 36"
-      ]
+      "sdk_autoinstalled": []
     },
     "warm": {
       "exit_code": 0,
-      "total_seconds": 237,
-      "peak_mem_mib": 4119,
+      "total_seconds": 60,
+      "peak_mem_mib": 3279,
       "oom_killed": "false",
       "steps": [
         {
@@ -61,22 +58,22 @@
         },
         {
           "step": "expo_prebuild",
-          "seconds": 2.9,
+          "seconds": 0.7,
           "status": "ok"
         },
         {
           "step": "gradle_assembleRelease",
-          "seconds": 219.9,
+          "seconds": 56.1,
           "status": "ok"
         },
         {
           "step": "keystore",
-          "seconds": 0.8,
+          "seconds": 0.3,
           "status": "ok"
         },
         {
           "step": "apksigner_sign",
-          "seconds": 3.3,
+          "seconds": 0.4,
           "status": "ok"
         }
       ],
@@ -88,10 +85,7 @@
       "package": "com.area.poc.expo",
       "min_sdk": "24",
       "target_sdk": "36",
-      "sdk_autoinstalled": [
-        "Android SDK Platform-Tools",
-        "Android SDK Build-Tools 36"
-      ]
+      "sdk_autoinstalled": []
     }
   },
   "flutter": {
@@ -367,37 +361,81 @@
   },
   "rncli": {
     "image_bytes": 5410001626,
-    "image_build_seconds": 12,
+    "image_build_seconds": 1,
     "dockerfile_steps": 7,
     "cold": {
-      "exit_code": -2,
-      "total_seconds": null,
-      "peak_mem_mib": null,
+      "exit_code": 0,
+      "total_seconds": 194,
+      "peak_mem_mib": 4572,
       "oom_killed": "false",
       "steps": [
         {
           "step": "npm_ci",
-          "seconds": 17.5,
+          "seconds": 3.9,
           "status": "ok"
         },
         {
           "step": "gradle_assembleRelease",
-          "seconds": 0.0,
-          "status": "INTERROMPU"
+          "seconds": 184.5,
+          "status": "ok"
+        },
+        {
+          "step": "keystore",
+          "seconds": 0.3,
+          "status": "ok"
+        },
+        {
+          "step": "apksigner_sign",
+          "seconds": 0.4,
+          "status": "ok"
         }
       ],
-      "apk_bytes": null,
-      "apksigner_verify": null,
-      "signer": null,
-      "zipalign_16k": null,
-      "abis": null,
-      "package": null,
-      "min_sdk": null,
-      "target_sdk": null,
-      "sdk_autoinstalled": [],
-      "failed_step": "gradle_assembleRelease",
-      "error_tail": "ksp-2.2.0-2.0.2 is too old for kotlin-2.2.10. Please upgrade ksp or downgrade kotlin-gradle-plugin to 2.2.0.\n\n> Task :app:generateAutolinkingNewArchitectureFiles\n> Task :app:generateAutolinkingPackageList\n> Task :app:generateCodegenSchemaFromJavaScript SKIPPED\n> Task :app:generateCodegenArtifactsFromSchema SKIPPED\n> Task :app:generateReactNativeEntryPoint\n> Task :react-native-async-storage_async-storage:generateCodegenSchemaFromJavaScript\n> Task :react-native-async-storage_async-storage:generateCodegenArtifactsFromSchema\n> Task :react-native-async-storage_async-storage:preBuild\n> Task :react-native-localize:generateCodegenSchemaFromJavaScript\n> Task :react-native-localize:generateCodegenArtifactsFromSchema\n> Task :react-native-localize:preBuild\n> Task :react-native-safe-area-context:generateCodegenSchemaFromJavaScript\n> Task :react-native-safe-area-context:generateCodegenArtifactsFromSchema\n> Task :react-native-safe-area-context:preBuild\n> Task :app:preBuild\n> Task :app:preReleaseBuild\n> Task :app:configureCMakeRelWithDebInfo[arm64-v8a]\n\n> Task :app:buildCMakeRelWithDebInfo[arm64-v8a]\nC/C++: Hard link from '/cache/gradle/caches/9.4.1/transforms/7e0f1a573794f8bc9f29ec7be0990376/transformed/react-android-0.88.1-release/prefab/modules/reactnative/libs/android.arm64-v8a/libreactnative.so' to '/work/android/app/build/intermediates/cxx/RelWithDebInfo/j1uk70u1/obj/arm64-v8a/libreactnative.so' failed. Doing a slower copy instead.\nC/C++: Hard link from '/cache/gradle/caches/9.4.1/transforms/7e0f1a573794f8bc9f29ec7be0990376/transformed/react-android-0.88.1-release/prefab/modules/reactnative/libs/android.arm64-v8a/libreactnative.so' to '/work/android/app/build/intermediates/cxx/RelWithDebInfo/j1uk70u1/obj/arm64-v8a/libreactnative.so' failed. Doing a slower copy instead.\n\n> Task :app:configureCMakeRelWithDebInfo[armeabi-v7a]"
+      "apk_bytes": 60400769,
+      "apksigner_verify": "ok",
+      "signer": "CN=AREA PoC rncli, O=Epitech, C=FR",
+      "zipalign_16k": "ok",
+      "abis": "lib/arm64-v8a/lib/armeabi-v7a/lib/x86/lib/x86_64/",
+      "package": "com.area.poc.rncli",
+      "min_sdk": "24",
+      "target_sdk": "36",
+      "sdk_autoinstalled": []
     },
-    "warm": null
+    "warm": {
+      "exit_code": 0,
+      "total_seconds": 18,
+      "peak_mem_mib": 1443,
+      "oom_killed": "false",
+      "steps": [
+        {
+          "step": "npm_ci",
+          "seconds": 0.0,
+          "status": "ok"
+        },
+        {
+          "step": "gradle_assembleRelease",
+          "seconds": 16.2,
+          "status": "ok"
+        },
+        {
+          "step": "keystore",
+          "seconds": 0.3,
+          "status": "ok"
+        },
+        {
+          "step": "apksigner_sign",
+          "seconds": 0.4,
+          "status": "ok"
+        }
+      ],
+      "apk_bytes": 60400769,
+      "apksigner_verify": "ok",
+      "signer": "CN=AREA PoC rncli, O=Epitech, C=FR",
+      "zipalign_16k": "ok",
+      "abis": "lib/arm64-v8a/lib/armeabi-v7a/lib/x86/lib/x86_64/",
+      "package": "com.area.poc.rncli",
+      "min_sdk": "24",
+      "target_sdk": "36",
+      "sdk_autoinstalled": []
+    }
   }
 }

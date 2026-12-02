@@ -37,8 +37,8 @@
         "detected": true,
         "error": "error:1C800064:Provider routines::bad decrypt"
       },
-      "encryptOpsPerSec": 154484,
-      "decryptOpsPerSec": 258116
+      "encryptOpsPerSec": 208179,
+      "decryptOpsPerSec": 357491
     },
     {
       "cipher": "xchacha20-poly1305 (sodium-native)",
@@ -73,8 +73,8 @@
         "detected": true,
         "error": "could not verify data"
       },
-      "encryptOpsPerSec": 282882,
-      "decryptOpsPerSec": 438874
+      "encryptOpsPerSec": 377277,
+      "decryptOpsPerSec": 770534
     },
     {
       "cipher": "xchacha20-poly1305 (@noble/ciphers)",
@@ -109,8 +109,8 @@
         "detected": true,
         "error": "invalid tag"
       },
-      "encryptOpsPerSec": 62867,
-      "decryptOpsPerSec": 71931
+      "encryptOpsPerSec": 111750,
+      "decryptOpsPerSec": 121185
     },
     {
       "cipher": "aes-256-cbc sans MAC (contrôle négatif)",
@@ -140,8 +140,8 @@
         "detected": false,
         "decryptedAs": "token-of-alice"
       },
-      "encryptOpsPerSec": 143975,
-      "decryptOpsPerSec": 292869
+      "encryptOpsPerSec": 250434,
+      "decryptOpsPerSec": 414804
     }
   ]
 }

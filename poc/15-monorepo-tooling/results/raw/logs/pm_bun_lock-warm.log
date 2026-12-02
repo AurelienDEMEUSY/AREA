@@ -1,0 +1,24 @@
+=== 06:47:45 install bun frozen
+bun install v1.4.5 (a7733435c)
+
++ @types/node@24.19.4
++ typescript@6.0.3
++ vitest@5.1.2
+
+628 packages installed [820.00ms]
+=== 06:47:47 install bun frozen
+bun install v1.4.5 (a7733435c)
+
++ @types/node@24.19.4
++ typescript@6.0.3
++ vitest@5.1.2
+
+628 packages installed [837.00ms]
+=== 06:47:48 install bun frozen
+bun install v1.4.5 (a7733435c)
+
++ @types/node@24.19.4
++ typescript@6.0.3
++ vitest@5.1.2
+
+628 packages installed [818.00ms]

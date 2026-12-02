@@ -1,0 +1,19 @@
+✔ refuse loopback, privé, réservé, mappé, NAT64 (1.722407ms)
+✔ accepte des adresses publiques (0.212486ms)
+✔ IP littérales privées, loopback et réservées refusées (432.420523ms)
+✔ noms résolvant vers une adresse interne refusés (A, AAAA, réponse mixte, localhost) (129.42404ms)
+✔ DNS rebinding : la 2e résolution (127.0.0.1) est refusée, la connexion n'atteint jamais le canari (45.796147ms)
+✔ redirection vers une cible interne revalidée et refusée ; redirection légitime suivie (36.580357ms)
+✔ schémas hors liste d'autorisation refusés (121.264446ms)
+✔ cible lente stoppée par le délai total (5030.818673ms)
+✔ réponse de 100 Mio stoppée à la taille maximale (334.836963ms)
+✔ cibles légitimes publiques acceptées (pas de faux positif) (6.308567ms)
+✔ URL avec identifiants (userinfo) refusée, sans les recopier dans le journal (60.975282ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6353.50407

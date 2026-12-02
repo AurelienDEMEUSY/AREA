@@ -1,0 +1,14 @@
+=== 06:47:51 run_script bun apps/mobile export
+$ expo export --platform android --output-dir dist
+Expo Autolinking module resolution enabled
+Starting Metro Bundler
+
+Android Bundled 5642ms apps/mobile/index.ts (755 modules)
+
+› android bundles (1):
+_expo/static/js/android/index-d9625eaa6b5bcc24223b6bb610f427ae.hbc (2.4MB)
+
+› Files (1):
+metadata.json (150B)
+
+Exported: dist

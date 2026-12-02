@@ -1,11 +1,11 @@
-✔ aller-retour pour chaque chiffrement (jetons de 1 à 4096 octets, UTF-8) (6.876061ms)
-✔ deux chiffrements du même jeton diffèrent (nonce aléatoire) (1.072114ms)
-✔ AEAD : chaque octet altéré (en-tête, nonce, chiffré, tag) est détecté (7.713122ms)
-✔ AEAD : chiffré recopié d'une ligne à l'autre refusé (AAD = id de ligne) (0.519243ms)
-✔ contrôle négatif CBC sans MAC : altération silencieuse et échange non détecté (4.787999ms)
-✔ trousseau depuis l'environnement : versions, clé courante, longueur (0.952629ms)
-✔ rotation v1 -> v2 : toutes les lignes rechiffrées, lisibles avec v2 seule, idempotente (86230.973908ms)
-✔ pgcrypto : la clé passée en paramètre apparaît dans le journal (log_statement=all) (426.883486ms)
+✔ aller-retour pour chaque chiffrement (jetons de 1 à 4096 octets, UTF-8) (4.144995ms)
+✔ deux chiffrements du même jeton diffèrent (nonce aléatoire) (1.069699ms)
+✔ AEAD : chaque octet altéré (en-tête, nonce, chiffré, tag) est détecté (4.858484ms)
+✔ AEAD : chiffré recopié d'une ligne à l'autre refusé (AAD = id de ligne) (0.318938ms)
+✔ contrôle négatif CBC sans MAC : altération silencieuse et échange non détecté (0.896949ms)
+✔ trousseau depuis l'environnement : versions, clé courante, longueur (0.602564ms)
+✔ rotation v1 -> v2 : toutes les lignes rechiffrées, lisibles avec v2 seule, idempotente (222.207414ms)
+✔ pgcrypto : la clé passée en paramètre apparaît dans le journal (log_statement=all) (326.535124ms)
 ℹ tests 8
 ℹ suites 0
 ℹ pass 8
@@ -13,4 +13,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 86866.922059
+ℹ duration_ms 606.865585

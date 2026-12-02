@@ -1,2 +1,4 @@
-npm_ci	17.5	ok
-gradle_assembleRelease	0	INTERROMPU
+npm_ci	3.9	ok
+gradle_assembleRelease	184.5	ok
+keystore	0.3	ok
+apksigner_sign	0.4	ok

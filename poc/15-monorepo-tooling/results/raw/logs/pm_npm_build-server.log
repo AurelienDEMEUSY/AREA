@@ -1,0 +1,3 @@
+=== 06:41:20 run_script npm apps/server build
+npm notice run build
+npm notice run nest build

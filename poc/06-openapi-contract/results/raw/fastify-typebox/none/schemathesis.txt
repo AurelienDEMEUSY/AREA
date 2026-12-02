@@ -1,7 +1,7 @@
 Schemathesis v4.34.4
 ━━━━━━━━━━━━━━━━━━━━
 
- ✅  Loaded specification from http://127.0.0.1:44013/openapi.json (in 2.75s)
+ ✅  Loaded specification from http://127.0.0.1:44013/openapi.json (in 1.16s)
 
      Base URL:         http://127.0.0.1:44013/
      Specification:    Open API 3.0.3
@@ -12,19 +12,19 @@ Schemathesis v4.34.4
      Supports NULL byte in headers:                            ✘
      Accepts backslash and control characters in URL paths:    ✓
 
- ⏭   Examples (in 0.02s)
+ ⏭   Examples (in 0.01s)
 
      ⏭  3 skipped
 
- ❌  Coverage (in 5.07s)
+ ❌  Coverage (in 1.90s)
 
      ❌ 3 failed
 
- ❌  Fuzzing (in 4.68s)
+ ❌  Fuzzing (in 1.24s)
 
      ✅ 2 passed  ❌ 1 failed
 
- ✅  Stateful (in 2.62s)
+ ✅  Stateful (in 0.55s)
 
      Scenarios:    21
      API Links:    1 covered / 1 selected / 1 total (1 inferred)
@@ -33,7 +33,7 @@ Schemathesis v4.34.4
 
 =================================== FAILURES ===================================
 _______________________________ POST /workflows ________________________________
-1. Test Case ID: Waz7nu
+1. Test Case ID: Lwuyxo
 
 - ST201 Schema-violating request accepted
 
@@ -43,16 +43,16 @@ _______________________________ POST /workflows ________________________________
 
 [201] Created:
 
-    `{"id":"wf_36","name":"0","enabled":false,"createdAt":"2026-12-02T00:16:58.773Z"}`
+    `{"id":"wf_36","name":"0","enabled":false,"createdAt":"2026-12-02T04:56:07.824Z"}`
 
 Reproduce with:
 
     curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"enabled": false, "name": "0", "": null}' http://127.0.0.1:44013/workflows
 
-    st replay Waz7nu
+    st replay Lwuyxo
 
 ____________________________ QUERY /workflows/{id} _____________________________
-1. Test Case ID: yziKiP
+1. Test Case ID: mPizg2
 
 - ST204 Wrong response to undeclared method
 
@@ -68,10 +68,10 @@ Reproduce with:
 
     curl -X QUERY -H 'Authorization: [Filtered]' http://127.0.0.1:44013/workflows/wf_4
 
-    st replay yziKiP
+    st replay mPizg2
 
 __________________________________ TRACE /me ___________________________________
-1. Test Case ID: LD1myw
+1. Test Case ID: oaMtt0
 
 - ST204 Wrong response to undeclared method
 
@@ -87,10 +87,10 @@ Reproduce with:
 
     curl -X TRACE -H 'Authorization: [Filtered]' http://127.0.0.1:44013/me
 
-    st replay LD1myw
+    st replay oaMtt0
 
 _______________________________ TRACE /workflows _______________________________
-1. Test Case ID: BzByz9
+1. Test Case ID: sw7tFG
 
 - ST204 Wrong response to undeclared method
 
@@ -106,7 +106,7 @@ Reproduce with:
 
     curl -X TRACE -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"enabled": false, "name": "0"}' http://127.0.0.1:44013/workflows
 
-    st replay BzByz9
+    st replay sw7tFG
 
 =================================== SUMMARY ====================================
 
@@ -144,4 +144,4 @@ Reports:
 
 Seed: 42
 
-============================= 4 failures in 13.02s =============================
+============================= 4 failures in 3.84s ==============================

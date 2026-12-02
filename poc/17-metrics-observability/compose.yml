@@ -1,0 +1,38 @@
+# Pile d'observabilité : PostgreSQL (magasin unique), sql_exporter, Prometheus 3, Grafana provisionné.
+# Prometheus/Grafana/sql_exporter en réseau hôte, écoute limitée à 127.0.0.1 (ports 48013-48015).
+name: poc-17
+services:
+  db:
+    image: postgres:18.7
+    container_name: poc-17-db
+    environment: { POSTGRES_PASSWORD: poc, POSTGRES_DB: area }
+    ports: ["127.0.0.1:48010:5432"]
+    volumes: [pgdata:/var/lib/postgresql]
+    healthcheck: { test: [CMD, pg_isready, -U, postgres, -d, area], interval: 1s, retries: 60 }
+  sql-exporter:
+    image: burningalchemist/sql_exporter:0.24.14
+    container_name: poc-17-sql-exporter
+    network_mode: host
+    command: [--config.file=/config/sql_exporter.yml, --web.listen-address=127.0.0.1:48015]
+    volumes: [./sql_exporter:/config:ro]
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    container_name: poc-17-prometheus
+    network_mode: host
+    command: [--config.file=/etc/prometheus/prometheus.yml, --web.listen-address=127.0.0.1:48013, --storage.tsdb.path=/prometheus]
+    volumes: [./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro, promdata:/prometheus]
+  grafana:
+    image: grafana/grafana:13.2.7
+    container_name: poc-17-grafana
+    network_mode: host
+    environment:
+      GF_SERVER_HTTP_ADDR: 127.0.0.1
+      GF_SERVER_HTTP_PORT: 48014
+      GF_SECURITY_ADMIN_PASSWORD: poc
+      GF_AUTH_ANONYMOUS_ENABLED: "true"           # l'évaluateur ouvre le tableau de bord sans compte
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/dashboards/area-runs.json
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/etc/grafana/dashboards:ro
+volumes: { pgdata: {}, promdata: {} }

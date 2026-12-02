@@ -1,0 +1,4 @@
+# HELP target_info Target metadata
+# TYPE target_info gauge
+target_info{service_name="unknown_service:/usr/bin/node",telemetry_sdk_language="nodejs",telemetry_sdk_name="opentelemetry",telemetry_sdk_version="3.1.1"} 1
+# no registered metrics

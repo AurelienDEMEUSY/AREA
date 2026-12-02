@@ -1,0 +1,29 @@
+
+added 18 packages in 185ms
+Handlebars: Access has been denied to resolve the property "split" because it is not an "own property" of its parent.
+You can add a runtime option to disable the check or this warning:
+See https://handlebarsjs.com/api-reference/runtime-options.html#options-to-control-prototype-access for details
+✔ nunjucks 3.2.4 : range.constructor exécute du code (RCE) (2.381273ms)
+✔ lodash.template, eta, new Function : {{ }} = expression JS exécutée (1.052072ms)
+✔ handlebars 4.7.10 : charge RCE classique bloquée (5.609493ms)
+✔ tous les moteurs génériques rendent une clé non déclarée présente à l'exécution (3.441705ms)
+✔ substitue 3 clés déclarées (1.126337ms)
+✔ refuse une clé non déclarée même si elle existe à l'exécution (0.376965ms)
+✔ __proto__, constructor, toString ne sont jamais résolus (0.13593ms)
+✔ valeur manquante : politique déterministe (error par défaut, empty en option) (0.099975ms)
+✔ injection de second ordre : la valeur insérée n'est jamais relue (0.079248ms)
+✔ valeurs non-chaînes sérialisées en JSON, pas évaluées (0.075315ms)
+✔ validation : accepte les références déclarées, rejette le reste (0.50187ms)
+✔ validation de workflow : seulement les nœuds en amont (0.246589ms)
+✔ corpus complet : le résolveur lexical n'exécute rien et ne fuit rien (10.31284ms)
+✔ corpus complet : toute syntaxe hors grammaire est rejetée à l'enregistrement (0.33709ms)
+✔ pas de ReDoS : entrées pathologiques de 1 Mo traitées en < 200 ms (8.67774ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 96.773451
+OK -> results/results.json, results/RESULTS.md

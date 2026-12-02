@@ -1,0 +1,2 @@
+=== 06:47:49 run_script bun packages/shared build
+$ tsc -p tsconfig.build.json

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["**", "!**/dist", "!**/.expo", "!**/node_modules"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 120 },
+  "javascript": {
+    "formatter": { "quoteStyle": "single" },
+    "parser": { "unsafeParameterDecoratorsEnabled": true }
+  },
+  "linter": {
+    "rules": {
+      "nursery": { "noFloatingPromises": "error", "noMisusedPromises": "error" },
+      "correctness": { "useHookAtTopLevel": "error", "noUnusedVariables": "error", "useExhaustiveDependencies": "error" },
+      "a11y": { "useAltText": "error", "useKeyWithClickEvents": "error", "noStaticElementInteractions": "error" }
+    }
+  }
+}

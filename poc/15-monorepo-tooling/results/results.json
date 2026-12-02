@@ -1,0 +1,817 @@
+{
+  "date": "2026-12-02T05:50:53.628Z",
+  "runs": 3,
+  "timings": {
+    "pm/npm/clean": {
+      "runs_ms": [
+        20309,
+        19207,
+        18971
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 19207,
+      "all_ok": true
+    },
+    "pm/npm/lock-cold": {
+      "runs_ms": [
+        15173,
+        13868,
+        7668
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 13868,
+      "all_ok": true
+    },
+    "pm/npm/lock-warm": {
+      "runs_ms": [
+        6866,
+        6688,
+        4825
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 6688,
+      "all_ok": true
+    },
+    "pm/npm/build-shared": {
+      "runs_ms": [
+        574
+      ],
+      "exits": [
+        0
+      ],
+      "median_ms": 574,
+      "all_ok": true
+    },
+    "pm/npm/build-server": {
+      "runs_ms": [
+        1217
+      ],
+      "exits": [
+        0
+      ],
+      "median_ms": 1217,
+      "all_ok": true
+    },
+    "pm/npm/build-web": {
+      "runs_ms": [
+        453
+      ],
+      "exits": [
+        0
+      ],
+      "median_ms": 453,
+      "all_ok": true
+    },
+    "pm/npm/expo-export": {
+      "runs_ms": [
+        7747
+      ],
+      "exits": [
+        0
+      ],
+      "median_ms": 7747,
+      "all_ok": true
+    },
+    "pm/pnpm/clean": {
+      "runs_ms": [
+        9576,
+        16168,
+        10880
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 10880,
+      "all_ok": true
+    },
+    "pm/pnpm/lock-cold": {
+      "runs_ms": [
+        8147,
+        7908,
+        8726
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 8147,
+      "all_ok": true
+    },
+    "pm/pnpm/lock-warm": {
+      "runs_ms": [
+        480,
+        527,
+        540
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 527,
+      "all_ok": true
+    },
+    "pm/pnpm/build-shared": {
+      "runs_ms": [
+        573
+      ],
+      "exits": [
+        0
+      ],
+      "median_ms": 573,
+      "all_ok": true
+    },
+    "pm/pnpm/build-server": {
+      "runs_ms": [
+        1378
+      ],
+      "exits": [
+        0
+      ],
+      "median_ms": 1378,
+      "all_ok": true
+    },
+    "pm/pnpm/build-web": {
+      "runs_ms": [
+        407
+      ],
+      "exits": [
+        0
+      ],
+      "median_ms": 407,
+      "all_ok": true
+    },
+    "pm/pnpm/expo-export": {
+      "runs_ms": [
+        7069
+      ],
+      "exits": [
+        0
+      ],
+      "median_ms": 7069,
+      "all_ok": true
+    },
+    "pm/yarn-nm/clean": {
+      "runs_ms": [
+        12945,
+        14905,
+        12854
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 12945,
+      "all_ok": true
+    },
+    "pm/yarn-nm/lock-cold": {
+      "runs_ms": [
+        8730,
+        10967,
+        8819
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 8819,
+      "all_ok": true
+    },
+    "pm/yarn-nm/lock-warm": {
+      "runs_ms": [
+        5384,
+        4259,
+        4762
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 4762,
+      "all_ok": true
+    },
+    "pm/yarn-nm/build-shared": {
+      "runs_ms": [
+        846
+      ],
+      "exits": [
+        0
+      ],
+      "median_ms": 846,
+      "all_ok": true
+    },
+    "pm/yarn-nm/build-server": {
+      "runs_ms": [
+        1732
+      ],
+      "exits": [
+        0
+      ],
+      "median_ms": 1732,
+      "all_ok": true
+    },
+    "pm/yarn-nm/build-web": {
+      "runs_ms": [
+        611
+      ],
+      "exits": [
+        0
+      ],
+      "median_ms": 611,
+      "all_ok": true
+    },
+    "pm/yarn-nm/expo-export": {
+      "runs_ms": [
+        4303
+      ],
+      "exits": [
+        0
+      ],
+      "median_ms": 4303,
+      "all_ok": true
+    },
+    "pm/yarn-pnp/clean": {
+      "runs_ms": [
+        8881,
+        10422,
+        10056
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 10056,
+      "all_ok": true
+    },
+    "pm/yarn-pnp/lock-cold": {
+      "runs_ms": [
+        6675,
+        9549,
+        7608
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 7608,
+      "all_ok": true
+    },
+    "pm/yarn-pnp/lock-warm": {
+      "runs_ms": [
+        2136,
+        2212,
+        2687
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 2212,
+      "all_ok": true
+    },
+    "pm/yarn-pnp/build-shared": {
+      "runs_ms": [
+        872
+      ],
+      "exits": [
+        0
+      ],
+      "median_ms": 872,
+      "all_ok": true
+    },
+    "pm/yarn-pnp/build-server": {
+      "runs_ms": [
+        1904
+      ],
+      "exits": [
+        0
+      ],
+      "median_ms": 1904,
+      "all_ok": true
+    },
+    "pm/yarn-pnp/build-web": {
+      "runs_ms": [
+        1431
+      ],
+      "exits": [
+        0
+      ],
+      "median_ms": 1431,
+      "all_ok": true
+    },
+    "pm/yarn-pnp/expo-export": {
+      "runs_ms": [
+        1258
+      ],
+      "exits": [
+        1
+      ],
+      "median_ms": 1258,
+      "all_ok": false
+    },
+    "pm/bun/clean": {
+      "runs_ms": [
+        23062,
+        23378,
+        26732
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 23378,
+      "all_ok": true
+    },
+    "pm/bun/lock-cold": {
+      "runs_ms": [
+        16047,
+        18735,
+        18693
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 18693,
+      "all_ok": true
+    },
+    "pm/bun/lock-warm": {
+      "runs_ms": [
+        824,
+        841,
+        822
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 824,
+      "all_ok": true
+    },
+    "pm/bun/build-shared": {
+      "runs_ms": [
+        456
+      ],
+      "exits": [
+        0
+      ],
+      "median_ms": 456,
+      "all_ok": true
+    },
+    "pm/bun/build-server": {
+      "runs_ms": [
+        1139
+      ],
+      "exits": [
+        0
+      ],
+      "median_ms": 1139,
+      "all_ok": true
+    },
+    "pm/bun/build-web": {
+      "runs_ms": [
+        287
+      ],
+      "exits": [
+        0
+      ],
+      "median_ms": 287,
+      "all_ok": true
+    },
+    "pm/bun/expo-export": {
+      "runs_ms": [
+        6221
+      ],
+      "exits": [
+        0
+      ],
+      "median_ms": 6221,
+      "all_ok": true
+    },
+    "runner/none/cold": {
+      "runs_ms": [
+        11093,
+        10932,
+        10446
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 10932,
+      "all_ok": true
+    },
+    "runner/none/cached": {
+      "runs_ms": [
+        10734,
+        10980,
+        10532
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 10734,
+      "all_ok": true
+    },
+    "runner/turbo/cold": {
+      "runs_ms": [
+        8440,
+        8587,
+        8514
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 8514,
+      "all_ok": true
+    },
+    "runner/turbo/cached": {
+      "runs_ms": [
+        48,
+        49,
+        52
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 49,
+      "all_ok": true
+    },
+    "runner/nx/cold": {
+      "runs_ms": [
+        9809,
+        9734,
+        9976
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 9809,
+      "all_ok": true
+    },
+    "runner/nx/cached": {
+      "runs_ms": [
+        358,
+        346,
+        352
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "median_ms": 352,
+      "all_ok": true
+    },
+    "lint/eslint": {
+      "runs_ms": [
+        8971,
+        9347,
+        9010
+      ],
+      "exits": [
+        1,
+        1,
+        1
+      ],
+      "median_ms": 9010,
+      "all_ok": false
+    },
+    "lint/biome": {
+      "runs_ms": [
+        538,
+        518,
+        519
+      ],
+      "exits": [
+        1,
+        1,
+        1
+      ],
+      "median_ms": 519,
+      "all_ok": false
+    },
+    "lint/oxlint": {
+      "runs_ms": [
+        56,
+        47,
+        54
+      ],
+      "exits": [
+        1,
+        1,
+        1
+      ],
+      "median_ms": 54,
+      "all_ok": false
+    },
+    "lint/oxlint-type-aware": {
+      "runs_ms": [
+        386,
+        381,
+        374
+      ],
+      "exits": [
+        1,
+        1,
+        1
+      ],
+      "median_ms": 381,
+      "all_ok": false
+    },
+    "lint/oxlint+eslint-typed": {
+      "runs_ms": [
+        5979,
+        5908,
+        5724
+      ],
+      "exits": [
+        1,
+        1,
+        1
+      ],
+      "median_ms": 5908,
+      "all_ok": false
+    },
+    "fmt/prettier": {
+      "runs_ms": [
+        1144,
+        1085,
+        1052
+      ],
+      "exits": [
+        1,
+        1,
+        1
+      ],
+      "median_ms": 1085,
+      "all_ok": false
+    },
+    "fmt/biome": {
+      "runs_ms": [
+        114,
+        77,
+        76
+      ],
+      "exits": [
+        1,
+        1,
+        1
+      ],
+      "median_ms": 77,
+      "all_ok": false
+    },
+    "fmt/oxfmt": {
+      "runs_ms": [
+        38,
+        39,
+        41
+      ],
+      "exits": [
+        1,
+        1,
+        1
+      ],
+      "median_ms": 39,
+      "all_ok": false
+    }
+  },
+  "facts": {
+    "pm/npm/version": "12.2.3",
+    "pm/npm/install": "OK",
+    "pm/npm/project_bytes": "453785040",
+    "pm/npm/project_files": "43442",
+    "pm/npm/cache_bytes": "159604186",
+    "pm/npm/lockfile_lines": "9840",
+    "pm/npm/layout": "hoisted",
+    "pm/npm/phantom": "PHANTOM_RESOLVED",
+    "pm/npm/nest_build": "PASS",
+    "pm/npm/vite_build": "PASS",
+    "pm/npm/metro": "PASS",
+    "pm/npm/metro_bundle_bytes": "2368910",
+    "pm/pnpm/version": "12.25.1",
+    "pm/pnpm/install": "OK",
+    "pm/pnpm/project_bytes": "450753688",
+    "pm/pnpm/project_files": "44276",
+    "pm/pnpm/cache_bytes": "554588009",
+    "pm/pnpm/lockfile_lines": "6947",
+    "pm/pnpm/layout": "isolated-pnpm",
+    "pm/pnpm/phantom": "PHANTOM_BLOCKED ERR_MODULE_NOT_FOUND",
+    "pm/pnpm/nest_build": "PASS",
+    "pm/pnpm/vite_build": "PASS",
+    "pm/pnpm/metro": "PASS",
+    "pm/pnpm/metro_bundle_bytes": "2368911",
+    "pm/yarn-nm/version": "4.19.0",
+    "pm/yarn-nm/install": "OK",
+    "pm/yarn-nm/project_bytes": "463258175",
+    "pm/yarn-nm/project_files": "44732",
+    "pm/yarn-nm/cache_bytes": "495438117",
+    "pm/yarn-nm/lockfile_lines": "7495",
+    "pm/yarn-nm/layout": "hoisted",
+    "pm/yarn-nm/phantom": "PHANTOM_RESOLVED",
+    "pm/yarn-nm/nest_build": "PASS",
+    "pm/yarn-nm/vite_build": "PASS",
+    "pm/yarn-nm/metro": "PASS",
+    "pm/yarn-nm/metro_bundle_bytes": "2368910",
+    "pm/yarn-pnp/version": "4.19.0",
+    "pm/yarn-pnp/install": "OK",
+    "pm/yarn-pnp/project_bytes": "211108475",
+    "pm/yarn-pnp/project_files": "7380",
+    "pm/yarn-pnp/cache_bytes": "495438117",
+    "pm/yarn-pnp/lockfile_lines": "7495",
+    "pm/yarn-pnp/layout": "pnp",
+    "pm/yarn-pnp/phantom": "PHANTOM_BLOCKED MODULE_NOT_FOUND",
+    "pm/yarn-pnp/nest_build": "PASS",
+    "pm/yarn-pnp/vite_build": "PASS",
+    "pm/yarn-pnp/metro": "FAIL",
+    "pm/bun/version": "1.4.5",
+    "pm/bun/install": "OK",
+    "pm/bun/project_bytes": "446191250",
+    "pm/bun/project_files": "43095",
+    "pm/bun/cache_bytes": "446144594",
+    "pm/bun/lockfile_lines": "1503",
+    "pm/bun/layout": "isolated-bun",
+    "pm/bun/phantom": "PHANTOM_BLOCKED ERR_MODULE_NOT_FOUND",
+    "pm/bun/nest_build": "PASS",
+    "pm/bun/vite_build": "PASS",
+    "pm/bun/metro": "PASS",
+    "pm/bun/metro_bundle_bytes": "2368910",
+    "runner/turbo/version": "2.11.13",
+    "runner/nx/version": "24.1.0",
+    "runner/turbo/config_loc": "8",
+    "runner/nx/config_loc": "8",
+    "runner/none/config_loc": "0",
+    "runner/turbo/install_bytes": "62806986",
+    "runner/nx/install_bytes": "50882478",
+    "runner/turbo/cache_proof": "Cached: 11 cached, 11 total",
+    "runner/nx/cache_proof": "Nx read the output from the cache instead of running the command for 11 out of 11 tasks",
+    "lint/eslint/version": "10.16.0",
+    "lint/biome/version": "2.6.9",
+    "lint/oxlint/version": "1.96.0",
+    "lint/prettier/version": "3.10.1",
+    "lint/oxfmt/version": "0.81.0",
+    "lint/tsgolint/version": "7.0.2009",
+    "lint/files": "213",
+    "lint/lines": "11039",
+    "total_s": "692"
+  },
+  "seeds": {
+    "floating": 9,
+    "misused": 13,
+    "unused": 20,
+    "hooks": 26,
+    "img-alt": 32,
+    "div-click": 36
+  },
+  "coverage": {
+    "ESLint + typescript-eslint + react-hooks + jsx-a11y": {
+      "seeds": {
+        "floating": [
+          "@typescript-eslint/no-floating-promises"
+        ],
+        "misused": [
+          "@typescript-eslint/no-misused-promises"
+        ],
+        "unused": [
+          "@typescript-eslint/no-unused-vars"
+        ],
+        "hooks": [
+          "react-hooks/rules-of-hooks"
+        ],
+        "img-alt": [
+          "jsx-a11y/alt-text"
+        ],
+        "div-click": [
+          "jsx-a11y/click-events-have-key-events",
+          "jsx-a11y/no-static-element-interactions"
+        ]
+      },
+      "other_diagnostics": []
+    },
+    "Biome": {
+      "seeds": {
+        "floating": [
+          "lint/nursery/noFloatingPromises"
+        ],
+        "misused": [
+          "lint/nursery/noMisusedPromises"
+        ],
+        "unused": [
+          "lint/correctness/noUnusedVariables"
+        ],
+        "hooks": [
+          "lint/correctness/useHookAtTopLevel"
+        ],
+        "img-alt": [
+          "lint/a11y/useAltText"
+        ],
+        "div-click": [
+          "lint/a11y/noStaticElementInteractions",
+          "lint/a11y/useKeyWithClickEvents"
+        ]
+      },
+      "other_diagnostics": []
+    },
+    "oxlint (sans types)": {
+      "seeds": {
+        "floating": [],
+        "misused": [],
+        "unused": [
+          "eslint(no-unused-vars)"
+        ],
+        "hooks": [
+          "react-hooks(rules-of-hooks)"
+        ],
+        "img-alt": [
+          "jsx-a11y(alt-text)"
+        ],
+        "div-click": [
+          "jsx-a11y(click-events-have-key-events)",
+          "jsx-a11y(no-static-element-interactions)"
+        ]
+      },
+      "other_diagnostics": []
+    },
+    "oxlint --type-aware": {
+      "seeds": {
+        "floating": [
+          "typescript(no-floating-promises)"
+        ],
+        "misused": [
+          "typescript(no-misused-promises)"
+        ],
+        "unused": [
+          "eslint(no-unused-vars)"
+        ],
+        "hooks": [
+          "react-hooks(rules-of-hooks)"
+        ],
+        "img-alt": [
+          "jsx-a11y(alt-text)"
+        ],
+        "div-click": [
+          "jsx-a11y(click-events-have-key-events)",
+          "jsx-a11y(no-static-element-interactions)"
+        ]
+      },
+      "other_diagnostics": []
+    },
+    "oxlint + ESLint typé seul (pré-passe)": {
+      "seeds": {
+        "floating": [
+          "@typescript-eslint/no-floating-promises"
+        ],
+        "misused": [
+          "@typescript-eslint/no-misused-promises"
+        ],
+        "unused": [
+          "eslint(no-unused-vars)"
+        ],
+        "hooks": [
+          "react-hooks(rules-of-hooks)"
+        ],
+        "img-alt": [
+          "jsx-a11y(alt-text)"
+        ],
+        "div-click": [
+          "jsx-a11y(click-events-have-key-events)",
+          "jsx-a11y(no-static-element-interactions)"
+        ]
+      },
+      "other_diagnostics": []
+    }
+  }
+}

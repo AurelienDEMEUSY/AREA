@@ -1,0 +1,12 @@
+ Container poc-16-dump-dump-1 Running 
+ Volume poc-16-dump_pgdata Creating 
+ Volume poc-16-dump_pgdata Created 
+ Container poc-16-dump-db-1 Creating 
+ Container poc-16-dump-db-1 Created 
+ Container poc-16-dump-db-1 Starting 
+ Container poc-16-dump-db-1 Started 
+ Container poc-16-dump-dump-1 Waiting 
+ Container poc-16-dump-db-1 Waiting 
+ Container poc-16-dump-dump-1 Healthy 
+ Container poc-16-dump-db-1 Healthy 
+restauration de /backups/pgdump/area-20261202T055703Z.dump

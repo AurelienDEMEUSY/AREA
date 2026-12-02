@@ -1,0 +1,63 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 636B done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/node:24.23.0-slim
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 159B done
+#3 DONE 0.1s
+
+#4 [internal] load build context
+#4 transferring context: 31.58kB 0.0s done
+#4 DONE 0.2s
+
+#5 [build 1/8] FROM docker.io/library/node:24.23.0-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#5 resolve docker.io/library/node:24.23.0-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.1s done
+#5 DONE 0.2s
+
+#6 [build 2/8] WORKDIR /app
+#6 CACHED
+
+#7 [build 3/8] COPY candidates/fastify/package.json candidates/fastify/package-lock.json ./
+#7 CACHED
+
+#8 [build 6/8] RUN npm run build --if-present && npm prune --omit=dev --legacy-peer-deps --no-audit --no-fund
+#8 CACHED
+
+#9 [build 7/8] COPY shared/count-node-deps.mjs /tmp/
+#9 CACHED
+
+#10 [build 8/8] RUN node /tmp/count-node-deps.mjs > /meta.json
+#10 CACHED
+
+#11 [stage-1 3/5] COPY --from=build /app /app
+#11 CACHED
+
+#12 [stage-1 4/5] COPY --from=build /meta.json /meta.json
+#12 CACHED
+
+#13 [build 4/8] RUN npm ci --legacy-peer-deps --no-audit --no-fund
+#13 CACHED
+
+#14 [build 5/8] COPY candidates/fastify/ ./
+#14 CACHED
+
+#15 [stage-1 5/5] COPY shared/about.json ./
+#15 CACHED
+
+#16 exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:a78f768a99cf9dc1145c588ce2711a8936d8d4472f13c5a87086887c2b7872ac 0.0s done
+#16 exporting config sha256:42ade23579ed53b296d46a13e98bd41f3cb391abd7560f39cb0fcb7868901120 0.0s done
+#16 exporting attestation manifest sha256:ad650dcc3c2c0ce905403a25dc2136c523d2dfa3ffbc1f7a55a91bc3c2b42d34
+#16 exporting attestation manifest sha256:ad650dcc3c2c0ce905403a25dc2136c523d2dfa3ffbc1f7a55a91bc3c2b42d34 0.2s done
+#16 exporting manifest list sha256:4caad92b69b167d12d12eb32df0ca8e6d105b606a510b365ffbb6cf3a661a014
+#16 exporting manifest list sha256:4caad92b69b167d12d12eb32df0ca8e6d105b606a510b365ffbb6cf3a661a014 0.1s done
+#16 naming to docker.io/library/poc-01-fastify:latest
+#16 naming to docker.io/library/poc-01-fastify:latest 0.0s done
+#16 unpacking to docker.io/library/poc-01-fastify:latest 0.1s done
+#16 DONE 0.8s

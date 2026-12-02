@@ -1,0 +1,240 @@
+=== 06:49:02 r_turbo
+
+   • turbo 2.11.13
+   • Packages in scope: @area/mobile, @area/server, @area/shared, @area/web
+   • Running build, lint, test in 4 packages
+   • Remote caching disabled
+
+@area/shared:build: cache miss, executing c66cf10fb38f3816
+@area/shared:lint: cache miss, executing 45dbebd23de51984
+@area/shared:test: cache miss, executing 3b0a94c3e422fa11
+@area/shared:lint: $ eslint src test
+@area/shared:test: $ vitest run
+@area/shared:build: $ tsc -p tsconfig.build.json
+@area/shared:test: 
+@area/shared:test: [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/packages/shared[39m
+@area/shared:test: 
+@area/shared:test:  [32m✓[39m test/schemas.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+@area/shared:test: 
+@area/shared:test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+@area/shared:test: [2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+@area/shared:test: [2m   Start at [22m 06:49:02
+@area/shared:test: [2m   Duration [22m 201ms[2m (import 55%, transform 24%, tests 18%, worker 3%)[22m
+@area/shared:test: 
+@area/web:build: cache miss, executing 21e4374f7553d029
+@area/mobile:lint: cache miss, executing d4b7fdf82729e2c7
+@area/mobile:build: cache miss, executing 0138cbe04f14d005
+@area/web:build: $ vite build
+@area/mobile:lint: $ eslint App.tsx index.ts src
+@area/mobile:build: $ tsc --noEmit
+@area/web:build: vite v8.4.0 building client environment for production...
+@area/web:build: transforming...
+@area/web:build: ✓ 1549 modules transformed.
+@area/web:build: rendering chunks...
+@area/web:build: computing gzip size...
+@area/web:build: dist/index.html                   0.36 kB │ gzip:   0.26 kB
+@area/web:build: dist/assets/index-B0G6Bm9j.css    1.40 kB │ gzip:   0.64 kB
+@area/web:build: dist/assets/index-zGRsXtk9.js   765.48 kB │ gzip: 175.57 kB
+@area/web:build: 
+@area/web:build: [plugin builtin:vite-reporter] 
+@area/web:build: (!) Some chunks are larger than 500 kB after minification. Consider:
+@area/web:build: - Using dynamic import() to code-split the application
+@area/web:build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+@area/web:build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+@area/web:build: ✓ built in 206ms
+@area/web:lint: cache miss, executing d8255715e855a20f
+@area/web:lint: $ eslint src test
+@area/web:test: cache miss, executing df8af0e9980f7625
+@area/web:test: $ vitest run
+@area/server:build: cache miss, executing 66a88b0ca074c244
+@area/server:build: $ nest build
+@area/web:test: 
+@area/web:test: [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/apps/web[39m
+@area/web:test: 
+@area/web:test:  [32m✓[39m test/keys.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@area/web:test: 
+@area/web:test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+@area/web:test: [2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+@area/web:test: [2m   Start at [22m 06:49:04
+@area/web:test: [2m   Duration [22m 216ms[2m (import 60%, transform 33%, tests 3%, worker 3%)[22m
+@area/web:test: 
+@area/server:test: cache miss, executing 7f6af213db088cc6
+@area/server:test: $ vitest run
+@area/server:test: 
+@area/server:test: [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/apps/server[39m
+@area/server:test: 
+@area/server:test:  [32m✓[39m test/util.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+@area/server:test: 
+@area/server:test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+@area/server:test: [2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+@area/server:test: [2m   Start at [22m 06:49:04
+@area/server:test: [2m   Duration [22m 132ms[2m (import 41%, transform 29%, tests 17%, worker 13%)[22m
+@area/server:test: 
+@area/server:lint: cache miss, executing c0ee3dc138d2ecb3
+@area/server:lint: $ eslint src test
+
+ Tasks:    11 successful, 11 total
+Cached:    0 cached, 11 total
+  Time:    8.409s 
+
+ WARNING  no output files found for task @area/mobile#build. Please check your `outputs` key in `turbo.json`
+=== 06:49:10 r_turbo
+
+   • turbo 2.11.13
+   • Packages in scope: @area/mobile, @area/server, @area/shared, @area/web
+   • Running build, lint, test in 4 packages
+   • Remote caching disabled
+
+@area/shared:lint: cache miss, executing 45dbebd23de51984
+@area/shared:build: cache miss, executing c66cf10fb38f3816
+@area/shared:test: cache miss, executing 3b0a94c3e422fa11
+@area/shared:build: $ tsc -p tsconfig.build.json
+@area/shared:lint: $ eslint src test
+@area/shared:test: $ vitest run
+@area/shared:test: 
+@area/shared:test: [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/packages/shared[39m
+@area/shared:test: 
+@area/shared:test:  [32m✓[39m test/schemas.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+@area/shared:test: 
+@area/shared:test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+@area/shared:test: [2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+@area/shared:test: [2m   Start at [22m 06:49:11
+@area/shared:test: [2m   Duration [22m 186ms[2m (import 52%, transform 25%, tests 20%, worker 3%)[22m
+@area/shared:test: 
+@area/web:lint: cache miss, executing d8255715e855a20f
+@area/web:build: cache miss, executing 21e4374f7553d029
+@area/mobile:build: cache miss, executing 0138cbe04f14d005
+@area/web:build: $ vite build
+@area/mobile:build: $ tsc --noEmit
+@area/web:lint: $ eslint src test
+@area/web:build: vite v8.4.0 building client environment for production...
+@area/web:build: transforming...
+@area/web:build: ✓ 1549 modules transformed.
+@area/web:build: rendering chunks...
+@area/web:build: computing gzip size...
+@area/web:build: dist/index.html                   0.36 kB │ gzip:   0.26 kB
+@area/web:build: dist/assets/index-B0G6Bm9j.css    1.40 kB │ gzip:   0.64 kB
+@area/web:build: dist/assets/index-zGRsXtk9.js   765.48 kB │ gzip: 175.57 kB
+@area/web:build: 
+@area/web:build: [plugin builtin:vite-reporter] 
+@area/web:build: (!) Some chunks are larger than 500 kB after minification. Consider:
+@area/web:build: - Using dynamic import() to code-split the application
+@area/web:build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+@area/web:build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+@area/web:build: ✓ built in 218ms
+@area/server:build: cache miss, executing 66a88b0ca074c244
+@area/server:build: $ nest build
+@area/mobile:lint: cache miss, executing d4b7fdf82729e2c7
+@area/mobile:lint: $ eslint App.tsx index.ts src
+@area/server:lint: cache miss, executing c0ee3dc138d2ecb3
+@area/server:lint: $ eslint src test
+@area/server:test: cache miss, executing 7f6af213db088cc6
+@area/server:test: $ vitest run
+@area/server:test: 
+@area/server:test: [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/apps/server[39m
+@area/server:test: 
+@area/server:test:  [32m✓[39m test/util.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+@area/server:test: 
+@area/server:test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+@area/server:test: [2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+@area/server:test: [2m   Start at [22m 06:49:13
+@area/server:test: [2m   Duration [22m 142ms[2m (import 41%, transform 29%, worker 19%, tests 10%, environment 1%)[22m
+@area/server:test: 
+@area/web:test: cache miss, executing df8af0e9980f7625
+@area/web:test: $ vitest run
+@area/web:test: 
+@area/web:test: [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/apps/web[39m
+@area/web:test: 
+@area/web:test:  [32m✓[39m test/keys.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@area/web:test: 
+@area/web:test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+@area/web:test: [2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+@area/web:test: [2m   Start at [22m 06:49:14
+@area/web:test: [2m   Duration [22m 236ms[2m (import 60%, transform 34%, tests 3%, worker 3%)[22m
+@area/web:test: 
+
+ Tasks:    11 successful, 11 total
+Cached:    0 cached, 11 total
+  Time:    8.555s 
+
+ WARNING  no output files found for task @area/mobile#build. Please check your `outputs` key in `turbo.json`
+=== 06:49:19 r_turbo
+
+   • turbo 2.11.13
+   • Packages in scope: @area/mobile, @area/server, @area/shared, @area/web
+   • Running build, lint, test in 4 packages
+   • Remote caching disabled
+
+@area/shared:lint: cache miss, executing 45dbebd23de51984
+@area/shared:build: cache miss, executing c66cf10fb38f3816
+@area/shared:test: cache miss, executing 3b0a94c3e422fa11
+@area/shared:build: $ tsc -p tsconfig.build.json
+@area/shared:test: $ vitest run
+@area/shared:lint: $ eslint src test
+@area/shared:test: 
+@area/shared:test: [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/packages/shared[39m
+@area/shared:test: 
+@area/shared:test:  [32m✓[39m test/schemas.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+@area/shared:test: 
+@area/shared:test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+@area/shared:test: [2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+@area/shared:test: [2m   Start at [22m 06:49:19
+@area/shared:test: [2m   Duration [22m 206ms[2m (import 52%, transform 24%, tests 21%, worker 3%)[22m
+@area/shared:test: 
+@area/web:build: cache miss, executing 21e4374f7553d029
+@area/web:lint: cache miss, executing d8255715e855a20f
+@area/server:build: cache miss, executing 66a88b0ca074c244
+@area/server:build: $ nest build
+@area/web:lint: $ eslint src test
+@area/web:build: $ vite build
+@area/web:build: vite v8.4.0 building client environment for production...
+@area/web:build: transforming...
+@area/web:build: ✓ 1549 modules transformed.
+@area/web:build: rendering chunks...
+@area/web:build: computing gzip size...
+@area/web:build: dist/index.html                   0.36 kB │ gzip:   0.26 kB
+@area/web:build: dist/assets/index-B0G6Bm9j.css    1.40 kB │ gzip:   0.64 kB
+@area/web:build: dist/assets/index-zGRsXtk9.js   765.48 kB │ gzip: 175.57 kB
+@area/web:build: 
+@area/web:build: [plugin builtin:vite-reporter] 
+@area/web:build: (!) Some chunks are larger than 500 kB after minification. Consider:
+@area/web:build: - Using dynamic import() to code-split the application
+@area/web:build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+@area/web:build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+@area/web:build: ✓ built in 195ms
+@area/server:lint: cache miss, executing c0ee3dc138d2ecb3
+@area/server:lint: $ eslint src test
+@area/web:test: cache miss, executing df8af0e9980f7625
+@area/web:test: $ vitest run
+@area/web:test: 
+@area/web:test: [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/apps/web[39m
+@area/web:test: 
+@area/web:test:  [32m✓[39m test/keys.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@area/web:test: 
+@area/web:test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+@area/web:test: [2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+@area/web:test: [2m   Start at [22m 06:49:21
+@area/web:test: [2m   Duration [22m 250ms[2m (import 63%, transform 31%, worker 3%, tests 3%)[22m
+@area/web:test: 
+@area/server:test: cache miss, executing 7f6af213db088cc6
+@area/server:test: $ vitest run
+@area/server:test: 
+@area/server:test: [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/apps/server[39m
+@area/server:test: 
+@area/mobile:build: cache miss, executing 0138cbe04f14d005
+@area/mobile:build: $ tsc --noEmit
+@area/server:test:  [32m✓[39m test/util.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+@area/server:test: 
+@area/server:test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+@area/server:test: [2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+@area/server:test: [2m   Start at [22m 06:49:22
+@area/server:test: [2m   Duration [22m 117ms[2m (import 39%, transform 28%, tests 18%, worker 15%)[22m
+@area/server:test: 
+@area/mobile:lint: cache miss, executing d4b7fdf82729e2c7
+@area/mobile:lint: $ eslint App.tsx index.ts src
+
+ Tasks:    11 successful, 11 total
+Cached:    0 cached, 11 total
+  Time:    8.485s 
+
+ WARNING  no output files found for task @area/mobile#build. Please check your `outputs` key in `turbo.json`

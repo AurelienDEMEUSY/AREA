@@ -1,5 +1,5 @@
-npm_ci	8.4	ok
-expo_prebuild	1.4	ok
-gradle_assembleRelease	446.5	ok
-keystore	0.9	ok
-apksigner_sign	0.8	ok
+npm_ci	3.6	ok
+expo_prebuild	1.1	ok
+gradle_assembleRelease	229.2	ok
+keystore	0.3	ok
+apksigner_sign	0.4	ok

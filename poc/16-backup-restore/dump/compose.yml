@@ -1,0 +1,48 @@
+# Sauvegardes logiques : base + conteneur annexe cron (pg_dump / pg_dumpall) + image clé en main backup-local.
+# Les sauvegardes vont dans ../backups (dossier de l'hôte) : elles survivent à `docker compose down -v`.
+name: poc-16-dump
+services:
+  db:
+    image: postgres:18.7
+    environment: { POSTGRES_PASSWORD: poc, POSTGRES_DB: area }
+    ports: ["127.0.0.1:48000:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ../initdb:/docker-entrypoint-initdb.d:ro
+    # TCP et non socket : pendant l'initdb, le serveur temporaire ne répond que sur le socket (faux « healthy » observé).
+    healthcheck: { test: [CMD, pg_isready, -h, 127.0.0.1, -U, postgres, -d, area], interval: 1s, retries: 120 }
+
+  # pg_dump -Fc (et pg_dumpall) planifiés par le crond de busybox.
+  dump:
+    image: postgres:18.7-alpine
+    environment:
+      PGHOST: db
+      PGUSER: postgres
+      PGPASSWORD: poc
+      PGDATABASE: area
+      CRON_SCHEDULE: ${CRON_SCHEDULE:-0 * * * *}
+      CRON_JOB: ${CRON_JOB:-/scripts/backup-pgdump.sh}
+    volumes:
+      - ./:/scripts:ro
+      - ../backups:/backups
+    command:
+      - sh
+      - -c
+      - env | grep ^PG | sed 's/^/export /' > /etc/pgenv && echo "$$CRON_SCHEDULE ($$CRON_JOB) >> /backups/cron.log 2>&1" > /etc/crontabs/root && exec crond -f -l 6
+
+  # Image communautaire : pg_dump planifié + rétention jour/semaine/mois.
+  backup-local:
+    image: prodrigestivill/postgres-backup-local:18-debian-d257e5d
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_DB: area
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: poc
+      SCHEDULE: ${BL_SCHEDULE:-@hourly}
+      BACKUP_KEEP_DAYS: 7
+    healthcheck: { interval: 2s }   # l'image vérifie toutes les 5 min par défaut ; accéléré pour `--wait`
+    volumes:
+      - ../backups/backup-local:/backups
+
+volumes:
+  pgdata: {}

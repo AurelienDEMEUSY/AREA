@@ -1,15 +1,15 @@
 # Résultats PoC 08 — frameworks web
 
-2026-12-02T00:05:57.370Z — Node v24.22.3, npm 12.2.3, 16 CPU. Timings provisional: shared CPU, warm npm cache. Build = median of 3.
+2026-12-02T04:55:30.692Z — Node v24.22.3, npm 12.2.3, 16 CPU. Timings provisional: shared CPU, warm npm cache. Build = median of 3.
 
 | App | install (s) | paquets | node_modules (MB) | build médiane (s) (3 runs) | JS brut (KiB) | JS gzip -9 (KiB) | LOC src | axe WCAG 2.2 AA (nœuds) | parcours clavier |
 |---|---|---|---|---|---|---|---|---|---|
-| React 19 + Vite | 7.17 | 62 | 77.3 | 0.52 (0.52 / 0.65 / 0.29) | 444.2 | 138.8 | 132 | 0  | PASS |
-| Vue 3 + Vite | 2.49 | 86 | 75 | 0.48 (0.83 / 0.46 / 0.48) | 226.3 | 78.1 | 126 | 0  | PASS |
-| Svelte 5 + Vite | 3.26 | 159 | 60 | 1.62 (1.48 / 1.68 / 1.62) | 215.3 | 68.7 | 129 | 0  | PASS |
-| SolidJS 2 + Vite | 0.59 | 101 | 73.4 | 0.33 (0.33 / 0.33 / 0.32) | 166.8 | 57.4 | 129 | 0  | PASS |
-| Angular 22 (CLI, standalone) | 4.88 | 395 | 243.7 | 1.97 (1.97 / 1.64 / 2.19) | 198.2 | 62.4 | 192 | 0  | PASS |
-| Preact 11 + Vite | 0.99 | 119 | 51.9 | 0.31 (0.31 / 0.31 / 0.26) | 76.6 | 26.6 | 128 | 0  | PASS |
+| React 19 + Vite | 1.03 | 62 | 77.3 | 0.27 (0.27 / 0.27 / 0.27) | 444.2 | 138.8 | 132 | 0  | PASS |
+| Vue 3 + Vite | 0.73 | 86 | 75 | 0.3 (0.3 / 0.29 / 0.3) | 226.3 | 78.1 | 126 | 0  | PASS |
+| Svelte 5 + Vite | 0.59 | 159 | 60 | 1.08 (1.09 / 1.08 / 1.08) | 215.3 | 68.7 | 129 | 0  | PASS |
+| SolidJS 2 + Vite | 0.47 | 101 | 73.4 | 0.24 (0.25 / 0.24 / 0.23) | 166.8 | 57.4 | 129 | 0  | PASS |
+| Angular 22 (CLI, standalone) | 1.64 | 395 | 243.7 | 1.31 (1.37 / 1.31 / 1.31) | 198.2 | 62.4 | 192 | 0  | PASS |
+| Preact 11 + Vite | 0.52 | 119 | 51.9 | 0.25 (0.26 / 0.25 / 0.25) | 76.6 | 26.6 | 128 | 0  | PASS |
 
 ## Versions installées
 

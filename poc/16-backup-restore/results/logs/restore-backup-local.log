@@ -1,0 +1,37 @@
+ Container poc-16-dump-db-1 Running 
+ Container poc-16-dump-backup-local-1 Running 
+ Container poc-16-dump-db-1 Waiting 
+ Container poc-16-dump-backup-local-1 Waiting 
+ Container poc-16-dump-backup-local-1 Healthy 
+ Container poc-16-dump-db-1 Healthy 
+restauration de /backups/last/area-20261202-055658.sql.gz
+ set_config 
+------------
+ 
+(1 row)
+
+ setval 
+--------
+ 200000
+(1 row)
+
+ setval 
+--------
+   2000
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+   1000
+(1 row)
+
+ setval 
+--------
+   5000
+(1 row)
+

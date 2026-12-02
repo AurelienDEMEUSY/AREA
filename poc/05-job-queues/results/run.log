@@ -1,3 +1,69 @@
-00:24:01 idle memory (MiB) {"poc-05-postgres":74.7,"poc-05-rabbitmq":154.5,"poc-05-valkey":15.1}
-00:24:01 ===== skiplocked
-00:24:01 skiplocked a {"transactional":true,"rolledBackJobExists":false,"committedJobExists":true,"pass":true}
+05:03:33 idle memory (MiB) {"poc-05-postgres":36,"poc-05-rabbitmq":232.7,"poc-05-valkey":11.9}
+05:03:33 ===== skiplocked
+05:03:33 skiplocked a {"transactional":true,"rolledBackJobExists":false,"committedJobExists":true,"pass":true}
+05:04:16 skiplocked b {"reexecuted":true,"recoveryMs":10045,"completed":true,"executions":2,"lost":false,"pass":true,"trials":[10064,10045,10041]}
+05:04:18 skiplocked c {"enqueued":1000,"processed":1000,"duplicates":0,"missing":0,"drainMs":203,"pass":true}
+05:04:22 skiplocked d {"flakySucceeded":true,"flakyAttempts":3,"observedBackoffMs":[1009,2018],"deadLettered":true,"attemptsBeforeDead":3,"replaySucceeded":true,"pass":true}
+05:04:34 naive e {"supported":true,"tickSeconds":10,"windowS":60,"ticks":6,"executionsPerTick":[3,3,3,3,3,3],"totalExecutions":18,"expectedOccurrences":6,"firstExecAfterMs":6781,"pass":false}
+05:04:34 skiplocked e {"supported":true,"tickSeconds":10,"windowS":60,"ticks":7,"executionsPerTick":[1,1,1,1,1,1,1],"totalExecutions":7,"expectedOccurrences":6,"firstExecAfterMs":1005,"pass":true}
+05:04:36 skiplocked f {"fired":true,"firedAfterMs":60027,"latenessMs":27,"executions":1,"pass":true}
+05:04:45 skiplocked g run 0 {"enqueueRate":243902,"processRate":9940,"processed":20000,"p50":800,"p99":1594}
+05:04:55 skiplocked g run 1 {"enqueueRate":277778,"processRate":2490,"processed":20000,"p50":4620,"p99":7076}
+05:05:01 skiplocked g run 2 {"enqueueRate":266667,"processRate":4995,"processed":20000,"p50":2566,"p99":3231}
+05:05:01 skiplocked g {"jobs":20000,"runs":3,"workers":"2 processus × concurrence 5","idleLatencyMs":{"p50":25,"p99":64},"median":{"enqueueRate":266667,"processRate":4995,"p50":2566,"p99":3231},"all":[{"enqueueRate":243902,"processRate":9940,"processed":20000,"p50":800,"p99":1594},{"enqueueRate":277778,"processRate":2490
+05:05:01 ===== pgboss
+05:05:01 pgboss a {"transactional":true,"rolledBackJobExists":false,"committedJobExists":true,"pass":true}
+05:05:51 pgboss b {"reexecuted":true,"recoveryMs":11111,"completed":true,"executions":2,"lost":false,"pass":true,"trials":[15106,10616,11111]}
+05:05:53 pgboss c {"enqueued":1000,"processed":1000,"duplicates":0,"missing":0,"drainMs":101,"pass":true}
+05:05:59 pgboss d {"flakySucceeded":true,"flakyAttempts":3,"observedBackoffMs":[1500,4000],"deadLettered":true,"attemptsBeforeDead":3,"replaySucceeded":true,"pass":true}
+05:06:03 pgboss e {"supported":true,"tickSeconds":10,"windowS":60,"ticks":4,"executionsPerTick":[3,1,1,1],"totalExecutions":6,"expectedOccurrences":6,"firstExecAfterMs":29872,"pass":false}
+05:06:05 pgboss f {"fired":true,"firedAfterMs":60127,"latenessMs":127,"executions":1,"pass":true}
+05:06:14 pgboss g run 0 {"enqueueRate":53476,"processRate":9955,"processed":20000,"p50":319,"p99":559}
+05:06:18 pgboss g run 1 {"enqueueRate":52219,"processRate":10005,"processed":20000,"p50":268,"p99":477}
+05:06:22 pgboss g run 2 {"enqueueRate":49751,"processRate":10070,"processed":20000,"p50":269,"p99":467}
+05:06:22 pgboss g {"jobs":20000,"runs":3,"workers":"2 processus × concurrence 5","idleLatencyMs":{"p50":2,"p99":3},"median":{"enqueueRate":52219,"processRate":10005,"p50":269,"p99":477},"all":[{"enqueueRate":53476,"processRate":9955,"processed":20000,"p50":319,"p99":559},{"enqueueRate":52219,"processRate":10005,"proc
+05:06:22 ===== graphile
+05:06:22 graphile a {"transactional":true,"rolledBackJobExists":false,"committedJobExists":true,"pass":true}
+05:07:08 graphile b {"reexecuted":false,"recoveryMs":null,"waitedMs":45000,"completed":false,"executions":1,"lost":true,"pass":false,"trials":[null]}
+05:07:11 graphile c {"enqueued":1000,"processed":1000,"duplicates":0,"missing":0,"drainMs":154,"pass":true}
+05:07:24 graphile e {"supported":true,"tickSeconds":60,"windowS":60,"ticks":1,"executionsPerTick":[1],"totalExecutions":1,"expectedOccurrences":1,"firstExecAfterMs":37369,"pass":true,"note":"cron Graphile à la minute : pas de pas de 10 s possible"}
+05:07:25 graphile d {"flakySucceeded":true,"flakyAttempts":3,"observedBackoffMs":[4002,8005],"deadLettered":true,"attemptsBeforeDead":3,"replaySucceeded":true,"pass":true}
+05:07:26 graphile f {"fired":true,"firedAfterMs":60562,"latenessMs":562,"executions":1,"pass":true}
+05:07:35 graphile g run 0 {"enqueueRate":66890,"processRate":9872,"processed":20000,"p50":569,"p99":1003}
+05:07:39 graphile g run 1 {"enqueueRate":64516,"processRate":9940,"processed":20000,"p50":525,"p99":1003}
+05:07:43 graphile g run 2 {"enqueueRate":63291,"processRate":9862,"processed":20000,"p50":539,"p99":1041}
+05:07:43 graphile g {"jobs":20000,"runs":3,"workers":"2 processus × concurrence 5","idleLatencyMs":{"p50":1,"p99":2},"median":{"enqueueRate":64516,"processRate":9872,"p50":539,"p99":1003},"all":[{"enqueueRate":66890,"processRate":9872,"processed":20000,"p50":569,"p99":1003},{"enqueueRate":64516,"processRate":9940,"proc
+05:07:43 ===== bullmq-pg
+05:07:43 bullmq-pg a {"transactional":false,"reason":"unsupported: no transaction handle in the BullMQ API (dual write)","orphanJobAfterRollback":true,"pass":false}
+05:08:26 bullmq-pg b {"reexecuted":true,"recoveryMs":10091,"completed":true,"executions":2,"lost":false,"pass":true,"trials":[10090,10091,10092]}
+05:08:28 bullmq-pg c {"enqueued":1000,"processed":1000,"duplicates":0,"missing":0,"drainMs":203,"pass":true}
+05:08:32 bullmq-pg d {"flakySucceeded":true,"flakyAttempts":3,"observedBackoffMs":[1006,2003],"deadLettered":true,"attemptsBeforeDead":3,"replaySucceeded":true,"pass":true}
+05:08:45 bullmq-pg e {"supported":true,"tickSeconds":10,"windowS":60,"ticks":6,"executionsPerTick":[1,1,1,1,1,1],"totalExecutions":6,"expectedOccurrences":6,"firstExecAfterMs":6432,"pass":true}
+05:08:46 bullmq-pg f {"fired":true,"firedAfterMs":60010,"latenessMs":10,"executions":1,"pass":true}
+05:08:57 bullmq-pg g run 0 {"enqueueRate":9634,"processRate":8061,"processed":20000,"p50":535,"p99":1254}
+05:09:03 bullmq-pg g run 1 {"enqueueRate":9355,"processRate":8058,"processed":20000,"p50":485,"p99":1015}
+05:09:09 bullmq-pg g run 2 {"enqueueRate":9443,"processRate":8065,"processed":20000,"p50":488,"p99":1137}
+05:09:09 bullmq-pg g {"jobs":20000,"runs":3,"workers":"2 processus × concurrence 5","idleLatencyMs":{"p50":1,"p99":4},"median":{"enqueueRate":9443,"processRate":8061,"p50":488,"p99":1137},"all":[{"enqueueRate":9634,"processRate":8061,"processed":20000,"p50":535,"p99":1254},{"enqueueRate":9355,"processRate":8058,"process
+05:09:09 ===== bullmq-valkey
+05:09:09 bullmq-valkey a {"transactional":false,"reason":"unsupported: no transaction handle in the BullMQ API (dual write)","orphanJobAfterRollback":true,"pass":false}
+05:09:57 bullmq-valkey b {"reexecuted":true,"recoveryMs":10115,"completed":true,"executions":2,"lost":false,"pass":true,"trials":[10115,15123,10112]}
+05:10:00 bullmq-valkey c {"enqueued":1000,"processed":1000,"duplicates":0,"missing":0,"drainMs":152,"pass":true}
+05:10:03 bullmq-valkey d {"flakySucceeded":true,"flakyAttempts":3,"observedBackoffMs":[1014,2030],"deadLettered":true,"attemptsBeforeDead":3,"replaySucceeded":true,"pass":true}
+05:10:11 bullmq-valkey e {"supported":true,"tickSeconds":10,"windowS":60,"ticks":7,"executionsPerTick":[1,1,1,1,1,1,1],"totalExecutions":7,"expectedOccurrences":7,"firstExecAfterMs":67,"pass":true}
+05:10:13 bullmq-valkey f {"fired":true,"firedAfterMs":60029,"latenessMs":29,"executions":1,"pass":true}
+05:10:21 bullmq-valkey g run 0 {"enqueueRate":10081,"processRate":9980,"processed":20000,"p50":473,"p99":687}
+05:10:25 bullmq-valkey g run 1 {"enqueueRate":9980,"processRate":9881,"processed":20000,"p50":555,"p99":685}
+05:10:29 bullmq-valkey g run 2 {"enqueueRate":42553,"processRate":10015,"processed":20000,"p50":473,"p99":679}
+05:10:30 bullmq-valkey g {"jobs":20000,"runs":3,"workers":"2 processus × concurrence 5","idleLatencyMs":{"p50":1,"p99":2},"median":{"enqueueRate":10081,"processRate":9980,"p50":473,"p99":685},"all":[{"enqueueRate":10081,"processRate":9980,"processed":20000,"p50":473,"p99":687},{"enqueueRate":9980,"processRate":9881,"process
+05:10:30 ===== rabbitmq
+05:10:30 rabbitmq e {"supported":false,"note":"pas de planificateur intégré : chaque réplique devrait lancer son propre timer (= baseline naïve)"}
+05:10:30 rabbitmq a {"transactional":false,"reason":"unsupported: broker outside the database transaction (dual write)","orphanJobAfterRollback":true,"pass":false}
+05:10:43 rabbitmq b {"reexecuted":true,"recoveryMs":95,"completed":true,"executions":2,"lost":false,"pass":true,"trials":[95,92,95]}
+05:10:45 rabbitmq c {"enqueued":1000,"processed":1000,"duplicates":0,"missing":0,"drainMs":103,"pass":true}
+05:10:48 rabbitmq d {"flakySucceeded":true,"flakyAttempts":3,"observedBackoffMs":[1004,2004],"deadLettered":true,"attemptsBeforeDead":3,"replaySucceeded":true,"pass":true}
+05:11:33 rabbitmq f {"fired":true,"firedAfterMs":60012,"latenessMs":12,"executions":1,"pass":true}
+05:11:42 rabbitmq g run 0 {"enqueueRate":68027,"processRate":10060,"processed":20000,"p50":154,"p99":177}
+05:11:46 rabbitmq g run 1 {"enqueueRate":84388,"processRate":41841,"processed":20000,"p50":120,"p99":162}
+05:11:50 rabbitmq g run 2 {"enqueueRate":86580,"processRate":42373,"processed":20000,"p50":103,"p99":133}
+05:11:50 rabbitmq g {"jobs":20000,"runs":3,"workers":"2 processus × concurrence 5","idleLatencyMs":{"p50":1,"p99":2},"median":{"enqueueRate":84388,"processRate":41841,"p50":120,"p99":162},"all":[{"enqueueRate":68027,"processRate":10060,"processed":20000,"p50":154,"p99":177},{"enqueueRate":84388,"processRate":41841,"pro
+05:11:50 done in 500s

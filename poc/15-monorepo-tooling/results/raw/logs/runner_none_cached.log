@@ -1,0 +1,204 @@
+=== 06:48:08 r_none
+Scope: 4 of 5 workspace projects
+packages/shared build$ tsc -p tsconfig.build.json
+packages/shared build: Done
+apps/mobile build$ tsc --noEmit
+apps/web build$ vite build
+apps/server build$ nest build
+apps/web build: vite v8.4.0 building client environment for production...
+apps/web build: transforming...
+apps/web build: ✓ 1549 modules transformed.
+apps/web build: rendering chunks...
+apps/web build: computing gzip size...
+apps/web build: dist/index.html                   0.36 kB │ gzip:   0.26 kB
+apps/web build: dist/assets/index-B0G6Bm9j.css    1.40 kB │ gzip:   0.64 kB
+apps/web build: dist/assets/index-zGRsXtk9.js   765.48 kB │ gzip: 175.57 kB
+apps/web build: 
+apps/web build: [plugin builtin:vite-reporter] 
+apps/web build: (!) Some chunks are larger than 500 kB after minification. Consider:
+apps/web build: - Using dynamic import() to code-split the application
+apps/web build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+apps/web build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+apps/web build: ✓ built in 172ms
+apps/web build: Done
+apps/mobile build: Done
+apps/server build: Done
+Scope: 4 of 5 workspace projects
+packages/shared lint$ eslint src test
+packages/shared lint: Done
+apps/mobile lint$ eslint App.tsx index.ts src
+apps/server lint$ eslint src test
+apps/web lint$ eslint src test
+apps/server lint: Done
+apps/mobile lint: Done
+apps/web lint: Done
+Scope: 4 of 5 workspace projects
+packages/shared test$ vitest run
+packages/shared test: 
+packages/shared test:  RUN  v5.1.2 /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/packages/shared
+packages/shared test: 
+packages/shared test: 
+packages/shared test:  Test Files  1 passed (1)
+packages/shared test:       Tests  3 passed (3)
+packages/shared test:    Start at  06:48:19
+packages/shared test:    Duration  148ms (import 56%, transform 22%, tests 19%, worker 3%)
+packages/shared test: 
+packages/shared test: Done
+apps/web test$ vitest run
+apps/server test$ vitest run
+apps/server test: 
+apps/server test:  RUN  v5.1.2 /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/apps/server
+apps/server test: 
+apps/web test: 
+apps/web test:  RUN  v5.1.2 /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/apps/web
+apps/web test: 
+apps/server test: 
+apps/server test:  Test Files  1 passed (1)
+apps/server test:       Tests  1 passed (1)
+apps/server test:    Start at  06:48:19
+apps/server test:    Duration  86ms (import 43%, transform 26%, worker 16%, tests 15%, environment 1%)
+apps/server test: 
+apps/server test: Done
+apps/web test: 
+apps/web test:  Test Files  1 passed (1)
+apps/web test:       Tests  3 passed (3)
+apps/web test:    Start at  06:48:19
+apps/web test:    Duration  155ms (import 64%, transform 29%, tests 4%, worker 3%)
+apps/web test: 
+apps/web test: Done
+=== 06:48:30 r_none
+Scope: 4 of 5 workspace projects
+packages/shared build$ tsc -p tsconfig.build.json
+packages/shared build: Done
+apps/mobile build$ tsc --noEmit
+apps/web build$ vite build
+apps/server build$ nest build
+apps/web build: vite v8.4.0 building client environment for production...
+apps/web build: transforming...
+apps/web build: ✓ 1549 modules transformed.
+apps/web build: rendering chunks...
+apps/web build: computing gzip size...
+apps/web build: dist/index.html                   0.36 kB │ gzip:   0.26 kB
+apps/web build: dist/assets/index-B0G6Bm9j.css    1.40 kB │ gzip:   0.64 kB
+apps/web build: dist/assets/index-zGRsXtk9.js   765.48 kB │ gzip: 175.57 kB
+apps/web build: 
+apps/web build: [plugin builtin:vite-reporter] 
+apps/web build: (!) Some chunks are larger than 500 kB after minification. Consider:
+apps/web build: - Using dynamic import() to code-split the application
+apps/web build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+apps/web build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+apps/web build: ✓ built in 187ms
+apps/web build: Done
+apps/mobile build: Done
+apps/server build: Done
+Scope: 4 of 5 workspace projects
+packages/shared lint$ eslint src test
+packages/shared lint: Done
+apps/server lint$ eslint src test
+apps/mobile lint$ eslint App.tsx index.ts src
+apps/web lint$ eslint src test
+apps/server lint: Done
+apps/mobile lint: Done
+apps/web lint: Done
+Scope: 4 of 5 workspace projects
+packages/shared test$ vitest run
+packages/shared test: 
+packages/shared test:  RUN  v5.1.2 /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/packages/shared
+packages/shared test: 
+packages/shared test: 
+packages/shared test:  Test Files  1 passed (1)
+packages/shared test:       Tests  3 passed (3)
+packages/shared test:    Start at  06:48:41
+packages/shared test:    Duration  145ms (import 53%, transform 25%, tests 19%, worker 3%)
+packages/shared test: 
+packages/shared test: Done
+apps/web test$ vitest run
+apps/server test$ vitest run
+apps/server test: 
+apps/server test:  RUN  v5.1.2 /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/apps/server
+apps/server test: 
+apps/web test: 
+apps/web test:  RUN  v5.1.2 /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/apps/web
+apps/web test: 
+apps/server test: 
+apps/server test:  Test Files  1 passed (1)
+apps/server test:       Tests  1 passed (1)
+apps/server test:    Start at  06:48:41
+apps/server test:    Duration  87ms (import 42%, transform 25%, worker 18%, tests 14%, environment 1%)
+apps/server test: 
+apps/server test: Done
+apps/web test: 
+apps/web test:  Test Files  1 passed (1)
+apps/web test:       Tests  3 passed (3)
+apps/web test:    Start at  06:48:41
+apps/web test:    Duration  138ms (import 67%, transform 24%, tests 4%, worker 4%)
+apps/web test: 
+apps/web test: Done
+=== 06:48:51 r_none
+Scope: 4 of 5 workspace projects
+packages/shared build$ tsc -p tsconfig.build.json
+packages/shared build: Done
+apps/mobile build$ tsc --noEmit
+apps/web build$ vite build
+apps/server build$ nest build
+apps/web build: vite v8.4.0 building client environment for production...
+apps/web build: transforming...
+apps/web build: ✓ 1549 modules transformed.
+apps/web build: rendering chunks...
+apps/web build: computing gzip size...
+apps/web build: dist/index.html                   0.36 kB │ gzip:   0.26 kB
+apps/web build: dist/assets/index-B0G6Bm9j.css    1.40 kB │ gzip:   0.64 kB
+apps/web build: dist/assets/index-zGRsXtk9.js   765.48 kB │ gzip: 175.57 kB
+apps/web build: 
+apps/web build: [plugin builtin:vite-reporter] 
+apps/web build: (!) Some chunks are larger than 500 kB after minification. Consider:
+apps/web build: - Using dynamic import() to code-split the application
+apps/web build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+apps/web build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+apps/web build: ✓ built in 174ms
+apps/web build: Done
+apps/mobile build: Done
+apps/server build: Done
+Scope: 4 of 5 workspace projects
+packages/shared lint$ eslint src test
+packages/shared lint: Done
+apps/mobile lint$ eslint App.tsx index.ts src
+apps/server lint$ eslint src test
+apps/web lint$ eslint src test
+apps/server lint: Done
+apps/mobile lint: Done
+apps/web lint: Done
+Scope: 4 of 5 workspace projects
+packages/shared test$ vitest run
+packages/shared test: 
+packages/shared test:  RUN  v5.1.2 /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/packages/shared
+packages/shared test: 
+packages/shared test: 
+packages/shared test:  Test Files  1 passed (1)
+packages/shared test:       Tests  3 passed (3)
+packages/shared test:    Start at  06:49:01
+packages/shared test:    Duration  155ms (import 50%, transform 30%, tests 18%, worker 2%)
+packages/shared test: 
+packages/shared test: Done
+apps/web test$ vitest run
+apps/server test$ vitest run
+apps/server test: 
+apps/server test:  RUN  v5.1.2 /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/apps/server
+apps/server test: 
+apps/web test: 
+apps/web test:  RUN  v5.1.2 /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/apps/web
+apps/web test: 
+apps/server test: 
+apps/server test:  Test Files  1 passed (1)
+apps/server test:       Tests  1 passed (1)
+apps/server test:    Start at  06:49:02
+apps/server test:    Duration  88ms (import 38%, transform 30%, tests 19%, worker 13%)
+apps/server test: 
+apps/server test: Done
+apps/web test: 
+apps/web test:  Test Files  1 passed (1)
+apps/web test:       Tests  3 passed (3)
+apps/web test:    Start at  06:49:02
+apps/web test:    Duration  139ms (import 60%, transform 33%, tests 4%, worker 3%)
+apps/web test: 
+apps/web test: Done

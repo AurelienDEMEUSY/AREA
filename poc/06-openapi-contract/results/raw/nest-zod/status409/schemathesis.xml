@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<testsuites errors="0" failures="2" skipped="0" tests="4" time="3.706635">
-  <testsuite name="schemathesis" hostname="cachyos-x8664" errors="0" failures="2" skipped="0" tests="4" time="3.706635">
-    <testcase name="POST /workflows" time="2.409363">
-      <failure type="failure" message="ST103">1. Test Case ID: mcgCEx
+<testsuites errors="0" failures="2" skipped="0" tests="4" time="2.957959">
+  <testsuite name="schemathesis" hostname="cachyos-x8664" errors="0" failures="2" skipped="0" tests="4" time="2.957959">
+    <testcase name="POST /workflows" time="1.911637">
+      <failure type="failure" message="ST103">1. Test Case ID: wojmTl
 
 - ST103 Undocumented status code
 
@@ -17,8 +17,8 @@ Reproduce with:
 
     curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "0", "enabled": false}' http://127.0.0.1:44012/workflows</failure>
     </testcase>
-    <testcase name="GET /me" time="0.057315">
-      <failure type="failure" message="ST204">1. Test Case ID: MoKW53
+    <testcase name="GET /me" time="0.043173">
+      <failure type="failure" message="ST204">1. Test Case ID: 553zo3
 
 - ST204 Wrong response to undeclared method
 
@@ -34,7 +34,7 @@ Reproduce with:
 
     curl -X TRACE -H 'Authorization: [Filtered]' http://127.0.0.1:44012/me</failure>
     </testcase>
-    <testcase name="GET /workflows/{id}" time="0.232028" />
-    <testcase name="Stateful tests" time="1.007929" />
+    <testcase name="GET /workflows/{id}" time="0.209177" />
+    <testcase name="Stateful tests" time="0.793971" />
   </testsuite>
 </testsuites>

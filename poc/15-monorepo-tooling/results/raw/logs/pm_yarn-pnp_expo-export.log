@@ -1,0 +1,144 @@
+=== 06:45:33 run_script yarn-pnp apps/mobile export
+Expo Autolinking module resolution enabled
+Starting Metro Bundler
+
+Android Bundling failed 330ms apps/mobile/index.ts (1 module)
+ ERROR  Error: [BABEL] /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/apps/mobile/index.ts: @babel/plugin-transform-flow-strip-types tried to access @babel/core (a peer dependency) but it isn't provided by its ancestors; this makes the require call ambiguous and unsound.
+
+Required package: @babel/core
+Required by: @babel/plugin-transform-flow-strip-types@virtual:495f57342cf63974e5d163154d382a7e6b7b750c55b9c3aebf8e0f4163fbb095b468848af3818346c68bc5303b5fca7585945ac39211285d8ab90f5648e894fc#npm:7.29.7 (via /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/__virtual__/@babel-plugin-transform-flow-strip-types-virtual-25cd6bb055/3/.cache/pm-yarn-pnp/cache/@babel-plugin-transform-flow-strip-types-npm-7.29.7-7d249e90ed-10c0.zip/node_modules/@babel/plugin-transform-flow-strip-types/lib/)
+
+Ancestor breaking the chain: babel-preset-expo@virtual:51846bfe5c02a3a45cd110b527405fc2af7cf5e93044d8c2677797d88648d3c0fab601833f16dc454bb7789bcbb4384ef8e9323880ba552afa9ed1d02d9e4c2c#npm:58.0.27
+
+
+Require stack:
+- /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/__virtual__/@babel-plugin-transform-flow-strip-types-virtual-25cd6bb055/3/.cache/pm-yarn-pnp/cache/@babel-plugin-transform-flow-strip-types-npm-7.29.7-7d249e90ed-10c0.zip/node_modules/@babel/plugin-transform-flow-strip-types/lib/index.js
+- /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/__virtual__/babel-preset-expo-virtual-495f57342c/3/.cache/pm-yarn-pnp/cache/babel-preset-expo-npm-58.0.27-d055eae1c4-10c0.zip/node_modules/babel-preset-expo/build/configs/flow.js
+- /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/__virtual__/babel-preset-expo-virtual-495f57342c/3/.cache/pm-yarn-pnp/cache/babel-preset-expo-npm-58.0.27-d055eae1c4-10c0.zip/node_modules/babel-preset-expo/build/index.js
+- /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/unplugged/expo-virtual-51846bfe5c/node_modules/expo/internal/babel-preset.js
+- /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/__virtual__/@expo-metro-config-virtual-360f069c6a/3/.cache/pm-yarn-pnp/cache/@expo-metro-config-npm-58.0.24-70e52254c8-10c0.zip/node_modules/@expo/metro-config/build/loadBabelConfig.js
+- /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/__virtual__/@expo-metro-config-virtual-360f069c6a/3/.cache/pm-yarn-pnp/cache/@expo-metro-config-npm-58.0.24-70e52254c8-10c0.zip/node_modules/@expo/metro-config/build/babel-transformer.js
+- /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/__virtual__/@expo-metro-config-virtual-360f069c6a/3/.cache/pm-yarn-pnp/cache/@expo-metro-config-npm-58.0.24-70e52254c8-10c0.zip/node_modules/@expo/metro-config/build/transform-worker/metro-transform-worker.js
+- /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/__virtual__/@expo-metro-config-virtual-360f069c6a/3/.cache/pm-yarn-pnp/cache/@expo-metro-config-npm-58.0.24-70e52254c8-10c0.zip/node_modules/@expo/metro-config/build/transform-worker/transform-worker.js
+- /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/metro-npm-0.87.1-4800af9fce-10c0.zip/node_modules/metro/src/DeltaBundler/Worker.flow.js
+- /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/metro-npm-0.87.1-4800af9fce-10c0.zip/node_modules/metro/src/DeltaBundler/Worker.js
+- /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/jest-worker-npm-29.7.0-4d3567fed6-10c0.zip/node_modules/jest-worker/build/workers/threadChild.js (While processing: "base$0")
+    at require$$0.Module._resolveFilename (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.pnp.cjs:15513:13)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1341:5)
+    at require$$0.Module._load (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.pnp.cjs:15399:31)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1674:12)
+    at require (node:internal/modules/helpers:157:16)
+    at Object.<anonymous> (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/__virtual__/@babel-plugin-transform-flow-strip-types-virtual-25cd6bb055/3/.cache/pm-yarn-pnp/cache/@babel-plugin-transform-flow-strip-types-npm-7.29.7-7d249e90ed-10c0.zip/node_modules/@babel/plugin-transform-flow-strip-types/lib/index.js:9:13)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1443:12)
+    at require$$0.Module._load (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.pnp.cjs:15399:31)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1674:12)
+    at require (node:internal/modules/helpers:157:16)
+    at getConfig (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/__virtual__/babel-preset-expo-virtual-495f57342c/3/.cache/pm-yarn-pnp/cache/babel-preset-expo-npm-58.0.27-d055eae1c4-10c0.zip/node_modules/babel-preset-expo/build/configs/flow.js:16:21)
+    at babelPresetExpo (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/__virtual__/babel-preset-expo-virtual-495f57342c/3/.cache/pm-yarn-pnp/cache/babel-preset-expo-npm-58.0.27-d055eae1c4-10c0.zip/node_modules/babel-preset-expo/build/index.js:121:46)
+    at sync (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/@babel-core-npm-7.29.16-11fa873ac2-10c0.zip/node_modules/@babel/core/lib/gensync-utils/async.js:30:25)
+    at sync (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/gensync-npm-1.0.0-beta.2-224666d72f-10c0.zip/node_modules/gensync/index.js:182:19)
+    at /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/gensync-npm-1.0.0-beta.2-224666d72f-10c0.zip/node_modules/gensync/index.js:210:24
+    at Generator.next (<anonymous>)
+    at /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/@babel-core-npm-7.29.16-11fa873ac2-10c0.zip/node_modules/@babel/core/lib/config/full.js:180:21
+    at Generator.next (<anonymous>)
+    at Function.<anonymous> (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/@babel-core-npm-7.29.16-11fa873ac2-10c0.zip/node_modules/@babel/core/lib/gensync-utils/async.js:21:3)
+    at Generator.next (<anonymous>)
+    at evaluateSync (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/gensync-npm-1.0.0-beta.2-224666d72f-10c0.zip/node_modules/gensync/index.js:251:28)
+    at Function.sync (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/gensync-npm-1.0.0-beta.2-224666d72f-10c0.zip/node_modules/gensync/index.js:89:14)
+    at sync (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/@babel-core-npm-7.29.16-11fa873ac2-10c0.zip/node_modules/@babel/core/lib/gensync-utils/async.js:61:25)
+    at sync (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/gensync-npm-1.0.0-beta.2-224666d72f-10c0.zip/node_modules/gensync/index.js:182:19)
+    at onFirstPause (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/gensync-npm-1.0.0-beta.2-224666d72f-10c0.zip/node_modules/gensync/index.js:210:24)
+    at Generator.next (<anonymous>)
+    at cachedFunction (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/@babel-core-npm-7.29.16-11fa873ac2-10c0.zip/node_modules/@babel/core/lib/config/caching.js:52:46)
+    at cachedFunction.next (<anonymous>)
+    at loadPresetDescriptor (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/@babel-core-npm-7.29.16-11fa873ac2-10c0.zip/node_modules/@babel/core/lib/config/full.js:292:43)
+    at loadPresetDescriptor.next (<anonymous>)
+    at recursePresetDescriptors (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/@babel-core-npm-7.29.16-11fa873ac2-10c0.zip/node_modules/@babel/core/lib/config/full.js:77:31)
+    at recursePresetDescriptors.next (<anonymous>)
+    at /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/@babel-core-npm-7.29.16-11fa873ac2-10c0.zip/node_modules/@babel/core/lib/config/full.js:156:21
+    at Generator.next (<anonymous>)
+    at loadFullConfig (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/@babel-core-npm-7.29.16-11fa873ac2-10c0.zip/node_modules/@babel/core/lib/config/full.js:113:5)
+    at loadFullConfig.next (<anonymous>)
+    at transform (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/@babel-core-npm-7.29.16-11fa873ac2-10c0.zip/node_modules/@babel/core/lib/transform.js:20:44)
+    at transform.next (<anonymous>)
+    at evaluateSync (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/gensync-npm-1.0.0-beta.2-224666d72f-10c0.zip/node_modules/gensync/index.js:251:28)
+    at sync (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/gensync-npm-1.0.0-beta.2-224666d72f-10c0.zip/node_modules/gensync/index.js:89:14)
+    at stopHiding - secret - don't use this - v1 (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/@babel-core-npm-7.29.16-11fa873ac2-10c0.zip/node_modules/@babel/core/lib/errors/rewrite-stack-trace.js:47:12)
+
+SyntaxError: Error: [BABEL] /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/apps/mobile/index.ts: @babel/plugin-transform-flow-strip-types tried to access @babel/core (a peer dependency) but it isn't provided by its ancestors; this makes the require call ambiguous and unsound.
+
+Required package: @babel/core
+Required by: @babel/plugin-transform-flow-strip-types@virtual:495f57342cf63974e5d163154d382a7e6b7b750c55b9c3aebf8e0f4163fbb095b468848af3818346c68bc5303b5fca7585945ac39211285d8ab90f5648e894fc#npm:7.29.7 (via /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/__virtual__/@babel-plugin-transform-flow-strip-types-virtual-25cd6bb055/3/.cache/pm-yarn-pnp/cache/@babel-plugin-transform-flow-strip-types-npm-7.29.7-7d249e90ed-10c0.zip/node_modules/@babel/plugin-transform-flow-strip-types/lib/)
+
+Ancestor breaking the chain: babel-preset-expo@virtual:51846bfe5c02a3a45cd110b527405fc2af7cf5e93044d8c2677797d88648d3c0fab601833f16dc454bb7789bcbb4384ef8e9323880ba552afa9ed1d02d9e4c2c#npm:58.0.27
+
+
+Require stack:
+- /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/__virtual__/@babel-plugin-transform-flow-strip-types-virtual-25cd6bb055/3/.cache/pm-yarn-pnp/cache/@babel-plugin-transform-flow-strip-types-npm-7.29.7-7d249e90ed-10c0.zip/node_modules/@babel/plugin-transform-flow-strip-types/lib/index.js
+- /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/__virtual__/babel-preset-expo-virtual-495f57342c/3/.cache/pm-yarn-pnp/cache/babel-preset-expo-npm-58.0.27-d055eae1c4-10c0.zip/node_modules/babel-preset-expo/build/configs/flow.js
+- /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/__virtual__/babel-preset-expo-virtual-495f57342c/3/.cache/pm-yarn-pnp/cache/babel-preset-expo-npm-58.0.27-d055eae1c4-10c0.zip/node_modules/babel-preset-expo/build/index.js
+- /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/unplugged/expo-virtual-51846bfe5c/node_modules/expo/internal/babel-preset.js
+- /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/__virtual__/@expo-metro-config-virtual-360f069c6a/3/.cache/pm-yarn-pnp/cache/@expo-metro-config-npm-58.0.24-70e52254c8-10c0.zip/node_modules/@expo/metro-config/build/loadBabelConfig.js
+- /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/__virtual__/@expo-metro-config-virtual-360f069c6a/3/.cache/pm-yarn-pnp/cache/@expo-metro-config-npm-58.0.24-70e52254c8-10c0.zip/node_modules/@expo/metro-config/build/babel-transformer.js
+- /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/__virtual__/@expo-metro-config-virtual-360f069c6a/3/.cache/pm-yarn-pnp/cache/@expo-metro-config-npm-58.0.24-70e52254c8-10c0.zip/node_modules/@expo/metro-config/build/transform-worker/metro-transform-worker.js
+- /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/__virtual__/@expo-metro-config-virtual-360f069c6a/3/.cache/pm-yarn-pnp/cache/@expo-metro-config-npm-58.0.24-70e52254c8-10c0.zip/node_modules/@expo/metro-config/build/transform-worker/transform-worker.js
+- /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/metro-npm-0.87.1-4800af9fce-10c0.zip/node_modules/metro/src/DeltaBundler/Worker.flow.js
+- /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/metro-npm-0.87.1-4800af9fce-10c0.zip/node_modules/metro/src/DeltaBundler/Worker.js
+- /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/jest-worker-npm-29.7.0-4d3567fed6-10c0.zip/node_modules/jest-worker/build/workers/threadChild.js (While processing: "base$0")
+    at require$$0.Module._resolveFilename (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.pnp.cjs:15513:13)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1341:5)
+    at require$$0.Module._load (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.pnp.cjs:15399:31)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1674:12)
+    at require (node:internal/modules/helpers:157:16)
+    at Object.<anonymous> (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/__virtual__/@babel-plugin-transform-flow-strip-types-virtual-25cd6bb055/3/.cache/pm-yarn-pnp/cache/@babel-plugin-transform-flow-strip-types-npm-7.29.7-7d249e90ed-10c0.zip/node_modules/@babel/plugin-transform-flow-strip-types/lib/index.js:9:13)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1443:12)
+    at require$$0.Module._load (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.pnp.cjs:15399:31)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1674:12)
+    at require (node:internal/modules/helpers:157:16)
+    at getConfig (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/__virtual__/babel-preset-expo-virtual-495f57342c/3/.cache/pm-yarn-pnp/cache/babel-preset-expo-npm-58.0.27-d055eae1c4-10c0.zip/node_modules/babel-preset-expo/build/configs/flow.js:16:21)
+    at babelPresetExpo (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/pm-yarn-pnp/.yarn/__virtual__/babel-preset-expo-virtual-495f57342c/3/.cache/pm-yarn-pnp/cache/babel-preset-expo-npm-58.0.27-d055eae1c4-10c0.zip/node_modules/babel-preset-expo/build/index.js:121:46)
+    at sync (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/@babel-core-npm-7.29.16-11fa873ac2-10c0.zip/node_modules/@babel/core/lib/gensync-utils/async.js:30:25)
+    at sync (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/gensync-npm-1.0.0-beta.2-224666d72f-10c0.zip/node_modules/gensync/index.js:182:19)
+    at /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/gensync-npm-1.0.0-beta.2-224666d72f-10c0.zip/node_modules/gensync/index.js:210:24
+    at Generator.next (<anonymous>)
+    at /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/@babel-core-npm-7.29.16-11fa873ac2-10c0.zip/node_modules/@babel/core/lib/config/full.js:180:21
+    at Generator.next (<anonymous>)
+    at Function.<anonymous> (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/@babel-core-npm-7.29.16-11fa873ac2-10c0.zip/node_modules/@babel/core/lib/gensync-utils/async.js:21:3)
+    at Generator.next (<anonymous>)
+    at evaluateSync (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/gensync-npm-1.0.0-beta.2-224666d72f-10c0.zip/node_modules/gensync/index.js:251:28)
+    at Function.sync (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/gensync-npm-1.0.0-beta.2-224666d72f-10c0.zip/node_modules/gensync/index.js:89:14)
+    at sync (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/@babel-core-npm-7.29.16-11fa873ac2-10c0.zip/node_modules/@babel/core/lib/gensync-utils/async.js:61:25)
+    at sync (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/gensync-npm-1.0.0-beta.2-224666d72f-10c0.zip/node_modules/gensync/index.js:182:19)
+    at onFirstPause (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/gensync-npm-1.0.0-beta.2-224666d72f-10c0.zip/node_modules/gensync/index.js:210:24)
+    at Generator.next (<anonymous>)
+    at cachedFunction (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/@babel-core-npm-7.29.16-11fa873ac2-10c0.zip/node_modules/@babel/core/lib/config/caching.js:52:46)
+    at cachedFunction.next (<anonymous>)
+    at loadPresetDescriptor (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/@babel-core-npm-7.29.16-11fa873ac2-10c0.zip/node_modules/@babel/core/lib/config/full.js:292:43)
+    at loadPresetDescriptor.next (<anonymous>)
+    at recursePresetDescriptors (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/@babel-core-npm-7.29.16-11fa873ac2-10c0.zip/node_modules/@babel/core/lib/config/full.js:77:31)
+    at recursePresetDescriptors.next (<anonymous>)
+    at /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/@babel-core-npm-7.29.16-11fa873ac2-10c0.zip/node_modules/@babel/core/lib/config/full.js:156:21
+    at Generator.next (<anonymous>)
+    at loadFullConfig (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/@babel-core-npm-7.29.16-11fa873ac2-10c0.zip/node_modules/@babel/core/lib/config/full.js:113:5)
+    at loadFullConfig.next (<anonymous>)
+    at transform (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/@babel-core-npm-7.29.16-11fa873ac2-10c0.zip/node_modules/@babel/core/lib/transform.js:20:44)
+    at transform.next (<anonymous>)
+    at evaluateSync (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/gensync-npm-1.0.0-beta.2-224666d72f-10c0.zip/node_modules/gensync/index.js:251:28)
+    at sync (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/gensync-npm-1.0.0-beta.2-224666d72f-10c0.zip/node_modules/gensync/index.js:89:14)
+    at stopHiding - secret - don't use this - v1 (/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-yarn-pnp/cache/@babel-core-npm-7.29.16-11fa873ac2-10c0.zip/node_modules/@babel/core/lib/errors/rewrite-stack-trace.js:47:12)

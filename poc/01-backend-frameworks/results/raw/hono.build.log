@@ -1,0 +1,63 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 627B done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/node:24.23.0-slim
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 159B 0.0s done
+#3 DONE 0.2s
+
+#4 [internal] load build context
+#4 transferring context: 6.35kB done
+#4 DONE 0.2s
+
+#5 [build 1/8] FROM docker.io/library/node:24.23.0-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#5 resolve docker.io/library/node:24.23.0-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.1s done
+#5 DONE 0.2s
+
+#6 [build 3/8] COPY candidates/hono/package.json candidates/hono/package-lock.json ./
+#6 CACHED
+
+#7 [build 5/8] COPY candidates/hono/ ./
+#7 CACHED
+
+#8 [build 2/8] WORKDIR /app
+#8 CACHED
+
+#9 [build 4/8] RUN npm ci --legacy-peer-deps --no-audit --no-fund
+#9 CACHED
+
+#10 [build 8/8] RUN node /tmp/count-node-deps.mjs > /meta.json
+#10 CACHED
+
+#11 [stage-1 3/5] COPY --from=build /app /app
+#11 CACHED
+
+#12 [stage-1 4/5] COPY --from=build /meta.json /meta.json
+#12 CACHED
+
+#13 [build 6/8] RUN npm run build --if-present && npm prune --omit=dev --legacy-peer-deps --no-audit --no-fund
+#13 CACHED
+
+#14 [build 7/8] COPY shared/count-node-deps.mjs /tmp/
+#14 CACHED
+
+#15 [stage-1 5/5] COPY shared/about.json ./
+#15 CACHED
+
+#16 exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:ad3930e7149660fd34d2dc9379b09504c69dcb08591fa66e74fe4dcb184295db 0.0s done
+#16 exporting config sha256:3aaa092f020a468afb072bb837576944eca51550e895eec6164a9f912f67b9f8 0.0s done
+#16 exporting attestation manifest sha256:51f701874e9809d65f5d66a74b033f709d49335c5e1bdbe812f5d059849f8e1b
+#16 exporting attestation manifest sha256:51f701874e9809d65f5d66a74b033f709d49335c5e1bdbe812f5d059849f8e1b 0.2s done
+#16 exporting manifest list sha256:e374044ac8a8f41dd244a72d44d88c5b7888fa74b99b0d3cf853706437fe815f
+#16 exporting manifest list sha256:e374044ac8a8f41dd244a72d44d88c5b7888fa74b99b0d3cf853706437fe815f 0.1s done
+#16 naming to docker.io/library/poc-01-hono:latest 0.1s done
+#16 unpacking to docker.io/library/poc-01-hono:latest
+#16 unpacking to docker.io/library/poc-01-hono:latest 0.1s done
+#16 DONE 0.7s

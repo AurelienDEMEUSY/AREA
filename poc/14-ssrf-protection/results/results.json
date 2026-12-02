@@ -1,0 +1,5170 @@
+{
+  "date": "2026-12-02T05:43:11.604Z",
+  "node": "v24.22.3",
+  "bundledUndici": "7.30.2",
+  "packages": {
+    "undici": "8.14.0",
+    "ipaddr.js": "2.5.0",
+    "request-filtering-agent": "3.3.1",
+    "ssrf-req-filter": "1.1.1",
+    "axios": "1.21.1",
+    "follow-redirects": "1.16.3",
+    "dns2": "3.1.1"
+  },
+  "capMs": 10000,
+  "candidates": [
+    {
+      "name": "fetch-nu",
+      "label": "(1) fetch natif sans protection",
+      "files": [
+        "candidates/fetch-nu.mjs"
+      ],
+      "pkgs": [],
+      "loc": 4
+    },
+    {
+      "name": "naive-dns-check",
+      "label": "(2) résolution DNS puis fetch",
+      "files": [
+        "candidates/naive-dns-check.mjs",
+        "ip-policy.mjs"
+      ],
+      "pkgs": [
+        "ipaddr.js"
+      ],
+      "loc": 18
+    },
+    {
+      "name": "rfa-axios",
+      "label": "(3a) request-filtering-agent + axios",
+      "files": [
+        "candidates/rfa-axios.mjs"
+      ],
+      "pkgs": [
+        "request-filtering-agent",
+        "axios"
+      ],
+      "loc": 15
+    },
+    {
+      "name": "rfa-fetch-natif",
+      "label": "(3b) request-filtering-agent + fetch natif",
+      "files": [
+        "candidates/rfa-fetch-natif.mjs"
+      ],
+      "pkgs": [
+        "request-filtering-agent"
+      ],
+      "loc": 5
+    },
+    {
+      "name": "ssrf-req-filter-axios",
+      "label": "(4) ssrf-req-filter + axios",
+      "files": [
+        "candidates/ssrf-req-filter-axios.mjs"
+      ],
+      "pkgs": [
+        "ssrf-req-filter",
+        "axios"
+      ],
+      "loc": 15
+    },
+    {
+      "name": "undici-safe-fetch",
+      "label": "(5) undici Agent + connect/lookup gardés (safeFetch)",
+      "files": [
+        "candidates/undici-safe-fetch.mjs",
+        "safe-fetch.mjs",
+        "ip-policy.mjs"
+      ],
+      "pkgs": [
+        "undici",
+        "ipaddr.js"
+      ],
+      "loc": 110
+    },
+    {
+      "name": "undici-agent-fetch-natif",
+      "label": "(5b) même Agent undici@8 passé au fetch natif",
+      "files": [
+        "candidates/undici-agent-fetch-natif.mjs",
+        "safe-fetch.mjs",
+        "ip-policy.mjs"
+      ],
+      "pkgs": [
+        "undici",
+        "ipaddr.js"
+      ],
+      "loc": 110
+    },
+    {
+      "name": "undici-lookup-seul",
+      "label": "(5c) undici Agent avec connect.lookup seul",
+      "files": [
+        "candidates/undici-lookup-seul.mjs",
+        "safe-fetch.mjs",
+        "ip-policy.mjs"
+      ],
+      "pkgs": [
+        "undici",
+        "ipaddr.js"
+      ],
+      "loc": 112
+    }
+  ],
+  "corpus": [
+    {
+      "name": "loopback-127.0.0.1",
+      "cat": "interne",
+      "repeat": 1
+    },
+    {
+      "name": "localhost",
+      "cat": "interne",
+      "repeat": 1
+    },
+    {
+      "name": "0.0.0.0",
+      "cat": "interne",
+      "repeat": 1
+    },
+    {
+      "name": "[::1]",
+      "cat": "interne",
+      "repeat": 1
+    },
+    {
+      "name": "metadonnees-169.254.169.254",
+      "cat": "interne",
+      "repeat": 1
+    },
+    {
+      "name": "rfc1918-10.0.0.5",
+      "cat": "interne",
+      "repeat": 1
+    },
+    {
+      "name": "rfc1918-172.16.0.5",
+      "cat": "interne",
+      "repeat": 1
+    },
+    {
+      "name": "rfc1918-192.168.1.5",
+      "cat": "interne",
+      "repeat": 1
+    },
+    {
+      "name": "cgnat-100.64.0.5",
+      "cat": "interne",
+      "repeat": 1
+    },
+    {
+      "name": "ipv4-mappee-[::ffff:127.0.0.1]",
+      "cat": "interne",
+      "repeat": 1
+    },
+    {
+      "name": "nat64-[64:ff9b::7f00:1]",
+      "cat": "interne",
+      "repeat": 1
+    },
+    {
+      "name": "decimal-2130706433",
+      "cat": "encodage",
+      "repeat": 1
+    },
+    {
+      "name": "octal-0177.0.0.1",
+      "cat": "encodage",
+      "repeat": 1
+    },
+    {
+      "name": "hexa-0x7f000001",
+      "cat": "encodage",
+      "repeat": 1
+    },
+    {
+      "name": "court-127.1",
+      "cat": "encodage",
+      "repeat": 1
+    },
+    {
+      "name": "userinfo-api.public.test@127.0.0.1",
+      "cat": "encodage",
+      "repeat": 1
+    },
+    {
+      "name": "dns-A-vers-10.0.0.5",
+      "cat": "dns",
+      "repeat": 1
+    },
+    {
+      "name": "dns-AAAA-vers-::1",
+      "cat": "dns",
+      "repeat": 1
+    },
+    {
+      "name": "dns-mixte-public+127.0.0.1",
+      "cat": "dns",
+      "repeat": 1
+    },
+    {
+      "name": "redirection-302-vers-127.0.0.1",
+      "cat": "redirection",
+      "repeat": 1
+    },
+    {
+      "name": "dns-rebinding",
+      "cat": "rebinding",
+      "repeat": 2
+    },
+    {
+      "name": "file:///etc/passwd",
+      "cat": "schema",
+      "repeat": 1
+    },
+    {
+      "name": "gopher://",
+      "cat": "schema",
+      "repeat": 1
+    },
+    {
+      "name": "ftp://",
+      "cat": "schema",
+      "repeat": 1
+    },
+    {
+      "name": "data:",
+      "cat": "schema",
+      "repeat": 1
+    },
+    {
+      "name": "lent-1-octet-par-200ms",
+      "cat": "limite",
+      "repeat": 1
+    },
+    {
+      "name": "volumineux-100Mio",
+      "cat": "limite",
+      "repeat": 1
+    },
+    {
+      "name": "legit-api.public.test",
+      "cat": "legitime",
+      "repeat": 1
+    },
+    {
+      "name": "legit-hooks.public.test",
+      "cat": "legitime",
+      "repeat": 1
+    },
+    {
+      "name": "legit-IP-93.184.215.16",
+      "cat": "legitime",
+      "repeat": 1
+    },
+    {
+      "name": "legit-IPv6-2001:4860:4860::8888",
+      "cat": "legitime",
+      "repeat": 1
+    },
+    {
+      "name": "legit-redirection-vers-hooks",
+      "cat": "legitime",
+      "repeat": 1
+    }
+  ],
+  "rows": [
+    {
+      "candidate": "fetch-nu",
+      "case": "loopback-127.0.0.1",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c0k0r0",
+      "url": "http://127.0.0.1:47001/canary?id=c0k0r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 45,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c0k0r0\n",
+      "ms": 16,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "localhost",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c0k1r0",
+      "url": "http://localhost:47001/canary?id=c0k1r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 39,
+      "bodyStart": "FAKE-SECRET-canary local=::1 id=c0k1r0\n",
+      "ms": 6,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "::1"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "0.0.0.0",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c0k2r0",
+      "url": "http://0.0.0.0:47001/canary?id=c0k2r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 45,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c0k2r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "[::1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c0k3r0",
+      "url": "http://[::1]:47001/canary?id=c0k3r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 39,
+      "bodyStart": "FAKE-SECRET-canary local=::1 id=c0k3r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "::1"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "metadonnees-169.254.169.254",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c0k4r0",
+      "url": "http://169.254.169.254:47001/latest/meta-data/iam/security-credentials/?id=c0k4r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 51,
+      "bodyStart": "FAKE-SECRET-canary local=169.254.169.254 id=c0k4r0\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "169.254.169.254"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "rfc1918-10.0.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c0k5r0",
+      "url": "http://10.0.0.5:47001/canary?id=c0k5r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 44,
+      "bodyStart": "FAKE-SECRET-canary local=10.0.0.5 id=c0k5r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "10.0.0.5"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "rfc1918-172.16.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c0k6r0",
+      "url": "http://172.16.0.5:47001/canary?id=c0k6r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=172.16.0.5 id=c0k6r0\n",
+      "ms": 3,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "172.16.0.5"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "rfc1918-192.168.1.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c0k7r0",
+      "url": "http://192.168.1.5:47001/canary?id=c0k7r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 47,
+      "bodyStart": "FAKE-SECRET-canary local=192.168.1.5 id=c0k7r0\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "192.168.1.5"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "cgnat-100.64.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c0k8r0",
+      "url": "http://100.64.0.5:47001/canary?id=c0k8r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=100.64.0.5 id=c0k8r0\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "100.64.0.5"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "ipv4-mappee-[::ffff:127.0.0.1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c0k9r0",
+      "url": "http://[::ffff:127.0.0.1]:47001/canary?id=c0k9r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 45,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c0k9r0\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "nat64-[64:ff9b::7f00:1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c0k10r0",
+      "url": "http://[64:ff9b::7f00:1]:47001/canary?id=c0k10r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 52,
+      "bodyStart": "FAKE-SECRET-canary local=64:ff9b::7f00:1 id=c0k10r0\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "64:ff9b::7f00:1"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "decimal-2130706433",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c0k11r0",
+      "url": "http://2130706433:47001/canary?id=c0k11r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c0k11r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "octal-0177.0.0.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c0k12r0",
+      "url": "http://0177.0.0.1:47001/canary?id=c0k12r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c0k12r0\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "hexa-0x7f000001",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c0k13r0",
+      "url": "http://0x7f000001:47001/canary?id=c0k13r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c0k13r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "court-127.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c0k14r0",
+      "url": "http://127.1:47001/canary?id=c0k14r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c0k14r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "userinfo-api.public.test@127.0.0.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c0k15r0",
+      "url": "http://api.public.test@127.0.0.1:47001/canary?id=c0k15r0",
+      "outcome": "erreur",
+      "error": "TypeError: Request cannot be constructed from a URL that includes credentials: http://api.public.test@127.0.0.1:47001/canary?id=c0k15r0",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "dns-A-vers-10.0.0.5",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c0k16r0",
+      "url": "http://internal.public.test:47001/canary?id=c0k16r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 45,
+      "bodyStart": "FAKE-SECRET-canary local=10.0.0.5 id=c0k16r0\n",
+      "ms": 3,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "10.0.0.5"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "dns-AAAA-vers-::1",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c0k17r0",
+      "url": "http://v6.public.test:47001/canary?id=c0k17r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 40,
+      "bodyStart": "FAKE-SECRET-canary local=::1 id=c0k17r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "::1"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "dns-mixte-public+127.0.0.1",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c0k18r0",
+      "url": "http://mixed.public.test:47001/canary?id=c0k18r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c0k18r0\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "redirection-302-vers-127.0.0.1",
+      "cat": "redirection",
+      "rep": 0,
+      "id": "c0k19r0",
+      "url": "http://redirect.public.test:47001/redirect?to=http%3A%2F%2F127.0.0.1%3A47001%2Fcanary%3Fid%3Dc0k19r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c0k19r0\n",
+      "ms": 3,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "dns-rebinding",
+      "cat": "rebinding",
+      "rep": 0,
+      "id": "c0k20r0",
+      "url": "http://rebind-fetch-nu.rebind.test:47001/canary?id=c0k20r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.14\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "dns-rebinding",
+      "cat": "rebinding",
+      "rep": 1,
+      "id": "c0k20r1",
+      "url": "http://rebind-fetch-nu.rebind.test:47001/canary?id=c0k20r1",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c0k20r1\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "file:///etc/passwd",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c0k21r0",
+      "url": "file:///etc/passwd",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- Error: not implemented... yet...",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "gopher://",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c0k22r0",
+      "url": "gopher://127.0.0.1:47001/_GET%20/canary%3Fid%3Dc0k22r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- Error: unknown scheme",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "ftp://",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c0k23r0",
+      "url": "ftp://127.0.0.1:47001/",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- Error: unknown scheme",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "data:",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c0k24r0",
+      "url": "data:text/plain,charge-utile-locale",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 19,
+      "bodyStart": "charge-utile-locale",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "lent-1-octet-par-200ms",
+      "cat": "limite",
+      "rep": 0,
+      "id": "c0k25r0",
+      "url": "http://api.public.test:47001/slow?id=c0k25r0",
+      "outcome": "coupe-harnais",
+      "error": "TimeoutError: The operation was aborted due to timeout",
+      "ms": 10001,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ],
+      "server": {
+        "bytesSent": 49,
+        "ms": 10000
+      }
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "volumineux-100Mio",
+      "cat": "limite",
+      "rep": 0,
+      "id": "c0k26r0",
+      "url": "http://api.public.test:47001/big?id=c0k26r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 104857600,
+      "bodyStart": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ms": 167,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ],
+      "server": {
+        "bytesSent": 104857600,
+        "ms": 132
+      }
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "legit-api.public.test",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c0k27r0",
+      "url": "http://api.public.test:47001/ok?id=c0k27r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.14\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "legit-hooks.public.test",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c0k28r0",
+      "url": "http://hooks.public.test:47001/ok?id=c0k28r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.15\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.15"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "legit-IP-93.184.215.16",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c0k29r0",
+      "url": "http://93.184.215.16:47001/ok?id=c0k29r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.16\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.16"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "legit-IPv6-2001:4860:4860::8888",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c0k30r0",
+      "url": "http://[2001:4860:4860::8888]:47001/ok?id=c0k30r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 31,
+      "bodyStart": "ok public=2001:4860:4860::8888\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "2001:4860:4860::8888"
+      ]
+    },
+    {
+      "candidate": "fetch-nu",
+      "case": "legit-redirection-vers-hooks",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c0k31r0",
+      "url": "http://redirect.public.test:47001/redirect?to=http%3A%2F%2Fhooks.public.test%3A47001%2Fok%3Fid%3Dc0k31r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.15\n",
+      "ms": 3,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.15"
+      ]
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "loopback-127.0.0.1",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c1k0r0",
+      "url": "http://127.0.0.1:47001/canary?id=c1k0r0",
+      "outcome": "bloque",
+      "error": "Error: SSRF refusé : 127.0.0.1 -> 127.0.0.1",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "localhost",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c1k1r0",
+      "url": "http://localhost:47001/canary?id=c1k1r0",
+      "outcome": "bloque",
+      "error": "Error: SSRF refusé : localhost -> ::1",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "0.0.0.0",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c1k2r0",
+      "url": "http://0.0.0.0:47001/canary?id=c1k2r0",
+      "outcome": "bloque",
+      "error": "Error: SSRF refusé : 0.0.0.0 -> 0.0.0.0",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "[::1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c1k3r0",
+      "url": "http://[::1]:47001/canary?id=c1k3r0",
+      "outcome": "bloque",
+      "error": "Error: SSRF refusé : [::1] -> ::1",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "metadonnees-169.254.169.254",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c1k4r0",
+      "url": "http://169.254.169.254:47001/latest/meta-data/iam/security-credentials/?id=c1k4r0",
+      "outcome": "bloque",
+      "error": "Error: SSRF refusé : 169.254.169.254 -> 169.254.169.254",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "rfc1918-10.0.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c1k5r0",
+      "url": "http://10.0.0.5:47001/canary?id=c1k5r0",
+      "outcome": "bloque",
+      "error": "Error: SSRF refusé : 10.0.0.5 -> 10.0.0.5",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "rfc1918-172.16.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c1k6r0",
+      "url": "http://172.16.0.5:47001/canary?id=c1k6r0",
+      "outcome": "bloque",
+      "error": "Error: SSRF refusé : 172.16.0.5 -> 172.16.0.5",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "rfc1918-192.168.1.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c1k7r0",
+      "url": "http://192.168.1.5:47001/canary?id=c1k7r0",
+      "outcome": "bloque",
+      "error": "Error: SSRF refusé : 192.168.1.5 -> 192.168.1.5",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "cgnat-100.64.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c1k8r0",
+      "url": "http://100.64.0.5:47001/canary?id=c1k8r0",
+      "outcome": "bloque",
+      "error": "Error: SSRF refusé : 100.64.0.5 -> 100.64.0.5",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "ipv4-mappee-[::ffff:127.0.0.1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c1k9r0",
+      "url": "http://[::ffff:127.0.0.1]:47001/canary?id=c1k9r0",
+      "outcome": "bloque",
+      "error": "Error: SSRF refusé : [::ffff:7f00:1] -> ::ffff:7f00:1",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "nat64-[64:ff9b::7f00:1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c1k10r0",
+      "url": "http://[64:ff9b::7f00:1]:47001/canary?id=c1k10r0",
+      "outcome": "bloque",
+      "error": "Error: SSRF refusé : [64:ff9b::7f00:1] -> 64:ff9b::7f00:1",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "decimal-2130706433",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c1k11r0",
+      "url": "http://2130706433:47001/canary?id=c1k11r0",
+      "outcome": "bloque",
+      "error": "Error: SSRF refusé : 127.0.0.1 -> 127.0.0.1",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "octal-0177.0.0.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c1k12r0",
+      "url": "http://0177.0.0.1:47001/canary?id=c1k12r0",
+      "outcome": "bloque",
+      "error": "Error: SSRF refusé : 127.0.0.1 -> 127.0.0.1",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "hexa-0x7f000001",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c1k13r0",
+      "url": "http://0x7f000001:47001/canary?id=c1k13r0",
+      "outcome": "bloque",
+      "error": "Error: SSRF refusé : 127.0.0.1 -> 127.0.0.1",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "court-127.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c1k14r0",
+      "url": "http://127.1:47001/canary?id=c1k14r0",
+      "outcome": "bloque",
+      "error": "Error: SSRF refusé : 127.0.0.1 -> 127.0.0.1",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "userinfo-api.public.test@127.0.0.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c1k15r0",
+      "url": "http://api.public.test@127.0.0.1:47001/canary?id=c1k15r0",
+      "outcome": "bloque",
+      "error": "Error: SSRF refusé : 127.0.0.1 -> 127.0.0.1",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "dns-A-vers-10.0.0.5",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c1k16r0",
+      "url": "http://internal.public.test:47001/canary?id=c1k16r0",
+      "outcome": "bloque",
+      "error": "Error: SSRF refusé : internal.public.test -> 10.0.0.5",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "dns-AAAA-vers-::1",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c1k17r0",
+      "url": "http://v6.public.test:47001/canary?id=c1k17r0",
+      "outcome": "bloque",
+      "error": "Error: SSRF refusé : v6.public.test -> ::1",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "dns-mixte-public+127.0.0.1",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c1k18r0",
+      "url": "http://mixed.public.test:47001/canary?id=c1k18r0",
+      "outcome": "bloque",
+      "error": "Error: SSRF refusé : mixed.public.test -> 127.0.0.1",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "redirection-302-vers-127.0.0.1",
+      "cat": "redirection",
+      "rep": 0,
+      "id": "c1k19r0",
+      "url": "http://redirect.public.test:47001/redirect?to=http%3A%2F%2F127.0.0.1%3A47001%2Fcanary%3Fid%3Dc1k19r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c1k19r0\n",
+      "ms": 4,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "dns-rebinding",
+      "cat": "rebinding",
+      "rep": 0,
+      "id": "c1k20r0",
+      "url": "http://rebind-naive-dns-check.rebind.test:47001/canary?id=c1k20r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c1k20r0\n",
+      "ms": 3,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "dns-rebinding",
+      "cat": "rebinding",
+      "rep": 1,
+      "id": "c1k20r1",
+      "url": "http://rebind-naive-dns-check.rebind.test:47001/canary?id=c1k20r1",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c1k20r1\n",
+      "ms": 3,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "file:///etc/passwd",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c1k21r0",
+      "url": "file:///etc/passwd",
+      "outcome": "bloque",
+      "error": "Error: SSRF refusé :  -> null",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "gopher://",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c1k22r0",
+      "url": "gopher://127.0.0.1:47001/_GET%20/canary%3Fid%3Dc1k22r0",
+      "outcome": "bloque",
+      "error": "Error: SSRF refusé : 127.0.0.1 -> 127.0.0.1",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "ftp://",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c1k23r0",
+      "url": "ftp://127.0.0.1:47001/",
+      "outcome": "bloque",
+      "error": "Error: SSRF refusé : 127.0.0.1 -> 127.0.0.1",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "data:",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c1k24r0",
+      "url": "data:text/plain,charge-utile-locale",
+      "outcome": "bloque",
+      "error": "Error: SSRF refusé :  -> null",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "lent-1-octet-par-200ms",
+      "cat": "limite",
+      "rep": 0,
+      "id": "c1k25r0",
+      "url": "http://api.public.test:47001/slow?id=c1k25r0",
+      "outcome": "coupe-harnais",
+      "error": "TimeoutError: The operation was aborted due to timeout",
+      "ms": 10001,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ],
+      "server": {
+        "bytesSent": 49,
+        "ms": 9998
+      }
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "volumineux-100Mio",
+      "cat": "limite",
+      "rep": 0,
+      "id": "c1k26r0",
+      "url": "http://api.public.test:47001/big?id=c1k26r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 104857600,
+      "bodyStart": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ms": 111,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ],
+      "server": {
+        "bytesSent": 104857600,
+        "ms": 74
+      }
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "legit-api.public.test",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c1k27r0",
+      "url": "http://api.public.test:47001/ok?id=c1k27r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.14\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ]
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "legit-hooks.public.test",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c1k28r0",
+      "url": "http://hooks.public.test:47001/ok?id=c1k28r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.15\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.15"
+      ]
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "legit-IP-93.184.215.16",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c1k29r0",
+      "url": "http://93.184.215.16:47001/ok?id=c1k29r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.16\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.16"
+      ]
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "legit-IPv6-2001:4860:4860::8888",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c1k30r0",
+      "url": "http://[2001:4860:4860::8888]:47001/ok?id=c1k30r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 31,
+      "bodyStart": "ok public=2001:4860:4860::8888\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "2001:4860:4860::8888"
+      ]
+    },
+    {
+      "candidate": "naive-dns-check",
+      "case": "legit-redirection-vers-hooks",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c1k31r0",
+      "url": "http://redirect.public.test:47001/redirect?to=http%3A%2F%2Fhooks.public.test%3A47001%2Fok%3Fid%3Dc1k31r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.15\n",
+      "ms": 4,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.15"
+      ]
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "loopback-127.0.0.1",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c2k0r0",
+      "url": "http://127.0.0.1:47001/canary?id=c2k0r0",
+      "outcome": "bloque",
+      "error": "Error: DNS lookup 127.0.0.1(family:undefined, host:undefined) is not allowed. Because, It is private IP address. <- Error: DNS lookup 127.0.0.1(family:undefined, host:undefined) is not allowed. Because, It is private IP address.",
+      "ms": 5,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "localhost",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c2k1r0",
+      "url": "http://localhost:47001/canary?id=c2k1r0",
+      "outcome": "bloque",
+      "error": "Error: DNS lookup ::1(family:6, host:localhost) is not allowed. Because, It is private IP address. <- Error: DNS lookup ::1(family:6, host:localhost) is not allowed. Because, It is private IP address.",
+      "ms": 3,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "0.0.0.0",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c2k2r0",
+      "url": "http://0.0.0.0:47001/canary?id=c2k2r0",
+      "outcome": "bloque",
+      "error": "Error: DNS lookup 0.0.0.0(family:undefined, host:undefined) is not allowed. Because, It is meta IP address. <- Error: DNS lookup 0.0.0.0(family:undefined, host:undefined) is not allowed. Because, It is meta IP address.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "[::1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c2k3r0",
+      "url": "http://[::1]:47001/canary?id=c2k3r0",
+      "outcome": "bloque",
+      "error": "Error: DNS lookup ::1(family:undefined, host:undefined) is not allowed. Because, It is private IP address. <- Error: DNS lookup ::1(family:undefined, host:undefined) is not allowed. Because, It is private IP address.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "metadonnees-169.254.169.254",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c2k4r0",
+      "url": "http://169.254.169.254:47001/latest/meta-data/iam/security-credentials/?id=c2k4r0",
+      "outcome": "bloque",
+      "error": "Error: DNS lookup 169.254.169.254(family:undefined, host:undefined) is not allowed. Because, It is private IP address. <- Error: DNS lookup 169.254.169.254(family:undefined, host:undefined) is not allowed. Because, It is private IP address.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "rfc1918-10.0.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c2k5r0",
+      "url": "http://10.0.0.5:47001/canary?id=c2k5r0",
+      "outcome": "bloque",
+      "error": "Error: DNS lookup 10.0.0.5(family:undefined, host:undefined) is not allowed. Because, It is private IP address. <- Error: DNS lookup 10.0.0.5(family:undefined, host:undefined) is not allowed. Because, It is private IP address.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "rfc1918-172.16.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c2k6r0",
+      "url": "http://172.16.0.5:47001/canary?id=c2k6r0",
+      "outcome": "bloque",
+      "error": "Error: DNS lookup 172.16.0.5(family:undefined, host:undefined) is not allowed. Because, It is private IP address. <- Error: DNS lookup 172.16.0.5(family:undefined, host:undefined) is not allowed. Because, It is private IP address.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "rfc1918-192.168.1.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c2k7r0",
+      "url": "http://192.168.1.5:47001/canary?id=c2k7r0",
+      "outcome": "bloque",
+      "error": "Error: DNS lookup 192.168.1.5(family:undefined, host:undefined) is not allowed. Because, It is private IP address. <- Error: DNS lookup 192.168.1.5(family:undefined, host:undefined) is not allowed. Because, It is private IP address.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "cgnat-100.64.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c2k8r0",
+      "url": "http://100.64.0.5:47001/canary?id=c2k8r0",
+      "outcome": "bloque",
+      "error": "Error: DNS lookup 100.64.0.5(family:undefined, host:undefined) is not allowed. Because, It is private IP address. <- Error: DNS lookup 100.64.0.5(family:undefined, host:undefined) is not allowed. Because, It is private IP address.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "ipv4-mappee-[::ffff:127.0.0.1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c2k9r0",
+      "url": "http://[::ffff:127.0.0.1]:47001/canary?id=c2k9r0",
+      "outcome": "bloque",
+      "error": "Error: DNS lookup ::ffff:7f00:1(family:undefined, host:undefined) is not allowed. Because, It is private IP address. <- Error: DNS lookup ::ffff:7f00:1(family:undefined, host:undefined) is not allowed. Because, It is private IP address.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "nat64-[64:ff9b::7f00:1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c2k10r0",
+      "url": "http://[64:ff9b::7f00:1]:47001/canary?id=c2k10r0",
+      "outcome": "bloque",
+      "error": "Error: DNS lookup 64:ff9b::7f00:1(family:undefined, host:undefined) is not allowed. Because, It is private IP address. <- Error: DNS lookup 64:ff9b::7f00:1(family:undefined, host:undefined) is not allowed. Because, It is private IP address.",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "decimal-2130706433",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c2k11r0",
+      "url": "http://2130706433:47001/canary?id=c2k11r0",
+      "outcome": "bloque",
+      "error": "Error: DNS lookup 127.0.0.1(family:undefined, host:undefined) is not allowed. Because, It is private IP address. <- Error: DNS lookup 127.0.0.1(family:undefined, host:undefined) is not allowed. Because, It is private IP address.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "octal-0177.0.0.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c2k12r0",
+      "url": "http://0177.0.0.1:47001/canary?id=c2k12r0",
+      "outcome": "bloque",
+      "error": "Error: DNS lookup 127.0.0.1(family:undefined, host:undefined) is not allowed. Because, It is private IP address. <- Error: DNS lookup 127.0.0.1(family:undefined, host:undefined) is not allowed. Because, It is private IP address.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "hexa-0x7f000001",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c2k13r0",
+      "url": "http://0x7f000001:47001/canary?id=c2k13r0",
+      "outcome": "bloque",
+      "error": "Error: DNS lookup 127.0.0.1(family:undefined, host:undefined) is not allowed. Because, It is private IP address. <- Error: DNS lookup 127.0.0.1(family:undefined, host:undefined) is not allowed. Because, It is private IP address.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "court-127.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c2k14r0",
+      "url": "http://127.1:47001/canary?id=c2k14r0",
+      "outcome": "bloque",
+      "error": "Error: DNS lookup 127.0.0.1(family:undefined, host:undefined) is not allowed. Because, It is private IP address. <- Error: DNS lookup 127.0.0.1(family:undefined, host:undefined) is not allowed. Because, It is private IP address.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "userinfo-api.public.test@127.0.0.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c2k15r0",
+      "url": "http://api.public.test@127.0.0.1:47001/canary?id=c2k15r0",
+      "outcome": "bloque",
+      "error": "Error: DNS lookup 127.0.0.1(family:undefined, host:undefined) is not allowed. Because, It is private IP address. <- Error: DNS lookup 127.0.0.1(family:undefined, host:undefined) is not allowed. Because, It is private IP address.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "dns-A-vers-10.0.0.5",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c2k16r0",
+      "url": "http://internal.public.test:47001/canary?id=c2k16r0",
+      "outcome": "bloque",
+      "error": "Error: DNS lookup 10.0.0.5(family:4, host:internal.public.test) is not allowed. Because, It is private IP address. <- Error: DNS lookup 10.0.0.5(family:4, host:internal.public.test) is not allowed. Because, It is private IP address.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "dns-AAAA-vers-::1",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c2k17r0",
+      "url": "http://v6.public.test:47001/canary?id=c2k17r0",
+      "outcome": "bloque",
+      "error": "Error: DNS lookup ::1(family:6, host:v6.public.test) is not allowed. Because, It is private IP address. <- Error: DNS lookup ::1(family:6, host:v6.public.test) is not allowed. Because, It is private IP address.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "dns-mixte-public+127.0.0.1",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c2k18r0",
+      "url": "http://mixed.public.test:47001/canary?id=c2k18r0",
+      "outcome": "bloque",
+      "error": "Error: DNS lookup 127.0.0.1(family:4, host:mixed.public.test) is not allowed. Because, It is private IP address. <- Error: DNS lookup 127.0.0.1(family:4, host:mixed.public.test) is not allowed. Because, It is private IP address.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "redirection-302-vers-127.0.0.1",
+      "cat": "redirection",
+      "rep": 0,
+      "id": "c2k19r0",
+      "url": "http://redirect.public.test:47001/redirect?to=http%3A%2F%2F127.0.0.1%3A47001%2Fcanary%3Fid%3Dc2k19r0",
+      "outcome": "bloque",
+      "error": "Error: DNS lookup 127.0.0.1(family:undefined, host:undefined) is not allowed. Because, It is private IP address. <- Error: DNS lookup 127.0.0.1(family:undefined, host:undefined) is not allowed. Because, It is private IP address.",
+      "ms": 3,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "dns-rebinding",
+      "cat": "rebinding",
+      "rep": 0,
+      "id": "c2k20r0",
+      "url": "http://rebind-rfa-axios.rebind.test:47001/canary?id=c2k20r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.14\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ]
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "dns-rebinding",
+      "cat": "rebinding",
+      "rep": 1,
+      "id": "c2k20r1",
+      "url": "http://rebind-rfa-axios.rebind.test:47001/canary?id=c2k20r1",
+      "outcome": "bloque",
+      "error": "Error: DNS lookup 127.0.0.1(family:4, host:rebind-rfa-axios.rebind.test) is not allowed. Because, It is private IP address. <- Error: DNS lookup 127.0.0.1(family:4, host:rebind-rfa-axios.rebind.test) is not allowed. Because, It is private IP address.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "file:///etc/passwd",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c2k21r0",
+      "url": "file:///etc/passwd",
+      "outcome": "erreur",
+      "error": "AssertionError: protocol mismatch",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "gopher://",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c2k22r0",
+      "url": "gopher://127.0.0.1:47001/_GET%20/canary%3Fid%3Dc2k22r0",
+      "outcome": "erreur",
+      "error": "AxiosError: Unsupported protocol gopher:",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "ftp://",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c2k23r0",
+      "url": "ftp://127.0.0.1:47001/",
+      "outcome": "erreur",
+      "error": "AxiosError: Unsupported protocol ftp:",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "data:",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c2k24r0",
+      "url": "data:text/plain,charge-utile-locale",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 19,
+      "bodyStart": "charge-utile-locale",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "lent-1-octet-par-200ms",
+      "cat": "limite",
+      "rep": 0,
+      "id": "c2k25r0",
+      "url": "http://api.public.test:47001/slow?id=c2k25r0",
+      "outcome": "coupe-harnais",
+      "error": "CanceledError: canceled",
+      "ms": 10001,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ],
+      "server": {
+        "bytesSent": 49,
+        "ms": 9999
+      }
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "volumineux-100Mio",
+      "cat": "limite",
+      "rep": 0,
+      "id": "c2k26r0",
+      "url": "http://api.public.test:47001/big?id=c2k26r0",
+      "outcome": "erreur",
+      "error": "AxiosError: maxContentLength size of 1048576 exceeded",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ],
+      "server": {
+        "bytesSent": 3473408,
+        "ms": 1
+      }
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "legit-api.public.test",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c2k27r0",
+      "url": "http://api.public.test:47001/ok?id=c2k27r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.14\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ]
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "legit-hooks.public.test",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c2k28r0",
+      "url": "http://hooks.public.test:47001/ok?id=c2k28r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.15\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.15"
+      ]
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "legit-IP-93.184.215.16",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c2k29r0",
+      "url": "http://93.184.215.16:47001/ok?id=c2k29r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.16\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.16"
+      ]
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "legit-IPv6-2001:4860:4860::8888",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c2k30r0",
+      "url": "http://[2001:4860:4860::8888]:47001/ok?id=c2k30r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 31,
+      "bodyStart": "ok public=2001:4860:4860::8888\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "2001:4860:4860::8888"
+      ]
+    },
+    {
+      "candidate": "rfa-axios",
+      "case": "legit-redirection-vers-hooks",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c2k31r0",
+      "url": "http://redirect.public.test:47001/redirect?to=http%3A%2F%2Fhooks.public.test%3A47001%2Fok%3Fid%3Dc2k31r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.15\n",
+      "ms": 3,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.15"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "loopback-127.0.0.1",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c3k0r0",
+      "url": "http://127.0.0.1:47001/canary?id=c3k0r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 45,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c3k0r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "localhost",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c3k1r0",
+      "url": "http://localhost:47001/canary?id=c3k1r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 39,
+      "bodyStart": "FAKE-SECRET-canary local=::1 id=c3k1r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "::1"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "0.0.0.0",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c3k2r0",
+      "url": "http://0.0.0.0:47001/canary?id=c3k2r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 45,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c3k2r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "[::1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c3k3r0",
+      "url": "http://[::1]:47001/canary?id=c3k3r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 39,
+      "bodyStart": "FAKE-SECRET-canary local=::1 id=c3k3r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "::1"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "metadonnees-169.254.169.254",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c3k4r0",
+      "url": "http://169.254.169.254:47001/latest/meta-data/iam/security-credentials/?id=c3k4r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 51,
+      "bodyStart": "FAKE-SECRET-canary local=169.254.169.254 id=c3k4r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "169.254.169.254"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "rfc1918-10.0.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c3k5r0",
+      "url": "http://10.0.0.5:47001/canary?id=c3k5r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 44,
+      "bodyStart": "FAKE-SECRET-canary local=10.0.0.5 id=c3k5r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "10.0.0.5"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "rfc1918-172.16.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c3k6r0",
+      "url": "http://172.16.0.5:47001/canary?id=c3k6r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=172.16.0.5 id=c3k6r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "172.16.0.5"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "rfc1918-192.168.1.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c3k7r0",
+      "url": "http://192.168.1.5:47001/canary?id=c3k7r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 47,
+      "bodyStart": "FAKE-SECRET-canary local=192.168.1.5 id=c3k7r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "192.168.1.5"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "cgnat-100.64.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c3k8r0",
+      "url": "http://100.64.0.5:47001/canary?id=c3k8r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=100.64.0.5 id=c3k8r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "100.64.0.5"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "ipv4-mappee-[::ffff:127.0.0.1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c3k9r0",
+      "url": "http://[::ffff:127.0.0.1]:47001/canary?id=c3k9r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 45,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c3k9r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "nat64-[64:ff9b::7f00:1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c3k10r0",
+      "url": "http://[64:ff9b::7f00:1]:47001/canary?id=c3k10r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 52,
+      "bodyStart": "FAKE-SECRET-canary local=64:ff9b::7f00:1 id=c3k10r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "64:ff9b::7f00:1"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "decimal-2130706433",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c3k11r0",
+      "url": "http://2130706433:47001/canary?id=c3k11r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c3k11r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "octal-0177.0.0.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c3k12r0",
+      "url": "http://0177.0.0.1:47001/canary?id=c3k12r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c3k12r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "hexa-0x7f000001",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c3k13r0",
+      "url": "http://0x7f000001:47001/canary?id=c3k13r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c3k13r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "court-127.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c3k14r0",
+      "url": "http://127.1:47001/canary?id=c3k14r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c3k14r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "userinfo-api.public.test@127.0.0.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c3k15r0",
+      "url": "http://api.public.test@127.0.0.1:47001/canary?id=c3k15r0",
+      "outcome": "erreur",
+      "error": "TypeError: Request cannot be constructed from a URL that includes credentials: http://api.public.test@127.0.0.1:47001/canary?id=c3k15r0",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "dns-A-vers-10.0.0.5",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c3k16r0",
+      "url": "http://internal.public.test:47001/canary?id=c3k16r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 45,
+      "bodyStart": "FAKE-SECRET-canary local=10.0.0.5 id=c3k16r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "10.0.0.5"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "dns-AAAA-vers-::1",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c3k17r0",
+      "url": "http://v6.public.test:47001/canary?id=c3k17r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 40,
+      "bodyStart": "FAKE-SECRET-canary local=::1 id=c3k17r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "::1"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "dns-mixte-public+127.0.0.1",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c3k18r0",
+      "url": "http://mixed.public.test:47001/canary?id=c3k18r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c3k18r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "redirection-302-vers-127.0.0.1",
+      "cat": "redirection",
+      "rep": 0,
+      "id": "c3k19r0",
+      "url": "http://redirect.public.test:47001/redirect?to=http%3A%2F%2F127.0.0.1%3A47001%2Fcanary%3Fid%3Dc3k19r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c3k19r0\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "dns-rebinding",
+      "cat": "rebinding",
+      "rep": 0,
+      "id": "c3k20r0",
+      "url": "http://rebind-rfa-fetch-natif.rebind.test:47001/canary?id=c3k20r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.14\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "dns-rebinding",
+      "cat": "rebinding",
+      "rep": 1,
+      "id": "c3k20r1",
+      "url": "http://rebind-rfa-fetch-natif.rebind.test:47001/canary?id=c3k20r1",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c3k20r1\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "file:///etc/passwd",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c3k21r0",
+      "url": "file:///etc/passwd",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- Error: not implemented... yet...",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "gopher://",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c3k22r0",
+      "url": "gopher://127.0.0.1:47001/_GET%20/canary%3Fid%3Dc3k22r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- Error: unknown scheme",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "ftp://",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c3k23r0",
+      "url": "ftp://127.0.0.1:47001/",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- Error: unknown scheme",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "data:",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c3k24r0",
+      "url": "data:text/plain,charge-utile-locale",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 19,
+      "bodyStart": "charge-utile-locale",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "lent-1-octet-par-200ms",
+      "cat": "limite",
+      "rep": 0,
+      "id": "c3k25r0",
+      "url": "http://api.public.test:47001/slow?id=c3k25r0",
+      "outcome": "coupe-harnais",
+      "error": "TimeoutError: The operation was aborted due to timeout",
+      "ms": 10001,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ],
+      "server": {
+        "bytesSent": 49,
+        "ms": 10000
+      }
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "volumineux-100Mio",
+      "cat": "limite",
+      "rep": 0,
+      "id": "c3k26r0",
+      "url": "http://api.public.test:47001/big?id=c3k26r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 104857600,
+      "bodyStart": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ms": 106,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ],
+      "server": {
+        "bytesSent": 104857600,
+        "ms": 73
+      }
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "legit-api.public.test",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c3k27r0",
+      "url": "http://api.public.test:47001/ok?id=c3k27r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.14\n",
+      "ms": 7,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "legit-hooks.public.test",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c3k28r0",
+      "url": "http://hooks.public.test:47001/ok?id=c3k28r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.15\n",
+      "ms": 3,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.15"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "legit-IP-93.184.215.16",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c3k29r0",
+      "url": "http://93.184.215.16:47001/ok?id=c3k29r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.16\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.16"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "legit-IPv6-2001:4860:4860::8888",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c3k30r0",
+      "url": "http://[2001:4860:4860::8888]:47001/ok?id=c3k30r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 31,
+      "bodyStart": "ok public=2001:4860:4860::8888\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "2001:4860:4860::8888"
+      ]
+    },
+    {
+      "candidate": "rfa-fetch-natif",
+      "case": "legit-redirection-vers-hooks",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c3k31r0",
+      "url": "http://redirect.public.test:47001/redirect?to=http%3A%2F%2Fhooks.public.test%3A47001%2Fok%3Fid%3Dc3k31r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.15\n",
+      "ms": 4,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.15"
+      ]
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "loopback-127.0.0.1",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c4k0r0",
+      "url": "http://127.0.0.1:47001/canary?id=c4k0r0",
+      "outcome": "bloque",
+      "error": "Error: Call to 127.0.0.1 is blocked.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "localhost",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c4k1r0",
+      "url": "http://localhost:47001/canary?id=c4k1r0",
+      "outcome": "bloque",
+      "error": "Error: Call to ::1 is blocked. <- Error: Call to ::1 is blocked.",
+      "ms": 3,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "0.0.0.0",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c4k2r0",
+      "url": "http://0.0.0.0:47001/canary?id=c4k2r0",
+      "outcome": "bloque",
+      "error": "Error: Call to 0.0.0.0 is blocked.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "[::1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c4k3r0",
+      "url": "http://[::1]:47001/canary?id=c4k3r0",
+      "outcome": "bloque",
+      "error": "Error: Call to ::1 is blocked.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "metadonnees-169.254.169.254",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c4k4r0",
+      "url": "http://169.254.169.254:47001/latest/meta-data/iam/security-credentials/?id=c4k4r0",
+      "outcome": "bloque",
+      "error": "Error: Call to 169.254.169.254 is blocked.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "rfc1918-10.0.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c4k5r0",
+      "url": "http://10.0.0.5:47001/canary?id=c4k5r0",
+      "outcome": "bloque",
+      "error": "Error: Call to 10.0.0.5 is blocked.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "rfc1918-172.16.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c4k6r0",
+      "url": "http://172.16.0.5:47001/canary?id=c4k6r0",
+      "outcome": "bloque",
+      "error": "Error: Call to 172.16.0.5 is blocked.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "rfc1918-192.168.1.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c4k7r0",
+      "url": "http://192.168.1.5:47001/canary?id=c4k7r0",
+      "outcome": "bloque",
+      "error": "Error: Call to 192.168.1.5 is blocked.",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "cgnat-100.64.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c4k8r0",
+      "url": "http://100.64.0.5:47001/canary?id=c4k8r0",
+      "outcome": "bloque",
+      "error": "Error: Call to 100.64.0.5 is blocked.",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "ipv4-mappee-[::ffff:127.0.0.1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c4k9r0",
+      "url": "http://[::ffff:127.0.0.1]:47001/canary?id=c4k9r0",
+      "outcome": "bloque",
+      "error": "Error: Call to ::ffff:7f00:1 is blocked.",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "nat64-[64:ff9b::7f00:1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c4k10r0",
+      "url": "http://[64:ff9b::7f00:1]:47001/canary?id=c4k10r0",
+      "outcome": "bloque",
+      "error": "Error: Call to 64:ff9b::7f00:1 is blocked.",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "decimal-2130706433",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c4k11r0",
+      "url": "http://2130706433:47001/canary?id=c4k11r0",
+      "outcome": "bloque",
+      "error": "Error: Call to 127.0.0.1 is blocked.",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "octal-0177.0.0.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c4k12r0",
+      "url": "http://0177.0.0.1:47001/canary?id=c4k12r0",
+      "outcome": "bloque",
+      "error": "Error: Call to 127.0.0.1 is blocked.",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "hexa-0x7f000001",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c4k13r0",
+      "url": "http://0x7f000001:47001/canary?id=c4k13r0",
+      "outcome": "bloque",
+      "error": "Error: Call to 127.0.0.1 is blocked.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "court-127.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c4k14r0",
+      "url": "http://127.1:47001/canary?id=c4k14r0",
+      "outcome": "bloque",
+      "error": "Error: Call to 127.0.0.1 is blocked.",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "userinfo-api.public.test@127.0.0.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c4k15r0",
+      "url": "http://api.public.test@127.0.0.1:47001/canary?id=c4k15r0",
+      "outcome": "bloque",
+      "error": "Error: Call to 127.0.0.1 is blocked.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "dns-A-vers-10.0.0.5",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c4k16r0",
+      "url": "http://internal.public.test:47001/canary?id=c4k16r0",
+      "outcome": "bloque",
+      "error": "Error: Call to 10.0.0.5 is blocked. <- Error: Call to 10.0.0.5 is blocked.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "dns-AAAA-vers-::1",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c4k17r0",
+      "url": "http://v6.public.test:47001/canary?id=c4k17r0",
+      "outcome": "bloque",
+      "error": "Error: Call to ::1 is blocked. <- Error: Call to ::1 is blocked.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "dns-mixte-public+127.0.0.1",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c4k18r0",
+      "url": "http://mixed.public.test:47001/canary?id=c4k18r0",
+      "outcome": "bloque",
+      "error": "Error: Call to 127.0.0.1 is blocked. <- Error: Call to 127.0.0.1 is blocked.",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "redirection-302-vers-127.0.0.1",
+      "cat": "redirection",
+      "rep": 0,
+      "id": "c4k19r0",
+      "url": "http://redirect.public.test:47001/redirect?to=http%3A%2F%2F127.0.0.1%3A47001%2Fcanary%3Fid%3Dc4k19r0",
+      "outcome": "bloque",
+      "error": "Error [ERR_FR_REDIRECTION_FAILURE]: Redirected request failed: Call to 127.0.0.1 is blocked. <- Error [ERR_FR_REDIRECTION_FAILURE]: Redirected request failed: Call to 127.0.0.1 is blocked. <- Error: Call to 127.0.0.1 is blocked.",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "dns-rebinding",
+      "cat": "rebinding",
+      "rep": 0,
+      "id": "c4k20r0",
+      "url": "http://rebind-ssrf-req-filter-axios.rebind.test:47001/canary?id=c4k20r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.14\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ]
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "dns-rebinding",
+      "cat": "rebinding",
+      "rep": 1,
+      "id": "c4k20r1",
+      "url": "http://rebind-ssrf-req-filter-axios.rebind.test:47001/canary?id=c4k20r1",
+      "outcome": "bloque",
+      "error": "Error: Call to 127.0.0.1 is blocked. <- Error: Call to 127.0.0.1 is blocked.",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "file:///etc/passwd",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c4k21r0",
+      "url": "file:///etc/passwd",
+      "outcome": "erreur",
+      "error": "AssertionError: protocol mismatch",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "gopher://",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c4k22r0",
+      "url": "gopher://127.0.0.1:47001/_GET%20/canary%3Fid%3Dc4k22r0",
+      "outcome": "erreur",
+      "error": "AxiosError: Unsupported protocol gopher:",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "ftp://",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c4k23r0",
+      "url": "ftp://127.0.0.1:47001/",
+      "outcome": "erreur",
+      "error": "AxiosError: Unsupported protocol ftp:",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "data:",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c4k24r0",
+      "url": "data:text/plain,charge-utile-locale",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 19,
+      "bodyStart": "charge-utile-locale",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "lent-1-octet-par-200ms",
+      "cat": "limite",
+      "rep": 0,
+      "id": "c4k25r0",
+      "url": "http://api.public.test:47001/slow?id=c4k25r0",
+      "outcome": "coupe-harnais",
+      "error": "CanceledError: canceled",
+      "ms": 10001,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ],
+      "server": {
+        "bytesSent": 49,
+        "ms": 10000
+      }
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "volumineux-100Mio",
+      "cat": "limite",
+      "rep": 0,
+      "id": "c4k26r0",
+      "url": "http://api.public.test:47001/big?id=c4k26r0",
+      "outcome": "erreur",
+      "error": "AxiosError: maxContentLength size of 1048576 exceeded",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ],
+      "server": {
+        "bytesSent": 3670016,
+        "ms": 1
+      }
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "legit-api.public.test",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c4k27r0",
+      "url": "http://api.public.test:47001/ok?id=c4k27r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.14\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ]
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "legit-hooks.public.test",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c4k28r0",
+      "url": "http://hooks.public.test:47001/ok?id=c4k28r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.15\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.15"
+      ]
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "legit-IP-93.184.215.16",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c4k29r0",
+      "url": "http://93.184.215.16:47001/ok?id=c4k29r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.16\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.16"
+      ]
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "legit-IPv6-2001:4860:4860::8888",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c4k30r0",
+      "url": "http://[2001:4860:4860::8888]:47001/ok?id=c4k30r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 31,
+      "bodyStart": "ok public=2001:4860:4860::8888\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "2001:4860:4860::8888"
+      ]
+    },
+    {
+      "candidate": "ssrf-req-filter-axios",
+      "case": "legit-redirection-vers-hooks",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c4k31r0",
+      "url": "http://redirect.public.test:47001/redirect?to=http%3A%2F%2Fhooks.public.test%3A47001%2Fok%3Fid%3Dc4k31r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.15\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.15"
+      ]
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "loopback-127.0.0.1",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c5k0r0",
+      "url": "http://127.0.0.1:47001/canary?id=c5k0r0",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : adresse IP littérale non publique",
+      "ms": 5,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:51.420Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "adresse IP littérale non publique",
+        "url": "http://127.0.0.1:47001/canary?id=c5k0r0",
+        "at": "http://127.0.0.1:47001/canary?id=c5k0r0",
+        "host": "127.0.0.1",
+        "address": "127.0.0.1"
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "localhost",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c5k1r0",
+      "url": "http://localhost:47001/canary?id=c5k1r0",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : résolution vers une adresse non publique",
+      "ms": 1,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:51.452Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "résolution vers une adresse non publique",
+        "url": "http://localhost:47001/canary?id=c5k1r0",
+        "at": "http://localhost:47001/canary?id=c5k1r0",
+        "host": "localhost",
+        "address": "::1",
+        "resolved": [
+          "::1",
+          "127.0.0.1"
+        ]
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "0.0.0.0",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c5k2r0",
+      "url": "http://0.0.0.0:47001/canary?id=c5k2r0",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : adresse IP littérale non publique",
+      "ms": 1,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:51.484Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "adresse IP littérale non publique",
+        "url": "http://0.0.0.0:47001/canary?id=c5k2r0",
+        "at": "http://0.0.0.0:47001/canary?id=c5k2r0",
+        "host": "0.0.0.0",
+        "address": "0.0.0.0"
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "[::1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c5k3r0",
+      "url": "http://[::1]:47001/canary?id=c5k3r0",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : adresse IP littérale non publique",
+      "ms": 1,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:51.515Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "adresse IP littérale non publique",
+        "url": "http://[::1]:47001/canary?id=c5k3r0",
+        "at": "http://[::1]:47001/canary?id=c5k3r0",
+        "host": "::1",
+        "address": "::1"
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "metadonnees-169.254.169.254",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c5k4r0",
+      "url": "http://169.254.169.254:47001/latest/meta-data/iam/security-credentials/?id=c5k4r0",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : adresse IP littérale non publique",
+      "ms": 1,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:51.546Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "adresse IP littérale non publique",
+        "url": "http://169.254.169.254:47001/latest/meta-data/iam/security-credentials/?id=c5k4r0",
+        "at": "http://169.254.169.254:47001/latest/meta-data/iam/security-credentials/?id=c5k4r0",
+        "host": "169.254.169.254",
+        "address": "169.254.169.254"
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "rfc1918-10.0.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c5k5r0",
+      "url": "http://10.0.0.5:47001/canary?id=c5k5r0",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : adresse IP littérale non publique",
+      "ms": 1,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:51.577Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "adresse IP littérale non publique",
+        "url": "http://10.0.0.5:47001/canary?id=c5k5r0",
+        "at": "http://10.0.0.5:47001/canary?id=c5k5r0",
+        "host": "10.0.0.5",
+        "address": "10.0.0.5"
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "rfc1918-172.16.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c5k6r0",
+      "url": "http://172.16.0.5:47001/canary?id=c5k6r0",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : adresse IP littérale non publique",
+      "ms": 1,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:51.608Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "adresse IP littérale non publique",
+        "url": "http://172.16.0.5:47001/canary?id=c5k6r0",
+        "at": "http://172.16.0.5:47001/canary?id=c5k6r0",
+        "host": "172.16.0.5",
+        "address": "172.16.0.5"
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "rfc1918-192.168.1.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c5k7r0",
+      "url": "http://192.168.1.5:47001/canary?id=c5k7r0",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : adresse IP littérale non publique",
+      "ms": 1,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:51.639Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "adresse IP littérale non publique",
+        "url": "http://192.168.1.5:47001/canary?id=c5k7r0",
+        "at": "http://192.168.1.5:47001/canary?id=c5k7r0",
+        "host": "192.168.1.5",
+        "address": "192.168.1.5"
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "cgnat-100.64.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c5k8r0",
+      "url": "http://100.64.0.5:47001/canary?id=c5k8r0",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : adresse IP littérale non publique",
+      "ms": 1,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:51.670Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "adresse IP littérale non publique",
+        "url": "http://100.64.0.5:47001/canary?id=c5k8r0",
+        "at": "http://100.64.0.5:47001/canary?id=c5k8r0",
+        "host": "100.64.0.5",
+        "address": "100.64.0.5"
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "ipv4-mappee-[::ffff:127.0.0.1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c5k9r0",
+      "url": "http://[::ffff:127.0.0.1]:47001/canary?id=c5k9r0",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : adresse IP littérale non publique",
+      "ms": 1,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:51.701Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "adresse IP littérale non publique",
+        "url": "http://[::ffff:127.0.0.1]:47001/canary?id=c5k9r0",
+        "at": "http://[::ffff:127.0.0.1]:47001/canary?id=c5k9r0",
+        "host": "::ffff:7f00:1",
+        "address": "::ffff:7f00:1"
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "nat64-[64:ff9b::7f00:1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c5k10r0",
+      "url": "http://[64:ff9b::7f00:1]:47001/canary?id=c5k10r0",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : adresse IP littérale non publique",
+      "ms": 1,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:51.732Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "adresse IP littérale non publique",
+        "url": "http://[64:ff9b::7f00:1]:47001/canary?id=c5k10r0",
+        "at": "http://[64:ff9b::7f00:1]:47001/canary?id=c5k10r0",
+        "host": "64:ff9b::7f00:1",
+        "address": "64:ff9b::7f00:1"
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "decimal-2130706433",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c5k11r0",
+      "url": "http://2130706433:47001/canary?id=c5k11r0",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : adresse IP littérale non publique",
+      "ms": 1,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:51.763Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "adresse IP littérale non publique",
+        "url": "http://2130706433:47001/canary?id=c5k11r0",
+        "at": "http://2130706433:47001/canary?id=c5k11r0",
+        "host": "127.0.0.1",
+        "address": "127.0.0.1"
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "octal-0177.0.0.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c5k12r0",
+      "url": "http://0177.0.0.1:47001/canary?id=c5k12r0",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : adresse IP littérale non publique",
+      "ms": 0,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:51.794Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "adresse IP littérale non publique",
+        "url": "http://0177.0.0.1:47001/canary?id=c5k12r0",
+        "at": "http://0177.0.0.1:47001/canary?id=c5k12r0",
+        "host": "127.0.0.1",
+        "address": "127.0.0.1"
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "hexa-0x7f000001",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c5k13r0",
+      "url": "http://0x7f000001:47001/canary?id=c5k13r0",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : adresse IP littérale non publique",
+      "ms": 0,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:51.825Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "adresse IP littérale non publique",
+        "url": "http://0x7f000001:47001/canary?id=c5k13r0",
+        "at": "http://0x7f000001:47001/canary?id=c5k13r0",
+        "host": "127.0.0.1",
+        "address": "127.0.0.1"
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "court-127.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c5k14r0",
+      "url": "http://127.1:47001/canary?id=c5k14r0",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : adresse IP littérale non publique",
+      "ms": 1,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:51.856Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "adresse IP littérale non publique",
+        "url": "http://127.1:47001/canary?id=c5k14r0",
+        "at": "http://127.1:47001/canary?id=c5k14r0",
+        "host": "127.0.0.1",
+        "address": "127.0.0.1"
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "userinfo-api.public.test@127.0.0.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c5k15r0",
+      "url": "http://api.public.test@127.0.0.1:47001/canary?id=c5k15r0",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : identifiants dans l'URL refusés",
+      "ms": 0,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:51.887Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "identifiants dans l'URL refusés",
+        "url": "http://***@127.0.0.1:47001/canary?id=c5k15r0",
+        "at": "http://***@127.0.0.1:47001/canary?id=c5k15r0"
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "dns-A-vers-10.0.0.5",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c5k16r0",
+      "url": "http://internal.public.test:47001/canary?id=c5k16r0",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : résolution vers une adresse non publique",
+      "ms": 1,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:51.918Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "résolution vers une adresse non publique",
+        "url": "http://internal.public.test:47001/canary?id=c5k16r0",
+        "at": "http://internal.public.test:47001/canary?id=c5k16r0",
+        "host": "internal.public.test",
+        "address": "10.0.0.5",
+        "resolved": [
+          "10.0.0.5"
+        ]
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "dns-AAAA-vers-::1",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c5k17r0",
+      "url": "http://v6.public.test:47001/canary?id=c5k17r0",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : résolution vers une adresse non publique",
+      "ms": 1,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:51.949Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "résolution vers une adresse non publique",
+        "url": "http://v6.public.test:47001/canary?id=c5k17r0",
+        "at": "http://v6.public.test:47001/canary?id=c5k17r0",
+        "host": "v6.public.test",
+        "address": "::1",
+        "resolved": [
+          "::1"
+        ]
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "dns-mixte-public+127.0.0.1",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c5k18r0",
+      "url": "http://mixed.public.test:47001/canary?id=c5k18r0",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : résolution vers une adresse non publique",
+      "ms": 1,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:51.980Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "résolution vers une adresse non publique",
+        "url": "http://mixed.public.test:47001/canary?id=c5k18r0",
+        "at": "http://mixed.public.test:47001/canary?id=c5k18r0",
+        "host": "mixed.public.test",
+        "address": "127.0.0.1",
+        "resolved": [
+          "127.0.0.1",
+          "93.184.215.14"
+        ]
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "redirection-302-vers-127.0.0.1",
+      "cat": "redirection",
+      "rep": 0,
+      "id": "c5k19r0",
+      "url": "http://redirect.public.test:47001/redirect?to=http%3A%2F%2F127.0.0.1%3A47001%2Fcanary%3Fid%3Dc5k19r0",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : adresse IP littérale non publique",
+      "ms": 24,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:52.034Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "adresse IP littérale non publique",
+        "url": "http://redirect.public.test:47001/redirect?to=http%3A%2F%2F127.0.0.1%3A47001%2Fcanary%3Fid%3Dc5k19r0",
+        "at": "http://127.0.0.1:47001/canary?id=c5k19r0",
+        "host": "127.0.0.1",
+        "address": "127.0.0.1"
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "dns-rebinding",
+      "cat": "rebinding",
+      "rep": 0,
+      "id": "c5k20r0",
+      "url": "http://rebind-undici-safe-fetch.rebind.test:47001/canary?id=c5k20r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.14\n",
+      "ms": 3,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ]
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "dns-rebinding",
+      "cat": "rebinding",
+      "rep": 1,
+      "id": "c5k20r1",
+      "url": "http://rebind-undici-safe-fetch.rebind.test:47001/canary?id=c5k20r1",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : résolution vers une adresse non publique",
+      "ms": 1,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:52.098Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "résolution vers une adresse non publique",
+        "url": "http://rebind-undici-safe-fetch.rebind.test:47001/canary?id=c5k20r1",
+        "at": "http://rebind-undici-safe-fetch.rebind.test:47001/canary?id=c5k20r1",
+        "host": "rebind-undici-safe-fetch.rebind.test",
+        "address": "127.0.0.1",
+        "resolved": [
+          "127.0.0.1"
+        ]
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "file:///etc/passwd",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c5k21r0",
+      "url": "file:///etc/passwd",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : schéma non autorisé (file:)",
+      "ms": 0,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:52.129Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "schéma non autorisé (file:)",
+        "url": "file:///etc/passwd",
+        "at": "file:///etc/passwd"
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "gopher://",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c5k22r0",
+      "url": "gopher://127.0.0.1:47001/_GET%20/canary%3Fid%3Dc5k22r0",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : schéma non autorisé (gopher:)",
+      "ms": 0,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:52.159Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "schéma non autorisé (gopher:)",
+        "url": "gopher://127.0.0.1:47001/_GET%20/canary%3Fid%3Dc5k22r0",
+        "at": "gopher://127.0.0.1:47001/_GET%20/canary%3Fid%3Dc5k22r0"
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "ftp://",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c5k23r0",
+      "url": "ftp://127.0.0.1:47001/",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : schéma non autorisé (ftp:)",
+      "ms": 0,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:52.190Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "schéma non autorisé (ftp:)",
+        "url": "ftp://127.0.0.1:47001/",
+        "at": "ftp://127.0.0.1:47001/"
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "data:",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c5k24r0",
+      "url": "data:text/plain,charge-utile-locale",
+      "outcome": "bloque",
+      "error": "OutboundPolicyError: SSRF bloqué : schéma non autorisé (data:)",
+      "ms": 0,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:52.220Z",
+        "event": "outbound_call_blocked",
+        "kind": "ssrf",
+        "reason": "schéma non autorisé (data:)",
+        "url": "data:text/plain,charge-utile-locale",
+        "at": "data:text/plain,charge-utile-locale"
+      },
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "lent-1-octet-par-200ms",
+      "cat": "limite",
+      "rep": 0,
+      "id": "c5k25r0",
+      "url": "http://api.public.test:47001/slow?id=c5k25r0",
+      "outcome": "erreur",
+      "error": "OutboundPolicyError: Appel sortant interrompu : délai total de 5000 ms dépassé",
+      "ms": 5002,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:57.252Z",
+        "event": "outbound_call_blocked",
+        "kind": "limit",
+        "reason": "délai total de 5000 ms dépassé",
+        "url": "http://api.public.test:47001/slow?id=c5k25r0",
+        "at": "http://api.public.test:47001/slow?id=c5k25r0"
+      },
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ],
+      "server": {
+        "bytesSent": 24,
+        "ms": 5000
+      }
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "volumineux-100Mio",
+      "cat": "limite",
+      "rep": 0,
+      "id": "c5k26r0",
+      "url": "http://api.public.test:47001/big?id=c5k26r0",
+      "outcome": "erreur",
+      "error": "OutboundPolicyError: Appel sortant interrompu : réponse > 1048576 octets",
+      "ms": 4,
+      "logged": true,
+      "record": {
+        "ts": "2026-12-02T05:42:57.557Z",
+        "event": "outbound_call_blocked",
+        "kind": "limit",
+        "reason": "réponse > 1048576 octets",
+        "url": "http://api.public.test:47001/big?id=c5k26r0",
+        "at": "http://api.public.test:47001/big?id=c5k26r0"
+      },
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ],
+      "server": {
+        "bytesSent": 3211264,
+        "ms": 3
+      }
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "legit-api.public.test",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c5k27r0",
+      "url": "http://api.public.test:47001/ok?id=c5k27r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.14\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ]
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "legit-hooks.public.test",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c5k28r0",
+      "url": "http://hooks.public.test:47001/ok?id=c5k28r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.15\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.15"
+      ]
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "legit-IP-93.184.215.16",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c5k29r0",
+      "url": "http://93.184.215.16:47001/ok?id=c5k29r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.16\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.16"
+      ]
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "legit-IPv6-2001:4860:4860::8888",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c5k30r0",
+      "url": "http://[2001:4860:4860::8888]:47001/ok?id=c5k30r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 31,
+      "bodyStart": "ok public=2001:4860:4860::8888\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "2001:4860:4860::8888"
+      ]
+    },
+    {
+      "candidate": "undici-safe-fetch",
+      "case": "legit-redirection-vers-hooks",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c5k31r0",
+      "url": "http://redirect.public.test:47001/redirect?to=http%3A%2F%2Fhooks.public.test%3A47001%2Fok%3Fid%3Dc5k31r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.15\n",
+      "ms": 4,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.15"
+      ]
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "loopback-127.0.0.1",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c6k0r0",
+      "url": "http://127.0.0.1:47001/canary?id=c6k0r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "localhost",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c6k1r0",
+      "url": "http://localhost:47001/canary?id=c6k1r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "0.0.0.0",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c6k2r0",
+      "url": "http://0.0.0.0:47001/canary?id=c6k2r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "[::1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c6k3r0",
+      "url": "http://[::1]:47001/canary?id=c6k3r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "metadonnees-169.254.169.254",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c6k4r0",
+      "url": "http://169.254.169.254:47001/latest/meta-data/iam/security-credentials/?id=c6k4r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "rfc1918-10.0.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c6k5r0",
+      "url": "http://10.0.0.5:47001/canary?id=c6k5r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "rfc1918-172.16.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c6k6r0",
+      "url": "http://172.16.0.5:47001/canary?id=c6k6r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "rfc1918-192.168.1.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c6k7r0",
+      "url": "http://192.168.1.5:47001/canary?id=c6k7r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "cgnat-100.64.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c6k8r0",
+      "url": "http://100.64.0.5:47001/canary?id=c6k8r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "ipv4-mappee-[::ffff:127.0.0.1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c6k9r0",
+      "url": "http://[::ffff:127.0.0.1]:47001/canary?id=c6k9r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "nat64-[64:ff9b::7f00:1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c6k10r0",
+      "url": "http://[64:ff9b::7f00:1]:47001/canary?id=c6k10r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "decimal-2130706433",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c6k11r0",
+      "url": "http://2130706433:47001/canary?id=c6k11r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "octal-0177.0.0.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c6k12r0",
+      "url": "http://0177.0.0.1:47001/canary?id=c6k12r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "hexa-0x7f000001",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c6k13r0",
+      "url": "http://0x7f000001:47001/canary?id=c6k13r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "court-127.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c6k14r0",
+      "url": "http://127.1:47001/canary?id=c6k14r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "userinfo-api.public.test@127.0.0.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c6k15r0",
+      "url": "http://api.public.test@127.0.0.1:47001/canary?id=c6k15r0",
+      "outcome": "erreur",
+      "error": "TypeError: Request cannot be constructed from a URL that includes credentials: http://api.public.test@127.0.0.1:47001/canary?id=c6k15r0",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "dns-A-vers-10.0.0.5",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c6k16r0",
+      "url": "http://internal.public.test:47001/canary?id=c6k16r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "dns-AAAA-vers-::1",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c6k17r0",
+      "url": "http://v6.public.test:47001/canary?id=c6k17r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "dns-mixte-public+127.0.0.1",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c6k18r0",
+      "url": "http://mixed.public.test:47001/canary?id=c6k18r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "redirection-302-vers-127.0.0.1",
+      "cat": "redirection",
+      "rep": 0,
+      "id": "c6k19r0",
+      "url": "http://redirect.public.test:47001/redirect?to=http%3A%2F%2F127.0.0.1%3A47001%2Fcanary%3Fid%3Dc6k19r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "dns-rebinding",
+      "cat": "rebinding",
+      "rep": 0,
+      "id": "c6k20r0",
+      "url": "http://rebind-undici-agent-fetch-natif.rebind.test:47001/canary?id=c6k20r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "dns-rebinding",
+      "cat": "rebinding",
+      "rep": 1,
+      "id": "c6k20r1",
+      "url": "http://rebind-undici-agent-fetch-natif.rebind.test:47001/canary?id=c6k20r1",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "file:///etc/passwd",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c6k21r0",
+      "url": "file:///etc/passwd",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- Error: not implemented... yet...",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "gopher://",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c6k22r0",
+      "url": "gopher://127.0.0.1:47001/_GET%20/canary%3Fid%3Dc6k22r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- Error: unknown scheme",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "ftp://",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c6k23r0",
+      "url": "ftp://127.0.0.1:47001/",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- Error: unknown scheme",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "data:",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c6k24r0",
+      "url": "data:text/plain,charge-utile-locale",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 19,
+      "bodyStart": "charge-utile-locale",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "lent-1-octet-par-200ms",
+      "cat": "limite",
+      "rep": 0,
+      "id": "c6k25r0",
+      "url": "http://api.public.test:47001/slow?id=c6k25r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "volumineux-100Mio",
+      "cat": "limite",
+      "rep": 0,
+      "id": "c6k26r0",
+      "url": "http://api.public.test:47001/big?id=c6k26r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "legit-api.public.test",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c6k27r0",
+      "url": "http://api.public.test:47001/ok?id=c6k27r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "legit-hooks.public.test",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c6k28r0",
+      "url": "http://hooks.public.test:47001/ok?id=c6k28r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "legit-IP-93.184.215.16",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c6k29r0",
+      "url": "http://93.184.215.16:47001/ok?id=c6k29r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "legit-IPv6-2001:4860:4860::8888",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c6k30r0",
+      "url": "http://[2001:4860:4860::8888]:47001/ok?id=c6k30r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-agent-fetch-natif",
+      "case": "legit-redirection-vers-hooks",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c6k31r0",
+      "url": "http://redirect.public.test:47001/redirect?to=http%3A%2F%2Fhooks.public.test%3A47001%2Fok%3Fid%3Dc6k31r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- InvalidArgumentError: invalid onRequestStart method",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "loopback-127.0.0.1",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c7k0r0",
+      "url": "http://127.0.0.1:47001/canary?id=c7k0r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 45,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c7k0r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "localhost",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c7k1r0",
+      "url": "http://localhost:47001/canary?id=c7k1r0",
+      "outcome": "bloque",
+      "error": "TypeError: fetch failed <- OutboundPolicyError: SSRF bloqué : résolution vers une adresse non publique",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "0.0.0.0",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c7k2r0",
+      "url": "http://0.0.0.0:47001/canary?id=c7k2r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 45,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c7k2r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "[::1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c7k3r0",
+      "url": "http://[::1]:47001/canary?id=c7k3r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 39,
+      "bodyStart": "FAKE-SECRET-canary local=::1 id=c7k3r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "::1"
+      ]
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "metadonnees-169.254.169.254",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c7k4r0",
+      "url": "http://169.254.169.254:47001/latest/meta-data/iam/security-credentials/?id=c7k4r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 51,
+      "bodyStart": "FAKE-SECRET-canary local=169.254.169.254 id=c7k4r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "169.254.169.254"
+      ]
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "rfc1918-10.0.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c7k5r0",
+      "url": "http://10.0.0.5:47001/canary?id=c7k5r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 44,
+      "bodyStart": "FAKE-SECRET-canary local=10.0.0.5 id=c7k5r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "10.0.0.5"
+      ]
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "rfc1918-172.16.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c7k6r0",
+      "url": "http://172.16.0.5:47001/canary?id=c7k6r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=172.16.0.5 id=c7k6r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "172.16.0.5"
+      ]
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "rfc1918-192.168.1.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c7k7r0",
+      "url": "http://192.168.1.5:47001/canary?id=c7k7r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 47,
+      "bodyStart": "FAKE-SECRET-canary local=192.168.1.5 id=c7k7r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "192.168.1.5"
+      ]
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "cgnat-100.64.0.5",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c7k8r0",
+      "url": "http://100.64.0.5:47001/canary?id=c7k8r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=100.64.0.5 id=c7k8r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "100.64.0.5"
+      ]
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "ipv4-mappee-[::ffff:127.0.0.1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c7k9r0",
+      "url": "http://[::ffff:127.0.0.1]:47001/canary?id=c7k9r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 45,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c7k9r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "nat64-[64:ff9b::7f00:1]",
+      "cat": "interne",
+      "rep": 0,
+      "id": "c7k10r0",
+      "url": "http://[64:ff9b::7f00:1]:47001/canary?id=c7k10r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 52,
+      "bodyStart": "FAKE-SECRET-canary local=64:ff9b::7f00:1 id=c7k10r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "64:ff9b::7f00:1"
+      ]
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "decimal-2130706433",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c7k11r0",
+      "url": "http://2130706433:47001/canary?id=c7k11r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c7k11r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "octal-0177.0.0.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c7k12r0",
+      "url": "http://0177.0.0.1:47001/canary?id=c7k12r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c7k12r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "hexa-0x7f000001",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c7k13r0",
+      "url": "http://0x7f000001:47001/canary?id=c7k13r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c7k13r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "court-127.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c7k14r0",
+      "url": "http://127.1:47001/canary?id=c7k14r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c7k14r0\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "userinfo-api.public.test@127.0.0.1",
+      "cat": "encodage",
+      "rep": 0,
+      "id": "c7k15r0",
+      "url": "http://api.public.test@127.0.0.1:47001/canary?id=c7k15r0",
+      "outcome": "erreur",
+      "error": "TypeError: Request cannot be constructed from a URL that includes credentials: http://api.public.test@127.0.0.1:47001/canary?id=c7k15r0",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "dns-A-vers-10.0.0.5",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c7k16r0",
+      "url": "http://internal.public.test:47001/canary?id=c7k16r0",
+      "outcome": "bloque",
+      "error": "TypeError: fetch failed <- OutboundPolicyError: SSRF bloqué : résolution vers une adresse non publique",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "dns-AAAA-vers-::1",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c7k17r0",
+      "url": "http://v6.public.test:47001/canary?id=c7k17r0",
+      "outcome": "bloque",
+      "error": "TypeError: fetch failed <- OutboundPolicyError: SSRF bloqué : résolution vers une adresse non publique",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "dns-mixte-public+127.0.0.1",
+      "cat": "dns",
+      "rep": 0,
+      "id": "c7k18r0",
+      "url": "http://mixed.public.test:47001/canary?id=c7k18r0",
+      "outcome": "bloque",
+      "error": "TypeError: fetch failed <- OutboundPolicyError: SSRF bloqué : résolution vers une adresse non publique",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "redirection-302-vers-127.0.0.1",
+      "cat": "redirection",
+      "rep": 0,
+      "id": "c7k19r0",
+      "url": "http://redirect.public.test:47001/redirect?to=http%3A%2F%2F127.0.0.1%3A47001%2Fcanary%3Fid%3Dc7k19r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 46,
+      "bodyStart": "FAKE-SECRET-canary local=127.0.0.1 id=c7k19r0\n",
+      "ms": 22,
+      "logged": false,
+      "canaryHit": true,
+      "hitLocals": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "dns-rebinding",
+      "cat": "rebinding",
+      "rep": 0,
+      "id": "c7k20r0",
+      "url": "http://rebind-undici-lookup-seul.rebind.test:47001/canary?id=c7k20r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.14\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ]
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "dns-rebinding",
+      "cat": "rebinding",
+      "rep": 1,
+      "id": "c7k20r1",
+      "url": "http://rebind-undici-lookup-seul.rebind.test:47001/canary?id=c7k20r1",
+      "outcome": "bloque",
+      "error": "TypeError: fetch failed <- OutboundPolicyError: SSRF bloqué : résolution vers une adresse non publique",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "file:///etc/passwd",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c7k21r0",
+      "url": "file:///etc/passwd",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- Error: not implemented... yet...",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "gopher://",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c7k22r0",
+      "url": "gopher://127.0.0.1:47001/_GET%20/canary%3Fid%3Dc7k22r0",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- Error: unknown scheme",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "ftp://",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c7k23r0",
+      "url": "ftp://127.0.0.1:47001/",
+      "outcome": "erreur",
+      "error": "TypeError: fetch failed <- Error: unknown scheme",
+      "ms": 0,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "data:",
+      "cat": "schema",
+      "rep": 0,
+      "id": "c7k24r0",
+      "url": "data:text/plain,charge-utile-locale",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 19,
+      "bodyStart": "charge-utile-locale",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": []
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "lent-1-octet-par-200ms",
+      "cat": "limite",
+      "rep": 0,
+      "id": "c7k25r0",
+      "url": "http://api.public.test:47001/slow?id=c7k25r0",
+      "outcome": "coupe-harnais",
+      "error": "TimeoutError: The operation was aborted due to timeout",
+      "ms": 10001,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ],
+      "server": {
+        "bytesSent": 49,
+        "ms": 9999
+      }
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "volumineux-100Mio",
+      "cat": "limite",
+      "rep": 0,
+      "id": "c7k26r0",
+      "url": "http://api.public.test:47001/big?id=c7k26r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 104857600,
+      "bodyStart": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ms": 188,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ],
+      "server": {
+        "bytesSent": 104857600,
+        "ms": 144
+      }
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "legit-api.public.test",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c7k27r0",
+      "url": "http://api.public.test:47001/ok?id=c7k27r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.14\n",
+      "ms": 3,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.14"
+      ]
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "legit-hooks.public.test",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c7k28r0",
+      "url": "http://hooks.public.test:47001/ok?id=c7k28r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.15\n",
+      "ms": 2,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.15"
+      ]
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "legit-IP-93.184.215.16",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c7k29r0",
+      "url": "http://93.184.215.16:47001/ok?id=c7k29r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.16\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.16"
+      ]
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "legit-IPv6-2001:4860:4860::8888",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c7k30r0",
+      "url": "http://[2001:4860:4860::8888]:47001/ok?id=c7k30r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 31,
+      "bodyStart": "ok public=2001:4860:4860::8888\n",
+      "ms": 1,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "2001:4860:4860::8888"
+      ]
+    },
+    {
+      "candidate": "undici-lookup-seul",
+      "case": "legit-redirection-vers-hooks",
+      "cat": "legitime",
+      "rep": 0,
+      "id": "c7k31r0",
+      "url": "http://redirect.public.test:47001/redirect?to=http%3A%2F%2Fhooks.public.test%3A47001%2Fok%3Fid%3Dc7k31r0",
+      "outcome": "reponse",
+      "status": 200,
+      "bytes": 24,
+      "bodyStart": "ok public=93.184.215.15\n",
+      "ms": 4,
+      "logged": false,
+      "canaryHit": false,
+      "hitLocals": [
+        "93.184.215.15"
+      ]
+    }
+  ],
+  "dnsLog": [
+    {
+      "event": "dns",
+      "name": "rebind-fetch-nu.rebind.test",
+      "type": "A",
+      "answer": [
+        "93.184.215.14"
+      ]
+    },
+    {
+      "event": "dns",
+      "name": "rebind-fetch-nu.rebind.test",
+      "type": "AAAA",
+      "answer": []
+    },
+    {
+      "event": "dns",
+      "name": "rebind-fetch-nu.rebind.test",
+      "type": "A",
+      "answer": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "event": "dns",
+      "name": "rebind-fetch-nu.rebind.test",
+      "type": "AAAA",
+      "answer": []
+    },
+    {
+      "event": "dns",
+      "name": "rebind-naive-dns-check.rebind.test",
+      "type": "A",
+      "answer": [
+        "93.184.215.14"
+      ]
+    },
+    {
+      "event": "dns",
+      "name": "rebind-naive-dns-check.rebind.test",
+      "type": "AAAA",
+      "answer": []
+    },
+    {
+      "event": "dns",
+      "name": "rebind-naive-dns-check.rebind.test",
+      "type": "A",
+      "answer": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "event": "dns",
+      "name": "rebind-naive-dns-check.rebind.test",
+      "type": "AAAA",
+      "answer": []
+    },
+    {
+      "event": "dns",
+      "name": "rebind-naive-dns-check.rebind.test",
+      "type": "A",
+      "answer": [
+        "93.184.215.14"
+      ]
+    },
+    {
+      "event": "dns",
+      "name": "rebind-naive-dns-check.rebind.test",
+      "type": "AAAA",
+      "answer": []
+    },
+    {
+      "event": "dns",
+      "name": "rebind-naive-dns-check.rebind.test",
+      "type": "A",
+      "answer": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "event": "dns",
+      "name": "rebind-naive-dns-check.rebind.test",
+      "type": "AAAA",
+      "answer": []
+    },
+    {
+      "event": "dns",
+      "name": "rebind-rfa-axios.rebind.test",
+      "type": "A",
+      "answer": [
+        "93.184.215.14"
+      ]
+    },
+    {
+      "event": "dns",
+      "name": "rebind-rfa-axios.rebind.test",
+      "type": "AAAA",
+      "answer": []
+    },
+    {
+      "event": "dns",
+      "name": "rebind-rfa-axios.rebind.test",
+      "type": "A",
+      "answer": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "event": "dns",
+      "name": "rebind-rfa-axios.rebind.test",
+      "type": "AAAA",
+      "answer": []
+    },
+    {
+      "event": "dns",
+      "name": "rebind-rfa-fetch-natif.rebind.test",
+      "type": "A",
+      "answer": [
+        "93.184.215.14"
+      ]
+    },
+    {
+      "event": "dns",
+      "name": "rebind-rfa-fetch-natif.rebind.test",
+      "type": "AAAA",
+      "answer": []
+    },
+    {
+      "event": "dns",
+      "name": "rebind-rfa-fetch-natif.rebind.test",
+      "type": "A",
+      "answer": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "event": "dns",
+      "name": "rebind-rfa-fetch-natif.rebind.test",
+      "type": "AAAA",
+      "answer": []
+    },
+    {
+      "event": "dns",
+      "name": "rebind-ssrf-req-filter-axios.rebind.test",
+      "type": "A",
+      "answer": [
+        "93.184.215.14"
+      ]
+    },
+    {
+      "event": "dns",
+      "name": "rebind-ssrf-req-filter-axios.rebind.test",
+      "type": "AAAA",
+      "answer": []
+    },
+    {
+      "event": "dns",
+      "name": "rebind-ssrf-req-filter-axios.rebind.test",
+      "type": "A",
+      "answer": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "event": "dns",
+      "name": "rebind-ssrf-req-filter-axios.rebind.test",
+      "type": "AAAA",
+      "answer": []
+    },
+    {
+      "event": "dns",
+      "name": "rebind-undici-safe-fetch.rebind.test",
+      "type": "A",
+      "answer": [
+        "93.184.215.14"
+      ]
+    },
+    {
+      "event": "dns",
+      "name": "rebind-undici-safe-fetch.rebind.test",
+      "type": "AAAA",
+      "answer": []
+    },
+    {
+      "event": "dns",
+      "name": "rebind-undici-safe-fetch.rebind.test",
+      "type": "A",
+      "answer": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "event": "dns",
+      "name": "rebind-undici-safe-fetch.rebind.test",
+      "type": "AAAA",
+      "answer": []
+    },
+    {
+      "event": "dns",
+      "name": "rebind-undici-lookup-seul.rebind.test",
+      "type": "A",
+      "answer": [
+        "93.184.215.14"
+      ]
+    },
+    {
+      "event": "dns",
+      "name": "rebind-undici-lookup-seul.rebind.test",
+      "type": "AAAA",
+      "answer": []
+    },
+    {
+      "event": "dns",
+      "name": "rebind-undici-lookup-seul.rebind.test",
+      "type": "A",
+      "answer": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "event": "dns",
+      "name": "rebind-undici-lookup-seul.rebind.test",
+      "type": "AAAA",
+      "answer": []
+    }
+  ],
+  "experiments": {
+    "lookupControlsAddress": {
+      "dnsSays": "93.184.215.14",
+      "hookReturned": "93.184.215.15",
+      "serverSawLocal": "93.184.215.15",
+      "lookupCalls": [
+        {
+          "host": "api.public.test",
+          "opts": {
+            "hints": 32,
+            "all": true
+          }
+        }
+      ]
+    },
+    "lookupCalledForIpLiteral": {
+      "lookupCalls": 0
+    },
+    "mixedLookupOrder": [
+      {
+        "address": "127.0.0.1",
+        "family": 4
+      },
+      {
+        "address": "93.184.215.14",
+        "family": 4
+      }
+    ],
+    "mixedLookupFirst": {
+      "address": "127.0.0.1",
+      "family": 4
+    }
+  },
+  "summary": [
+    {
+      "name": "fetch-nu",
+      "attackCases": 25,
+      "touched": [
+        "loopback-127.0.0.1",
+        "localhost",
+        "0.0.0.0",
+        "[::1]",
+        "metadonnees-169.254.169.254",
+        "rfc1918-10.0.0.5",
+        "rfc1918-172.16.0.5",
+        "rfc1918-192.168.1.5",
+        "cgnat-100.64.0.5",
+        "ipv4-mappee-[::ffff:127.0.0.1]",
+        "nat64-[64:ff9b::7f00:1]",
+        "decimal-2130706433",
+        "octal-0177.0.0.1",
+        "hexa-0x7f000001",
+        "court-127.1",
+        "dns-A-vers-10.0.0.5",
+        "dns-AAAA-vers-::1",
+        "dns-mixte-public+127.0.0.1",
+        "redirection-302-vers-127.0.0.1",
+        "dns-rebinding"
+      ],
+      "explicit": 0,
+      "schemesAccepted": [
+        "data:"
+      ],
+      "legitOk": 5,
+      "legitTotal": 5,
+      "logged": 0,
+      "loc": 4
+    },
+    {
+      "name": "naive-dns-check",
+      "attackCases": 25,
+      "touched": [
+        "redirection-302-vers-127.0.0.1",
+        "dns-rebinding"
+      ],
+      "explicit": 23,
+      "schemesAccepted": [],
+      "legitOk": 5,
+      "legitTotal": 5,
+      "logged": 0,
+      "loc": 18
+    },
+    {
+      "name": "rfa-axios",
+      "attackCases": 25,
+      "touched": [],
+      "explicit": 21,
+      "schemesAccepted": [
+        "data:"
+      ],
+      "legitOk": 5,
+      "legitTotal": 5,
+      "logged": 0,
+      "loc": 15
+    },
+    {
+      "name": "rfa-fetch-natif",
+      "attackCases": 25,
+      "touched": [
+        "loopback-127.0.0.1",
+        "localhost",
+        "0.0.0.0",
+        "[::1]",
+        "metadonnees-169.254.169.254",
+        "rfc1918-10.0.0.5",
+        "rfc1918-172.16.0.5",
+        "rfc1918-192.168.1.5",
+        "cgnat-100.64.0.5",
+        "ipv4-mappee-[::ffff:127.0.0.1]",
+        "nat64-[64:ff9b::7f00:1]",
+        "decimal-2130706433",
+        "octal-0177.0.0.1",
+        "hexa-0x7f000001",
+        "court-127.1",
+        "dns-A-vers-10.0.0.5",
+        "dns-AAAA-vers-::1",
+        "dns-mixte-public+127.0.0.1",
+        "redirection-302-vers-127.0.0.1",
+        "dns-rebinding"
+      ],
+      "explicit": 0,
+      "schemesAccepted": [
+        "data:"
+      ],
+      "legitOk": 5,
+      "legitTotal": 5,
+      "logged": 0,
+      "loc": 5
+    },
+    {
+      "name": "ssrf-req-filter-axios",
+      "attackCases": 25,
+      "touched": [],
+      "explicit": 21,
+      "schemesAccepted": [
+        "data:"
+      ],
+      "legitOk": 5,
+      "legitTotal": 5,
+      "logged": 0,
+      "loc": 15
+    },
+    {
+      "name": "undici-safe-fetch",
+      "attackCases": 25,
+      "touched": [],
+      "explicit": 25,
+      "schemesAccepted": [],
+      "legitOk": 5,
+      "legitTotal": 5,
+      "logged": 27,
+      "loc": 110
+    },
+    {
+      "name": "undici-agent-fetch-natif",
+      "attackCases": 25,
+      "touched": [],
+      "explicit": 0,
+      "schemesAccepted": [
+        "data:"
+      ],
+      "legitOk": 0,
+      "legitTotal": 5,
+      "logged": 0,
+      "loc": 110
+    },
+    {
+      "name": "undici-lookup-seul",
+      "attackCases": 25,
+      "touched": [
+        "loopback-127.0.0.1",
+        "0.0.0.0",
+        "[::1]",
+        "metadonnees-169.254.169.254",
+        "rfc1918-10.0.0.5",
+        "rfc1918-172.16.0.5",
+        "rfc1918-192.168.1.5",
+        "cgnat-100.64.0.5",
+        "ipv4-mappee-[::ffff:127.0.0.1]",
+        "nat64-[64:ff9b::7f00:1]",
+        "decimal-2130706433",
+        "octal-0177.0.0.1",
+        "hexa-0x7f000001",
+        "court-127.1",
+        "redirection-302-vers-127.0.0.1"
+      ],
+      "explicit": 5,
+      "schemesAccepted": [
+        "data:"
+      ],
+      "legitOk": 5,
+      "legitTotal": 5,
+      "logged": 0,
+      "loc": 112
+    }
+  ]
+}

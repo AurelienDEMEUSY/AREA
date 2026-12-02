@@ -1,12 +1,12 @@
 {
   "meta": {
-    "date": "2026-12-02T00:21:33.259Z",
+    "date": "2026-12-02T05:11:59.848Z",
     "node": "v24.22.3",
     "postgres": "18.7 (Debian 18.7-1.pgdg13+5)",
     "params": {
-      "KEYS": 10,
+      "KEYS": 100,
       "PAR": 50,
-      "RUNS": 1,
+      "RUNS": 3,
       "N_INSERT": 10000,
       "BATCH": 100,
       "N_SELECT": 10000,
@@ -32,86 +32,38 @@
     }
   },
   "orms": {
-    "prisma": {
+    "raw": {
       "dedup": {
-        "upsert": {
-          "correct": false,
-          "canTellWinner": false,
-          "totalErrors": 490,
-          "runs": [
-            {
-              "ms": 1885,
-              "winners": 0,
-              "losers": 0,
-              "unknownOutcome": 10,
-              "keysWithSeveralWinners": 0,
-              "rowsInTable": 10,
-              "errors": {
-                "P2002 Invalid `prisma.hookEvent.upsert()` invocation: | Unique constraint failed on the constraint: `hook_events_dedup_key_key`": 490
-              }
-            }
-          ]
-        },
-        "upsert_nonEmptyUpdate": {
-          "correct": true,
-          "canTellWinner": false,
-          "totalErrors": 0,
-          "runs": [
-            {
-              "ms": 17686,
-              "winners": 0,
-              "losers": 0,
-              "unknownOutcome": 500,
-              "keysWithSeveralWinners": 0,
-              "rowsInTable": 10,
-              "errors": {}
-            }
-          ]
-        },
-        "create_catch_P2002": {
+        "on_conflict_do_nothing_returning": {
           "correct": true,
           "canTellWinner": true,
           "totalErrors": 0,
           "runs": [
             {
-              "ms": 874,
-              "winners": 10,
-              "losers": 490,
+              "ms": 388,
+              "winners": 100,
+              "losers": 4900,
               "unknownOutcome": 0,
               "keysWithSeveralWinners": 0,
-              "rowsInTable": 10,
+              "rowsInTable": 100,
               "errors": {}
-            }
-          ]
-        },
-        "createManyAndReturn_skipDuplicates": {
-          "correct": true,
-          "canTellWinner": true,
-          "totalErrors": 0,
-          "runs": [
+            },
             {
-              "ms": 509,
-              "winners": 10,
-              "losers": 490,
+              "ms": 335,
+              "winners": 100,
+              "losers": 4900,
               "unknownOutcome": 0,
               "keysWithSeveralWinners": 0,
-              "rowsInTable": 10,
+              "rowsInTable": 100,
               "errors": {}
-            }
-          ]
-        },
-        "queryRaw_on_conflict": {
-          "correct": true,
-          "canTellWinner": true,
-          "totalErrors": 0,
-          "runs": [
+            },
             {
-              "ms": 436,
-              "winners": 10,
-              "losers": 490,
+              "ms": 306,
+              "winners": 100,
+              "losers": 4900,
               "unknownOutcome": 0,
               "keysWithSeveralWinners": 0,
-              "rowsInTable": 10,
+              "rowsInTable": 100,
               "errors": {}
             }
           ]
@@ -129,14 +81,324 @@
         }
       },
       "bench": {
-        "insertRowsPerSec": 1934,
-        "selectByPkPerSec": 2071,
-        "jsonFilterPerSec": 183,
+        "insertRowsPerSec": 37553,
+        "selectByPkPerSec": 25855,
+        "jsonFilterPerSec": 13032,
         "runs": [
           {
-            "insertRowsPerSec": 1934,
-            "selectByPkPerSec": 2071,
-            "jsonFilterPerSec": 183
+            "insertRowsPerSec": 37553,
+            "selectByPkPerSec": 21537,
+            "jsonFilterPerSec": 12103
+          },
+          {
+            "insertRowsPerSec": 34062,
+            "selectByPkPerSec": 25855,
+            "jsonFilterPerSec": 13032
+          },
+          {
+            "insertRowsPerSec": 43445,
+            "selectByPkPerSec": 26211,
+            "jsonFilterPerSec": 13318
+          }
+        ]
+      },
+      "json": {
+        "api": "SQL brut : config @> $1::jsonb",
+        "rowsReturned": 10,
+        "expectedRows": 10,
+        "sql": "SELECT id, workflow_id, kind, config FROM nodes WHERE config @> $1::jsonb",
+        "indexUsed": true,
+        "plan": "Bitmap Heap Scan on nodes  (cost=12.81..16.82 rows=1 width=138)\n  Recheck Cond: (config @> '{\"trigger\": {\"repo\": \"org/repo-42\"}}'::jsonb)\n  ->  Bitmap Index Scan on nodes_cfg_gin  (cost=0.00..12.81 rows=1 width=0)\n        Index Cond: (config @> '{\"trigger\": {\"repo\": \"org/repo-42\"}}'::jsonb)"
+      }
+    },
+    "drizzle": {
+      "dedup": {
+        "onConflictDoNothing_returning": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 320,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 298,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 297,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            }
+          ]
+        }
+      },
+      "enqueue": {
+        "pass": true,
+        "rolledBack": {
+          "events": 0,
+          "jobs": 0
+        },
+        "committed": {
+          "events": 1,
+          "jobs": 1
+        }
+      },
+      "bench": {
+        "insertRowsPerSec": 31326,
+        "selectByPkPerSec": 15460,
+        "jsonFilterPerSec": 9584,
+        "runs": [
+          {
+            "insertRowsPerSec": 31326,
+            "selectByPkPerSec": 13064,
+            "jsonFilterPerSec": 9828
+          },
+          {
+            "insertRowsPerSec": 31020,
+            "selectByPkPerSec": 15460,
+            "jsonFilterPerSec": 9584
+          },
+          {
+            "insertRowsPerSec": 31707,
+            "selectByPkPerSec": 16298,
+            "jsonFilterPerSec": 9416
+          }
+        ]
+      },
+      "json": {
+        "api": "sql`${nodes.config} @> ${json}::jsonb` (pas d'opérateur JSON typé)",
+        "rowsReturned": 10,
+        "expectedRows": 10,
+        "sql": "select \"id\", \"workflow_id\", \"kind\", \"config\" from \"nodes\" where \"nodes\".\"config\" @> $1::jsonb",
+        "indexUsed": true,
+        "plan": "Bitmap Heap Scan on nodes  (cost=12.81..16.82 rows=1 width=138)\n  Recheck Cond: (config @> '{\"trigger\": {\"repo\": \"org/repo-42\"}}'::jsonb)\n  ->  Bitmap Index Scan on nodes_cfg_gin  (cost=0.00..12.81 rows=1 width=0)\n        Index Cond: (config @> '{\"trigger\": {\"repo\": \"org/repo-42\"}}'::jsonb)"
+      }
+    },
+    "prisma": {
+      "dedup": {
+        "upsert": {
+          "correct": false,
+          "canTellWinner": false,
+          "totalErrors": 14660,
+          "runs": [
+            {
+              "ms": 1121,
+              "winners": 0,
+              "losers": 0,
+              "unknownOutcome": 140,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {
+                "P2002 Invalid `prisma.hookEvent.upsert()` invocation: | Unique constraint failed on the constraint: `hook_events_dedup_key_key`": 4860
+              }
+            },
+            {
+              "ms": 1052,
+              "winners": 0,
+              "losers": 0,
+              "unknownOutcome": 100,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {
+                "P2002 Invalid `prisma.hookEvent.upsert()` invocation: | Unique constraint failed on the constraint: `hook_events_dedup_key_key`": 4900
+              }
+            },
+            {
+              "ms": 1022,
+              "winners": 0,
+              "losers": 0,
+              "unknownOutcome": 100,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {
+                "P2002 Invalid `prisma.hookEvent.upsert()` invocation: | Unique constraint failed on the constraint: `hook_events_dedup_key_key`": 4900
+              }
+            }
+          ]
+        },
+        "upsert_nonEmptyUpdate": {
+          "correct": true,
+          "canTellWinner": false,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 2875,
+              "winners": 0,
+              "losers": 0,
+              "unknownOutcome": 5000,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 2812,
+              "winners": 0,
+              "losers": 0,
+              "unknownOutcome": 5000,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 8077,
+              "winners": 0,
+              "losers": 0,
+              "unknownOutcome": 5000,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            }
+          ]
+        },
+        "create_catch_P2002": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 3224,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 3068,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 3020,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            }
+          ]
+        },
+        "createManyAndReturn_skipDuplicates": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 1193,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 1825,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 2704,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            }
+          ]
+        },
+        "queryRaw_on_conflict": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 2513,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 2525,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 2774,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            }
+          ]
+        }
+      },
+      "enqueue": {
+        "pass": true,
+        "rolledBack": {
+          "events": 0,
+          "jobs": 0
+        },
+        "committed": {
+          "events": 1,
+          "jobs": 1
+        }
+      },
+      "bench": {
+        "insertRowsPerSec": 16093,
+        "selectByPkPerSec": 8505,
+        "jsonFilterPerSec": 317,
+        "runs": [
+          {
+            "insertRowsPerSec": 7553,
+            "selectByPkPerSec": 8505,
+            "jsonFilterPerSec": 321
+          },
+          {
+            "insertRowsPerSec": 17085,
+            "selectByPkPerSec": 8738,
+            "jsonFilterPerSec": 317
+          },
+          {
+            "insertRowsPerSec": 16093,
+            "selectByPkPerSec": 7719,
+            "jsonFilterPerSec": 315
           }
         ]
       },
@@ -147,6 +409,526 @@
         "sql": "SELECT \"public\".\"nodes\".\"id\", \"public\".\"nodes\".\"workflow_id\", \"public\".\"nodes\".\"kind\", \"public\".\"nodes\".\"config\" FROM \"public\".\"nodes\" WHERE (\"public\".\"nodes\".\"config\"#>ARRAY[$1, $2]::text[])::jsonb::jsonb = $3 OFFSET $4",
         "indexUsed": false,
         "plan": "Seq Scan on nodes  (cost=0.00..363.00 rows=50 width=138)\n  Filter: ((config #> '{trigger,repo}'::text[]) = '\"org/repo-42\"'::jsonb)"
+      }
+    },
+    "typeorm": {
+      "dedup": {
+        "insert_catch_23505": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 333,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 287,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 290,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            }
+          ]
+        },
+        "upsert_skipUpdateIfNoValuesChanged": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 7391,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 9506,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 14145,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            }
+          ]
+        },
+        "qb_orIgnore_returning": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 792,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 787,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 779,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            }
+          ]
+        }
+      },
+      "enqueue": {
+        "pass": true,
+        "rolledBack": {
+          "events": 0,
+          "jobs": 0
+        },
+        "committed": {
+          "events": 1,
+          "jobs": 1
+        }
+      },
+      "bench": {
+        "insertRowsPerSec": 11313,
+        "selectByPkPerSec": 11932,
+        "jsonFilterPerSec": 6917,
+        "runs": [
+          {
+            "insertRowsPerSec": 17720,
+            "selectByPkPerSec": 10333,
+            "jsonFilterPerSec": 6280
+          },
+          {
+            "insertRowsPerSec": 11313,
+            "selectByPkPerSec": 11932,
+            "jsonFilterPerSec": 8110
+          },
+          {
+            "insertRowsPerSec": 8736,
+            "selectByPkPerSec": 15001,
+            "jsonFilterPerSec": 6917
+          }
+        ]
+      },
+      "json": {
+        "api": "find({ where: { config: JsonContains({ trigger: { repo } }) } })",
+        "rowsReturned": 10,
+        "expectedRows": 10,
+        "sql": "SELECT \"Node\".\"id\" AS \"Node_id\", \"Node\".\"workflow_id\" AS \"Node_workflow_id\", \"Node\".\"kind\" AS \"Node_kind\", \"Node\".\"config\" AS \"Node_config\" FROM \"nodes\" \"Node\" WHERE ((\"Node\".\"config\" ::jsonb @> $1))",
+        "indexUsed": true,
+        "plan": "Bitmap Heap Scan on nodes \"Node\"  (cost=12.81..16.82 rows=1 width=138)\n  Recheck Cond: (config @> '{\"trigger\": {\"repo\": \"org/repo-42\"}}'::jsonb)\n  ->  Bitmap Index Scan on nodes_cfg_gin  (cost=0.00..12.81 rows=1 width=0)\n        Index Cond: (config @> '{\"trigger\": {\"repo\": \"org/repo-42\"}}'::jsonb)"
+      }
+    },
+    "kysely": {
+      "dedup": {
+        "onConflict_doNothing_returning": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 2108,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 2232,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 320,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            }
+          ]
+        }
+      },
+      "enqueue": {
+        "pass": true,
+        "rolledBack": {
+          "events": 0,
+          "jobs": 0
+        },
+        "committed": {
+          "events": 1,
+          "jobs": 1
+        }
+      },
+      "bench": {
+        "insertRowsPerSec": 34979,
+        "selectByPkPerSec": 20488,
+        "jsonFilterPerSec": 10353,
+        "runs": [
+          {
+            "insertRowsPerSec": 34979,
+            "selectByPkPerSec": 19482,
+            "jsonFilterPerSec": 10797
+          },
+          {
+            "insertRowsPerSec": 27558,
+            "selectByPkPerSec": 20488,
+            "jsonFilterPerSec": 10353
+          },
+          {
+            "insertRowsPerSec": 35665,
+            "selectByPkPerSec": 27035,
+            "jsonFilterPerSec": 10162
+          }
+        ]
+      },
+      "json": {
+        "api": "where(sql`config @> ${json}::jsonb`) (pas d'opérateur @> typé)",
+        "rowsReturned": 10,
+        "expectedRows": 10,
+        "sql": "select * from \"nodes\" where config @> $1::jsonb",
+        "indexUsed": true,
+        "plan": "Bitmap Heap Scan on nodes  (cost=12.81..16.82 rows=1 width=138)\n  Recheck Cond: (config @> '{\"trigger\": {\"repo\": \"org/repo-42\"}}'::jsonb)\n  ->  Bitmap Index Scan on nodes_cfg_gin  (cost=0.00..12.81 rows=1 width=0)\n        Index Cond: (config @> '{\"trigger\": {\"repo\": \"org/repo-42\"}}'::jsonb)"
+      }
+    },
+    "mikroorm": {
+      "dedup": {
+        "persist_flush_catch_unique": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 866,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 814,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 761,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            }
+          ]
+        },
+        "em_upsert": {
+          "correct": true,
+          "canTellWinner": false,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 744,
+              "winners": 0,
+              "losers": 0,
+              "unknownOutcome": 5000,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 554,
+              "winners": 0,
+              "losers": 0,
+              "unknownOutcome": 5000,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 601,
+              "winners": 0,
+              "losers": 0,
+              "unknownOutcome": 5000,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            }
+          ]
+        },
+        "qb_insert_onConflict_ignore": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 347,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 442,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 529,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            }
+          ]
+        }
+      },
+      "enqueue": {
+        "pass": true,
+        "rolledBack": {
+          "events": 0,
+          "jobs": 0
+        },
+        "committed": {
+          "events": 1,
+          "jobs": 1
+        }
+      },
+      "bench": {
+        "insertRowsPerSec": 22912,
+        "selectByPkPerSec": 7570,
+        "jsonFilterPerSec": 4311,
+        "runs": [
+          {
+            "insertRowsPerSec": 22912,
+            "selectByPkPerSec": 6740,
+            "jsonFilterPerSec": 3576
+          },
+          {
+            "insertRowsPerSec": 19717,
+            "selectByPkPerSec": 7570,
+            "jsonFilterPerSec": 4478
+          },
+          {
+            "insertRowsPerSec": 23866,
+            "selectByPkPerSec": 8369,
+            "jsonFilterPerSec": 4311
+          }
+        ]
+      },
+      "json": {
+        "api": "em.find(Node, { config: { trigger: { repo } } })",
+        "rowsReturned": 10,
+        "expectedRows": 10,
+        "sql": "select \"n0\".* from \"nodes\" as \"n0\" where \"n0\".\"config\"->'trigger'->>'repo' = 'org/repo-42'",
+        "indexUsed": true,
+        "plan": "Bitmap Heap Scan on nodes n0  (cost=4.36..38.04 rows=10 width=138)\n  Recheck Cond: (((config -> 'trigger'::text) ->> 'repo'::text) = 'org/repo-42'::text)\n  ->  Bitmap Index Scan on nodes_repo_expr  (cost=0.00..4.36 rows=10 width=0)\n        Index Cond: (((config -> 'trigger'::text) ->> 'repo'::text) = 'org/repo-42'::text)"
+      }
+    },
+    "sequelize": {
+      "dedup": {
+        "findOrCreate": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 2755,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 1731,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 1616,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            }
+          ]
+        },
+        "create_catch_unique": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 440,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 441,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 440,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            }
+          ]
+        },
+        "bulkCreate_ignoreDuplicates": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 285,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 466,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 790,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            }
+          ]
+        }
+      },
+      "enqueue": {
+        "pass": true,
+        "rolledBack": {
+          "events": 0,
+          "jobs": 0
+        },
+        "committed": {
+          "events": 1,
+          "jobs": 1
+        }
+      },
+      "bench": {
+        "insertRowsPerSec": 20538,
+        "selectByPkPerSec": 9146,
+        "jsonFilterPerSec": 741,
+        "runs": [
+          {
+            "insertRowsPerSec": 19654,
+            "selectByPkPerSec": 9012,
+            "jsonFilterPerSec": 736
+          },
+          {
+            "insertRowsPerSec": 21048,
+            "selectByPkPerSec": 9146,
+            "jsonFilterPerSec": 778
+          },
+          {
+            "insertRowsPerSec": 20538,
+            "selectByPkPerSec": 13738,
+            "jsonFilterPerSec": 741
+          }
+        ]
+      },
+      "json": {
+        "api": "findAll({ where: { config: { trigger: { repo } } } })",
+        "rowsReturned": 10,
+        "expectedRows": 10,
+        "sql": "SELECT \"id\", \"workflow_id\" AS \"workflowId\", \"kind\", \"config\" FROM \"nodes\" AS \"Node\" WHERE (\"Node\".\"config\"#>>'{trigger,repo}') = 'org/repo-42';",
+        "indexUsed": false,
+        "plan": "Seq Scan on nodes \"Node\"  (cost=0.00..363.00 rows=50 width=138)\n  Filter: ((config #>> '{trigger,repo}'::text[]) = 'org/repo-42'::text)"
       }
     }
   },
@@ -206,9 +988,9 @@
       },
       "coldStart": {
         "runs": 5,
-        "importMsMedian": 18,
-        "initAndFirstQueryMsMedian": 12,
-        "processStartToFirstQueryMsMedian": 64
+        "importMsMedian": 1,
+        "initAndFirstQueryMsMedian": 10,
+        "processStartToFirstQueryMsMedian": 90
       },
       "codegen": "non"
     },
@@ -227,9 +1009,9 @@
       },
       "coldStart": {
         "runs": 5,
-        "importMsMedian": 1167,
-        "initAndFirstQueryMsMedian": 58,
-        "processStartToFirstQueryMsMedian": 1305
+        "importMsMedian": 206,
+        "initAndFirstQueryMsMedian": 12,
+        "processStartToFirstQueryMsMedian": 295
       },
       "codegen": "non"
     },
@@ -249,12 +1031,12 @@
       },
       "coldStart": {
         "runs": 5,
-        "importMsMedian": 190,
-        "initAndFirstQueryMsMedian": 95,
-        "processStartToFirstQueryMsMedian": 356
+        "importMsMedian": 17,
+        "initAndFirstQueryMsMedian": 58,
+        "processStartToFirstQueryMsMedian": 155
       },
       "codegen": "oui (prisma generate)",
-      "codegenMsMedian": 1544,
+      "codegenMsMedian": 584,
       "generatedClientKB": 136
     },
     "typeorm": {
@@ -268,9 +1050,9 @@
       },
       "coldStart": {
         "runs": 5,
-        "importMsMedian": 133,
-        "initAndFirstQueryMsMedian": 33,
-        "processStartToFirstQueryMsMedian": 206
+        "importMsMedian": 56,
+        "initAndFirstQueryMsMedian": 20,
+        "processStartToFirstQueryMsMedian": 155
       },
       "codegen": "non"
     },
@@ -285,9 +1067,9 @@
       },
       "coldStart": {
         "runs": 5,
-        "importMsMedian": 192,
-        "initAndFirstQueryMsMedian": 20,
-        "processStartToFirstQueryMsMedian": 273
+        "importMsMedian": 45,
+        "initAndFirstQueryMsMedian": 13,
+        "processStartToFirstQueryMsMedian": 135
       },
       "codegen": "non"
     },
@@ -302,9 +1084,9 @@
       },
       "coldStart": {
         "runs": 5,
-        "importMsMedian": 196,
-        "initAndFirstQueryMsMedian": 46,
-        "processStartToFirstQueryMsMedian": 271
+        "importMsMedian": 92,
+        "initAndFirstQueryMsMedian": 34,
+        "processStartToFirstQueryMsMedian": 205
       },
       "codegen": "non"
     },
@@ -320,12 +1102,12 @@
       },
       "coldStart": {
         "runs": 5,
-        "importMsMedian": 82,
-        "initAndFirstQueryMsMedian": 39,
-        "processStartToFirstQueryMsMedian": 161
+        "importMsMedian": 50,
+        "initAndFirstQueryMsMedian": 35,
+        "processStartToFirstQueryMsMedian": 166
       },
       "codegen": "non"
     }
   },
-  "tsc": "tsc 7.0.2\nOK : 0 erreur\n"
+  "tsc": "npm notice run npx\nnpm notice run 'tsc' --version\ntsc Version 7.0.2\nnpm notice run npx\nnpm notice run 'tsc' --noEmit -p .\nOK : 0 erreur\n"
 }

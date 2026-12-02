@@ -1,0 +1,3 @@
+2026-12-02 05:58:19.754 P00   INFO: stanza-create command begin 2.60.1: --exec-id=136-fcfee800 --lock-path=/tmp/pgbackrest --log-level-console=info --log-level-file=off --pg1-path=/var/lib/postgresql/18/docker --pg1-socket-path=/var/run/postgresql --repo1-path=/backups/pgbackrest --stanza=area
+2026-12-02 05:58:19.761 P00   INFO: stanza-create for stanza 'area' on repo1
+2026-12-02 05:58:19.764 P00   INFO: stanza-create command end: completed successfully (12ms)

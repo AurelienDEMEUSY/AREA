@@ -1,7 +1,7 @@
 Schemathesis v4.34.4
 ━━━━━━━━━━━━━━━━━━━━
 
- ✅  Loaded specification from http://127.0.0.1:44015/openapi.json (in 1.31s)
+ ✅  Loaded specification from http://127.0.0.1:44015/openapi.json (in 1.00s)
 
      Base URL:         http://127.0.0.1:44015/
      Specification:    Open API 3.1.0
@@ -16,15 +16,15 @@ Schemathesis v4.34.4
 
      ⏭  3 skipped
 
- ❌  Coverage (in 3.34s)
+ ❌  Coverage (in 1.86s)
 
      ✅ 2 passed  ❌ 1 failed
 
- ❌  Fuzzing (in 0.51s)
+ ❌  Fuzzing (in 0.37s)
 
      ✅ 2 passed  ❌ 1 failed
 
- ❌  Stateful (in 1.03s)
+ ❌  Stateful (in 1.07s)
 
      Scenarios:    29
      API Links:    0 covered / 1 selected / 1 total (1 inferred)
@@ -33,7 +33,7 @@ Schemathesis v4.34.4
 
 =================================== FAILURES ===================================
 _______________________________ POST /workflows ________________________________
-1. Test Case ID: qtZmQE
+1. Test Case ID: thfOwM
 
 - ST101 Server error
 
@@ -50,7 +50,7 @@ Reproduce with:
 
     curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "0", "enabled": false}' http://127.0.0.1:44015/workflows
 
-    st replay qtZmQE
+    st replay thfOwM
 
 =================================== WARNINGS ===================================
 
@@ -99,4 +99,4 @@ Reports:
 
 Seed: 42
 
-======================== 2 failures, 1 warning in 5.06s ========================
+======================== 2 failures, 1 warning in 3.45s ========================

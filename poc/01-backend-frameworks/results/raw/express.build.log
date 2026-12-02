@@ -1,0 +1,63 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 636B done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/node:24.23.0-slim
+#2 DONE 0.2s
+
+#3 [build 1/8] FROM docker.io/library/node:24.23.0-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#3 resolve docker.io/library/node:24.23.0-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.1s done
+#3 DONE 0.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 159B done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 33.82kB done
+#5 DONE 0.1s
+
+#6 [stage-1 4/5] COPY --from=build /meta.json /meta.json
+#6 CACHED
+
+#7 [build 4/8] RUN npm ci --legacy-peer-deps --no-audit --no-fund
+#7 CACHED
+
+#8 [build 6/8] RUN npm run build --if-present && npm prune --omit=dev --legacy-peer-deps --no-audit --no-fund
+#8 CACHED
+
+#9 [build 7/8] COPY shared/count-node-deps.mjs /tmp/
+#9 CACHED
+
+#10 [build 8/8] RUN node /tmp/count-node-deps.mjs > /meta.json
+#10 CACHED
+
+#11 [stage-1 3/5] COPY --from=build /app /app
+#11 CACHED
+
+#12 [build 2/8] WORKDIR /app
+#12 CACHED
+
+#13 [build 3/8] COPY candidates/express/package.json candidates/express/package-lock.json ./
+#13 CACHED
+
+#14 [build 5/8] COPY candidates/express/ ./
+#14 CACHED
+
+#15 [stage-1 5/5] COPY shared/about.json ./
+#15 CACHED
+
+#16 exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:d6d9968c0a047399a9eba17018e83c51f0f917f50ca71f64bb3a2bd1e4eb8ce7 0.0s done
+#16 exporting config sha256:22ec8340679f8b0830edd92e84bca25b3ccaf4fa57335c786f7388355ef06e5d 0.0s done
+#16 exporting attestation manifest sha256:cf3a1eb73c3858a8cb5d06d96e5c340c8415d05e70146ad4752585a9a6ed260a
+#16 exporting attestation manifest sha256:cf3a1eb73c3858a8cb5d06d96e5c340c8415d05e70146ad4752585a9a6ed260a 0.1s done
+#16 exporting manifest list sha256:44f55756de57b8a8c27a5f264ffb6261b31d80d80c4035a48f8c408e4f200e54
+#16 exporting manifest list sha256:44f55756de57b8a8c27a5f264ffb6261b31d80d80c4035a48f8c408e4f200e54 0.1s done
+#16 naming to docker.io/library/poc-01-express:latest
+#16 naming to docker.io/library/poc-01-express:latest 0.1s done
+#16 unpacking to docker.io/library/poc-01-express:latest 0.1s done
+#16 DONE 0.6s

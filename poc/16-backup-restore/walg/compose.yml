@@ -1,0 +1,28 @@
+# WAL-G : archivage continu du WAL (wal-push) + sauvegardes de base planifiées par un conteneur cron.
+# Cible : système de fichiers ../backups/walg (dossier de l'hôte). Même principe avec S3/MinIO via WALG_S3_PREFIX.
+name: poc-16-walg
+x-pg: &pg
+  image: poc-16-pg-tools:18.7
+  volumes:
+    - pgdata:/var/lib/postgresql
+    - sock:/var/run/postgresql
+    - ./walg.json:/etc/wal-g/walg.json:ro
+    - ../backups:/backups
+    - ../initdb:/docker-entrypoint-initdb.d:ro
+services:
+  db:
+    <<: *pg
+    build: ../image
+    environment: { POSTGRES_PASSWORD: poc, POSTGRES_DB: area }
+    ports: ["127.0.0.1:48000:5432"]
+    command: [postgres, -c, wal_level=replica, -c, archive_mode=on, -c, "archive_command=wal-g --config /etc/wal-g/walg.json wal-push %p", -c, archive_timeout=20]
+    healthcheck: { test: [CMD, pg_isready, -h, 127.0.0.1, -U, postgres, -d, area], interval: 1s, retries: 300 }
+  cron:
+    <<: *pg
+    depends_on: [db]
+    environment: { CRON_SCHEDULE: "${CRON_SCHEDULE:-0 3 * * *}" }
+    command:
+      - bash
+      - -c
+      - echo "$$CRON_SCHEDULE postgres /usr/local/bin/wal-g --config /etc/wal-g/walg.json backup-push /var/lib/postgresql/18/docker >> /backups/walg-cron.log 2>&1" > /etc/cron.d/backup && exec cron -f
+volumes: { pgdata: {}, sock: {} }

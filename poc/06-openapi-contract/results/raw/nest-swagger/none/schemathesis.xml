@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<testsuites errors="0" failures="2" skipped="0" tests="4" time="10.805307">
-  <testsuite name="schemathesis" hostname="cachyos-x8664" errors="0" failures="2" skipped="0" tests="4" time="10.805307">
-    <testcase name="POST /workflows" time="6.094109">
-      <failure type="failure" message="ST204">1. Test Case ID: NnqSdL
+<testsuites errors="0" failures="2" skipped="0" tests="4" time="3.468255">
+  <testsuite name="schemathesis" hostname="cachyos-x8664" errors="0" failures="2" skipped="0" tests="4" time="3.468255">
+    <testcase name="POST /workflows" time="2.384819">
+      <failure type="failure" message="ST204">1. Test Case ID: aF64sR
 
 - ST204 Wrong response to undeclared method
 
@@ -17,7 +17,7 @@
 Reproduce with:
 
     curl -X TRACE -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "0", "enabled": false}' http://127.0.0.1:44011/workflows</failure>
-      <failure type="failure" message="ST202">1. Test Case ID: aGO4TX
+      <failure type="failure" message="ST202">1. Test Case ID: r43wjp
 
 - ST202 Schema-valid request rejected
 
@@ -33,8 +33,8 @@ Reproduce with:
 
     curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"": null, "enabled": false, "name": "0"}' http://127.0.0.1:44011/workflows</failure>
     </testcase>
-    <testcase name="GET /me" time="0.198308">
-      <failure type="failure" message="ST204">1. Test Case ID: WeDkHp
+    <testcase name="GET /me" time="0.046065">
+      <failure type="failure" message="ST204">1. Test Case ID: 0y4SyE
 
 - ST204 Wrong response to undeclared method
 
@@ -50,7 +50,7 @@ Reproduce with:
 
     curl -X TRACE -H 'Authorization: [Filtered]' http://127.0.0.1:44011/me</failure>
     </testcase>
-    <testcase name="GET /workflows/{id}" time="0.914539" />
-    <testcase name="Stateful tests" time="3.598352" />
+    <testcase name="GET /workflows/{id}" time="0.262576" />
+    <testcase name="Stateful tests" time="0.774795" />
   </testsuite>
 </testsuites>

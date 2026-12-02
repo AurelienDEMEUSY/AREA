@@ -1,0 +1,45 @@
+ Image poc-16-pg-tools:18.7 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 630B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 803B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/postgres:18.7
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [3/4] ADD --checksum=sha256:03ead332e08282be8e57dc10762fd2c418ba6a38262f6e3d096252ef45339fd5     https://github.com/wal-g/wal-g/releases/download/v3.0.10/wal-g-pg-24.04-amd64.tar.gz /tmp/walg.tgz
+#5 DONE 0.0s
+
+#6 [1/4] FROM docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+#6 resolve docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 done
+#6 DONE 0.0s
+
+#7 [3/4] ADD --checksum=sha256:03ead332e08282be8e57dc10762fd2c418ba6a38262f6e3d096252ef45339fd5     https://github.com/wal-g/wal-g/releases/download/v3.0.10/wal-g-pg-24.04-amd64.tar.gz /tmp/walg.tgz
+#7 CACHED
+
+#8 [2/4] RUN apt-get update  && apt-get install -y --no-install-recommends "pgbackrest=2.60.1-*" cron zstd lz4  && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [4/4] RUN mkdir /tmp/walg && tar -xzf /tmp/walg.tgz -C /tmp/walg && mv /tmp/walg/wal-g* /usr/local/bin/wal-g  && rm -rf /tmp/walg /tmp/walg.tgz && wal-g --version && pgbackrest version
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:15e09c4805c0772720ff81369a2db0097b4aa8fc39d62afa6d66baa69a885bd5 done
+#10 exporting config sha256:cef02f4772f71ed09b52ae63b91eb4842b2b513591625202a3ff0e811d794fa6 done
+#10 exporting attestation manifest sha256:51821b1bc6b65cfa47ae84d14980c4f791b22b5073eb5007f2ade39f5558bf5a done
+#10 exporting manifest list sha256:82bb0bc030e37bd44ba0a674a5e82e29f5cce5487fc6194e72887c2bb4591f29 done
+#10 naming to docker.io/library/poc-16-pg-tools:18.7 done
+#10 unpacking to docker.io/library/poc-16-pg-tools:18.7 done
+#10 DONE 0.0s
+
+#11 resolving provenance for metadata file
+#11 DONE 0.0s
+ Image poc-16-pg-tools:18.7 Built 

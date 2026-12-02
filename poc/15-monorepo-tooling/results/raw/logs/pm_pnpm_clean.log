@@ -1,0 +1,83 @@
+=== 06:41:31 install pnpm fresh
+Progress: resolved 0, reused 0, downloaded 1, added 0
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-pnpm/store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 0, reused 0, downloaded 109, added 0
+Downloading expo-file-system@58.0.15: 8.76 MB/8.76 MB, done
+Downloading hermes-compiler@260318099.0.5: 19.35 MB/19.35 MB, done
+Downloading expo-modules-macros@0.33.0: 6.40 MB/6.40 MB, done
+Downloading @expo/modules-macros-linux-x64@0.33.0: 9.09 MB/9.09 MB, done
+Downloading expo-modules-core@58.2.0: 35.56 MB/35.56 MB, done
+Progress: resolved 0, reused 0, downloaded 579, added 0
+Progress: resolved 0, reused 0, downloaded 633, added 0
+Progress: resolved 0, reused 0, downloaded 644, added 0
+Downloading @rolldown/binding-linux-x64-gnu@1.3.4: 9.44 MB/9.44 MB, done
+Progress: resolved 646, reused 0, downloaded 646, added 646, done
+Packages: +646 (100% downloaded)
+↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+
+✗ 2 peer dependencies have issues: @nestjs/common and @nestjs/swagger (see "pnpm peers check")
+· 5 dependencies have newer versions: @react-native-async-storage/async-storage, @types/node, react and 2 more (see "pnpm outdated")
+
+Packages awaiting approval:
+  @scarf/scarf  build
+
+Run "pnpm approve" to review the packages awaiting approval.
+Done in 9.5s using pnpm v12.25.1
+=== 06:41:42 install pnpm fresh
+Progress: resolved 0, reused 0, downloaded 1, added 0
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-pnpm/store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 0, reused 0, downloaded 84, added 0
+Downloading expo-modules-core@58.2.0: 35.56 MB/35.56 MB, done
+Progress: resolved 0, reused 0, downloaded 434, added 0
+Downloading expo-modules-macros@0.33.0: 6.40 MB/6.40 MB, done
+Downloading expo-file-system@58.0.15: 8.76 MB/8.76 MB, done
+Progress: resolved 0, reused 0, downloaded 580, added 0
+Downloading @expo/modules-macros-linux-x64@0.33.0: 9.09 MB/9.09 MB, done
+Downloading hermes-compiler@260318099.0.5: 19.35 MB/19.35 MB, done
+Progress: resolved 0, reused 0, downloaded 633, added 0
+Progress: resolved 0, reused 0, downloaded 641, added 0
+Downloading @rolldown/binding-linux-x64-gnu@1.3.4: 9.44 MB/9.44 MB, done
+Progress: resolved 1, reused 0, downloaded 646, added 0
+Progress: resolved 646, reused 0, downloaded 646, added 646, done
+Packages: +646 (100% downloaded)
+↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+
+✗ 2 peer dependencies have issues: @nestjs/common and @nestjs/swagger (see "pnpm peers check")
+· 5 dependencies have newer versions: @react-native-async-storage/async-storage, @types/node, react and 2 more (see "pnpm outdated")
+
+Packages awaiting approval:
+  @scarf/scarf  build
+
+Run "pnpm approve" to review the packages awaiting approval.
+Done in 16s using pnpm v12.25.1
+=== 06:41:59 install pnpm fresh
+Progress: resolved 0, reused 0, downloaded 1, added 0
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/.cache/pm-pnpm/store/v11
+  Virtual store is at:             node_modules/.pnpm
+Downloading expo-file-system@58.0.15: 8.76 MB/8.76 MB, done
+Progress: resolved 0, reused 0, downloaded 123, added 0
+Progress: resolved 0, reused 0, downloaded 197, added 0
+Downloading expo-modules-core@58.2.0: 35.56 MB/35.56 MB, done
+Downloading expo-modules-macros@0.33.0: 6.40 MB/6.40 MB, done
+Downloading @expo/modules-macros-linux-x64@0.33.0: 9.09 MB/9.09 MB, done
+Downloading hermes-compiler@260318099.0.5: 19.35 MB/19.35 MB, done
+Progress: resolved 0, reused 0, downloaded 605, added 0
+Progress: resolved 0, reused 0, downloaded 642, added 0
+Downloading @rolldown/binding-linux-x64-gnu@1.3.4: 9.44 MB/9.44 MB, done
+Progress: resolved 646, reused 0, downloaded 646, added 646, done
+Packages: +646 (100% downloaded)
+↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+
+✗ 2 peer dependencies have issues: @nestjs/common and @nestjs/swagger (see "pnpm peers check")
+· 5 dependencies have newer versions: @react-native-async-storage/async-storage, @types/node, react and 2 more (see "pnpm outdated")
+
+Packages awaiting approval:
+  @scarf/scarf  build
+
+Run "pnpm approve" to review the packages awaiting approval.
+Done in 10.8s using pnpm v12.25.1

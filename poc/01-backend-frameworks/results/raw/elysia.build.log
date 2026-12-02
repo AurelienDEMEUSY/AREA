@@ -1,0 +1,60 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 541B done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/oven/bun:1.4.5-slim
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 159B done
+#3 DONE 0.2s
+
+#4 [internal] load build context
+#4 transferring context: 11.49kB done
+#4 DONE 0.0s
+
+#5 [build 1/7] FROM docker.io/oven/bun:1.4.5-slim@sha256:b780593f3e10918cbdaec3d5a08d52224b9198069a65eb47812085c2ec007643
+#5 resolve docker.io/oven/bun:1.4.5-slim@sha256:b780593f3e10918cbdaec3d5a08d52224b9198069a65eb47812085c2ec007643 0.0s done
+#5 DONE 0.0s
+
+#6 [build 3/7] COPY candidates/elysia/package.json candidates/elysia/bun.lock ./
+#6 CACHED
+
+#7 [build 6/7] COPY shared/count-node-deps.mjs /tmp/
+#7 CACHED
+
+#8 [build 4/7] RUN bun install --frozen-lockfile --production
+#8 CACHED
+
+#9 [build 5/7] COPY candidates/elysia/src src
+#9 CACHED
+
+#10 [build 7/7] RUN bun /tmp/count-node-deps.mjs > /meta.json
+#10 CACHED
+
+#11 [build 2/7] WORKDIR /app
+#11 CACHED
+
+#12 [stage-1 3/5] COPY --from=build /app /app
+#12 DONE 0.2s
+
+#13 [stage-1 4/5] COPY --from=build /meta.json /meta.json
+#13 DONE 0.1s
+
+#14 [stage-1 5/5] COPY shared/about.json ./
+#14 DONE 0.2s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 1.0s done
+#15 exporting manifest sha256:8d5239a59be8ca1fae1dc7af04d2670a70abe7d1fa5360ad937d4681b2bb3525 0.0s done
+#15 exporting config sha256:335437e3eadd1951ec08b7c49df93c53dee255dcb4f4abebae50bb5c5b5523c5 done
+#15 exporting attestation manifest sha256:bfce09bcc079201d775df0973cd713e2901ea4ac737aa2cc2d158621594d381f 0.0s done
+#15 exporting manifest list sha256:a0bda0ffe9850edfceb99fa28d8a571fb3008ba0b94ace026e165768847192de done
+#15 naming to docker.io/library/poc-01-elysia:latest done
+#15 unpacking to docker.io/library/poc-01-elysia:latest
+#15 unpacking to docker.io/library/poc-01-elysia:latest 0.3s done
+#15 DONE 1.4s

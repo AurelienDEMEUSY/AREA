@@ -1,0 +1,39 @@
+=== 06:49:59 /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/node_modules/.bin/eslint apps packages
+
+/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/apps/web/seeds/seeded.tsx
+   9:3   error  Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator                                 @typescript-eslint/no-floating-promises
+  13:7   error  Expected non-Promise value in a boolean conditional                                                                                                                                                @typescript-eslint/no-misused-promises
+  20:9   error  'unusedValue' is assigned a value but never used                                                                                                                                                   @typescript-eslint/no-unused-vars
+  26:5   error  React Hook "useState" is called conditionally. React Hooks must be called in the exact same order in every component render                                                                        react-hooks/rules-of-hooks
+  32:10  error  img elements must have an alt prop, either with meaningful text, or an empty string for decorative images                                                                                          jsx-a11y/alt-text
+  36:10  error  Visible, non-interactive elements with click handlers must have at least one keyboard listener                                                                                                     jsx-a11y/click-events-have-key-events
+  36:10  error  Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element  jsx-a11y/no-static-element-interactions
+
+✖ 7 problems (7 errors, 0 warnings)
+
+=== 06:50:16 /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/node_modules/.bin/eslint apps packages
+
+/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/apps/web/seeds/seeded.tsx
+   9:3   error  Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator                                 @typescript-eslint/no-floating-promises
+  13:7   error  Expected non-Promise value in a boolean conditional                                                                                                                                                @typescript-eslint/no-misused-promises
+  20:9   error  'unusedValue' is assigned a value but never used                                                                                                                                                   @typescript-eslint/no-unused-vars
+  26:5   error  React Hook "useState" is called conditionally. React Hooks must be called in the exact same order in every component render                                                                        react-hooks/rules-of-hooks
+  32:10  error  img elements must have an alt prop, either with meaningful text, or an empty string for decorative images                                                                                          jsx-a11y/alt-text
+  36:10  error  Visible, non-interactive elements with click handlers must have at least one keyboard listener                                                                                                     jsx-a11y/click-events-have-key-events
+  36:10  error  Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element  jsx-a11y/no-static-element-interactions
+
+✖ 7 problems (7 errors, 0 warnings)
+
+=== 06:50:34 /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/node_modules/.bin/eslint apps packages
+
+/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/15-monorepo-tooling/work/bench/apps/web/seeds/seeded.tsx
+   9:3   error  Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator                                 @typescript-eslint/no-floating-promises
+  13:7   error  Expected non-Promise value in a boolean conditional                                                                                                                                                @typescript-eslint/no-misused-promises
+  20:9   error  'unusedValue' is assigned a value but never used                                                                                                                                                   @typescript-eslint/no-unused-vars
+  26:5   error  React Hook "useState" is called conditionally. React Hooks must be called in the exact same order in every component render                                                                        react-hooks/rules-of-hooks
+  32:10  error  img elements must have an alt prop, either with meaningful text, or an empty string for decorative images                                                                                          jsx-a11y/alt-text
+  36:10  error  Visible, non-interactive elements with click handlers must have at least one keyboard listener                                                                                                     jsx-a11y/click-events-have-key-events
+  36:10  error  Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element  jsx-a11y/no-static-element-interactions
+
+✖ 7 problems (7 errors, 0 warnings)
+

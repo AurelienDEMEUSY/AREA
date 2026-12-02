@@ -1,0 +1,158 @@
+{
+  "name": "list",
+  "axe": {
+    "nodes": 0,
+    "rules": [],
+    "byImpact": {},
+    "details": [],
+    "incompleteNodes": 4,
+    "incompleteRules": [
+      "color-contrast"
+    ]
+  },
+  "keyboard": {
+    "addButtonReached": true,
+    "addNode": true,
+    "connect": true,
+    "connectHow": "Implicit: \"Add reaction (if true)\" appends the step after the last step of the branch (Enter on a button).",
+    "focusStops": [
+      {
+        "kind": "other",
+        "d": "button . \"Français\""
+      },
+      {
+        "kind": "other",
+        "d": "input . \"\""
+      },
+      {
+        "kind": "other",
+        "d": "button . \"Save\""
+      },
+      {
+        "kind": "other",
+        "d": "button .react-aria-Button \"Choose a value ▾\""
+      },
+      {
+        "kind": "other",
+        "d": "button . \"Remove reaction 1\""
+      },
+      {
+        "kind": "other",
+        "d": "button . \"Add reaction\""
+      },
+      {
+        "kind": "other",
+        "d": "button .react-aria-Button \"Choose a value ▾\""
+      },
+      {
+        "kind": "other",
+        "d": "button . \"Remove reaction 1\""
+      },
+      {
+        "kind": "other",
+        "d": "button .react-aria-Button \"Choose a value ▾\""
+      },
+      {
+        "kind": "other",
+        "d": "button . \"Remove reaction 2\""
+      },
+      {
+        "kind": "other",
+        "d": "button . \"Add reaction (if true)\""
+      },
+      {
+        "kind": "other",
+        "d": "button .react-aria-Button \"Choose a value ▾\""
+      },
+      {
+        "kind": "other",
+        "d": "button . \"Remove reaction 1\""
+      },
+      {
+        "kind": "other",
+        "d": "button . \"Add reaction (if false)\""
+      },
+      {
+        "kind": "other",
+        "d": "button . \"Remove condition\""
+      },
+      {
+        "kind": "other",
+        "d": "body"
+      }
+    ],
+    "focusableNodes": 0,
+    "focusableHandles": 0,
+    "focusableEdges": 0
+  },
+  "pointer": {
+    "clickAdd": true,
+    "clickToConnect": true,
+    "dragRequired": false,
+    "note": "No canvas: every operation is a button/select click."
+  },
+  "names": {
+    "step": {
+      "selector": "[data-testid=reaction] h3",
+      "found": true,
+      "axRole": "heading",
+      "axName": "Reaction 1 — Send a Discord message",
+      "text": "Reaction 1 — Send a Discord message",
+      "tabindex": null,
+      "role": null,
+      "ariaLabel": null,
+      "describedby": null
+    },
+    "mappingSelect": {
+      "selector": "[data-testid=reaction] button",
+      "found": true,
+      "axRole": "button",
+      "axName": "Choose a value Message content",
+      "text": "Choose a value ▾",
+      "tabindex": "0",
+      "role": null,
+      "ariaLabel": null,
+      "describedby": null
+    },
+    "removeButton": {
+      "selector": "[data-testid=reaction] button:has-text(\"Remove\")",
+      "found": true,
+      "axRole": "button",
+      "axName": "Remove reaction 1",
+      "text": "Remove reaction 1",
+      "tabindex": null,
+      "role": null,
+      "ariaLabel": null,
+      "describedby": null
+    },
+    "branch": {
+      "selector": "[role=group]",
+      "found": true,
+      "axRole": "group",
+      "axName": "If true",
+      "text": "If trueReaction 1 — Send a Discord messageMessage contentCho",
+      "tabindex": null,
+      "role": "group",
+      "ariaLabel": null,
+      "describedby": null
+    }
+  },
+  "live": {
+    "afterKeyboard": [
+      "Reaction 2 added."
+    ],
+    "regions": [
+      {
+        "tag": "p",
+        "id": "",
+        "ariaLive": null,
+        "role": "status",
+        "text": "Reaction 2 added."
+      }
+    ],
+    "describedByTexts": [],
+    "afterPointer": [
+      "Reaction 2 added."
+    ]
+  }
+}

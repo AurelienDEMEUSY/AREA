@@ -1,0 +1,147 @@
+{
+  "dbs": {
+    "postgres": {
+      "image": "postgres:18.7",
+      "licence": "PostgreSQL License (permissive, type MIT/BSD)",
+      "concurrency": 100,
+      "events": 1000,
+      "duplicatesPerEvent": 20,
+      "imageSizeMB": 666,
+      "startup": {
+        "coldStartToFirstQueryMs": [
+          8153,
+          6533,
+          5649
+        ],
+        "medianMs": 6533,
+        "note": "docker compose up (volume vide, init incluse) -> première requête réussie"
+      },
+      "idleRamMiB": 31,
+      "version": "18.7 (Debian 18.7-1.pgdg13+5)",
+      "driver": "pg 8.23.1",
+      "dedup": {
+        "on_conflict_do_nothing_returning": {
+          "correct": true,
+          "opsPerSecMedian": 7619,
+          "runs": [
+            {
+              "ms": 2601,
+              "opsPerSec": 7689,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 2625,
+              "opsPerSec": 7619,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            },
+            {
+              "ms": 6537,
+              "opsPerSec": 3060,
+              "winners": 1000,
+              "keysWithSeveralWinners": 0,
+              "errors": {},
+              "rowsInTable": 1000
+            }
+          ]
+        }
+      },
+      "atomicity": {
+        "pass": true,
+        "rolledBack": {
+          "events": 0,
+          "executions": 0,
+          "jobs": 0
+        },
+        "committed": {
+          "events": 1,
+          "executions": 1,
+          "jobs": 1
+        }
+      },
+      "transactionalDdl": {
+        "schemaRolledBack": true,
+        "tableExists": false,
+        "columnExists": false,
+        "steps": [
+          {
+            "sql": "CREATE TABLE ddl_probe(id INT PRIMARY KEY)",
+            "ok": true
+          },
+          {
+            "sql": "ALTER TABLE ddl_probe ADD COLUMN note TEXT",
+            "ok": true
+          },
+          {
+            "sql": "SELECT * FROM table_that_does_not_exist",
+            "ok": false,
+            "error": "42P01 relation \"table_that_does_not_exist\" does not exist"
+          }
+        ]
+      },
+      "json": {
+        "containment": {
+          "indexUsed": true,
+          "rowsReturned": 10,
+          "expectedRows": 10,
+          "plan": "[{\"QUERY PLAN\":\"Bitmap Heap Scan on nodes  (cost=12.82..20.44 rows=2 width=8)\"},{\"QUERY PLAN\":\"  Recheck Cond: (config @> '{\\\"trigger\\\": {\\\"repo\\\": \\\"org/repo-42\\\"}}'::jsonb)\"},{\"QUERY PLAN\":\"  ->  Bitmap Index Scan on nodes_cfg_idx  (cost=0.00..12.82 rows=2 width=0)\"},{\"QUERY PLAN\":\"        Index Cond: (config @> '{\\\"trigger\\\": {\\\"repo\\\": \\\"org/repo-42\\\"}}'::jsonb)\"}]",
+          "opsPerSecRuns": [
+            3642,
+            3116,
+            2532
+          ],
+          "opsPerSecMedian": 3116
+        }
+      },
+      "cascade": {
+        "pass": true,
+        "remainingForDeletedUser": {
+          "users": 0,
+          "oauth_tokens": 0,
+          "workflows": 0,
+          "nodes": 0,
+          "hook_events": 0,
+          "executions": 0
+        },
+        "otherUserIntact": true
+      },
+      "skipLocked": {
+        "supported": true,
+        "pass": true,
+        "twoWorkers": {
+          "idA": "3",
+          "idB": "4",
+          "distinct": true,
+          "waitMs": 1
+        },
+        "workers": {
+          "workers": 10,
+          "jobs": 1000,
+          "claimed": 1000,
+          "unique": 1000,
+          "ms": 1122,
+          "errors": {}
+        }
+      }
+    }
+  },
+  "meta": {
+    "date": "2026-12-02T00:19:26.545Z",
+    "node": "v24.22.3",
+    "host": "16 CPU Intel(R) Core(TM) 7 240H, 15 GiB",
+    "docker": "29.10.1",
+    "params": {
+      "EVENTS": 1000,
+      "DUPS": 20,
+      "CONC": 100,
+      "RUNS": 3,
+      "STARTS": 3
+    },
+    "note": "Chiffres provisoires si d'autres charges tournaient sur la machine."
+  }
+}

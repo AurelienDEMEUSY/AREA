@@ -1,0 +1,24 @@
+23:50:57 == sqlite
+23:50:59    version 3.54.1
+23:51:10    dedup on_conflict_do_nothing_returning: correct=true median=2213 ops/s winners=1000
+23:51:25    dedup begin_immediate_on_conflict_returning: correct=true median=2212 ops/s winners=1000
+23:51:25    atomicity: {"pass":true,"rolledBack":{"events":0,"executions":0,"jobs":0},"committed":{"events":1,"executions":1,"jobs":1}}
+23:51:25    ddl: {"schemaRolledBack":true,"tableExists":false,"columnExists":false,"steps":[{"sql":"CREATE TABLE ddl_probe(id INT PRIMARY KEY)","ok":true},{"sql":"ALTER TABLE ddl_probe ADD COLUMN n
+23:51:25    json: {"expression_index":{"indexUsed":true,"rowsReturned":10,"expectedRows":10,"plan":"[{\"id\":3,\"parent\":0,\"notused\":50,\"detail\":\"SEARCH nodes USING COVERING INDEX nodes_repo_i
+23:51:25    cascade (PRAGMA foreign_keys=OFF, défaut SQLite): {"pass":false,"remainingForDeletedUser":{"users":0,"oauth_tokens":2,"workflows":3,"nodes":12,"hook_events":6,"executions":6},"otherUserIntact":true}
+23:51:25    cascade: {"pass":true,"remainingForDeletedUser":{"users":0,"oauth_tokens":0,"workflows":0,"nodes":0,"hook_events":0,"executions":0},"otherUserIntact":true}
+23:51:34    skipLocked: {"supported":false,"skipLockedSyntax":"ERR_SQLITE_ERROR near \"FOR\": syntax error","note":"UPDATE ... RETURNING atomique (un seul écrivain à la fois)","workers":{"workers":10,"job
+23:51:34 == mysql84
+23:52:49    cold start #1: 74786 ms
+23:53:08    version 8.4.13
+23:56:16    dedup insert_ignore: correct=true median=146 ops/s winners=1000
+23:57:01    dedup odku_default_flags: correct=false median=506 ops/s winners=20000
+23:58:13    dedup odku_no_found_rows: correct=true median=581 ops/s winners=1000
+23:58:13    atomicity: {"pass":true,"rolledBack":{"events":0,"executions":0,"jobs":0},"committed":{"events":1,"executions":1,"jobs":1}}
+23:58:14    ddl: {"schemaRolledBack":false,"tableExists":true,"columnExists":true,"steps":[{"sql":"CREATE TABLE ddl_probe(id INT PRIMARY KEY)","ok":true},{"sql":"ALTER TABLE ddl_probe ADD COLUMN no
+23:58:35    json: {"generated_column":{"indexUsed":true,"rowsReturned":10,"expectedRows":10,"plan":"[{\"id\":1,\"select_type\":\"SIMPLE\",\"table\":\"nodes\",\"partitions\":null,\"type\":\"ref\",\"p
+23:58:49    cascade: {"pass":true,"remainingForDeletedUser":{"users":0,"oauth_tokens":0,"workflows":0,"nodes":0,"hook_events":0,"executions":0},"otherUserIntact":true}
+23:59:22    skipLocked: {"supported":true,"pass":true,"twoWorkers":{"idA":3,"idB":4,"distinct":true,"waitMs":1},"workers":{"workers":10,"jobs":1000,"claimed":1000,"unique":1000,"ms":33240,"errors":{"ER_LO
+23:59:32 results written to /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/03-database-dedup/results/results.json
+
+[exited with code 0]

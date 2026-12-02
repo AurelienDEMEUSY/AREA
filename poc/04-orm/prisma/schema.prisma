@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model HookEvent {
+  id        Int      @id @default(autoincrement())
+  dedupKey  String   @unique @map("dedup_key")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("hook_events")
+}
+
+model Node {
+  id         Int    @id @default(autoincrement())
+  workflowId Int    @map("workflow_id")
+  kind       String
+  config     Json
+
+  @@map("nodes")
+}

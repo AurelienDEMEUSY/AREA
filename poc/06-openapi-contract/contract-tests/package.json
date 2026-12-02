@@ -1,0 +1,1 @@
+{"name":"poc06-contract-tests","private":true,"type":"module","devDependencies":{"@redocly/cli":"2.86.0","@seriousme/openapi-schema-validator":"2.12.0","ajv":"8.20.0","ajv-formats":"3.0.1","vitest":"5.1.2"}}

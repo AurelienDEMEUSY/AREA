@@ -1,0 +1,16 @@
+{
+  "name": "wf-solid",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "vite build" },
+  "dependencies": {
+    "@kobalte/core": "2.0.0",
+    "@solid-primitives/i18n": "3.0.1",
+    "@solidjs/web": "2.0.4",
+    "solid-js": "2.0.4"
+  },
+  "devDependencies": {
+    "@solidjs/vite-plugin": "3.0.1",
+    "vite": "8.4.0"
+  }
+}

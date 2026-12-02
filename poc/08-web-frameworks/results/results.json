@@ -1,0 +1,397 @@
+{
+  "meta": {
+    "date": "2026-12-02T00:05:57.370Z",
+    "node": "v24.22.3",
+    "npm": "12.2.3",
+    "cpus": 16,
+    "note": "Timings provisional: shared CPU, warm npm cache. Build = median of 3."
+  },
+  "apps": [
+    {
+      "name": "react",
+      "port": 45011,
+      "label": "React 19 + Vite",
+      "headless": "react-aria-components",
+      "i18n": "react-i18next",
+      "ok": true,
+      "installSeconds": 7.17,
+      "dependencyCount": 62,
+      "directDependencies": 7,
+      "nodeModulesMB": 77.3,
+      "buildSeconds": [
+        0.52,
+        0.65,
+        0.29
+      ],
+      "buildMedianSeconds": 0.52,
+      "distDir": "apps/react/dist",
+      "jsFiles": 1,
+      "jsRawKB": 444.2,
+      "jsGzipKB": 138.8,
+      "loc": 132,
+      "locI18nMessages": 25,
+      "versions": {
+        "i18next": "27.2.10",
+        "react": "19.3.1",
+        "react-aria-components": "1.22.1",
+        "react-dom": "19.3.1",
+        "react-i18next": "18.0.3",
+        "@vitejs/plugin-react": "6.3.0",
+        "vite": "8.4.0"
+      },
+      "keyboardFlowPass": true,
+      "keyboardFailedStep": null,
+      "axeViolationNodes": 0,
+      "axeRules": [],
+      "axeByImpact": {},
+      "pageErrors": 0
+    },
+    {
+      "name": "vue",
+      "port": 45012,
+      "label": "Vue 3 + Vite",
+      "headless": "reka-ui",
+      "i18n": "vue-i18n",
+      "ok": true,
+      "installSeconds": 2.49,
+      "dependencyCount": 86,
+      "directDependencies": 5,
+      "nodeModulesMB": 75,
+      "buildSeconds": [
+        0.83,
+        0.46,
+        0.48
+      ],
+      "buildMedianSeconds": 0.48,
+      "distDir": "apps/vue/dist",
+      "jsFiles": 1,
+      "jsRawKB": 226.3,
+      "jsGzipKB": 78.1,
+      "loc": 126,
+      "locI18nMessages": 20,
+      "versions": {
+        "reka-ui": "2.12.0",
+        "vue": "3.5.46",
+        "vue-i18n": "11.4.24",
+        "@vitejs/plugin-vue": "6.1.0",
+        "vite": "8.4.0"
+      },
+      "keyboardFlowPass": true,
+      "keyboardFailedStep": null,
+      "axeViolationNodes": 0,
+      "axeRules": [],
+      "axeByImpact": {},
+      "pageErrors": 0
+    },
+    {
+      "name": "svelte",
+      "port": 45013,
+      "label": "Svelte 5 + Vite",
+      "headless": "bits-ui",
+      "i18n": "svelte-i18n",
+      "ok": true,
+      "installSeconds": 3.26,
+      "dependencyCount": 159,
+      "directDependencies": 6,
+      "nodeModulesMB": 60,
+      "buildSeconds": [
+        1.48,
+        1.68,
+        1.62
+      ],
+      "buildMedianSeconds": 1.62,
+      "distDir": "apps/svelte/dist",
+      "jsFiles": 1,
+      "jsRawKB": 215.3,
+      "jsGzipKB": 68.7,
+      "loc": 129,
+      "locI18nMessages": 22,
+      "versions": {
+        "@internationalized/date": "3.12.4",
+        "bits-ui": "2.22.0",
+        "svelte": "5.59.2",
+        "svelte-i18n": "4.0.1",
+        "@sveltejs/vite-plugin-svelte": "7.3.2",
+        "vite": "8.4.0"
+      },
+      "keyboardFlowPass": true,
+      "keyboardFailedStep": null,
+      "axeViolationNodes": 0,
+      "axeRules": [],
+      "axeByImpact": {},
+      "pageErrors": 0
+    },
+    {
+      "name": "solid",
+      "port": 45014,
+      "label": "SolidJS 2 + Vite",
+      "headless": "@kobalte/core",
+      "i18n": "@solid-primitives/i18n",
+      "ok": true,
+      "installSeconds": 0.59,
+      "dependencyCount": 101,
+      "directDependencies": 6,
+      "nodeModulesMB": 73.4,
+      "buildSeconds": [
+        0.33,
+        0.33,
+        0.32
+      ],
+      "buildMedianSeconds": 0.33,
+      "distDir": "apps/solid/dist",
+      "jsFiles": 1,
+      "jsRawKB": 166.8,
+      "jsGzipKB": 57.4,
+      "loc": 129,
+      "locI18nMessages": 22,
+      "versions": {
+        "@kobalte/core": "2.0.0",
+        "@solid-primitives/i18n": "3.0.1",
+        "@solidjs/web": "2.0.4",
+        "solid-js": "2.0.4",
+        "@solidjs/vite-plugin": "3.0.1",
+        "vite": "8.4.0"
+      },
+      "keyboardFlowPass": true,
+      "keyboardFailedStep": null,
+      "axeViolationNodes": 0,
+      "axeRules": [],
+      "axeByImpact": {},
+      "pageErrors": 0
+    },
+    {
+      "name": "angular",
+      "port": 45015,
+      "label": "Angular 22 (CLI, standalone)",
+      "headless": "@angular/aria",
+      "i18n": "@ngx-translate/core",
+      "ok": true,
+      "installSeconds": 4.88,
+      "dependencyCount": 395,
+      "directDependencies": 14,
+      "nodeModulesMB": 243.7,
+      "buildSeconds": [
+        1.97,
+        1.64,
+        2.19
+      ],
+      "buildMedianSeconds": 1.97,
+      "distDir": "apps/angular/dist/angular/browser",
+      "jsFiles": 1,
+      "jsRawKB": 198.2,
+      "jsGzipKB": 62.4,
+      "loc": 192,
+      "locI18nMessages": 18,
+      "versions": {
+        "@angular/aria": "22.3.0",
+        "@angular/cdk": "22.3.0",
+        "@angular/common": "22.3.2",
+        "@angular/compiler": "22.3.2",
+        "@angular/core": "22.3.2",
+        "@angular/forms": "22.3.2",
+        "@angular/platform-browser": "22.3.2",
+        "@ngx-translate/core": "18.1.0",
+        "rxjs": "7.8.2",
+        "tslib": "2.9.1",
+        "@angular/build": "22.3.0",
+        "@angular/cli": "22.3.0",
+        "@angular/compiler-cli": "22.3.2",
+        "typescript": "6.0.3"
+      },
+      "keyboardFlowPass": true,
+      "keyboardFailedStep": null,
+      "axeViolationNodes": 0,
+      "axeRules": [],
+      "axeByImpact": {},
+      "pageErrors": 0
+    },
+    {
+      "name": "preact",
+      "port": 45016,
+      "label": "Preact 11 + Vite",
+      "headless": "(native <select>)",
+      "i18n": "react-i18next (preact/compat)",
+      "ok": true,
+      "installSeconds": 0.99,
+      "dependencyCount": 119,
+      "directDependencies": 6,
+      "nodeModulesMB": 51.9,
+      "buildSeconds": [
+        0.31,
+        0.31,
+        0.26
+      ],
+      "buildMedianSeconds": 0.31,
+      "distDir": "apps/preact/dist",
+      "jsFiles": 1,
+      "jsRawKB": 76.6,
+      "jsGzipKB": 26.6,
+      "loc": 128,
+      "locI18nMessages": 25,
+      "versions": {
+        "i18next": "27.2.10",
+        "preact": "11.2.0",
+        "react-i18next": "18.0.3",
+        "@babel/core": "7.29.16",
+        "@preact/preset-vite": "2.10.6",
+        "vite": "8.4.0"
+      },
+      "keyboardFlowPass": true,
+      "keyboardFailedStep": null,
+      "axeViolationNodes": 0,
+      "axeRules": [],
+      "axeByImpact": {},
+      "pageErrors": 0
+    }
+  ],
+  "ecosystem": {
+    "headless a11y": [
+      {
+        "pkg": "react-aria-components",
+        "version": "1.22.1",
+        "lastPublish": "2026-10-09"
+      },
+      {
+        "pkg": "@radix-ui/react-select",
+        "version": "2.4.1",
+        "lastPublish": "2026-10-14"
+      },
+      {
+        "pkg": "reka-ui",
+        "version": "2.12.0",
+        "lastPublish": "2026-11-27"
+      },
+      {
+        "pkg": "bits-ui",
+        "version": "2.22.0",
+        "lastPublish": "2026-11-21"
+      },
+      {
+        "pkg": "@kobalte/core",
+        "version": "2.0.0",
+        "lastPublish": "2026-11-29"
+      },
+      {
+        "pkg": "@angular/aria",
+        "version": "22.3.0",
+        "lastPublish": "2026-11-18"
+      },
+      {
+        "pkg": "@angular/cdk",
+        "version": "22.3.0",
+        "lastPublish": "2026-11-18"
+      }
+    ],
+    "i18n": [
+      {
+        "pkg": "react-i18next",
+        "version": "18.0.3",
+        "lastPublish": "2026-11-19"
+      },
+      {
+        "pkg": "i18next",
+        "version": "27.2.10",
+        "lastPublish": "2026-11-27"
+      },
+      {
+        "pkg": "vue-i18n",
+        "version": "11.4.24",
+        "lastPublish": "2026-11-29"
+      },
+      {
+        "pkg": "svelte-i18n",
+        "version": "4.0.1",
+        "lastPublish": "2024-10-21"
+      },
+      {
+        "pkg": "@inlang/paraglide-js",
+        "version": "3.2.2",
+        "lastPublish": "2026-11-10"
+      },
+      {
+        "pkg": "@solid-primitives/i18n",
+        "version": "3.0.1",
+        "lastPublish": "2026-11-24"
+      },
+      {
+        "pkg": "@ngx-translate/core",
+        "version": "18.1.0",
+        "lastPublish": "2026-10-27"
+      },
+      {
+        "pkg": "@angular/localize",
+        "version": "22.3.2",
+        "lastPublish": "2026-12-01"
+      },
+      {
+        "pkg": "preact-i18next",
+        "version": "11.8.5",
+        "lastPublish": "2022-05-13"
+      }
+    ],
+    "flow/canvas": [
+      {
+        "pkg": "@xyflow/react",
+        "version": "13.0.3",
+        "lastPublish": "2026-11-23"
+      },
+      {
+        "pkg": "@xyflow/svelte",
+        "version": "2.0.3",
+        "lastPublish": "2026-11-23"
+      },
+      {
+        "pkg": "@vue-flow/core",
+        "version": "1.48.2",
+        "lastPublish": "2026-01-28"
+      },
+      {
+        "pkg": "rete",
+        "version": "2.0.6",
+        "lastPublish": "2025-06-30"
+      }
+    ],
+    "mobile sibling": [
+      {
+        "pkg": "react-native",
+        "version": "0.88.1",
+        "lastPublish": "2026-12-01"
+      },
+      {
+        "pkg": "expo",
+        "version": "58.1.0",
+        "lastPublish": "2026-11-27"
+      },
+      {
+        "pkg": "@capacitor/core",
+        "version": "9.0.0",
+        "lastPublish": "2026-12-01"
+      },
+      {
+        "pkg": "nativescript",
+        "version": "9.1.2",
+        "lastPublish": "2026-11-30"
+      },
+      {
+        "pkg": "nativescript-vue",
+        "version": "3.1.3",
+        "lastPublish": "2026-10-26"
+      },
+      {
+        "pkg": "svelte-native",
+        "version": "1.0.29",
+        "lastPublish": "2024-11-07"
+      },
+      {
+        "pkg": "@lynx-js/react",
+        "version": "0.129.5",
+        "lastPublish": "2026-11-28"
+      },
+      {
+        "pkg": "@ionic/angular",
+        "version": "9.0.14",
+        "lastPublish": "2026-12-01"
+      }
+    ]
+  }
+}

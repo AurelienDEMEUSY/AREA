@@ -1,0 +1,17 @@
+{
+  "name": "poc-12-keypath-substitution",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "eta": "4.6.1",
+    "handlebars": "4.7.10",
+    "jsonata": "2.3.0",
+    "liquidjs": "10.31.0",
+    "lodash.template": "4.18.1",
+    "mustache": "4.2.0",
+    "nunjucks": "3.2.4"
+  }
+}

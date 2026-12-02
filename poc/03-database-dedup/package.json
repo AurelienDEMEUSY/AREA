@@ -1,0 +1,12 @@
+{
+  "name": "poc-03-database-dedup",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": { "start": "node src/harness.mjs" },
+  "dependencies": {
+    "mongodb": "7.9.1",
+    "mysql2": "3.26.0",
+    "pg": "8.23.1"
+  }
+}

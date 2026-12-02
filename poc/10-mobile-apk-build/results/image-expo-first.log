@@ -1,0 +1,75 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from expo.Dockerfile
+#1 transferring dockerfile: 1.41kB done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble
+#2 DONE 4.7s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.1s
+
+#4 [1/4] FROM docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble@sha256:8d221db369c64062a041ae21724057fcd59ddfecb74acf0d15302521816412cb
+#4 resolve docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble@sha256:8d221db369c64062a041ae21724057fcd59ddfecb74acf0d15302521816412cb
+#4 resolve docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble@sha256:8d221db369c64062a041ae21724057fcd59ddfecb74acf0d15302521816412cb 3.7s done
+#4 DONE 3.8s
+
+#5 [2/4] RUN apt-get update && apt-get install -y --no-install-recommends unzip xz-utils git && rm -rf /var/lib/apt/lists/*
+#5 CACHED
+
+#6 [3/4] RUN curl -fsSLo /tmp/clt.zip https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip  && echo "e025545c62a8e64c7559119566a569fb1dec5f60  /tmp/clt.zip" | sha1sum -c -  && mkdir -p /opt/android-sdk/cmdline-tools && unzip -q /tmp/clt.zip -d /opt/android-sdk/cmdline-tools  && mv /opt/android-sdk/cmdline-tools/cmdline-tools /opt/android-sdk/cmdline-tools/latest && rm /tmp/clt.zip  && yes | sdkmanager --licenses > /dev/null  && sdkmanager --install "platform-tools" "platforms;android-37.0" "build-tools;37.0.0" "build-tools;36.0.0" "ndk;27.1.12297006" "cmake;3.22.1" > /dev/null
+#6 7.177 /tmp/clt.zip: OK
+#6 8.063 WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.
+#6 8.063 The 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.
+#6 8.063 To learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)
+#6 8.063 
+#6 8.063 Warning: The --licenses option is no longer needed.
+#6 8.064 WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.
+#6 8.064 The 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.
+#6 8.064 To learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)
+#6 8.064 
+#6 8.072 Downloading Android CLI...
+#6 9.425 Unpacking embedded installation...
+#6 12.23 
+#6 12.23 Terms of Service and License Agreement for the Android Software Development Kit
+#6 12.23 
+#6 12.23 https://developer.android.com/studio/terms
+#6 12.23 
+#6 12.23 Google collects usage data for the Android CLI, such as commands, sub-commands, and flags used. This data does not include custom parameters or identifiable information. This information helps improve the tool and is collected in accordance with Google's Privacy Policy.
+#6 12.23 
+#6 12.23 https://policies.google.com/privacy
+#6 12.23 
+#6 12.23 Disable Android CLI metrics collection by using the --no-metrics flag.
+#6 12.23 
+#6 12.23 Tip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.
+#6 87.45 Dec 02, 2026 12:09:41 AM java.util.prefs.FileSystemPreferences setupUserRoot
+#6 87.45 INFO: Created user preferences directory.
+#6 DONE 96.6s
+
+#7 [4/4] RUN curl -fsSLo /tmp/node.tar.xz https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.xz  && echo "2fc22187ff0f84142061112bb34fa8e1f5161172f0735b8aa98ba45917fa2369  /tmp/node.tar.xz" | sha256sum -c -  && mkdir /opt/node && tar -xJf /tmp/node.tar.xz -C /opt/node --strip-components=1 && rm /tmp/node.tar.xz
+#7 5.497 /tmp/node.tar.xz: OK
+#7 DONE 12.7s
+
+#8 exporting to image
+#8 exporting layers
+#8 exporting layers 98.4s done
+#8 exporting manifest sha256:c8da202edb9f4f8af7f638b2db73ea09cfb1bd9d2110a9c98dd7dd62a6f56f2f
+#8 exporting manifest sha256:c8da202edb9f4f8af7f638b2db73ea09cfb1bd9d2110a9c98dd7dd62a6f56f2f 1.3s done
+#8 exporting config sha256:18d62ff038ec8685f14170559caee48cad6ba00d4b68b2c1fc830ad5cfbe3825
+#8 exporting config sha256:18d62ff038ec8685f14170559caee48cad6ba00d4b68b2c1fc830ad5cfbe3825 0.0s done
+#8 exporting attestation manifest sha256:35364a9855e79c0c7725afc99ecab4aee1623ef64c320255645d4dc401e8fe8a 0.1s done
+#8 exporting manifest list sha256:ca33f229e9ae6b9dc22c451809016d140939d5583103776f1e39a410265a8183
+#8 exporting manifest list sha256:ca33f229e9ae6b9dc22c451809016d140939d5583103776f1e39a410265a8183 0.1s done
+#8 naming to docker.io/library/poc-10-expo:latest
+#8 naming to docker.io/library/poc-10-expo:latest 0.0s done
+#8 unpacking to docker.io/library/poc-10-expo:latest
+#8 ...
+
+#4 [1/4] FROM docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble@sha256:8d221db369c64062a041ae21724057fcd59ddfecb74acf0d15302521816412cb
+#4 CACHED
+
+#8 exporting to image
+#8 unpacking to docker.io/library/poc-10-expo:latest 52.7s done
+#8 DONE 152.8s

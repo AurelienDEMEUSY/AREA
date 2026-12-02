@@ -1,0 +1,120 @@
+00:11:55 idle memory (MiB) {"poc-05-postgres":122.9,"poc-05-rabbitmq":167.9,"poc-05-valkey":15}
+00:11:55 ===== skiplocked
+00:11:55 skiplocked a {"transactional":true,"rolledBackJobExists":false,"committedJobExists":true,"pass":true}
+00:12:39 skiplocked b {"reexecuted":true,"recoveryMs":10047,"completed":true,"executions":2,"lost":false,"pass":true,"trials":[10069,10005,10047]}
+00:12:41 skiplocked c {"enqueued":1000,"processed":1000,"duplicates":0,"missing":0,"drainMs":205,"pass":true}
+00:12:45 skiplocked d {"flakySucceeded":true,"flakyAttempts":3,"observedBackoffMs":[1012,2016],"deadLettered":true,"attemptsBeforeDead":3,"replaySucceeded":true,"pass":true}
+00:12:57 naive e {"supported":true,"tickSeconds":10,"windowS":60,"ticks":6,"executionsPerTick":[3,3,3,3,3,3],"pass":false}
+00:12:57 skiplocked e {"supported":true,"tickSeconds":10,"windowS":60,"ticks":7,"executionsPerTick":[1,1,1,1,1,1,1],"pass":true}
+00:12:59 skiplocked f {"fired":true,"firedAfterMs":60078,"latenessMs":78,"executions":1,"pass":true}
+00:13:16 skiplocked g run 0 {"enqueueRate":219780,"processRate":4778,"processed":20000,"p50":964,"p99":1905}
+00:13:21 skiplocked g run 1 {"enqueueRate":200000,"processRate":6631,"processed":20000,"p50":775,"p99":1461}
+00:13:30 skiplocked g run 2 {"enqueueRate":89286,"processRate":4921,"processed":20000,"p50":1522,"p99":2694}
+00:13:31 skiplocked g {"jobs":20000,"runs":3,"workers":"2 processus × concurrence 5","idleLatencyMs":{"p50":30,"p99":76},"median":{"enqueueRate":200000,"processRate":4921,"p50":964,"p99":1905},"all":[{"enqueueRate":219780,"processRate":4778,"processed":20000,"p50":964,"p99":1905},{"enqueueRate":200000,"processRate":6631,
+00:13:31 ===== pgboss
+00:13:31 pgboss a {"transactional":true,"rolledBackJobExists":false,"committedJobExists":true,"pass":true}
+00:14:21 pgboss b {"reexecuted":true,"recoveryMs":11138,"completed":true,"executions":2,"lost":false,"pass":true,"trials":[15120,10610,11138]}
+00:14:23 pgboss c {"enqueued":1000,"processed":1000,"duplicates":0,"missing":0,"drainMs":203,"pass":true}
+00:14:30 pgboss d {"flakySucceeded":true,"flakyAttempts":3,"observedBackoffMs":[1467,3501],"deadLettered":true,"attemptsBeforeDead":3,"replaySucceeded":true,"pass":true}
+00:14:33 pgboss e {"supported":true,"tickSeconds":10,"windowS":60,"ticks":4,"executionsPerTick":[3,1,1,1],"pass":false}
+00:14:35 pgboss f {"fired":true,"firedAfterMs":60179,"latenessMs":179,"executions":1,"pass":true}
+00:14:47 pgboss g run 0 {"enqueueRate":6562,"processRate":6037,"processed":20000,"p50":1131,"p99":1848}
+00:14:58 pgboss g run 1 {"enqueueRate":5090,"processRate":4796,"processed":20000,"p50":567,"p99":1024}
+00:15:07 pgboss g run 2 {"enqueueRate":7556,"processRate":3724,"processed":20000,"p50":563,"p99":940}
+00:15:07 pgboss g {"jobs":20000,"runs":3,"workers":"2 processus × concurrence 5","idleLatencyMs":{"p50":3,"p99":12},"median":{"enqueueRate":6562,"processRate":4796,"p50":567,"p99":1024},"all":[{"enqueueRate":6562,"processRate":6037,"processed":20000,"p50":1131,"p99":1848},{"enqueueRate":5090,"processRate":4796,"proce
+00:15:07 ===== graphile
+00:15:07 graphile a {"transactional":true,"rolledBackJobExists":false,"committedJobExists":true,"pass":true}
+file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/crontab.js:97
+            throw new Error(`Options on line ${lineNumber} of crontab contains invalid value for '${key}', value '${value}' is not compatible with this option.`);
+                  ^
+
+Error: Options on line 1 of crontab contains invalid value for 'fill', value '0' is not compatible with this option.
+    at match (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/crontab.js:97:19)
+    at file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/crontab.js:108:13
+    at Array.forEach (<anonymous>)
+    at parseCrontabOptions (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/crontab.js:100:28)
+    at parseCrontabCommand (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/crontab.js:148:44)
+    at parseCrontabLine (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/crontab.js:161:52)
+    at parseCrontab (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/crontab.js:180:20)
+    at getParsedCronItemsFromOptions (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/cron.js:417:16)
+    at runInternal (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/runner.js:52:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/crontab.js:97
+            throw new Error(`Options on line ${lineNumber} of crontab contains invalid value for '${key}', value '${value}' is not compatible with this option.`);
+                  ^
+
+Error: Options on line 1 of crontab contains invalid value for 'fill', value '0' is not compatible with this option.
+    at match (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/crontab.js:97:19)
+    at file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/crontab.js:108:13
+    at Array.forEach (<anonymous>)
+    at parseCrontabOptions (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/crontab.js:100:28)
+    at parseCrontabCommand (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/crontab.js:148:44)
+    at parseCrontabLine (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/crontab.js:161:52)
+    at parseCrontab (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/crontab.js:180:20)
+    at getParsedCronItemsFromOptions (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/cron.js:417:16)
+    at runInternal (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/runner.js:52:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v24.22.3
+
+Node.js v24.22.3
+00:15:08 graphile e ERROR worker graphile qe e2 1 sched exited (1) before ready
+file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/crontab.js:97
+            throw new Error(`Options on line ${lineNumber} of crontab contains invalid value for '${key}', value '${value}' is not compatible with this option.`);
+                  ^
+
+Error: Options on line 1 of crontab contains invalid value for 'fill', value '0' is not compatible with this option.
+    at match (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/crontab.js:97:19)
+    at file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/crontab.js:108:13
+    at Array.forEach (<anonymous>)
+    at parseCrontabOptions (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/crontab.js:100:28)
+    at parseCrontabCommand (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/crontab.js:148:44)
+    at parseCrontabLine (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/crontab.js:161:52)
+    at parseCrontab (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/crontab.js:180:20)
+    at getParsedCronItemsFromOptions (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/cron.js:417:16)
+    at runInternal (file:///home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/05-job-queues/node_modules/graphile-worker/dist/runner.js:52:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v24.22.3
+00:15:54 graphile b {"reexecuted":false,"recoveryMs":null,"waitedMs":45000,"completed":false,"executions":1,"lost":true,"pass":false,"trials":[null]}
+00:15:56 graphile c {"enqueued":1000,"processed":1000,"duplicates":0,"missing":0,"drainMs":257,"pass":true}
+00:16:11 graphile d {"flakySucceeded":true,"flakyAttempts":3,"observedBackoffMs":[4003,8009],"deadLettered":true,"attemptsBeforeDead":3,"replaySucceeded":true,"pass":true}
+00:16:12 graphile f {"fired":true,"firedAfterMs":60924,"latenessMs":924,"executions":1,"pass":true}
+00:16:47 graphile g run 0 {"enqueueRate":2265,"processRate":871,"processed":20000,"p50":9182,"p99":12942}
+00:17:18 graphile g run 1 {"enqueueRate":2690,"processRate":731,"processed":20000,"p50":15623,"p99":20365}
+00:17:28 graphile g run 2 {"enqueueRate":7249,"processRate":2432,"processed":20000,"p50":2920,"p99":4239}
+00:17:28 graphile g {"jobs":20000,"runs":3,"workers":"2 processus × concurrence 5","idleLatencyMs":{"p50":2,"p99":4},"median":{"enqueueRate":2690,"processRate":871,"p50":9182,"p99":12942},"all":[{"enqueueRate":2265,"processRate":871,"processed":20000,"p50":9182,"p99":12942},{"enqueueRate":2690,"processRate":731,"proces
+00:17:29 ===== bullmq-pg
+00:17:29 bullmq-pg a {"transactional":false,"reason":"unsupported: no transaction handle in the BullMQ API (dual write)","orphanJobAfterRollback":true,"pass":false}
+00:18:13 bullmq-pg b {"reexecuted":true,"recoveryMs":10259,"completed":true,"executions":2,"lost":false,"pass":true,"trials":[10368,10259,10106]}
+00:18:16 bullmq-pg c {"enqueued":1000,"processed":1000,"duplicates":0,"missing":0,"drainMs":415,"pass":true}
+00:18:19 bullmq-pg d {"flakySucceeded":true,"flakyAttempts":3,"observedBackoffMs":[1005,2002],"deadLettered":true,"attemptsBeforeDead":3,"replaySucceeded":true,"pass":true}
+00:18:31 bullmq-pg e {"supported":true,"tickSeconds":10,"windowS":60,"ticks":7,"executionsPerTick":[1,1,1,1,1,1,1],"pass":true}
+00:18:32 bullmq-pg f {"fired":true,"firedAfterMs":60019,"latenessMs":19,"executions":1,"pass":true}
+00:18:44 bullmq-pg g run 0 {"enqueueRate":9050,"processRate":4947,"processed":20000,"p50":484,"p99":1046}
+00:18:50 bullmq-pg g run 1 {"enqueueRate":7984,"processRate":4925,"processed":20000,"p50":771,"p99":1569}
+00:18:56 bullmq-pg g run 2 {"enqueueRate":8699,"processRate":4969,"processed":20000,"p50":629,"p99":1385}
+00:18:56 bullmq-pg g {"jobs":20000,"runs":3,"workers":"2 processus × concurrence 5","idleLatencyMs":{"p50":2,"p99":4},"median":{"enqueueRate":8699,"processRate":4947,"p50":629,"p99":1385},"all":[{"enqueueRate":9050,"processRate":4947,"processed":20000,"p50":484,"p99":1046},{"enqueueRate":7984,"processRate":4925,"process
+00:18:56 ===== bullmq-valkey
+00:18:56 bullmq-valkey a {"transactional":false,"reason":"unsupported: no transaction handle in the BullMQ API (dual write)","orphanJobAfterRollback":true,"pass":false}
+00:19:40 bullmq-valkey b {"reexecuted":true,"recoveryMs":10201,"completed":true,"executions":2,"lost":false,"pass":true,"trials":[10140,10472,10201]}
+00:19:43 bullmq-valkey c {"enqueued":1000,"processed":1000,"duplicates":0,"missing":0,"drainMs":259,"pass":true}
+00:19:47 bullmq-valkey d {"flakySucceeded":true,"flakyAttempts":3,"observedBackoffMs":[1029,2006],"deadLettered":true,"attemptsBeforeDead":3,"replaySucceeded":true,"pass":true}
+00:19:58 bullmq-valkey e {"supported":true,"tickSeconds":10,"windowS":60,"ticks":6,"executionsPerTick":[1,1,1,1,1,1],"pass":true}
+00:19:59 bullmq-valkey f {"fired":true,"firedAfterMs":60085,"latenessMs":85,"executions":1,"pass":true}
+00:20:20 bullmq-valkey g run 0 {"enqueueRate":3329,"processRate":2612,"processed":20000,"p50":597,"p99":1206}
+00:20:33 bullmq-valkey g run 1 {"enqueueRate":2216,"processRate":1836,"processed":20000,"p50":591,"p99":992}
+00:20:42 bullmq-valkey g run 2 {"enqueueRate":4608,"processRate":2884,"processed":20000,"p50":472,"p99":785}
+00:20:42 bullmq-valkey g {"jobs":20000,"runs":3,"workers":"2 processus × concurrence 5","idleLatencyMs":{"p50":2,"p99":21},"median":{"enqueueRate":3329,"processRate":2612,"p50":591,"p99":992},"all":[{"enqueueRate":3329,"processRate":2612,"processed":20000,"p50":597,"p99":1206},{"enqueueRate":2216,"processRate":1836,"process
+00:20:42 ===== rabbitmq
+00:20:43 rabbitmq e {"supported":false,"note":"pas de planificateur intégré : chaque réplique devrait lancer son propre timer (= baseline naïve)"}
+00:20:43 rabbitmq a {"transactional":false,"reason":"unsupported: broker outside the database transaction (dual write)","orphanJobAfterRollback":true,"pass":false}
+00:20:56 rabbitmq b {"reexecuted":true,"recoveryMs":136,"completed":true,"executions":2,"lost":false,"pass":true,"trials":[140,136,119]}
+00:20:58 rabbitmq c {"enqueued":1000,"processed":1000,"duplicates":0,"missing":0,"drainMs":154,"pass":true}
+00:21:01 rabbitmq d {"flakySucceeded":true,"flakyAttempts":3,"observedBackoffMs":[1004,2003],"deadLettered":true,"attemptsBeforeDead":3,"replaySucceeded":true,"pass":true}
+00:21:46 rabbitmq f {"fired":true,"firedAfterMs":60015,"latenessMs":15,"executions":1,"pass":true}
+00:21:58 rabbitmq g run 0 {"enqueueRate":7628,"processRate":4618,"processed":20000,"p50":177,"p99":624}
+00:22:06 rabbitmq g run 1 {"enqueueRate":9341,"processRate":8396,"processed":20000,"p50":462,"p99":1074}
+00:22:10 rabbitmq g run 2 {"enqueueRate":53050,"processRate":9916,"processed":20000,"p50":249,"p99":436}
+00:22:10 rabbitmq g {"jobs":20000,"runs":3,"workers":"2 processus × concurrence 5","idleLatencyMs":{"p50":1,"p99":5},"median":{"enqueueRate":9341,"processRate":8396,"p50":249,"p99":624},"all":[{"enqueueRate":7628,"processRate":4618,"processed":20000,"p50":177,"p99":624},{"enqueueRate":9341,"processRate":8396,"processed
+00:22:10 done in 617s

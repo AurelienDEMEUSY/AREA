@@ -1,0 +1,178 @@
+{
+  "totals": {
+    "errors": 6,
+    "warnings": 1,
+    "ignored": 0
+  },
+  "version": "2.86.0",
+  "problems": [
+    {
+      "ruleId": "no-empty-servers",
+      "severity": "error",
+      "message": "Servers must be present.",
+      "location": [
+        {
+          "source": {
+            "ref": "../results/specs/hono-zod-openapi.json"
+          },
+          "pointer": "#/openapi",
+          "reportOnKey": true,
+          "start": {
+            "line": 2,
+            "col": 3
+          },
+          "end": {
+            "line": 2,
+            "col": 12
+          }
+        }
+      ],
+      "reference": "https://redocly.com/docs/cli/rules/oas/no-empty-servers",
+      "suggest": []
+    },
+    {
+      "ruleId": "operation-summary",
+      "severity": "error",
+      "message": "Operation object should contain `summary` field.",
+      "location": [
+        {
+          "source": {
+            "ref": "../results/specs/hono-zod-openapi.json"
+          },
+          "pointer": "#/paths/~1workflows~1{id}/get/summary",
+          "reportOnKey": true,
+          "start": {
+            "line": 89,
+            "col": 7
+          },
+          "end": {
+            "line": 89,
+            "col": 12
+          }
+        }
+      ],
+      "reference": "https://redocly.com/docs/cli/rules/oas/operation-summary",
+      "suggest": []
+    },
+    {
+      "ruleId": "operation-summary",
+      "severity": "error",
+      "message": "Operation object should contain `summary` field.",
+      "location": [
+        {
+          "source": {
+            "ref": "../results/specs/hono-zod-openapi.json"
+          },
+          "pointer": "#/paths/~1workflows/post/summary",
+          "reportOnKey": true,
+          "start": {
+            "line": 126,
+            "col": 7
+          },
+          "end": {
+            "line": 126,
+            "col": 13
+          }
+        }
+      ],
+      "reference": "https://redocly.com/docs/cli/rules/oas/operation-summary",
+      "suggest": []
+    },
+    {
+      "ruleId": "operation-summary",
+      "severity": "error",
+      "message": "Operation object should contain `summary` field.",
+      "location": [
+        {
+          "source": {
+            "ref": "../results/specs/hono-zod-openapi.json"
+          },
+          "pointer": "#/paths/~1me/get/summary",
+          "reportOnKey": true,
+          "start": {
+            "line": 163,
+            "col": 7
+          },
+          "end": {
+            "line": 163,
+            "col": 12
+          }
+        }
+      ],
+      "reference": "https://redocly.com/docs/cli/rules/oas/operation-summary",
+      "suggest": []
+    },
+    {
+      "ruleId": "security-defined",
+      "severity": "error",
+      "message": "Every operation should have security defined on it or on the root level.",
+      "location": [
+        {
+          "source": {
+            "ref": "../results/specs/hono-zod-openapi.json"
+          },
+          "pointer": "#/paths/~1workflows~1{id}/get",
+          "reportOnKey": true,
+          "start": {
+            "line": 89,
+            "col": 7
+          },
+          "end": {
+            "line": 89,
+            "col": 12
+          }
+        }
+      ],
+      "reference": "https://redocly.com/docs/cli/rules/oas/security-defined",
+      "suggest": []
+    },
+    {
+      "ruleId": "security-defined",
+      "severity": "error",
+      "message": "Every operation should have security defined on it or on the root level.",
+      "location": [
+        {
+          "source": {
+            "ref": "../results/specs/hono-zod-openapi.json"
+          },
+          "pointer": "#/paths/~1workflows/post",
+          "reportOnKey": true,
+          "start": {
+            "line": 126,
+            "col": 7
+          },
+          "end": {
+            "line": 126,
+            "col": 13
+          }
+        }
+      ],
+      "reference": "https://redocly.com/docs/cli/rules/oas/security-defined",
+      "suggest": []
+    },
+    {
+      "ruleId": "info-license",
+      "severity": "warn",
+      "message": "Info object should contain `license` field.",
+      "location": [
+        {
+          "source": {
+            "ref": "../results/specs/hono-zod-openapi.json"
+          },
+          "pointer": "#/info",
+          "reportOnKey": true,
+          "start": {
+            "line": 3,
+            "col": 3
+          },
+          "end": {
+            "line": 3,
+            "col": 9
+          }
+        }
+      ],
+      "reference": "https://redocly.com/docs/cli/rules/oas/info-license",
+      "suggest": []
+    }
+  ]
+}

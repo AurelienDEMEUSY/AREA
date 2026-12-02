@@ -1,0 +1,148 @@
+{
+  "name": "vueflow",
+  "axe": {
+    "nodes": 0,
+    "rules": [],
+    "byImpact": {},
+    "details": [],
+    "incompleteNodes": 2,
+    "incompleteRules": [
+      "color-contrast"
+    ]
+  },
+  "keyboard": {
+    "addButtonReached": true,
+    "addNode": true,
+    "focusStops": [
+      {
+        "kind": "other",
+        "d": "button . \"Add reaction\""
+      },
+      {
+        "kind": "node",
+        "d": "div[role=group] .vue-flow__node.vue-flow__node-trigger.nopan \"Trigger: new email\""
+      },
+      {
+        "kind": "node",
+        "d": "div[role=group] .vue-flow__node.vue-flow__node-reaction.nopan \"Reaction 1\""
+      },
+      {
+        "kind": "node",
+        "d": "div[role=group] .vue-flow__node.vue-flow__node-condition.nopan \"Condition: subject contains invoice\""
+      },
+      {
+        "kind": "node",
+        "d": "div[role=group] .vue-flow__node.vue-flow__node-reaction.nopan \"Reaction 2 (if true)\""
+      },
+      {
+        "kind": "node",
+        "d": "div[role=group] .vue-flow__node.vue-flow__node-reaction.nopan \"Reaction 3 (if false)\""
+      },
+      {
+        "kind": "node",
+        "d": "div[role=group] .vue-flow__node.vue-flow__node-reaction.nopan \"Reaction 4\""
+      },
+      {
+        "kind": "other",
+        "d": "body"
+      }
+    ],
+    "focusableNodes": 6,
+    "focusableHandles": 0,
+    "focusableEdges": 0,
+    "connectAttempts": [
+      {
+        "how": "Tab to source handle, Enter, Tab to target handle, Enter",
+        "sourceHandleReachable": false,
+        "targetHandleReachable": false,
+        "edgeCreated": false
+      },
+      {
+        "how": "Tab to source handle, Space, Tab to target handle, Space",
+        "sourceHandleReachable": false,
+        "targetHandleReachable": false,
+        "edgeCreated": false
+      },
+      {
+        "how": "Tab to previous node, Enter, ArrowRight x3 (node selection / keyboard move)",
+        "nodeReachable": true,
+        "nodeMovedWithArrows": true,
+        "edgeCreated": false
+      }
+    ],
+    "connect": false
+  },
+  "pointer": {
+    "clickToConnect": true,
+    "dragToConnect": true,
+    "clickAdd": true,
+    "dragRequired": false
+  },
+  "names": {
+    "previousNode": {
+      "selector": ".vue-flow__node[data-id=\"r2\"]",
+      "found": true,
+      "axRole": "group",
+      "axName": "",
+      "text": "Reaction 2 (if true)",
+      "tabindex": "0",
+      "role": "group",
+      "ariaLabel": null,
+      "describedby": " Press enter or space to select a node. You can then use the arrow keys to move the node around. You can then use the arrow keys to move the node around, press delete to remove it and press escape to cancel. "
+    },
+    "sourceHandle": {
+      "selector": ".vue-flow__handle.source[data-nodeid=\"r2\"]",
+      "found": true,
+      "axRole": "generic",
+      "axName": "",
+      "text": "",
+      "tabindex": null,
+      "role": null,
+      "ariaLabel": null,
+      "describedby": null
+    },
+    "targetHandle": {
+      "selector": ".vue-flow__handle.target[data-nodeid=\"r4\"]",
+      "found": true,
+      "axRole": "generic",
+      "axName": "",
+      "text": "",
+      "tabindex": null,
+      "role": null,
+      "ariaLabel": null,
+      "describedby": null
+    },
+    "edge": {
+      "selector": ".vue-flow__edge",
+      "found": true,
+      "axRole": "group",
+      "axName": "Edge from t to r1",
+      "text": "",
+      "tabindex": null,
+      "role": "group",
+      "ariaLabel": "Edge from t to r1",
+      "describedby": " Press enter or space to select an edge. You can then press delete to remove it or press escape to cancel. "
+    }
+  },
+  "live": {
+    "afterKeyboard": [
+      "Moved selected node right. New position, x: 650, y: 50",
+      "Moved selected node right. New position, x: 655, y: 50",
+      "Moved selected node right. New position, x: 660, y: 50"
+    ],
+    "regions": [
+      {
+        "tag": "div",
+        "id": "vue-flow__aria-live-vue-flow-0",
+        "ariaLive": "assertive",
+        "role": null,
+        "text": "Moved selected node right. New position, x: 660, y: 50"
+      }
+    ],
+    "describedByTexts": [
+      "Press enter or space to select an edge. You can then press delete to remove it or press escape to cancel.",
+      "Press enter or space to select a node. You can then use the arrow keys to move the node around. You can then use the arrow keys to move the node around, press delete to remove it and press escape to cancel."
+    ],
+    "afterPointer": []
+  }
+}

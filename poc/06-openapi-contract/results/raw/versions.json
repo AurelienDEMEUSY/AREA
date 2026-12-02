@@ -1,0 +1,8 @@
+{
+  "node": "v24.22.3",
+  "python": "Python 3.14.10",
+  "schemathesis": "schemathesis, version 4.34.4",
+  "prism": "5.15.10",
+  "redocly": "2.86.0",
+  "dredd": "dredd v14.1.0 (Linux 7.3.6-3-cachyos; x64)"
+}

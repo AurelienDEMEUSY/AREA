@@ -1,0 +1,45 @@
+{
+  "drizzle": {
+    "tool": "drizzle-kit generate",
+    "needsDb": false,
+    "generatesSql": true,
+    "file": "results/migrations/drizzle.sql",
+    "statements": 2
+  },
+  "prisma": {
+    "tool": "prisma migrate diff --from-schema --to-schema --script",
+    "needsDb": false,
+    "generatesSql": true,
+    "file": "results/migrations/prisma.sql",
+    "statements": 2
+  },
+  "typeorm": {
+    "tool": "typeorm migration:generate (SchemaBuilder.log)",
+    "needsDb": true,
+    "generatesSql": true,
+    "file": "results/migrations/typeorm.sql",
+    "statements": 2
+  },
+  "mikroorm": {
+    "tool": "SchemaGenerator.getUpdateSchemaSQL (= migration:create)",
+    "needsDb": true,
+    "generatesSql": true,
+    "file": "results/migrations/mikroorm.sql",
+    "statements": 2
+  },
+  "kysely": {
+    "generatesSql": false,
+    "tool": "Migrator : migrations écrites à la main (up/down en TS)",
+    "needsDb": false
+  },
+  "sequelize": {
+    "generatesSql": false,
+    "tool": "sequelize-cli : squelettes vides à remplir ; sync({ alter }) non relisible",
+    "needsDb": false
+  },
+  "raw": {
+    "generatesSql": false,
+    "tool": "aucun",
+    "needsDb": false
+  }
+}

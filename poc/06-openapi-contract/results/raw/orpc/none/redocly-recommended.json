@@ -1,0 +1,201 @@
+{
+  "totals": {
+    "errors": 6,
+    "warnings": 2,
+    "ignored": 0
+  },
+  "version": "2.86.0",
+  "problems": [
+    {
+      "ruleId": "no-server-trailing-slash",
+      "severity": "error",
+      "message": "Server `url` should not have a trailing slash.",
+      "location": [
+        {
+          "source": {
+            "ref": "../results/specs/orpc.json"
+          },
+          "pointer": "#/servers/0/url",
+          "reportOnKey": false,
+          "start": {
+            "line": 4,
+            "col": 14
+          },
+          "end": {
+            "line": 4,
+            "col": 39
+          }
+        }
+      ],
+      "reference": "https://redocly.com/docs/cli/rules/oas/no-server-trailing-slash",
+      "suggest": []
+    },
+    {
+      "ruleId": "operation-summary",
+      "severity": "error",
+      "message": "Operation object should contain `summary` field.",
+      "location": [
+        {
+          "source": {
+            "ref": "../results/specs/orpc.json"
+          },
+          "pointer": "#/paths/~1workflows~1{id}/get/summary",
+          "reportOnKey": true,
+          "start": {
+            "line": 78,
+            "col": 7
+          },
+          "end": {
+            "line": 78,
+            "col": 12
+          }
+        }
+      ],
+      "reference": "https://redocly.com/docs/cli/rules/oas/operation-summary",
+      "suggest": []
+    },
+    {
+      "ruleId": "operation-summary",
+      "severity": "error",
+      "message": "Operation object should contain `summary` field.",
+      "location": [
+        {
+          "source": {
+            "ref": "../results/specs/orpc.json"
+          },
+          "pointer": "#/paths/~1workflows/post/summary",
+          "reportOnKey": true,
+          "start": {
+            "line": 165,
+            "col": 7
+          },
+          "end": {
+            "line": 165,
+            "col": 13
+          }
+        }
+      ],
+      "reference": "https://redocly.com/docs/cli/rules/oas/operation-summary",
+      "suggest": []
+    },
+    {
+      "ruleId": "operation-summary",
+      "severity": "error",
+      "message": "Operation object should contain `summary` field.",
+      "location": [
+        {
+          "source": {
+            "ref": "../results/specs/orpc.json"
+          },
+          "pointer": "#/paths/~1me/get/summary",
+          "reportOnKey": true,
+          "start": {
+            "line": 271,
+            "col": 7
+          },
+          "end": {
+            "line": 271,
+            "col": 12
+          }
+        }
+      ],
+      "reference": "https://redocly.com/docs/cli/rules/oas/operation-summary",
+      "suggest": []
+    },
+    {
+      "ruleId": "security-defined",
+      "severity": "error",
+      "message": "Every operation should have security defined on it or on the root level.",
+      "location": [
+        {
+          "source": {
+            "ref": "../results/specs/orpc.json"
+          },
+          "pointer": "#/paths/~1workflows~1{id}/get",
+          "reportOnKey": true,
+          "start": {
+            "line": 78,
+            "col": 7
+          },
+          "end": {
+            "line": 78,
+            "col": 12
+          }
+        }
+      ],
+      "reference": "https://redocly.com/docs/cli/rules/oas/security-defined",
+      "suggest": []
+    },
+    {
+      "ruleId": "security-defined",
+      "severity": "error",
+      "message": "Every operation should have security defined on it or on the root level.",
+      "location": [
+        {
+          "source": {
+            "ref": "../results/specs/orpc.json"
+          },
+          "pointer": "#/paths/~1workflows/post",
+          "reportOnKey": true,
+          "start": {
+            "line": 165,
+            "col": 7
+          },
+          "end": {
+            "line": 165,
+            "col": 13
+          }
+        }
+      ],
+      "reference": "https://redocly.com/docs/cli/rules/oas/security-defined",
+      "suggest": []
+    },
+    {
+      "ruleId": "info-license",
+      "severity": "warn",
+      "message": "Info object should contain `license` field.",
+      "location": [
+        {
+          "source": {
+            "ref": "../results/specs/orpc.json"
+          },
+          "pointer": "#/info",
+          "reportOnKey": true,
+          "start": {
+            "line": 7,
+            "col": 3
+          },
+          "end": {
+            "line": 7,
+            "col": 9
+          }
+        }
+      ],
+      "reference": "https://redocly.com/docs/cli/rules/oas/info-license",
+      "suggest": []
+    },
+    {
+      "ruleId": "no-illogical-composition-keywords",
+      "severity": "warn",
+      "message": "Schema in `anyOf` is empty, so it matches any value.",
+      "location": [
+        {
+          "source": {
+            "ref": "../results/specs/orpc.json"
+          },
+          "pointer": "#/paths/~1workflows/post/responses/400/content/application~1json/schema/oneOf/0/properties/data/properties/issues/items/anyOf/0",
+          "reportOnKey": false,
+          "start": {
+            "line": 217,
+            "col": 35
+          },
+          "end": {
+            "line": 217,
+            "col": 37
+          }
+        }
+      ],
+      "suggest": []
+    }
+  ]
+}

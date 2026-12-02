@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites errors="0" failures="1" skipped="0" tests="4" time="11.681150">
+  <testsuite name="schemathesis" hostname="cachyos-x8664" errors="0" failures="1" skipped="0" tests="4" time="11.681150">
+    <testcase name="POST /workflows" time="7.445953">
+      <failure type="failure" message="ST201">1. Test Case ID: FF5kEH
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body - enabled: Incorrect type
+
+[201] Created:
+
+    `{"name":"0","enabled":false,"id":"wf_5","createdAt":"2026-12-02T00:16:59.488238Z"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "0", "enabled": 0}' http://127.0.0.1:44015/workflows</failure>
+    </testcase>
+    <testcase name="GET /me" time="0.162928" />
+    <testcase name="GET /workflows/{id}" time="1.363690" />
+    <testcase name="Stateful tests" time="2.708578" />
+  </testsuite>
+</testsuites>

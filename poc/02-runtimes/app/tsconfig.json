@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "module": "nodenext", "moduleResolution": "nodenext", "target": "es2024",
+    "experimentalDecorators": true, "emitDecoratorMetadata": true,
+    "strict": true, "skipLibCheck": true, "outDir": "dist", "rootDir": "src", "types": ["node"]
+  },
+  "include": ["src/nest.ts"]
+}

@@ -1,0 +1,21 @@
+=================== flutter ===================
+[mem] available=8GiB (need 6)
+Mem:              15           7           1           0           7           8
+[flutter/cold] exit=0 total=344s peak=3605MiB
+[mem] available=6GiB (need 6)
+Mem:              15           8           3           0           3           6
+[flutter/warm] exit=0 total=118s peak=531MiB
+# Résultats mesurés
+
+| Candidat | Image | Étapes Dockerfile | Build froid | Rebuild chaud | Pic mémoire (froid) | APK | apksigner | 16 KB | Package | min/target SDK | ABIs |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| expo | 5160.9 MB | 7 | OK 493 s | OK 237 s | 4936 MiB | 67.0 MB | ok | ok | com.area.poc.expo | 24/36 | lib/arm64-v8a/lib/armeabi-v7a/lib/x86/lib/x86_64/ |
+| flutter | 9861.4 MB | 7 | OK 338 s | OK 110 s | 3605 MiB | 48.2 MB | ok | ok | com.area.poc.area_poc_flutter | 24/36 | lib/arm64-v8a/lib/armeabi-v7a/lib/x86_64/ |
+
+## Détail des étapes
+
+- **expo cold** : npm_ci 8.4 s (ok), expo_prebuild 1.4 s (ok), gradle_assembleRelease 446.5 s (ok), keystore 0.9 s (ok), apksigner_sign 0.8 s (ok)
+- **expo warm** : npm_ci 0.0 s (ok), expo_prebuild 2.9 s (ok), gradle_assembleRelease 219.9 s (ok), keystore 0.8 s (ok), apksigner_sign 3.3 s (ok)
+- **flutter cold** : flutter_create 0.2 s (ok), flutter_pub_get 4.5 s (ok), flutter_build_apk 327.4 s (ok), keystore 1.0 s (ok), apksigner_sign 1.0 s (ok)
+- **flutter warm** : flutter_pub_get 1.0 s (ok), flutter_build_apk 96.3 s (ok), keystore 0.5 s (ok), apksigner_sign 1.1 s (ok)
+

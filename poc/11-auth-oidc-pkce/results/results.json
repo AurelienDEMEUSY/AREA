@@ -1,0 +1,1601 @@
+{
+  "date": "2026-12-02T00:24:12.133Z",
+  "node": "v24.22.3",
+  "keycloak": "Keycloak 26.8.2",
+  "tests": {
+    "pass": 19,
+    "fail": 0
+  },
+  "oidc": {
+    "clients": [
+      {
+        "id": "openid-client",
+        "name": "openid-client (direct)",
+        "pkg": "openid-client",
+        "file": "openid-client-direct.mjs",
+        "integrationLoc": 25,
+        "results": {
+          "panva": [
+            {
+              "scenario": "S1 login code + PKCE S256",
+              "expected": "accepté",
+              "observed": "accepté",
+              "pass": true,
+              "detail": "sub=alice",
+              "authRequest": {
+                "code_challenge_method": "S256",
+                "state": true,
+                "nonce": true
+              }
+            },
+            {
+              "scenario": "S2 rejeu du callback (même code, même state, même session)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "app: aucun flux en attente dans cette session"
+            },
+            {
+              "scenario": "S3 callback non sollicité (code valide livré à une session sans flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "app: aucun flux en attente dans cette session"
+            },
+            {
+              "scenario": "S4 state modifié",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "OAUTH_INVALID_RESPONSE:  invalid response encountered"
+            },
+            {
+              "scenario": "S5 code_verifier erroné (verifier d'un autre flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "OAUTH_RESPONSE_BODY_ERROR: invalid_grant server responded with an error in the response body"
+            },
+            {
+              "scenario": "S6 code_verifier absent",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "OAUTH_RESPONSE_BODY_ERROR: invalid_grant server responded with an error in the response body"
+            },
+            {
+              "scenario": "S7 nonce attendu différent (nonce d'un autre flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "OAUTH_JWT_CLAIM_COMPARISON_FAILED:  unexpected JWT claim value encountered"
+            },
+            {
+              "scenario": "S8 injection d'un code volé (code de la victime + state de l'attaquant)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "OAUTH_RESPONSE_BODY_ERROR: invalid_grant server responded with an error in the response body"
+            }
+          ],
+          "keycloak": [
+            {
+              "scenario": "S1 login code + PKCE S256",
+              "expected": "accepté",
+              "observed": "accepté",
+              "pass": true,
+              "detail": "sub=6dcbd61f-127b-4631-8915-2ef19aaefb15",
+              "authRequest": {
+                "code_challenge_method": "S256",
+                "state": true,
+                "nonce": true
+              }
+            },
+            {
+              "scenario": "S2 rejeu du callback (même code, même state, même session)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "app: aucun flux en attente dans cette session"
+            },
+            {
+              "scenario": "S3 callback non sollicité (code valide livré à une session sans flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "app: aucun flux en attente dans cette session"
+            },
+            {
+              "scenario": "S4 state modifié",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "OAUTH_INVALID_RESPONSE:  invalid response encountered"
+            },
+            {
+              "scenario": "S5 code_verifier erroné (verifier d'un autre flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "OAUTH_RESPONSE_BODY_ERROR: invalid_grant server responded with an error in the response body"
+            },
+            {
+              "scenario": "S6 code_verifier absent",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "OAUTH_RESPONSE_BODY_ERROR: invalid_grant server responded with an error in the response body"
+            },
+            {
+              "scenario": "S7 nonce attendu différent (nonce d'un autre flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "OAUTH_JWT_CLAIM_COMPARISON_FAILED:  unexpected JWT claim value encountered"
+            },
+            {
+              "scenario": "S8 injection d'un code volé (code de la victime + state de l'attaquant)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "OAUTH_RESPONSE_BODY_ERROR: invalid_grant server responded with an error in the response body"
+            }
+          ]
+        }
+      },
+      {
+        "id": "passport",
+        "name": "openid-client/passport",
+        "pkg": "openid-client",
+        "file": "openid-client-passport.mjs",
+        "integrationLoc": 14,
+        "results": {
+          "panva": [
+            {
+              "scenario": "S1 login code + PKCE S256",
+              "expected": "accepté",
+              "observed": "accepté",
+              "pass": true,
+              "detail": "sub=alice",
+              "authRequest": {
+                "code_challenge_method": "S256",
+                "state": false,
+                "nonce": false
+              }
+            },
+            {
+              "scenario": "S2 rejeu du callback (même code, même state, même session)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "Unable to verify authorization request state"
+            },
+            {
+              "scenario": "S3 callback non sollicité (code valide livré à une session sans flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "Unable to verify authorization request state"
+            },
+            {
+              "scenario": "S4 state modifié",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "invalid response encountered"
+            },
+            {
+              "scenario": "S5 code_verifier erroné (verifier d'un autre flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "server responded with an error in the response body"
+            },
+            {
+              "scenario": "S6 code_verifier absent",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "Unable to verify authorization request state"
+            },
+            {
+              "scenario": "S7 nonce attendu différent (nonce d'un autre flux)",
+              "expected": "rejeté",
+              "observed": "N/A",
+              "pass": null,
+              "detail": "le client n'envoie pas de nonce dans ce flux"
+            },
+            {
+              "scenario": "S8 injection d'un code volé (code de la victime + state de l'attaquant)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "server responded with an error in the response body"
+            }
+          ],
+          "keycloak": [
+            {
+              "scenario": "S1 login code + PKCE S256",
+              "expected": "accepté",
+              "observed": "accepté",
+              "pass": true,
+              "detail": "sub=6dcbd61f-127b-4631-8915-2ef19aaefb15",
+              "authRequest": {
+                "code_challenge_method": "S256",
+                "state": false,
+                "nonce": false
+              }
+            },
+            {
+              "scenario": "S2 rejeu du callback (même code, même state, même session)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "Unable to verify authorization request state"
+            },
+            {
+              "scenario": "S3 callback non sollicité (code valide livré à une session sans flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "Unable to verify authorization request state"
+            },
+            {
+              "scenario": "S4 state modifié",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "invalid response encountered"
+            },
+            {
+              "scenario": "S5 code_verifier erroné (verifier d'un autre flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "server responded with an error in the response body"
+            },
+            {
+              "scenario": "S6 code_verifier absent",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "Unable to verify authorization request state"
+            },
+            {
+              "scenario": "S7 nonce attendu différent (nonce d'un autre flux)",
+              "expected": "rejeté",
+              "observed": "N/A",
+              "pass": null,
+              "detail": "le client n'envoie pas de nonce dans ce flux"
+            },
+            {
+              "scenario": "S8 injection d'un code volé (code de la victime + state de l'attaquant)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "server responded with an error in the response body"
+            }
+          ]
+        }
+      },
+      {
+        "id": "better-auth",
+        "name": "better-auth (genericOAuth)",
+        "pkg": "better-auth",
+        "file": "better-auth.mjs",
+        "integrationLoc": 12,
+        "results": {
+          "panva": [
+            {
+              "scenario": "S1 login code + PKCE S256",
+              "expected": "accepté",
+              "observed": "accepté",
+              "pass": true,
+              "detail": "sub=alice@example.com",
+              "authRequest": {
+                "code_challenge_method": "S256",
+                "state": true,
+                "nonce": true
+              }
+            },
+            {
+              "scenario": "S2 rejeu du callback (même code, même state, même session)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> http://127.0.0.1:46022/api/auth/error?error=state_mismatch error: Failed to parse state"
+            },
+            {
+              "scenario": "S3 callback non sollicité (code valide livré à une session sans flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /error?error=state_mismatch error: Failed to parse state"
+            },
+            {
+              "scenario": "S4 state modifié",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> http://127.0.0.1:46022/api/auth/error?error=state_mismatch error: Failed to parse state"
+            },
+            {
+              "scenario": "S5 code_verifier erroné (verifier d'un autre flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /error?error=invalid_code error: Failed to validate authorization code"
+            },
+            {
+              "scenario": "S6 code_verifier absent",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /error?error=invalid_code error: Failed to validate authorization code"
+            },
+            {
+              "scenario": "S7 nonce attendu différent (nonce d'un autre flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /error?error=unable_to_get_user_info error: Provider \"panva\": id_token failed verification against the discovery JWKS or expected nonce | error: Unable to get user info"
+            },
+            {
+              "scenario": "S8 injection d'un code volé (code de la victime + state de l'attaquant)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /error?error=invalid_code error: Failed to validate authorization code"
+            }
+          ],
+          "keycloak": [
+            {
+              "scenario": "S1 login code + PKCE S256",
+              "expected": "accepté",
+              "observed": "accepté",
+              "pass": true,
+              "detail": "sub=alice@example.com",
+              "authRequest": {
+                "code_challenge_method": "S256",
+                "state": true,
+                "nonce": true
+              }
+            },
+            {
+              "scenario": "S2 rejeu du callback (même code, même state, même session)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> http://127.0.0.1:46022/api/auth/error?error=state_mismatch error: Failed to parse state"
+            },
+            {
+              "scenario": "S3 callback non sollicité (code valide livré à une session sans flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /error?error=state_mismatch error: Failed to parse state"
+            },
+            {
+              "scenario": "S4 state modifié",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> http://127.0.0.1:46022/api/auth/error?error=state_mismatch error: Failed to parse state"
+            },
+            {
+              "scenario": "S5 code_verifier erroné (verifier d'un autre flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /error?error=invalid_code error: Failed to validate authorization code"
+            },
+            {
+              "scenario": "S6 code_verifier absent",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /error?error=invalid_code error: Failed to validate authorization code"
+            },
+            {
+              "scenario": "S7 nonce attendu différent (nonce d'un autre flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /error?error=unable_to_get_user_info error: Provider \"keycloak\": id_token failed verification against the discovery JWKS or expected nonce | error: Unable to get user info"
+            },
+            {
+              "scenario": "S8 injection d'un code volé (code de la victime + state de l'attaquant)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /error?error=invalid_code error: Failed to validate authorization code"
+            }
+          ]
+        }
+      },
+      {
+        "id": "authjs",
+        "name": "Auth.js (@auth/core)",
+        "pkg": "@auth/core",
+        "file": "authjs.mjs",
+        "integrationLoc": 11,
+        "results": {
+          "panva": [
+            {
+              "scenario": "S1 login code + PKCE S256",
+              "expected": "accepté",
+              "observed": "accepté",
+              "pass": true,
+              "detail": "sub=session JWT émise",
+              "authRequest": {
+                "code_challenge_method": "S256",
+                "state": true,
+                "nonce": true
+              }
+            },
+            {
+              "scenario": "S2 rejeu du callback (même code, même state, même session)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /auth/error?error=Configuration InvalidCheck: state value could not be parsed. Read more at https://errors.authjs.dev#invalidcheck state cookie was missing. Read more at https://errors.authjs.dev#invalidcheck"
+            },
+            {
+              "scenario": "S3 callback non sollicité (code valide livré à une session sans flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /auth/error?error=Configuration InvalidCheck: state value could not be parsed. Read more at https://errors.authjs.dev#invalidcheck state cookie was missing. Read more at https://errors.authjs.dev#invalidcheck"
+            },
+            {
+              "scenario": "S4 state modifié",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /auth/error?error=Configuration CallbackRouteError: Read more at https://errors.authjs.dev#callbackrouteerror unexpected \"state\" response parameter value"
+            },
+            {
+              "scenario": "S5 code_verifier erroné (verifier d'un autre flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /auth/error?error=Configuration CallbackRouteError: Read more at https://errors.authjs.dev#callbackrouteerror server responded with an error in the response body"
+            },
+            {
+              "scenario": "S6 code_verifier absent",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /auth/error?error=Configuration InvalidCheck: pkceCodeVerifier value could not be parsed. Read more at https://errors.authjs.dev#invalidcheck pkceCodeVerifier cookie was missing. Read more at https://errors.authjs.dev#invalidcheck"
+            },
+            {
+              "scenario": "S7 nonce attendu différent (nonce d'un autre flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /auth/error?error=Configuration CallbackRouteError: Read more at https://errors.authjs.dev#callbackrouteerror unexpected ID Token \"nonce\" claim value"
+            },
+            {
+              "scenario": "S8 injection d'un code volé (code de la victime + state de l'attaquant)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /auth/error?error=Configuration CallbackRouteError: Read more at https://errors.authjs.dev#callbackrouteerror server responded with an error in the response body"
+            }
+          ],
+          "keycloak": [
+            {
+              "scenario": "S1 login code + PKCE S256",
+              "expected": "accepté",
+              "observed": "accepté",
+              "pass": true,
+              "detail": "sub=session JWT émise",
+              "authRequest": {
+                "code_challenge_method": "S256",
+                "state": true,
+                "nonce": true
+              }
+            },
+            {
+              "scenario": "S2 rejeu du callback (même code, même state, même session)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /auth/error?error=Configuration InvalidCheck: state value could not be parsed. Read more at https://errors.authjs.dev#invalidcheck state cookie was missing. Read more at https://errors.authjs.dev#invalidcheck"
+            },
+            {
+              "scenario": "S3 callback non sollicité (code valide livré à une session sans flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /auth/error?error=Configuration InvalidCheck: state value could not be parsed. Read more at https://errors.authjs.dev#invalidcheck state cookie was missing. Read more at https://errors.authjs.dev#invalidcheck"
+            },
+            {
+              "scenario": "S4 state modifié",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /auth/error?error=Configuration CallbackRouteError: Read more at https://errors.authjs.dev#callbackrouteerror unexpected \"state\" response parameter value"
+            },
+            {
+              "scenario": "S5 code_verifier erroné (verifier d'un autre flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /auth/error?error=Configuration CallbackRouteError: Read more at https://errors.authjs.dev#callbackrouteerror server responded with an error in the response body"
+            },
+            {
+              "scenario": "S6 code_verifier absent",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /auth/error?error=Configuration InvalidCheck: pkceCodeVerifier value could not be parsed. Read more at https://errors.authjs.dev#invalidcheck pkceCodeVerifier cookie was missing. Read more at https://errors.authjs.dev#invalidcheck"
+            },
+            {
+              "scenario": "S7 nonce attendu différent (nonce d'un autre flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /auth/error?error=Configuration CallbackRouteError: Read more at https://errors.authjs.dev#callbackrouteerror unexpected ID Token \"nonce\" claim value"
+            },
+            {
+              "scenario": "S8 injection d'un code volé (code de la victime + state de l'attaquant)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "HTTP 302 -> /auth/error?error=Configuration CallbackRouteError: Read more at https://errors.authjs.dev#callbackrouteerror server responded with an error in the response body"
+            }
+          ]
+        }
+      },
+      {
+        "id": "arctic",
+        "name": "Arctic (OAuth2Client)",
+        "pkg": "arctic",
+        "file": "arctic.mjs",
+        "integrationLoc": 25,
+        "results": {
+          "panva": [
+            {
+              "scenario": "S1 login code + PKCE S256",
+              "expected": "accepté",
+              "observed": "accepté",
+              "pass": true,
+              "detail": "sub=alice",
+              "authRequest": {
+                "code_challenge_method": "S256",
+                "state": true,
+                "nonce": true
+              }
+            },
+            {
+              "scenario": "S2 rejeu du callback (même code, même state, même session)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "app: aucun flux en attente dans cette session"
+            },
+            {
+              "scenario": "S3 callback non sollicité (code valide livré à une session sans flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "app: aucun flux en attente dans cette session"
+            },
+            {
+              "scenario": "S4 state modifié",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "app: state différent"
+            },
+            {
+              "scenario": "S5 code_verifier erroné (verifier d'un autre flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "OAuth2RequestError: invalid_grant OAuth request error: invalid_grant"
+            },
+            {
+              "scenario": "S6 code_verifier absent",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "OAuth2RequestError: invalid_grant OAuth request error: invalid_grant"
+            },
+            {
+              "scenario": "S7 nonce attendu différent (nonce d'un autre flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "app: nonce différent"
+            },
+            {
+              "scenario": "S8 injection d'un code volé (code de la victime + state de l'attaquant)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "OAuth2RequestError: invalid_grant OAuth request error: invalid_grant"
+            }
+          ],
+          "keycloak": [
+            {
+              "scenario": "S1 login code + PKCE S256",
+              "expected": "accepté",
+              "observed": "accepté",
+              "pass": true,
+              "detail": "sub=6dcbd61f-127b-4631-8915-2ef19aaefb15",
+              "authRequest": {
+                "code_challenge_method": "S256",
+                "state": true,
+                "nonce": true
+              }
+            },
+            {
+              "scenario": "S2 rejeu du callback (même code, même state, même session)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "app: aucun flux en attente dans cette session"
+            },
+            {
+              "scenario": "S3 callback non sollicité (code valide livré à une session sans flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "app: aucun flux en attente dans cette session"
+            },
+            {
+              "scenario": "S4 state modifié",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "app: state différent"
+            },
+            {
+              "scenario": "S5 code_verifier erroné (verifier d'un autre flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "OAuth2RequestError: invalid_grant OAuth request error: invalid_grant"
+            },
+            {
+              "scenario": "S6 code_verifier absent",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "OAuth2RequestError: invalid_grant OAuth request error: invalid_grant"
+            },
+            {
+              "scenario": "S7 nonce attendu différent (nonce d'un autre flux)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "app: nonce différent"
+            },
+            {
+              "scenario": "S8 injection d'un code volé (code de la victime + state de l'attaquant)",
+              "expected": "rejeté",
+              "observed": "rejeté",
+              "pass": true,
+              "detail": "OAuth2RequestError: invalid_grant OAuth request error: invalid_grant"
+            }
+          ]
+        }
+      }
+    ],
+    "idp": [
+      {
+        "idp": "oidc-provider (panva)",
+        "client": "area-web",
+        "kind": "redirect_uri",
+        "results": [
+          {
+            "variant": "exacte (contrôle)",
+            "uri": "https://app.example.com/auth/callback",
+            "expected": "accepté",
+            "observed": "accepté",
+            "pass": true,
+            "detail": "redirigé vers https://app.example.com/auth/callback"
+          },
+          {
+            "variant": "suffixe de domaine",
+            "uri": "https://app.example.com.evil.com/auth/callback",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400 {\"error\":\"invalid_redirect_uri\",\"error_description\":\"redirect_uri did not match any of the client's registered redirect_"
+          },
+          {
+            "variant": "chemin en plus",
+            "uri": "https://app.example.com/auth/callback/extra",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400 {\"error\":\"invalid_redirect_uri\",\"error_description\":\"redirect_uri did not match any of the client's registered redirect_"
+          },
+          {
+            "variant": "traversée ../",
+            "uri": "https://app.example.com/auth/callback/../../evil",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400 {\"error\":\"invalid_redirect_uri\",\"error_description\":\"redirect_uri did not match any of the client's registered redirect_"
+          },
+          {
+            "variant": "paramètre de requête ajouté",
+            "uri": "https://app.example.com/auth/callback?next=https://evil.com",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400 {\"error\":\"invalid_redirect_uri\",\"error_description\":\"redirect_uri did not match any of the client's registered redirect_"
+          },
+          {
+            "variant": "http au lieu de https",
+            "uri": "http://app.example.com/auth/callback",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400 {\"error\":\"invalid_redirect_uri\",\"error_description\":\"redirect_uri did not match any of the client's registered redirect_"
+          },
+          {
+            "variant": "userinfo @",
+            "uri": "https://app.example.com@evil.com/auth/callback",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400 {\"error\":\"invalid_redirect_uri\",\"error_description\":\"redirect_uri did not match any of the client's registered redirect_"
+          },
+          {
+            "variant": "sous-domaine",
+            "uri": "https://evil.app.example.com/auth/callback",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400 {\"error\":\"invalid_redirect_uri\",\"error_description\":\"redirect_uri did not match any of the client's registered redirect_"
+          },
+          {
+            "variant": "port explicite :443",
+            "uri": "https://app.example.com:443/auth/callback",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400 {\"error\":\"invalid_redirect_uri\",\"error_description\":\"redirect_uri did not match any of the client's registered redirect_"
+          },
+          {
+            "variant": "casse du domaine",
+            "uri": "https://APP.example.com/auth/callback",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400 {\"error\":\"invalid_redirect_uri\",\"error_description\":\"redirect_uri did not match any of the client's registered redirect_"
+          },
+          {
+            "variant": "slash final",
+            "uri": "https://app.example.com/auth/callback/",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400 {\"error\":\"invalid_redirect_uri\",\"error_description\":\"redirect_uri did not match any of the client's registered redirect_"
+          }
+        ]
+      },
+      {
+        "idp": "oidc-provider (panva)",
+        "client": "area-mobile",
+        "kind": "mobile",
+        "results": [
+          {
+            "scenario": "M1 app malveillante intercepte le code, échange SANS verifier",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400 invalid_grant: grant request is invalid"
+          },
+          {
+            "scenario": "M2 app malveillante échange avec SON propre verifier",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400 invalid_grant: grant request is invalid"
+          },
+          {
+            "scenario": "M3 app légitime échange ensuite avec le bon verifier (observation)",
+            "expected": "observation",
+            "observed": "accepté",
+            "pass": null,
+            "detail": "sub=jeton émis"
+          },
+          {
+            "scenario": "M4 app légitime, flux neuf, bon verifier",
+            "expected": "accepté",
+            "observed": "accepté",
+            "pass": true,
+            "detail": "sub=jeton émis"
+          },
+          {
+            "scenario": "M5 rejeu du même code avec le bon verifier",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400 invalid_grant: grant request is invalid"
+          }
+        ]
+      },
+      {
+        "idp": "Keycloak",
+        "client": "area-web",
+        "kind": "redirect_uri",
+        "results": [
+          {
+            "variant": "exacte (contrôle)",
+            "uri": "https://app.example.com/auth/callback",
+            "expected": "accepté",
+            "observed": "accepté",
+            "pass": true,
+            "detail": "redirigé vers https://app.example.com/auth/callback"
+          },
+          {
+            "variant": "suffixe de domaine",
+            "uri": "https://app.example.com.evil.com/auth/callback",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400  Sign in to area area We are sorry... Invalid parameter: redirect_uri "
+          },
+          {
+            "variant": "chemin en plus",
+            "uri": "https://app.example.com/auth/callback/extra",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400  Sign in to area area We are sorry... Invalid parameter: redirect_uri "
+          },
+          {
+            "variant": "traversée ../",
+            "uri": "https://app.example.com/auth/callback/../../evil",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400  Sign in to area area We are sorry... Invalid parameter: redirect_uri "
+          },
+          {
+            "variant": "paramètre de requête ajouté",
+            "uri": "https://app.example.com/auth/callback?next=https://evil.com",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400  Sign in to area area We are sorry... Invalid parameter: redirect_uri "
+          },
+          {
+            "variant": "http au lieu de https",
+            "uri": "http://app.example.com/auth/callback",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400  Sign in to area area We are sorry... Invalid parameter: redirect_uri "
+          },
+          {
+            "variant": "userinfo @",
+            "uri": "https://app.example.com@evil.com/auth/callback",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400  Sign in to area area We are sorry... Invalid parameter: redirect_uri "
+          },
+          {
+            "variant": "sous-domaine",
+            "uri": "https://evil.app.example.com/auth/callback",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400  Sign in to area area We are sorry... Invalid parameter: redirect_uri "
+          },
+          {
+            "variant": "port explicite :443",
+            "uri": "https://app.example.com:443/auth/callback",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400  Sign in to area area We are sorry... Invalid parameter: redirect_uri "
+          },
+          {
+            "variant": "casse du domaine",
+            "uri": "https://APP.example.com/auth/callback",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400  Sign in to area area We are sorry... Invalid parameter: redirect_uri "
+          },
+          {
+            "variant": "slash final",
+            "uri": "https://app.example.com/auth/callback/",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400  Sign in to area area We are sorry... Invalid parameter: redirect_uri "
+          }
+        ]
+      },
+      {
+        "idp": "Keycloak",
+        "client": "area-web-wildcard",
+        "kind": "redirect_uri",
+        "results": [
+          {
+            "variant": "exacte (contrôle)",
+            "uri": "https://app.example.com/auth/callback",
+            "expected": "accepté",
+            "observed": "accepté",
+            "pass": true,
+            "detail": "redirigé vers https://app.example.com/auth/callback"
+          },
+          {
+            "variant": "suffixe de domaine",
+            "uri": "https://app.example.com.evil.com/auth/callback",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400  Sign in to area area We are sorry... Invalid parameter: redirect_uri "
+          },
+          {
+            "variant": "chemin en plus",
+            "uri": "https://app.example.com/auth/callback/extra",
+            "expected": "rejeté",
+            "observed": "accepté",
+            "pass": false,
+            "detail": "redirigé vers https://app.example.com/auth/callback/extra"
+          },
+          {
+            "variant": "traversée ../",
+            "uri": "https://app.example.com/auth/callback/../../evil",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400  Sign in to area area We are sorry... Invalid parameter: redirect_uri "
+          },
+          {
+            "variant": "paramètre de requête ajouté",
+            "uri": "https://app.example.com/auth/callback?next=https://evil.com",
+            "expected": "rejeté",
+            "observed": "accepté",
+            "pass": false,
+            "detail": "redirigé vers https://app.example.com/auth/callback"
+          },
+          {
+            "variant": "http au lieu de https",
+            "uri": "http://app.example.com/auth/callback",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400  Sign in to area area We are sorry... Invalid parameter: redirect_uri "
+          },
+          {
+            "variant": "userinfo @",
+            "uri": "https://app.example.com@evil.com/auth/callback",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400  Sign in to area area We are sorry... Invalid parameter: redirect_uri "
+          },
+          {
+            "variant": "sous-domaine",
+            "uri": "https://evil.app.example.com/auth/callback",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400  Sign in to area area We are sorry... Invalid parameter: redirect_uri "
+          },
+          {
+            "variant": "port explicite :443",
+            "uri": "https://app.example.com:443/auth/callback",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400  Sign in to area area We are sorry... Invalid parameter: redirect_uri "
+          },
+          {
+            "variant": "casse du domaine",
+            "uri": "https://APP.example.com/auth/callback",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400  Sign in to area area We are sorry... Invalid parameter: redirect_uri "
+          },
+          {
+            "variant": "slash final",
+            "uri": "https://app.example.com/auth/callback/",
+            "expected": "rejeté",
+            "observed": "accepté",
+            "pass": false,
+            "detail": "redirigé vers https://app.example.com/auth/callback/"
+          }
+        ]
+      },
+      {
+        "idp": "Keycloak",
+        "client": "area-mobile",
+        "kind": "mobile",
+        "results": [
+          {
+            "scenario": "M1 app malveillante intercepte le code, échange SANS verifier",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400 invalid_grant: PKCE code verifier not specified"
+          },
+          {
+            "scenario": "M2 app malveillante échange avec SON propre verifier",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400 invalid_grant: Code not valid"
+          },
+          {
+            "scenario": "M3 app légitime échange ensuite avec le bon verifier (observation)",
+            "expected": "observation",
+            "observed": "rejeté",
+            "pass": null,
+            "detail": "HTTP 400 invalid_grant: Code not valid"
+          },
+          {
+            "scenario": "M4 app légitime, flux neuf, bon verifier",
+            "expected": "accepté",
+            "observed": "accepté",
+            "pass": true,
+            "detail": "sub=jeton émis"
+          },
+          {
+            "scenario": "M5 rejeu du même code avec le bon verifier",
+            "expected": "rejeté",
+            "observed": "rejeté",
+            "pass": true,
+            "detail": "HTTP 400 invalid_grant: Code not valid"
+          }
+        ]
+      }
+    ]
+  },
+  "rateLimit": {
+    "nestDefault": {
+      "mode": "default",
+      "sequence": [
+        {
+          "port": 46031,
+          "status": 200,
+          "headers": {
+            "x-ratelimit-limit": "5",
+            "x-ratelimit-remaining": "4",
+            "x-ratelimit-reset": "4"
+          }
+        },
+        {
+          "port": 46031,
+          "status": 200,
+          "headers": {
+            "x-ratelimit-limit": "5",
+            "x-ratelimit-remaining": "3",
+            "x-ratelimit-reset": "4"
+          }
+        },
+        {
+          "port": 46031,
+          "status": 200,
+          "headers": {
+            "x-ratelimit-limit": "5",
+            "x-ratelimit-remaining": "2",
+            "x-ratelimit-reset": "4"
+          }
+        },
+        {
+          "port": 46031,
+          "status": 200,
+          "headers": {
+            "x-ratelimit-limit": "5",
+            "x-ratelimit-remaining": "1",
+            "x-ratelimit-reset": "4"
+          }
+        },
+        {
+          "port": 46031,
+          "status": 200,
+          "headers": {
+            "x-ratelimit-limit": "5",
+            "x-ratelimit-remaining": "0",
+            "x-ratelimit-reset": "4"
+          }
+        },
+        {
+          "port": 46031,
+          "status": 429,
+          "headers": {
+            "retry-after": "4"
+          },
+          "body": "{\"statusCode\":429,\"message\":\"ThrottlerException: Too Many Requests\"}"
+        },
+        {
+          "port": 46031,
+          "status": 429,
+          "headers": {
+            "retry-after": "4"
+          },
+          "body": "{\"statusCode\":429,\"message\":\"ThrottlerException: Too Many Requests\"}"
+        }
+      ],
+      "waitedS": 4,
+      "afterWait": {
+        "port": 46031,
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit": "5",
+          "x-ratelimit-remaining": "4",
+          "x-ratelimit-reset": "4"
+        }
+      }
+    },
+    "nestNamed": {
+      "mode": "named",
+      "sequence": [
+        {
+          "port": 46035,
+          "status": 200,
+          "headers": {
+            "x-ratelimit-limit-burst": "5",
+            "x-ratelimit-limit-sustained": "50",
+            "x-ratelimit-remaining-burst": "4",
+            "x-ratelimit-remaining-sustained": "49",
+            "x-ratelimit-reset-burst": "4",
+            "x-ratelimit-reset-sustained": "60"
+          }
+        },
+        {
+          "port": 46035,
+          "status": 200,
+          "headers": {
+            "x-ratelimit-limit-burst": "5",
+            "x-ratelimit-limit-sustained": "50",
+            "x-ratelimit-remaining-burst": "3",
+            "x-ratelimit-remaining-sustained": "48",
+            "x-ratelimit-reset-burst": "4",
+            "x-ratelimit-reset-sustained": "60"
+          }
+        },
+        {
+          "port": 46035,
+          "status": 200,
+          "headers": {
+            "x-ratelimit-limit-burst": "5",
+            "x-ratelimit-limit-sustained": "50",
+            "x-ratelimit-remaining-burst": "2",
+            "x-ratelimit-remaining-sustained": "47",
+            "x-ratelimit-reset-burst": "4",
+            "x-ratelimit-reset-sustained": "60"
+          }
+        },
+        {
+          "port": 46035,
+          "status": 200,
+          "headers": {
+            "x-ratelimit-limit-burst": "5",
+            "x-ratelimit-limit-sustained": "50",
+            "x-ratelimit-remaining-burst": "1",
+            "x-ratelimit-remaining-sustained": "46",
+            "x-ratelimit-reset-burst": "4",
+            "x-ratelimit-reset-sustained": "60"
+          }
+        },
+        {
+          "port": 46035,
+          "status": 200,
+          "headers": {
+            "x-ratelimit-limit-burst": "5",
+            "x-ratelimit-limit-sustained": "50",
+            "x-ratelimit-remaining-burst": "0",
+            "x-ratelimit-remaining-sustained": "45",
+            "x-ratelimit-reset-burst": "4",
+            "x-ratelimit-reset-sustained": "60"
+          }
+        },
+        {
+          "port": 46035,
+          "status": 429,
+          "headers": {
+            "retry-after-burst": "4"
+          },
+          "body": "{\"statusCode\":429,\"message\":\"ThrottlerException: Too Many Requests\"}"
+        },
+        {
+          "port": 46035,
+          "status": 429,
+          "headers": {
+            "retry-after-burst": "4"
+          },
+          "body": "{\"statusCode\":429,\"message\":\"ThrottlerException: Too Many Requests\"}"
+        }
+      ],
+      "waitedS": 4,
+      "afterWait": {
+        "port": 46035,
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit-burst": "5",
+          "x-ratelimit-limit-sustained": "50",
+          "x-ratelimit-remaining-burst": "4",
+          "x-ratelimit-remaining-sustained": "44",
+          "x-ratelimit-reset-burst": "4",
+          "x-ratelimit-reset-sustained": "56"
+        }
+      }
+    },
+    "nestTwoInstances": {
+      "limitPerWindow": 5,
+      "attempts": [
+        {
+          "port": 46036,
+          "status": 200,
+          "headers": {
+            "x-ratelimit-limit": "5",
+            "x-ratelimit-remaining": "4",
+            "x-ratelimit-reset": "4"
+          }
+        },
+        {
+          "port": 46037,
+          "status": 200,
+          "headers": {
+            "x-ratelimit-limit": "5",
+            "x-ratelimit-remaining": "4",
+            "x-ratelimit-reset": "4"
+          }
+        },
+        {
+          "port": 46036,
+          "status": 200,
+          "headers": {
+            "x-ratelimit-limit": "5",
+            "x-ratelimit-remaining": "3",
+            "x-ratelimit-reset": "4"
+          }
+        },
+        {
+          "port": 46037,
+          "status": 200,
+          "headers": {
+            "x-ratelimit-limit": "5",
+            "x-ratelimit-remaining": "3",
+            "x-ratelimit-reset": "4"
+          }
+        },
+        {
+          "port": 46036,
+          "status": 200,
+          "headers": {
+            "x-ratelimit-limit": "5",
+            "x-ratelimit-remaining": "2",
+            "x-ratelimit-reset": "4"
+          }
+        },
+        {
+          "port": 46037,
+          "status": 200,
+          "headers": {
+            "x-ratelimit-limit": "5",
+            "x-ratelimit-remaining": "2",
+            "x-ratelimit-reset": "4"
+          }
+        },
+        {
+          "port": 46036,
+          "status": 200,
+          "headers": {
+            "x-ratelimit-limit": "5",
+            "x-ratelimit-remaining": "1",
+            "x-ratelimit-reset": "4"
+          }
+        },
+        {
+          "port": 46037,
+          "status": 200,
+          "headers": {
+            "x-ratelimit-limit": "5",
+            "x-ratelimit-remaining": "1",
+            "x-ratelimit-reset": "4"
+          }
+        },
+        {
+          "port": 46036,
+          "status": 200,
+          "headers": {
+            "x-ratelimit-limit": "5",
+            "x-ratelimit-remaining": "0",
+            "x-ratelimit-reset": "4"
+          }
+        },
+        {
+          "port": 46037,
+          "status": 200,
+          "headers": {
+            "x-ratelimit-limit": "5",
+            "x-ratelimit-remaining": "0",
+            "x-ratelimit-reset": "4"
+          }
+        },
+        {
+          "port": 46036,
+          "status": 429,
+          "headers": {
+            "retry-after": "4"
+          },
+          "body": "{\"statusCode\":429,\"message\":\"ThrottlerException: Too Many Requests\"}"
+        },
+        {
+          "port": 46037,
+          "status": 429,
+          "headers": {
+            "retry-after": "4"
+          },
+          "body": "{\"statusCode\":429,\"message\":\"ThrottlerException: Too Many Requests\"}"
+        }
+      ]
+    },
+    "rlfPostgres": {
+      "limitPerWindow": 5,
+      "attempts": [
+        {
+          "port": 46033,
+          "status": 401,
+          "headers": {}
+        },
+        {
+          "port": 46034,
+          "status": 401,
+          "headers": {}
+        },
+        {
+          "port": 46033,
+          "status": 401,
+          "headers": {}
+        },
+        {
+          "port": 46034,
+          "status": 401,
+          "headers": {}
+        },
+        {
+          "port": 46033,
+          "status": 401,
+          "headers": {}
+        },
+        {
+          "port": 46034,
+          "status": 429,
+          "headers": {
+            "retry-after": "10"
+          },
+          "body": "{\"error\":\"too_many_requests\"}"
+        },
+        {
+          "port": 46033,
+          "status": 429,
+          "headers": {
+            "retry-after": "10"
+          },
+          "body": "{\"error\":\"too_many_requests\"}"
+        },
+        {
+          "port": 46034,
+          "status": 429,
+          "headers": {
+            "retry-after": "10"
+          },
+          "body": "{\"error\":\"too_many_requests\"}"
+        },
+        {
+          "port": 46033,
+          "status": 429,
+          "headers": {
+            "retry-after": "10"
+          },
+          "body": "{\"error\":\"too_many_requests\"}"
+        },
+        {
+          "port": 46034,
+          "status": 429,
+          "headers": {
+            "retry-after": "10"
+          },
+          "body": "{\"error\":\"too_many_requests\"}"
+        },
+        {
+          "port": 46033,
+          "status": 429,
+          "headers": {
+            "retry-after": "10"
+          },
+          "body": "{\"error\":\"too_many_requests\"}"
+        },
+        {
+          "port": 46034,
+          "status": 429,
+          "headers": {
+            "retry-after": "10"
+          },
+          "body": "{\"error\":\"too_many_requests\"}"
+        }
+      ],
+      "waitedS": 10,
+      "afterWait": {
+        "port": 46034,
+        "status": 200,
+        "headers": {}
+      },
+      "logs": {
+        "rateLimitedLines": 7,
+        "example": "{\"t\":\"2026-12-02T00:23:53.389Z\",\"instance\":46033,\"event\":\"login_rate_limited\",\"ip\":\"203.0.113.7\",\"route\":\"/auth/login\",\"retryAfterS\":10}",
+        "passwordsFoundInLogs": 0
+      }
+    }
+  },
+  "maintenance": [
+    {
+      "package": "openid-client",
+      "installed": "6.9.1",
+      "installedReleaseDate": "2026-11-20T12:26:33.695Z",
+      "latest": "6.9.1",
+      "stableReleasesLast12Months": 10,
+      "weeklyDownloads": 24340256,
+      "deprecated": false,
+      "github": {
+        "repo": "panva/openid-client",
+        "archived": false,
+        "pushedAt": "2026-11-30T18:01:09Z",
+        "openIssues": 0,
+        "stars": 2456
+      }
+    },
+    {
+      "package": "passport",
+      "installed": "0.7.0",
+      "installedReleaseDate": "2023-11-27T22:57:38.830Z",
+      "latest": "0.7.0",
+      "stableReleasesLast12Months": 0,
+      "weeklyDownloads": 9986904,
+      "deprecated": false,
+      "github": {
+        "repo": "jaredhanson/passport",
+        "archived": false,
+        "pushedAt": "2024-08-16T21:56:14Z",
+        "openIssues": 400,
+        "stars": 23514
+      }
+    },
+    {
+      "package": "oidc-provider",
+      "installed": "9.16.0",
+      "installedReleaseDate": "2026-12-01T08:34:34.481Z",
+      "latest": "9.16.0",
+      "stableReleasesLast12Months": 31,
+      "weeklyDownloads": 1721010,
+      "deprecated": false,
+      "github": {
+        "repo": "panva/node-oidc-provider",
+        "archived": false,
+        "pushedAt": "2026-12-01T10:45:04Z",
+        "openIssues": 0,
+        "stars": 3863
+      }
+    },
+    {
+      "package": "better-auth",
+      "installed": "1.7.29",
+      "installedReleaseDate": "2026-11-28T16:30:57.817Z",
+      "latest": "1.7.29",
+      "stableReleasesLast12Months": 91,
+      "weeklyDownloads": 18873330,
+      "deprecated": false,
+      "github": {
+        "repo": "better-auth/better-auth",
+        "archived": false,
+        "pushedAt": "2026-12-01T17:05:04Z",
+        "openIssues": 1008,
+        "stars": 30954
+      }
+    },
+    {
+      "package": "@auth/core",
+      "installed": "0.41.3",
+      "installedReleaseDate": "2026-07-20T21:52:05.342Z",
+      "latest": "0.41.3",
+      "stableReleasesLast12Months": 2,
+      "weeklyDownloads": 6529102,
+      "deprecated": false,
+      "github": {
+        "repo": "nextauthjs/next-auth",
+        "archived": false,
+        "pushedAt": "2026-07-22T19:42:19Z",
+        "openIssues": 612,
+        "stars": 28390
+      }
+    },
+    {
+      "package": "arctic",
+      "installed": "3.7.0",
+      "installedReleaseDate": "2025-05-21T10:52:28.145Z",
+      "latest": "3.7.0",
+      "stableReleasesLast12Months": 0,
+      "weeklyDownloads": 1533907,
+      "deprecated": true,
+      "github": {
+        "repo": "pilcrowonpaper/arctic",
+        "archived": false,
+        "pushedAt": "2026-11-10T11:28:15Z",
+        "openIssues": 0,
+        "stars": 1717
+      }
+    },
+    {
+      "package": "@nestjs/core",
+      "installed": "12.6.3",
+      "installedReleaseDate": "2026-11-26T11:07:06.954Z",
+      "latest": "12.6.3",
+      "stableReleasesLast12Months": 58,
+      "weeklyDownloads": 23357511,
+      "deprecated": false,
+      "github": {
+        "repo": "nestjs/nest",
+        "archived": false,
+        "pushedAt": "2026-12-01T07:46:59Z",
+        "openIssues": 48,
+        "stars": 77237
+      }
+    },
+    {
+      "package": "@nestjs/throttler",
+      "installed": "6.8.0",
+      "installedReleaseDate": "2026-11-16T08:21:07.387Z",
+      "latest": "6.8.0",
+      "stableReleasesLast12Months": 5,
+      "weeklyDownloads": 6426635,
+      "deprecated": false,
+      "github": {
+        "repo": "nestjs/throttler",
+        "archived": false,
+        "pushedAt": "2026-12-01T02:30:26Z",
+        "openIssues": 21,
+        "stars": 714
+      }
+    },
+    {
+      "package": "rate-limiter-flexible",
+      "installed": "11.6.2",
+      "installedReleaseDate": "2026-11-29T13:15:11.680Z",
+      "latest": "11.6.2",
+      "stableReleasesLast12Months": 21,
+      "weeklyDownloads": 4651668,
+      "deprecated": false,
+      "github": {
+        "repo": "animir/node-rate-limiter-flexible",
+        "archived": false,
+        "pushedAt": "2026-11-29T13:08:51Z",
+        "openIssues": 10,
+        "stars": 3605
+      }
+    },
+    {
+      "package": "express-session",
+      "installed": "1.19.0",
+      "installedReleaseDate": "2026-01-22T14:46:26.195Z",
+      "latest": "1.19.0",
+      "stableReleasesLast12Months": 1,
+      "weeklyDownloads": 5799275,
+      "deprecated": false,
+      "github": {
+        "repo": "expressjs/session",
+        "archived": false,
+        "pushedAt": "2026-11-28T14:50:24Z",
+        "openIssues": 105,
+        "stars": 6356
+      }
+    }
+  ]
+}

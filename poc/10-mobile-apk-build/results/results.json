@@ -1,0 +1,403 @@
+{
+  "expo": {
+    "image_bytes": 5160863057,
+    "image_build_seconds": 1,
+    "dockerfile_steps": 7,
+    "cold": {
+      "exit_code": 0,
+      "total_seconds": 493,
+      "peak_mem_mib": 4936,
+      "oom_killed": "false",
+      "steps": [
+        {
+          "step": "npm_ci",
+          "seconds": 8.4,
+          "status": "ok"
+        },
+        {
+          "step": "expo_prebuild",
+          "seconds": 1.4,
+          "status": "ok"
+        },
+        {
+          "step": "gradle_assembleRelease",
+          "seconds": 446.5,
+          "status": "ok"
+        },
+        {
+          "step": "keystore",
+          "seconds": 0.9,
+          "status": "ok"
+        },
+        {
+          "step": "apksigner_sign",
+          "seconds": 0.8,
+          "status": "ok"
+        }
+      ],
+      "apk_bytes": 66997003,
+      "apksigner_verify": "ok",
+      "signer": "CN=AREA PoC expo, O=Epitech, C=FR",
+      "zipalign_16k": "ok",
+      "abis": "lib/arm64-v8a/lib/armeabi-v7a/lib/x86/lib/x86_64/",
+      "package": "com.area.poc.expo",
+      "min_sdk": "24",
+      "target_sdk": "36",
+      "sdk_autoinstalled": [
+        "Android SDK Platform-Tools",
+        "Android SDK Build-Tools 36"
+      ]
+    },
+    "warm": {
+      "exit_code": 0,
+      "total_seconds": 237,
+      "peak_mem_mib": 4119,
+      "oom_killed": "false",
+      "steps": [
+        {
+          "step": "npm_ci",
+          "seconds": 0.0,
+          "status": "ok"
+        },
+        {
+          "step": "expo_prebuild",
+          "seconds": 2.9,
+          "status": "ok"
+        },
+        {
+          "step": "gradle_assembleRelease",
+          "seconds": 219.9,
+          "status": "ok"
+        },
+        {
+          "step": "keystore",
+          "seconds": 0.8,
+          "status": "ok"
+        },
+        {
+          "step": "apksigner_sign",
+          "seconds": 3.3,
+          "status": "ok"
+        }
+      ],
+      "apk_bytes": 66997003,
+      "apksigner_verify": "ok",
+      "signer": "CN=AREA PoC expo, O=Epitech, C=FR",
+      "zipalign_16k": "ok",
+      "abis": "lib/arm64-v8a/lib/armeabi-v7a/lib/x86/lib/x86_64/",
+      "package": "com.area.poc.expo",
+      "min_sdk": "24",
+      "target_sdk": "36",
+      "sdk_autoinstalled": [
+        "Android SDK Platform-Tools",
+        "Android SDK Build-Tools 36"
+      ]
+    }
+  },
+  "flutter": {
+    "image_bytes": 9861374120,
+    "image_build_seconds": 2,
+    "dockerfile_steps": 7,
+    "cold": {
+      "exit_code": 0,
+      "total_seconds": 338,
+      "peak_mem_mib": 3605,
+      "oom_killed": "false",
+      "steps": [
+        {
+          "step": "flutter_create",
+          "seconds": 0.2,
+          "status": "ok"
+        },
+        {
+          "step": "flutter_pub_get",
+          "seconds": 4.5,
+          "status": "ok"
+        },
+        {
+          "step": "flutter_build_apk",
+          "seconds": 327.4,
+          "status": "ok"
+        },
+        {
+          "step": "keystore",
+          "seconds": 1.0,
+          "status": "ok"
+        },
+        {
+          "step": "apksigner_sign",
+          "seconds": 1.0,
+          "status": "ok"
+        }
+      ],
+      "apk_bytes": 48226433,
+      "apksigner_verify": "ok",
+      "signer": "CN=AREA PoC flutter, O=Epitech, C=FR",
+      "zipalign_16k": "ok",
+      "abis": "lib/arm64-v8a/lib/armeabi-v7a/lib/x86_64/",
+      "package": "com.area.poc.area_poc_flutter",
+      "min_sdk": "24",
+      "target_sdk": "36",
+      "sdk_autoinstalled": [
+        "Android SDK Platform-Tools",
+        "Android SDK Platform 35",
+        "CMake 3.22.1"
+      ]
+    },
+    "warm": {
+      "exit_code": 0,
+      "total_seconds": 110,
+      "peak_mem_mib": 531,
+      "oom_killed": "false",
+      "steps": [
+        {
+          "step": "flutter_pub_get",
+          "seconds": 1.0,
+          "status": "ok"
+        },
+        {
+          "step": "flutter_build_apk",
+          "seconds": 96.3,
+          "status": "ok"
+        },
+        {
+          "step": "keystore",
+          "seconds": 0.5,
+          "status": "ok"
+        },
+        {
+          "step": "apksigner_sign",
+          "seconds": 1.1,
+          "status": "ok"
+        }
+      ],
+      "apk_bytes": 48226433,
+      "apksigner_verify": "ok",
+      "signer": "CN=AREA PoC flutter, O=Epitech, C=FR",
+      "zipalign_16k": "ok",
+      "abis": "lib/arm64-v8a/lib/armeabi-v7a/lib/x86_64/",
+      "package": "com.area.poc.area_poc_flutter",
+      "min_sdk": "24",
+      "target_sdk": "36",
+      "sdk_autoinstalled": [
+        "Android SDK Platform-Tools",
+        "Android SDK Platform 35",
+        "CMake 3.22.1"
+      ]
+    }
+  },
+  "kotlin": {
+    "image_bytes": 1983952499,
+    "image_build_seconds": 113,
+    "dockerfile_steps": 6,
+    "cold": {
+      "exit_code": 0,
+      "total_seconds": 127,
+      "peak_mem_mib": 3115,
+      "oom_killed": "false",
+      "steps": [
+        {
+          "step": "gradle_assembleRelease",
+          "seconds": 119.2,
+          "status": "ok"
+        },
+        {
+          "step": "keystore",
+          "seconds": 0.9,
+          "status": "ok"
+        },
+        {
+          "step": "apksigner_sign",
+          "seconds": 0.4,
+          "status": "ok"
+        }
+      ],
+      "apk_bytes": 1607170,
+      "apksigner_verify": "ok",
+      "signer": "CN=AREA PoC kotlin, O=Epitech, C=FR",
+      "zipalign_16k": "ok",
+      "abis": "lib/arm64-v8a/lib/armeabi-v7a/lib/x86/lib/x86_64/",
+      "package": "com.area.poc.kotlin",
+      "min_sdk": "24",
+      "target_sdk": "36",
+      "sdk_autoinstalled": []
+    },
+    "warm": {
+      "exit_code": 0,
+      "total_seconds": 99,
+      "peak_mem_mib": 2322,
+      "oom_killed": "false",
+      "steps": [
+        {
+          "step": "gradle_assembleRelease",
+          "seconds": 91.7,
+          "status": "ok"
+        },
+        {
+          "step": "keystore",
+          "seconds": 1.3,
+          "status": "ok"
+        },
+        {
+          "step": "apksigner_sign",
+          "seconds": 0.5,
+          "status": "ok"
+        }
+      ],
+      "apk_bytes": 1607170,
+      "apksigner_verify": "ok",
+      "signer": "CN=AREA PoC kotlin, O=Epitech, C=FR",
+      "zipalign_16k": "ok",
+      "abis": "lib/arm64-v8a/lib/armeabi-v7a/lib/x86/lib/x86_64/",
+      "package": "com.area.poc.kotlin",
+      "min_sdk": "24",
+      "target_sdk": "36",
+      "sdk_autoinstalled": []
+    }
+  },
+  "capacitor": {
+    "image_bytes": 2361871634,
+    "image_build_seconds": 1,
+    "dockerfile_steps": 7,
+    "cold": {
+      "exit_code": 0,
+      "total_seconds": 112,
+      "peak_mem_mib": 2366,
+      "oom_killed": "false",
+      "steps": [
+        {
+          "step": "npm_ci",
+          "seconds": 3.1,
+          "status": "ok"
+        },
+        {
+          "step": "vite_build",
+          "seconds": 0.7,
+          "status": "ok"
+        },
+        {
+          "step": "cap_add",
+          "seconds": 0.6,
+          "status": "ok"
+        },
+        {
+          "step": "cap_sync",
+          "seconds": 0.5,
+          "status": "ok"
+        },
+        {
+          "step": "gradle_assembleRelease",
+          "seconds": 103.9,
+          "status": "ok"
+        },
+        {
+          "step": "keystore",
+          "seconds": 1.1,
+          "status": "ok"
+        },
+        {
+          "step": "apksigner_sign",
+          "seconds": 0.8,
+          "status": "ok"
+        }
+      ],
+      "apk_bytes": 1171509,
+      "apksigner_verify": "ok",
+      "signer": "CN=AREA PoC capacitor, O=Epitech, C=FR",
+      "zipalign_16k": "ok",
+      "abis": "",
+      "package": "com.area.poc.capacitor",
+      "min_sdk": "26",
+      "target_sdk": "37",
+      "sdk_autoinstalled": [
+        "Android SDK Build-Tools 36",
+        "Android SDK Platform-Tools"
+      ]
+    },
+    "warm": {
+      "exit_code": 0,
+      "total_seconds": 33,
+      "peak_mem_mib": 861,
+      "oom_killed": "false",
+      "steps": [
+        {
+          "step": "npm_ci",
+          "seconds": 0.0,
+          "status": "ok"
+        },
+        {
+          "step": "vite_build",
+          "seconds": 1.7,
+          "status": "ok"
+        },
+        {
+          "step": "cap_sync",
+          "seconds": 2.1,
+          "status": "ok"
+        },
+        {
+          "step": "gradle_assembleRelease",
+          "seconds": 27.5,
+          "status": "ok"
+        },
+        {
+          "step": "keystore",
+          "seconds": 0.6,
+          "status": "ok"
+        },
+        {
+          "step": "apksigner_sign",
+          "seconds": 0.5,
+          "status": "ok"
+        }
+      ],
+      "apk_bytes": 1171509,
+      "apksigner_verify": "ok",
+      "signer": "CN=AREA PoC capacitor, O=Epitech, C=FR",
+      "zipalign_16k": "ok",
+      "abis": "",
+      "package": "com.area.poc.capacitor",
+      "min_sdk": "26",
+      "target_sdk": "37",
+      "sdk_autoinstalled": [
+        "Android SDK Build-Tools 36",
+        "Android SDK Platform-Tools"
+      ]
+    }
+  },
+  "rncli": {
+    "image_bytes": 5410001626,
+    "image_build_seconds": 12,
+    "dockerfile_steps": 7,
+    "cold": {
+      "exit_code": -2,
+      "total_seconds": null,
+      "peak_mem_mib": null,
+      "oom_killed": "false",
+      "steps": [
+        {
+          "step": "npm_ci",
+          "seconds": 17.5,
+          "status": "ok"
+        },
+        {
+          "step": "gradle_assembleRelease",
+          "seconds": 0.0,
+          "status": "INTERROMPU"
+        }
+      ],
+      "apk_bytes": null,
+      "apksigner_verify": null,
+      "signer": null,
+      "zipalign_16k": null,
+      "abis": null,
+      "package": null,
+      "min_sdk": null,
+      "target_sdk": null,
+      "sdk_autoinstalled": [],
+      "failed_step": "gradle_assembleRelease",
+      "error_tail": "ksp-2.2.0-2.0.2 is too old for kotlin-2.2.10. Please upgrade ksp or downgrade kotlin-gradle-plugin to 2.2.0.\n\n> Task :app:generateAutolinkingNewArchitectureFiles\n> Task :app:generateAutolinkingPackageList\n> Task :app:generateCodegenSchemaFromJavaScript SKIPPED\n> Task :app:generateCodegenArtifactsFromSchema SKIPPED\n> Task :app:generateReactNativeEntryPoint\n> Task :react-native-async-storage_async-storage:generateCodegenSchemaFromJavaScript\n> Task :react-native-async-storage_async-storage:generateCodegenArtifactsFromSchema\n> Task :react-native-async-storage_async-storage:preBuild\n> Task :react-native-localize:generateCodegenSchemaFromJavaScript\n> Task :react-native-localize:generateCodegenArtifactsFromSchema\n> Task :react-native-localize:preBuild\n> Task :react-native-safe-area-context:generateCodegenSchemaFromJavaScript\n> Task :react-native-safe-area-context:generateCodegenArtifactsFromSchema\n> Task :react-native-safe-area-context:preBuild\n> Task :app:preBuild\n> Task :app:preReleaseBuild\n> Task :app:configureCMakeRelWithDebInfo[arm64-v8a]\n\n> Task :app:buildCMakeRelWithDebInfo[arm64-v8a]\nC/C++: Hard link from '/cache/gradle/caches/9.4.1/transforms/7e0f1a573794f8bc9f29ec7be0990376/transformed/react-android-0.88.1-release/prefab/modules/reactnative/libs/android.arm64-v8a/libreactnative.so' to '/work/android/app/build/intermediates/cxx/RelWithDebInfo/j1uk70u1/obj/arm64-v8a/libreactnative.so' failed. Doing a slower copy instead.\nC/C++: Hard link from '/cache/gradle/caches/9.4.1/transforms/7e0f1a573794f8bc9f29ec7be0990376/transformed/react-android-0.88.1-release/prefab/modules/reactnative/libs/android.arm64-v8a/libreactnative.so' to '/work/android/app/build/intermediates/cxx/RelWithDebInfo/j1uk70u1/obj/arm64-v8a/libreactnative.so' failed. Doing a slower copy instead.\n\n> Task :app:configureCMakeRelWithDebInfo[armeabi-v7a]"
+    },
+    "warm": null
+  }
+}

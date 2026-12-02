@@ -1,0 +1,52 @@
+{
+  "template": "Bonjour {{ trigger.from }}, sujet : {{ trigger.subject }}, fichier {{ node_2.file_id }}",
+  "durationMsPerMeasure": 1000,
+  "node": "v24.22.3",
+  "results": [
+    {
+      "engine": "lexical",
+      "renderOpsPerSec": 1195434,
+      "compileAndRenderOpsPerSec": 998886
+    },
+    {
+      "engine": "handlebars",
+      "renderOpsPerSec": 1636647,
+      "compileAndRenderOpsPerSec": 16597
+    },
+    {
+      "engine": "mustache",
+      "renderOpsPerSec": 1156875,
+      "compileAndRenderOpsPerSec": 1287540
+    },
+    {
+      "engine": "lodash.template",
+      "renderOpsPerSec": 1950021,
+      "compileAndRenderOpsPerSec": 261739
+    },
+    {
+      "engine": "nunjucks",
+      "renderOpsPerSec": 2222860,
+      "compileAndRenderOpsPerSec": 58845
+    },
+    {
+      "engine": "eta",
+      "renderOpsPerSec": 1641824,
+      "compileAndRenderOpsPerSec": 166029
+    },
+    {
+      "engine": "liquidjs",
+      "renderOpsPerSec": 1002445,
+      "compileAndRenderOpsPerSec": 116849
+    },
+    {
+      "engine": "jsonata",
+      "renderOpsPerSec": 249481,
+      "compileAndRenderOpsPerSec": 15239
+    },
+    {
+      "engine": "new Function",
+      "renderOpsPerSec": 4429423,
+      "compileAndRenderOpsPerSec": 714652
+    }
+  ]
+}

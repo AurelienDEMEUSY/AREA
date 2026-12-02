@@ -1,0 +1,21 @@
+npm notice run npx
+npm notice run 'dredd' /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/fastapi.json http://127.0.0.1:44015 --reporter=xunit --output=/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/raw/fastapi/omit/dredd.xml
+(node:400413) Warning: Accessing non-existent property 'padLevels' of module exports inside circular dependency
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:400413) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+[33mwarn[39m: API description parser warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/fastapi.json:2 (from line 2 column 14 to column 21): Version '3.1.0' is not fully supported
+[33mwarn[39m: API description parser warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/fastapi.json:69 (from line 69 column 11 to column 21): 'Request Body Object' contains unsupported key 'required'
+[33mwarn[39m: API description parser warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/fastapi.json:145 (from line 145 column 13 to column 24): 'Schema Object' contains unsupported key 'maxLength' (2 occurances)
+[33mwarn[39m: API description parser warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/fastapi.json:146 (from line 146 column 13 to column 24): 'Schema Object' contains unsupported key 'minLength' (2 occurances)
+[33mwarn[39m: API description parser warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/fastapi.json:204 (from line 204 column 15 to column 22): 'Schema Object' contains unsupported key 'anyOf'
+[33mwarn[39m: API description parser warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/fastapi.json:258 (from line 258 column 13 to column 21): 'Schema Object' contains unsupported key 'format'
+[31merror[39m: API description URI parameters validation error in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/fastapi.json (AREA PoC > /workflows/{id} > Get Workflow > 200 > application/json): Required URI parameter 'id' has no example or default value.
+[33mwarn[39m: API description URI template expansion warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/fastapi.json (AREA PoC > /workflows/{id} > Get Workflow > 200 > application/json): Ambiguous URI parameter in template: /workflows/{id}
+No example value for required parameter in API description document: id
+[31merror[39m: API description URI parameters validation error in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/fastapi.json (AREA PoC > /workflows/{id} > Get Workflow > 404 > application/json): Required URI parameter 'id' has no example or default value.
+[33mwarn[39m: API description URI template expansion warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/fastapi.json (AREA PoC > /workflows/{id} > Get Workflow > 404 > application/json): Ambiguous URI parameter in template: /workflows/{id}
+No example value for required parameter in API description document: id
+[31merror[39m: API description URI parameters validation error in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/fastapi.json (AREA PoC > /workflows/{id} > Get Workflow > 422 > application/json): Required URI parameter 'id' has no example or default value.
+[33mwarn[39m: API description URI template expansion warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/fastapi.json (AREA PoC > /workflows/{id} > Get Workflow > 422 > application/json): Ambiguous URI parameter in template: /workflows/{id}
+No example value for required parameter in API description document: id
+[31merror[39m: API description processing error

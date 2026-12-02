@@ -1,0 +1,38 @@
+{
+  "nest-swagger": {
+    "errorDocs": "manuel : 1 décorateur @ApiXxxResponse par route et par code d'erreur (3), + @ApiProperty manuel pour le champ union de l'ErrorDto",
+    "fieldDeclarations": "1 emplacement (WorkflowDto, Create via PickType) mais le type est écrit 2 fois : type TS + décorateurs class-validator (@IsString @Length) ; le plugin CLI déduit le schéma OpenAPI",
+    "compileTimeDrift": "non : le type de retour déclaré n'est pas vérifié contre la doc, un 409 non documenté compile",
+    "notes": "Le plugin CLI n'agit que sur les fichiers *.dto.ts / *.entity.ts : avec dto.ts, schémas vides sans avertissement"
+  },
+  "nest-zod": {
+    "errorDocs": "manuel : 1 @ApiResponse par code d'erreur et par route (3) ; @ZodResponse couvre uniquement le succès",
+    "fieldDeclarations": "1 (schéma Zod ; DTO, type TS, validation entrée/sortie et OpenAPI en dérivent)",
+    "compileTimeDrift": "partiel : @ZodResponse type le retour, mais un 409 non documenté (exception) compile",
+    "notes": "nestjs-zod 5.6.0 déclare en peer @nestjs/common ^10||^11 : npm install échoue (ERESOLVE) sur Nest 12, il faut un bloc overrides ; fonctionne ensuite dans ce PoC"
+  },
+  "fastify-typebox": {
+    "errorDocs": "manuel : chaque code dans schema.response (3) ; ces schémas servent aussi à la sérialisation",
+    "fieldDeclarations": "1 (schéma TypeBox ; Type.Pick pour la création)",
+    "compileTimeDrift": "oui pour le 409 : reply.code(409) refusé par le type provider (cast `as any` nécessaire pour injecter la dérive)",
+    "notes": "Avec Type.Ref les types sont perdus ; schémas passés inline, donc dupliqués inline dans le document (components existent mais non référencés)"
+  },
+  "hono-zod-openapi": {
+    "errorDocs": "manuel : chaque code dans responses de createRoute (3) ; le 400 de validation n'apparaît que parce qu'il est déclaré",
+    "fieldDeclarations": "1 (schéma Zod)",
+    "compileTimeDrift": "oui pour le 409 : c.json(..., 409) refusé par le typage des réponses (cast `as any` nécessaire)",
+    "notes": "Aucune validation des réponses à l'exécution"
+  },
+  "fastapi": {
+    "errorDocs": "partiel : 422 documenté automatiquement, mais le sujet impose 400 ; handler global + responses={400/401/404} par route (3) ; le 422 reste documenté alors qu'il n'est plus jamais renvoyé",
+    "fieldDeclarations": "1 (modèle Pydantic ; Workflow hérite de CreateWorkflow)",
+    "compileTimeDrift": "non (Python)",
+    "notes": "Écosystème Python : pas de partage de types avec les clients TS autrement que par génération"
+  },
+  "orpc": {
+    "errorDocs": "manuel : .errors({...}) par procédure (3) ; le 400 de validation d'entrée n'est PAS documenté tant qu'on ne déclare pas BAD_REQUEST",
+    "fieldDeclarations": "1 (schéma Zod)",
+    "compileTimeDrift": "non pour le 409 (ORPCError non déclarée compile)",
+    "notes": "Schéma d'erreur générique {defined, code, status, message, data} en oneOf ; OpenAPI 3.1.1 ; UI Scalar par défaut"
+  }
+}

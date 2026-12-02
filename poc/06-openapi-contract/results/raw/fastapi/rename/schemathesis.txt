@@ -1,0 +1,102 @@
+Schemathesis v4.34.4
+━━━━━━━━━━━━━━━━━━━━
+
+ ✅  Loaded specification from http://127.0.0.1:44015/openapi.json (in 1.39s)
+
+     Base URL:         http://127.0.0.1:44015/
+     Specification:    Open API 3.1.0
+     Operations:       3 selected / 3 total
+
+ ✅  API capabilities:
+
+     Supports NULL byte in headers:                            ✘
+     Accepts backslash and control characters in URL paths:    ✓
+
+ ⏭   Examples (in 0.01s)
+
+     ⏭  3 skipped
+
+ ❌  Coverage (in 2.15s)
+
+     ✅ 2 passed  ❌ 1 failed
+
+ ❌  Fuzzing (in 0.55s)
+
+     ✅ 2 passed  ❌ 1 failed
+
+ ❌  Stateful (in 1.79s)
+
+     Scenarios:    29
+     API Links:    0 covered / 1 selected / 1 total (1 inferred)
+
+     ✅ 28 passed  ❌ 1 failed
+
+=================================== FAILURES ===================================
+_______________________________ POST /workflows ________________________________
+1. Test Case ID: qAVycf
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 201, 400, 422
+
+[500] Internal Server Error:
+
+    `Internal Server Error`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "0", "enabled": false}' http://127.0.0.1:44015/workflows
+
+    st replay qAVycf
+
+=================================== WARNINGS ===================================
+
+Missing test data: 1 operation repeatedly returned 404 Not Found, preventing tests from reaching your API's core logic
+
+  - GET /workflows/{id}
+
+💡 Add a link from POST /workflows, or supply the identifiers it returns in your config file
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 3/3
+  Tested: 3
+
+Test Phases:
+  ⏭  Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ❌ Stateful
+
+Failures:
+  ❌ ST101 Server error: 1
+  ❌ ST103 Undocumented status code: 1
+
+For more information, run `st explain <code>` for ST101, ST103.
+
+Warnings:
+  ⚠️ Missing test data: 1 operation repeatedly returned 404 responses
+
+_______________________________ Schema Coverage ________________________________
+
+Operations           3/3   100.0%
+Parameters           1/2    50.0%  (1 partial)
+Keywords             7/8    87.5%  (1 partial)
+Responses            4/8    50.0%
+Response Keywords   16/64   25.0%
+
+HTML report         ./schema-coverage.html
+
+Test cases:
+  189 generated, 1 found 2 unique failures
+
+Reports:
+  - JUnit: /out/schemathesis.xml
+
+Seed: 42
+
+======================== 2 failures, 1 warning in 4.70s ========================

@@ -1,0 +1,20 @@
+
+added 37 packages in 1s
+00:19:26 == postgres
+00:19:34    cold start #1: 8153 ms
+00:19:42    cold start #2: 6533 ms
+00:19:49    cold start #3: 5649 ms
+00:20:10    version 18.7 (Debian 18.7-1.pgdg13+5)
+00:20:24    dedup on_conflict_do_nothing_returning: correct=true median=7619 ops/s winners=1000/1000/1000
+00:20:24    atomicity: {"pass":true,"rolledBack":{"events":0,"executions":0,"jobs":0},"committed":{"events":1,"executions":1,"jobs":1}}
+00:20:24    ddl: {"schemaRolledBack":true,"tableExists":false,"columnExists":false,"steps":[{"sql":"CREATE TABLE ddl_probe(id INT PRIMARY KEY)","ok":true},{"sql":"ALTER TABLE ddl_probe ADD COLUMN n
+00:20:31    json: {"containment":{"indexUsed":true,"rowsReturned":10,"expectedRows":10,"plan":"[{\"QUERY PLAN\":\"Bitmap Heap Scan on nodes  (cost=12.82..20.44 rows=2 width=8)\"},{\"QUERY PLAN\":\" 
+00:20:32    cascade: {"pass":true,"remainingForDeletedUser":{"users":0,"oauth_tokens":0,"workflows":0,"nodes":0,"hook_events":0,"executions":0},"otherUserIntact":true}
+00:20:34    skipLocked: {"supported":true,"pass":true,"twoWorkers":{"idA":"3","idB":"4","distinct":true,"waitMs":1},"workers":{"workers":10,"jobs":1000,"claimed":1000,"unique":1000,"ms":1122,"errors":{}}}
+00:20:37 == mysql84
+00:21:11    cold start #1: 34159 ms
+00:22:12    cold start #2: 58785 ms
+00:22:45    cold start #3: 29564 ms
+00:23:04    version 8.4.13
+00:24:27    dedup insert_ignore: correct=false median=578 ops/s winners=1000/1000/1000
+Complété                 node src/harness.mjs

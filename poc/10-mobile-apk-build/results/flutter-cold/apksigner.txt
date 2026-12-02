@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=AREA PoC flutter, O=Epitech, C=FR
+Signer #1 certificate SHA-256 digest: ae9f84ce6683e260184aafde690b8729dff61aec8d9e55b6d15297e081c47a46
+Signer #1 certificate SHA-1 digest: 54147dbda0c3c236060ed35d461fba61fbe0f771
+Signer #1 certificate MD5 digest: 7367f7ca2409a04a671eb21110712de4
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 52d31c7291a50f1f0b22ca6700318d92a4416fd0987c162ee1b373d6023c2456
+Signer #1 public key SHA-1 digest: 51f7385b0100d8293d0715129aa00c9374d0cf8b
+Signer #1 public key MD5 digest: 67079da3970e3939858720b56f652b2a

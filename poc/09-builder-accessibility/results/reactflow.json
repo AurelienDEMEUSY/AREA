@@ -1,0 +1,180 @@
+{
+  "name": "reactflow",
+  "axe": {
+    "nodes": 1,
+    "rules": [
+      "color-contrast"
+    ],
+    "byImpact": {
+      "serious": 1
+    },
+    "details": [
+      {
+        "rule": "color-contrast",
+        "impact": "serious",
+        "target": "a",
+        "state": "after-click-connect",
+        "help": "Elements must meet minimum color contrast ratio thresholds"
+      }
+    ],
+    "incompleteNodes": 8,
+    "incompleteRules": [
+      "color-contrast"
+    ]
+  },
+  "keyboard": {
+    "addButtonReached": true,
+    "addNode": true,
+    "focusStops": [
+      {
+        "kind": "other",
+        "d": "button . \"Add reaction\""
+      },
+      {
+        "kind": "edge",
+        "d": "g[role=group][aria-label=\"Edge from t to r1\"] .react-flow__edge.react-flow__edge-default.nopan \"\""
+      },
+      {
+        "kind": "edge",
+        "d": "g[role=group][aria-label=\"Edge from r1 to c\"] .react-flow__edge.react-flow__edge-default.nopan \"\""
+      },
+      {
+        "kind": "edge",
+        "d": "g[role=group][aria-label=\"Edge from c to r2\"] .react-flow__edge.react-flow__edge-default.nopan \"true\""
+      },
+      {
+        "kind": "edge",
+        "d": "g[role=group][aria-label=\"Edge from c to r3\"] .react-flow__edge.react-flow__edge-default.nopan \"false\""
+      },
+      {
+        "kind": "node",
+        "d": "div[role=group] .react-flow__node.react-flow__node-trigger.nopan \"Trigger: new email\""
+      },
+      {
+        "kind": "node",
+        "d": "div[role=group] .react-flow__node.react-flow__node-reaction.nopan \"Reaction 1\""
+      },
+      {
+        "kind": "node",
+        "d": "div[role=group] .react-flow__node.react-flow__node-condition.nopan \"Condition: subject contains invoice\""
+      },
+      {
+        "kind": "node",
+        "d": "div[role=group] .react-flow__node.react-flow__node-reaction.nopan \"Reaction 2 (if true)\""
+      },
+      {
+        "kind": "node",
+        "d": "div[role=group] .react-flow__node.react-flow__node-reaction.nopan \"Reaction 3 (if false)\""
+      },
+      {
+        "kind": "node",
+        "d": "div[role=group] .react-flow__node.react-flow__node-reaction.nopan \"Reaction 4\""
+      },
+      {
+        "kind": "other",
+        "d": "a[aria-label=\"React Flow attribution\"] . \"React Flow\""
+      },
+      {
+        "kind": "other",
+        "d": "body"
+      }
+    ],
+    "focusableNodes": 6,
+    "focusableHandles": 0,
+    "focusableEdges": 4,
+    "connectAttempts": [
+      {
+        "how": "Tab to source handle, Enter, Tab to target handle, Enter",
+        "sourceHandleReachable": false,
+        "targetHandleReachable": false,
+        "edgeCreated": false
+      },
+      {
+        "how": "Tab to source handle, Space, Tab to target handle, Space",
+        "sourceHandleReachable": false,
+        "targetHandleReachable": false,
+        "edgeCreated": false
+      },
+      {
+        "how": "Tab to previous node, Enter, ArrowRight x3 (node selection / keyboard move)",
+        "nodeReachable": true,
+        "nodeMovedWithArrows": true,
+        "edgeCreated": false
+      }
+    ],
+    "connect": false
+  },
+  "pointer": {
+    "clickToConnect": true,
+    "dragToConnect": true,
+    "clickAdd": true,
+    "dragRequired": false
+  },
+  "names": {
+    "previousNode": {
+      "selector": ".react-flow__node[data-id=\"r2\"]",
+      "found": true,
+      "axRole": "group",
+      "axName": "",
+      "text": "Reaction 2 (if true)",
+      "tabindex": "0",
+      "role": "group",
+      "ariaLabel": null,
+      "describedby": "Press enter or space to select a node. You can then use the arrow keys to move the node around. Press delete to remove it and escape to cancel."
+    },
+    "sourceHandle": {
+      "selector": ".react-flow__handle.source[data-nodeid=\"r2\"]",
+      "found": true,
+      "axRole": "generic",
+      "axName": "",
+      "text": "",
+      "tabindex": null,
+      "role": null,
+      "ariaLabel": null,
+      "describedby": null
+    },
+    "targetHandle": {
+      "selector": ".react-flow__handle.target[data-nodeid=\"r4\"]",
+      "found": true,
+      "axRole": "generic",
+      "axName": "",
+      "text": "",
+      "tabindex": null,
+      "role": null,
+      "ariaLabel": null,
+      "describedby": null
+    },
+    "edge": {
+      "selector": ".react-flow__edge",
+      "found": true,
+      "axRole": "group",
+      "axName": "Edge from t to r1",
+      "text": "",
+      "tabindex": "0",
+      "role": "group",
+      "ariaLabel": "Edge from t to r1",
+      "describedby": "Press enter or space to select an edge. You can then press delete to remove it or escape to cancel."
+    }
+  },
+  "live": {
+    "afterKeyboard": [
+      "Moved selected node right. New position, x: 655, y: 50",
+      "Moved selected node right. New position, x: 660, y: 50",
+      "Moved selected node right. New position, x: 665, y: 50"
+    ],
+    "regions": [
+      {
+        "tag": "div",
+        "id": "react-flow__aria-live-1",
+        "ariaLive": "assertive",
+        "role": null,
+        "text": "Moved selected node right. New position, x: 665, y: 50"
+      }
+    ],
+    "describedByTexts": [
+      "Press enter or space to select an edge. You can then press delete to remove it or escape to cancel.",
+      "Press enter or space to select a node. You can then use the arrow keys to move the node around. Press delete to remove it and escape to cancel."
+    ],
+    "afterPointer": []
+  }
+}

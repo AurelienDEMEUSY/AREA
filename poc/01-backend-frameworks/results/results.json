@@ -1,0 +1,48 @@
+{
+  "status": "interrompu — essai court seulement (RUNS=1, DURATION=3s, hono + go-huma)",
+  "date": "2026-12-02",
+  "candidates": [
+    {
+      "name": "hono",
+      "get_rps": 20945,
+      "get_p50_ms": 2.2,
+      "get_p99_ms": 4.06,
+      "post_rps": 39604,
+      "post_p50_ms": 1.13,
+      "post_p99_ms": 2.86,
+      "idle_rss_mb": 95.9,
+      "peak_rss_mb": 118.3,
+      "cold_start_s_incl_docker": 1.1,
+      "image_mb": 344.4,
+      "deps": 8,
+      "install_kb": 8729,
+      "loc": 30,
+      "openapi_post_responses": [
+        "201"
+      ],
+      "contract_ok": true
+    },
+    {
+      "name": "go-huma",
+      "get_rps": 10912,
+      "get_p50_ms": 3.99,
+      "get_p99_ms": 13.99,
+      "post_rps": 31780,
+      "post_p50_ms": 1.28,
+      "post_p99_ms": 5.66,
+      "idle_rss_mb": 8.9,
+      "peak_rss_mb": 15.3,
+      "cold_start_s_incl_docker": 2.11,
+      "image_mb": 18.4,
+      "deps": 2,
+      "install_kb": 19908,
+      "loc": 59,
+      "openapi_post_responses": [
+        "201",
+        "default"
+      ],
+      "contract_ok": true
+    }
+  ],
+  "not_measured": "nest-express nest-fastify fastify express adonis elysia fastapi spring aspnet rust-axum : non mesuré, interrompu"
+}

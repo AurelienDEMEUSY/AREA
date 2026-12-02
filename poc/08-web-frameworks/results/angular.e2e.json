@@ -1,0 +1,37 @@
+{
+  "name": "angular",
+  "keyboardFlowPass": true,
+  "steps": [
+    {
+      "step": "save empty name shows error",
+      "ok": true
+    },
+    {
+      "step": "type name",
+      "ok": true
+    },
+    {
+      "step": "add 4 reactions",
+      "ok": true
+    },
+    {
+      "step": "add condition",
+      "ok": true
+    },
+    {
+      "step": "map {{ trigger.subject }} on reaction 1",
+      "ok": true
+    },
+    {
+      "step": "switch language to FR",
+      "ok": true
+    }
+  ],
+  "axe": {
+    "nodes": 0,
+    "rules": [],
+    "byImpact": {},
+    "details": []
+  },
+  "pageErrors": []
+}

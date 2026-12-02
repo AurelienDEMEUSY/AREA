@@ -1,0 +1,40 @@
+00:00:05 == mongo
+00:01:36    cold start #1: 90378 ms
+00:01:57    dedup insert_unique_index: correct=true median=7550 ops/s winners=100
+00:01:58    dedup upsert_setOnInsert: correct=true median=5587 ops/s winners=100
+00:01:58    atomicity: {"pass":true,"rolledBack":{"events":0,"executions":0,"jobs":0},"committed":{"events":1,"executions":1,"jobs":1}}
+00:01:58    ddl: {"schemaRolledBack":true,"tableExists":false,"indexes":[],"steps":[{"op":"createCollection ddl_probe","ok":true},{"op":"createIndex {note:1}","ok":true},{"op":"insert _id:1","ok":t
+00:02:01    json: {"dotted_path_index":{"indexUsed":true,"rowsReturned":10,"expectedRows":10,"plan":"{\"isCached\":false,\"stage\":\"FETCH\",\"inputStage\":{\"stage\":\"IXSCAN\",\"keyPattern\":{\"co
+00:02:01    cascade: {"pass":false,"nativeCascade":false,"remainingAfterUserDeleteOnly":{"users":0,"oauth_tokens":2,"workflows":3,"nodes":12,"hook_events":6,"executions":6},"manualTransaction":{"remain
+00:02:02    skipLocked: {"supported":false,"note":"pas de SKIP LOCKED ; findOneAndUpdate atomique utilisé à la place","workers":{"workers":10,"jobs":1000,"claimed":1000,"unique":1000,"ms":704,"errors":{}}
+00:02:10 == mariadb
+00:02:18    cold start #1: 8139 ms
+00:02:39    version 11.8.10-MariaDB-ubu2404
+00:03:16    dedup insert_ignore: correct=true median=14911 ops/s winners=100
+00:03:17    dedup odku_default_flags: correct=false median=10946 ops/s winners=2000
+00:03:17    dedup odku_no_found_rows: correct=false median=14626 ops/s winners=100
+00:03:17    dedup insert_ignore_returning: correct=false median=10045 ops/s winners=100
+00:03:17    atomicity: {"pass":true,"rolledBack":{"events":0,"executions":0,"jobs":0},"committed":{"events":1,"executions":1,"jobs":1}}
+00:03:18    ddl: {"schemaRolledBack":false,"tableExists":true,"columnExists":true,"steps":[{"sql":"CREATE TABLE ddl_probe(id INT PRIMARY KEY)","ok":true},{"sql":"ALTER TABLE ddl_probe ADD COLUMN no
+00:04:02    json: {"generated_column":{"indexUsed":true,"rowsReturned":10,"expectedRows":10,"plan":"[{\"id\":1,\"select_type\":\"SIMPLE\",\"table\":\"nodes\",\"type\":\"ref\",\"possible_keys\":\"nod
+00:04:06    cascade: {"pass":true,"remainingForDeletedUser":{"users":0,"oauth_tokens":0,"workflows":0,"nodes":0,"hook_events":0,"executions":0},"otherUserIntact":true}
+00:04:08    skipLocked: {"supported":true,"pass":true,"twoWorkers":{"idA":3,"idB":4,"distinct":true,"waitMs":1},"workers":{"workers":10,"jobs":1000,"claimed":1000,"unique":1000,"ms":1612,"errors":{"ER_LOC
+00:04:10 == cockroach
+00:04:16    FATAL Command failed: docker compose up -d cockroach
+ Volume poc-03-crdb Creating 
+ Volume poc-03-crdb Created 
+ Container poc-03-cockroach Creating 
+ Container poc-03-cockroach Created 
+ Container poc-03-c
+00:04:29 == mysql97
+00:06:51    cold start #1: 142120 ms
+00:07:11    version 9.7.4
+00:08:00    dedup insert_ignore: correct=true median=900 ops/s winners=100
+00:08:01    dedup odku_default_flags: correct=false median=5286 ops/s winners=2000
+00:08:02    dedup odku_no_found_rows: correct=true median=1806 ops/s winners=100
+00:08:02    atomicity: {"pass":true,"rolledBack":{"events":0,"executions":0,"jobs":0},"committed":{"events":1,"executions":1,"jobs":1}}
+00:08:03    ddl: {"schemaRolledBack":false,"tableExists":true,"columnExists":true,"steps":[{"sql":"CREATE TABLE ddl_probe(id INT PRIMARY KEY)","ok":true},{"sql":"ALTER TABLE ddl_probe ADD COLUMN no
+00:08:13    json: {"generated_column":{"indexUsed":true,"rowsReturned":10,"expectedRows":10,"plan":"[{\"EXPLAIN\":\"-> Covering index lookup on nodes using nodes_repo_idx (trigger_repo = 'org/repo-4
+00:08:17    cascade: {"pass":false,"remainingForDeletedUser":{"users":0,"oauth_tokens":0,"workflows":0,"nodes":0,"hook_events":4,"executions":0},"otherUserIntact":true}
+00:10:38    skipLocked: {"supported":true,"pass":true,"twoWorkers":{"idA":3,"idB":4,"distinct":true,"waitMs":1},"workers":{"workers":10,"jobs":1000,"claimed":1000,"unique":1000,"ms":140824,"errors":{"ER_L
+00:11:04 results written to /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/03-database-dedup/results/results.json

@@ -1,0 +1,64 @@
+name: poc-03
+# Ports hôte 42001-42006 (plage réservée 42000-42099). Volumes nommés pour éviter les volumes anonymes.
+services:
+  postgres:
+    image: postgres:18.7
+    container_name: poc-03-postgres
+    init: true # tini en PID 1 : sinon un healthcheck orphelin est réapé par postmaster, qui croit à un crash et redémarre
+    command: ["postgres", "-c", "max_connections=250"]
+    environment: { POSTGRES_PASSWORD: poc, POSTGRES_DB: poc }
+    ports: ["42001:5432"]
+    volumes: ["poc-03-pg:/var/lib/postgresql"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres -d poc -h 127.0.0.1"], interval: 2s, timeout: 3s, retries: 60, start_period: 0s }
+  mysql84:
+    image: mysql:8.4.13
+    container_name: poc-03-mysql84
+    init: true # tini en PID 1 : sinon un healthcheck orphelin est réapé par postmaster, qui croit à un crash et redémarre
+    command: ["--max-connections=300"]
+    environment: { MYSQL_ROOT_PASSWORD: poc, MYSQL_DATABASE: poc }
+    ports: ["42002:3306"]
+    volumes: ["poc-03-mysql84:/var/lib/mysql"]
+    healthcheck: { test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -ppoc --silent"], interval: 2s, timeout: 3s, retries: 90 }
+  mysql97:
+    image: mysql:9.7.4
+    container_name: poc-03-mysql97
+    init: true # tini en PID 1 : sinon un healthcheck orphelin est réapé par postmaster, qui croit à un crash et redémarre
+    command: ["--max-connections=300"]
+    environment: { MYSQL_ROOT_PASSWORD: poc, MYSQL_DATABASE: poc }
+    ports: ["42003:3306"]
+    volumes: ["poc-03-mysql97:/var/lib/mysql"]
+    healthcheck: { test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -ppoc --silent"], interval: 2s, timeout: 3s, retries: 90 }
+  mariadb:
+    image: mariadb:11.8.10
+    container_name: poc-03-mariadb
+    init: true # tini en PID 1 : sinon un healthcheck orphelin est réapé par postmaster, qui croit à un crash et redémarre
+    command: ["--max-connections=300"]
+    environment: { MARIADB_ROOT_PASSWORD: poc, MARIADB_DATABASE: poc }
+    ports: ["42004:3306"]
+    volumes: ["poc-03-mariadb:/var/lib/mysql"]
+    healthcheck: { test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"], interval: 2s, timeout: 3s, retries: 90 }
+  mongo:
+    image: mongo:8.0.38
+    container_name: poc-03-mongo
+    init: true # tini en PID 1 : sinon un healthcheck orphelin est réapé par postmaster, qui croit à un crash et redémarre
+    # Replica set mono-nœud : obligatoire pour les transactions multi-documents.
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports: ["42005:27017"]
+    volumes: ["poc-03-mongo-db:/data/db", "poc-03-mongo-cfg:/data/configdb"]
+    healthcheck: { test: ["CMD-SHELL", "mongosh --quiet --eval 'db.hello().isWritablePrimary' | grep -q true"], interval: 2s, timeout: 5s, retries: 60 }
+  cockroach:
+    image: cockroachdb/cockroach:v26.4.1
+    container_name: poc-03-cockroach
+    init: true # tini en PID 1 : sinon un healthcheck orphelin est réapé par postmaster, qui croit à un crash et redémarre
+    command: ["start-single-node", "--insecure", "--store=/cockroach/cockroach-data"]
+    ports: ["42006:26257"]
+    volumes: ["poc-03-crdb:/cockroach/cockroach-data"]
+    healthcheck: { test: ["CMD-SHELL", "cockroach sql --insecure -e 'select 1' >/dev/null"], interval: 2s, timeout: 5s, retries: 60 }
+volumes:
+  poc-03-pg: { name: poc-03-pg }
+  poc-03-mysql84: { name: poc-03-mysql84 }
+  poc-03-mysql97: { name: poc-03-mysql97 }
+  poc-03-mariadb: { name: poc-03-mariadb }
+  poc-03-mongo-db: { name: poc-03-mongo-db }
+  poc-03-mongo-cfg: { name: poc-03-mongo-cfg }
+  poc-03-crdb: { name: poc-03-crdb }

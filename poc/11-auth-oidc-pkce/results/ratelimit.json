@@ -1,0 +1,380 @@
+{
+  "nestDefault": {
+    "mode": "default",
+    "sequence": [
+      {
+        "port": 46031,
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit": "5",
+          "x-ratelimit-remaining": "4",
+          "x-ratelimit-reset": "4"
+        }
+      },
+      {
+        "port": 46031,
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit": "5",
+          "x-ratelimit-remaining": "3",
+          "x-ratelimit-reset": "4"
+        }
+      },
+      {
+        "port": 46031,
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit": "5",
+          "x-ratelimit-remaining": "2",
+          "x-ratelimit-reset": "4"
+        }
+      },
+      {
+        "port": 46031,
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit": "5",
+          "x-ratelimit-remaining": "1",
+          "x-ratelimit-reset": "4"
+        }
+      },
+      {
+        "port": 46031,
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit": "5",
+          "x-ratelimit-remaining": "0",
+          "x-ratelimit-reset": "4"
+        }
+      },
+      {
+        "port": 46031,
+        "status": 429,
+        "headers": {
+          "retry-after": "4"
+        },
+        "body": "{\"statusCode\":429,\"message\":\"ThrottlerException: Too Many Requests\"}"
+      },
+      {
+        "port": 46031,
+        "status": 429,
+        "headers": {
+          "retry-after": "4"
+        },
+        "body": "{\"statusCode\":429,\"message\":\"ThrottlerException: Too Many Requests\"}"
+      }
+    ],
+    "waitedS": 4,
+    "afterWait": {
+      "port": 46031,
+      "status": 200,
+      "headers": {
+        "x-ratelimit-limit": "5",
+        "x-ratelimit-remaining": "4",
+        "x-ratelimit-reset": "4"
+      }
+    }
+  },
+  "nestNamed": {
+    "mode": "named",
+    "sequence": [
+      {
+        "port": 46035,
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit-burst": "5",
+          "x-ratelimit-limit-sustained": "50",
+          "x-ratelimit-remaining-burst": "4",
+          "x-ratelimit-remaining-sustained": "49",
+          "x-ratelimit-reset-burst": "4",
+          "x-ratelimit-reset-sustained": "60"
+        }
+      },
+      {
+        "port": 46035,
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit-burst": "5",
+          "x-ratelimit-limit-sustained": "50",
+          "x-ratelimit-remaining-burst": "3",
+          "x-ratelimit-remaining-sustained": "48",
+          "x-ratelimit-reset-burst": "4",
+          "x-ratelimit-reset-sustained": "60"
+        }
+      },
+      {
+        "port": 46035,
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit-burst": "5",
+          "x-ratelimit-limit-sustained": "50",
+          "x-ratelimit-remaining-burst": "2",
+          "x-ratelimit-remaining-sustained": "47",
+          "x-ratelimit-reset-burst": "4",
+          "x-ratelimit-reset-sustained": "60"
+        }
+      },
+      {
+        "port": 46035,
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit-burst": "5",
+          "x-ratelimit-limit-sustained": "50",
+          "x-ratelimit-remaining-burst": "1",
+          "x-ratelimit-remaining-sustained": "46",
+          "x-ratelimit-reset-burst": "4",
+          "x-ratelimit-reset-sustained": "60"
+        }
+      },
+      {
+        "port": 46035,
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit-burst": "5",
+          "x-ratelimit-limit-sustained": "50",
+          "x-ratelimit-remaining-burst": "0",
+          "x-ratelimit-remaining-sustained": "45",
+          "x-ratelimit-reset-burst": "4",
+          "x-ratelimit-reset-sustained": "60"
+        }
+      },
+      {
+        "port": 46035,
+        "status": 429,
+        "headers": {
+          "retry-after-burst": "4"
+        },
+        "body": "{\"statusCode\":429,\"message\":\"ThrottlerException: Too Many Requests\"}"
+      },
+      {
+        "port": 46035,
+        "status": 429,
+        "headers": {
+          "retry-after-burst": "4"
+        },
+        "body": "{\"statusCode\":429,\"message\":\"ThrottlerException: Too Many Requests\"}"
+      }
+    ],
+    "waitedS": 4,
+    "afterWait": {
+      "port": 46035,
+      "status": 200,
+      "headers": {
+        "x-ratelimit-limit-burst": "5",
+        "x-ratelimit-limit-sustained": "50",
+        "x-ratelimit-remaining-burst": "4",
+        "x-ratelimit-remaining-sustained": "44",
+        "x-ratelimit-reset-burst": "4",
+        "x-ratelimit-reset-sustained": "56"
+      }
+    }
+  },
+  "nestTwoInstances": {
+    "limitPerWindow": 5,
+    "attempts": [
+      {
+        "port": 46036,
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit": "5",
+          "x-ratelimit-remaining": "4",
+          "x-ratelimit-reset": "4"
+        }
+      },
+      {
+        "port": 46037,
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit": "5",
+          "x-ratelimit-remaining": "4",
+          "x-ratelimit-reset": "4"
+        }
+      },
+      {
+        "port": 46036,
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit": "5",
+          "x-ratelimit-remaining": "3",
+          "x-ratelimit-reset": "4"
+        }
+      },
+      {
+        "port": 46037,
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit": "5",
+          "x-ratelimit-remaining": "3",
+          "x-ratelimit-reset": "4"
+        }
+      },
+      {
+        "port": 46036,
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit": "5",
+          "x-ratelimit-remaining": "2",
+          "x-ratelimit-reset": "4"
+        }
+      },
+      {
+        "port": 46037,
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit": "5",
+          "x-ratelimit-remaining": "2",
+          "x-ratelimit-reset": "4"
+        }
+      },
+      {
+        "port": 46036,
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit": "5",
+          "x-ratelimit-remaining": "1",
+          "x-ratelimit-reset": "4"
+        }
+      },
+      {
+        "port": 46037,
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit": "5",
+          "x-ratelimit-remaining": "1",
+          "x-ratelimit-reset": "4"
+        }
+      },
+      {
+        "port": 46036,
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit": "5",
+          "x-ratelimit-remaining": "0",
+          "x-ratelimit-reset": "4"
+        }
+      },
+      {
+        "port": 46037,
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit": "5",
+          "x-ratelimit-remaining": "0",
+          "x-ratelimit-reset": "4"
+        }
+      },
+      {
+        "port": 46036,
+        "status": 429,
+        "headers": {
+          "retry-after": "4"
+        },
+        "body": "{\"statusCode\":429,\"message\":\"ThrottlerException: Too Many Requests\"}"
+      },
+      {
+        "port": 46037,
+        "status": 429,
+        "headers": {
+          "retry-after": "4"
+        },
+        "body": "{\"statusCode\":429,\"message\":\"ThrottlerException: Too Many Requests\"}"
+      }
+    ]
+  },
+  "rlfPostgres": {
+    "limitPerWindow": 5,
+    "attempts": [
+      {
+        "port": 46033,
+        "status": 401,
+        "headers": {}
+      },
+      {
+        "port": 46034,
+        "status": 401,
+        "headers": {}
+      },
+      {
+        "port": 46033,
+        "status": 401,
+        "headers": {}
+      },
+      {
+        "port": 46034,
+        "status": 401,
+        "headers": {}
+      },
+      {
+        "port": 46033,
+        "status": 401,
+        "headers": {}
+      },
+      {
+        "port": 46034,
+        "status": 429,
+        "headers": {
+          "retry-after": "10"
+        },
+        "body": "{\"error\":\"too_many_requests\"}"
+      },
+      {
+        "port": 46033,
+        "status": 429,
+        "headers": {
+          "retry-after": "10"
+        },
+        "body": "{\"error\":\"too_many_requests\"}"
+      },
+      {
+        "port": 46034,
+        "status": 429,
+        "headers": {
+          "retry-after": "10"
+        },
+        "body": "{\"error\":\"too_many_requests\"}"
+      },
+      {
+        "port": 46033,
+        "status": 429,
+        "headers": {
+          "retry-after": "10"
+        },
+        "body": "{\"error\":\"too_many_requests\"}"
+      },
+      {
+        "port": 46034,
+        "status": 429,
+        "headers": {
+          "retry-after": "10"
+        },
+        "body": "{\"error\":\"too_many_requests\"}"
+      },
+      {
+        "port": 46033,
+        "status": 429,
+        "headers": {
+          "retry-after": "10"
+        },
+        "body": "{\"error\":\"too_many_requests\"}"
+      },
+      {
+        "port": 46034,
+        "status": 429,
+        "headers": {
+          "retry-after": "10"
+        },
+        "body": "{\"error\":\"too_many_requests\"}"
+      }
+    ],
+    "waitedS": 10,
+    "afterWait": {
+      "port": 46034,
+      "status": 200,
+      "headers": {}
+    },
+    "logs": {
+      "rateLimitedLines": 7,
+      "example": "{\"t\":\"2026-12-02T00:23:53.389Z\",\"instance\":46033,\"event\":\"login_rate_limited\",\"ip\":\"203.0.113.7\",\"route\":\"/auth/login\",\"retryAfterS\":10}",
+      "passwordsFoundInLogs": 0
+    }
+  }
+}

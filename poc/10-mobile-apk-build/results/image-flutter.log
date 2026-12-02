@@ -1,0 +1,36 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from flutter.Dockerfile
+#1 transferring dockerfile: 1.55kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble
+#2 DONE 0.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble@sha256:8d221db369c64062a041ae21724057fcd59ddfecb74acf0d15302521816412cb
+#4 resolve docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble@sha256:8d221db369c64062a041ae21724057fcd59ddfecb74acf0d15302521816412cb 0.0s done
+#4 DONE 0.0s
+
+#5 [2/4] RUN apt-get update && apt-get install -y --no-install-recommends unzip xz-utils git && rm -rf /var/lib/apt/lists/*
+#5 CACHED
+
+#6 [3/4] RUN curl -fsSLo /tmp/clt.zip https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip  && echo "e025545c62a8e64c7559119566a569fb1dec5f60  /tmp/clt.zip" | sha1sum -c -  && mkdir -p /opt/android-sdk/cmdline-tools && unzip -q /tmp/clt.zip -d /opt/android-sdk/cmdline-tools  && mv /opt/android-sdk/cmdline-tools/cmdline-tools /opt/android-sdk/cmdline-tools/latest && rm /tmp/clt.zip  && yes | sdkmanager --licenses > /dev/null  && sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" > /dev/null
+#6 CACHED
+
+#7 [4/4] RUN curl -fsSLo /tmp/flutter.tar.xz https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.1-stable.tar.xz  && echo "4ad17fc8462fbcef2ba19ff4a78c0a16b7147fde1add8578e267ea62cdb92678  /tmp/flutter.tar.xz" | sha256sum -c -  && tar -xJf /tmp/flutter.tar.xz -C /opt && rm /tmp/flutter.tar.xz  && git config --global --add safe.directory /opt/flutter  && flutter config --no-analytics --no-cli-animations && dart --disable-analytics  && flutter precache --android
+#7 CACHED
+
+#8 exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:4cf5f6a3d388cdeea0ebc73a11e1f60ff397d77f0b7f666173146286f8ebef6b done
+#8 exporting config sha256:4dd0699d119823d8f200f704319f762f8807781d9ea2996928d63cf04873fa84 done
+#8 exporting attestation manifest sha256:6976893ea4331805551a481b63d484efbec5c74d99434bc81f18d44f2f7bedea
+#8 exporting attestation manifest sha256:6976893ea4331805551a481b63d484efbec5c74d99434bc81f18d44f2f7bedea 0.0s done
+#8 exporting manifest list sha256:813214ece0a447247745e4a464b10cef072777bdadb1cd0a3a4444e2959baa0b 0.0s done
+#8 naming to docker.io/library/poc-10-flutter:latest 0.0s done
+#8 unpacking to docker.io/library/poc-10-flutter:latest done
+#8 DONE 0.2s

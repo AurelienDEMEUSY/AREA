@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites errors="0" failures="3" skipped="0" tests="4" time="4.126539">
+  <testsuite name="schemathesis" hostname="cachyos-x8664" errors="0" failures="3" skipped="0" tests="4" time="4.126539">
+    <testcase name="POST /workflows" time="2.744678">
+      <failure type="failure" message="ST108">1. Test Case ID: xaAWfy
+
+- ST108 Response violates schema
+
+    "createdAt" is a required property
+
+    Validated against the response schema for status code 201.
+
+    Schema:
+
+        {
+            "required": [
+                "id",
+                "name",
+                "enabled",
+                "createdAt"
+            ],
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                },
+                "enabled": {
+                    "type": "boolean"
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "id": "wf_4",
+            "name": "0",
+            "enabled": false
+        }
+
+[201] Created:
+
+    `{"id":"wf_4","name":"0","enabled":false}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "0", "enabled": false}' http://127.0.0.1:44014/workflows</failure>
+      <failure type="failure" message="ST105">1. Test Case ID: LWXqKJ
+
+- ST105 Undocumented Content-Type
+
+    Received: text/plain;charset=UTF-8
+    Documented: application/json
+
+[400] Bad Request:
+
+    `Malformed JSON in request body`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'\x00' http://127.0.0.1:44014/workflows
+
+    ⚠️  Request body contains non-printable characters. Actual value: b'\x00'</failure>
+    </testcase>
+    <testcase name="GET /me" time="0.050068">
+      <failure type="failure" message="ST204">1. Test Case ID: VQQ0F7
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method TRACE returned 404, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[404] Not Found:
+
+    `404 Not Found`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Authorization: [Filtered]' http://127.0.0.1:44014/me</failure>
+    </testcase>
+    <testcase name="GET /workflows/{id}" time="0.092427">
+      <failure type="failure" message="ST108">1. Test Case ID: ppOfKN
+
+- ST108 Response violates schema
+
+    "createdAt" is a required property
+
+    Validated against the response schema for status code 200.
+
+    Schema:
+
+        {
+            "required": [
+                "id",
+                "name",
+                "enabled",
+                "createdAt"
+            ],
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                },
+                "enabled": {
+                    "type": "boolean"
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "id": "wf_4",
+            "name": "0",
+            "enabled": false
+        }
+
+[200] OK:
+
+    `{"id":"wf_4","name":"0","enabled":false}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://127.0.0.1:44014/workflows/wf_4</failure>
+    </testcase>
+    <testcase name="Stateful tests" time="1.239367" />
+  </testsuite>
+</testsuites>

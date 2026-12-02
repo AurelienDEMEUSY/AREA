@@ -1,0 +1,331 @@
+{
+  "meta": {
+    "date": "2026-12-02T00:21:33.259Z",
+    "node": "v24.22.3",
+    "postgres": "18.7 (Debian 18.7-1.pgdg13+5)",
+    "params": {
+      "KEYS": 10,
+      "PAR": 50,
+      "RUNS": 1,
+      "N_INSERT": 10000,
+      "BATCH": 100,
+      "N_SELECT": 10000,
+      "N_JSON": 1000
+    },
+    "versions": {
+      "@mikro-orm/core": "7.2.13",
+      "@mikro-orm/postgresql": "7.2.13",
+      "@prisma/adapter-pg": "7.10.1",
+      "@prisma/client": "7.10.1",
+      "drizzle-orm": "0.45.4",
+      "kysely": "0.29.9",
+      "pg": "8.23.1",
+      "pg-boss": "12.40.1",
+      "pg-hstore": "2.3.4",
+      "sequelize": "6.37.8",
+      "typeorm": "1.1.3",
+      "@types/node": "24.19.4",
+      "@types/pg": "8.23.1",
+      "drizzle-kit": "0.31.11",
+      "prisma": "7.10.1",
+      "typescript": "7.0.2"
+    }
+  },
+  "orms": {
+    "prisma": {
+      "dedup": {
+        "upsert": {
+          "correct": false,
+          "canTellWinner": false,
+          "totalErrors": 490,
+          "runs": [
+            {
+              "ms": 1885,
+              "winners": 0,
+              "losers": 0,
+              "unknownOutcome": 10,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 10,
+              "errors": {
+                "P2002 Invalid `prisma.hookEvent.upsert()` invocation: | Unique constraint failed on the constraint: `hook_events_dedup_key_key`": 490
+              }
+            }
+          ]
+        },
+        "upsert_nonEmptyUpdate": {
+          "correct": true,
+          "canTellWinner": false,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 17686,
+              "winners": 0,
+              "losers": 0,
+              "unknownOutcome": 500,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 10,
+              "errors": {}
+            }
+          ]
+        },
+        "create_catch_P2002": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 874,
+              "winners": 10,
+              "losers": 490,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 10,
+              "errors": {}
+            }
+          ]
+        },
+        "createManyAndReturn_skipDuplicates": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 509,
+              "winners": 10,
+              "losers": 490,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 10,
+              "errors": {}
+            }
+          ]
+        },
+        "queryRaw_on_conflict": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 436,
+              "winners": 10,
+              "losers": 490,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 10,
+              "errors": {}
+            }
+          ]
+        }
+      },
+      "enqueue": {
+        "pass": true,
+        "rolledBack": {
+          "events": 0,
+          "jobs": 0
+        },
+        "committed": {
+          "events": 1,
+          "jobs": 1
+        }
+      },
+      "bench": {
+        "insertRowsPerSec": 1934,
+        "selectByPkPerSec": 2071,
+        "jsonFilterPerSec": 183,
+        "runs": [
+          {
+            "insertRowsPerSec": 1934,
+            "selectByPkPerSec": 2071,
+            "jsonFilterPerSec": 183
+          }
+        ]
+      },
+      "json": {
+        "api": "findMany({ where: { config: { path: ['trigger','repo'], equals } } })",
+        "rowsReturned": 10,
+        "expectedRows": 10,
+        "sql": "SELECT \"public\".\"nodes\".\"id\", \"public\".\"nodes\".\"workflow_id\", \"public\".\"nodes\".\"kind\", \"public\".\"nodes\".\"config\" FROM \"public\".\"nodes\" WHERE (\"public\".\"nodes\".\"config\"#>ARRAY[$1, $2]::text[])::jsonb::jsonb = $3 OFFSET $4",
+        "indexUsed": false,
+        "plan": "Seq Scan on nodes  (cost=0.00..363.00 rows=50 width=138)\n  Filter: ((config #> '{trigger,repo}'::text[]) = '\"org/repo-42\"'::jsonb)"
+      }
+    }
+  },
+  "migrations": {
+    "drizzle": {
+      "tool": "drizzle-kit generate",
+      "needsDb": false,
+      "generatesSql": true,
+      "file": "results/migrations/drizzle.sql",
+      "statements": 2
+    },
+    "prisma": {
+      "tool": "prisma migrate diff --from-schema --to-schema --script",
+      "needsDb": false,
+      "generatesSql": true,
+      "file": "results/migrations/prisma.sql",
+      "statements": 2
+    },
+    "typeorm": {
+      "tool": "typeorm migration:generate (SchemaBuilder.log)",
+      "needsDb": true,
+      "generatesSql": true,
+      "file": "results/migrations/typeorm.sql",
+      "statements": 2
+    },
+    "mikroorm": {
+      "tool": "SchemaGenerator.getUpdateSchemaSQL (= migration:create)",
+      "needsDb": true,
+      "generatesSql": true,
+      "file": "results/migrations/mikroorm.sql",
+      "statements": 2
+    },
+    "kysely": {
+      "generatesSql": false,
+      "tool": "Migrator : migrations écrites à la main (up/down en TS)",
+      "needsDb": false
+    },
+    "sequelize": {
+      "generatesSql": false,
+      "tool": "sequelize-cli : squelettes vides à remplir ; sync({ alter }) non relisible",
+      "needsDb": false
+    },
+    "raw": {
+      "generatesSql": false,
+      "tool": "aucun",
+      "needsDb": false
+    }
+  },
+  "footprint": {
+    "raw": {
+      "runtimePackages": [
+        "pg@8.23.1"
+      ],
+      "runtime": {
+        "mb": 0.5,
+        "packages": 14
+      },
+      "coldStart": {
+        "runs": 5,
+        "importMsMedian": 18,
+        "initAndFirstQueryMsMedian": 12,
+        "processStartToFirstQueryMsMedian": 64
+      },
+      "codegen": "non"
+    },
+    "drizzle": {
+      "runtimePackages": [
+        "drizzle-orm@0.45.4",
+        "pg@8.23.1"
+      ],
+      "runtime": {
+        "mb": 11,
+        "packages": 15
+      },
+      "withTooling": {
+        "mb": 54.7,
+        "packages": 31
+      },
+      "coldStart": {
+        "runs": 5,
+        "importMsMedian": 1167,
+        "initAndFirstQueryMsMedian": 58,
+        "processStartToFirstQueryMsMedian": 1305
+      },
+      "codegen": "non"
+    },
+    "prisma": {
+      "runtimePackages": [
+        "@prisma/client@7.10.1",
+        "@prisma/adapter-pg@7.10.1",
+        "pg@8.23.1"
+      ],
+      "runtime": {
+        "mb": 78,
+        "packages": 23
+      },
+      "withTooling": {
+        "mb": 285.5,
+        "packages": 156
+      },
+      "coldStart": {
+        "runs": 5,
+        "importMsMedian": 190,
+        "initAndFirstQueryMsMedian": 95,
+        "processStartToFirstQueryMsMedian": 356
+      },
+      "codegen": "oui (prisma generate)",
+      "codegenMsMedian": 1544,
+      "generatedClientKB": 136
+    },
+    "typeorm": {
+      "runtimePackages": [
+        "typeorm@1.1.3",
+        "pg@8.23.1"
+      ],
+      "runtime": {
+        "mb": 24.2,
+        "packages": 42
+      },
+      "coldStart": {
+        "runs": 5,
+        "importMsMedian": 133,
+        "initAndFirstQueryMsMedian": 33,
+        "processStartToFirstQueryMsMedian": 206
+      },
+      "codegen": "non"
+    },
+    "kysely": {
+      "runtimePackages": [
+        "kysely@0.29.9",
+        "pg@8.23.1"
+      ],
+      "runtime": {
+        "mb": 2.2,
+        "packages": 15
+      },
+      "coldStart": {
+        "runs": 5,
+        "importMsMedian": 192,
+        "initAndFirstQueryMsMedian": 20,
+        "processStartToFirstQueryMsMedian": 273
+      },
+      "codegen": "non"
+    },
+    "mikroorm": {
+      "runtimePackages": [
+        "@mikro-orm/core@7.2.13",
+        "@mikro-orm/postgresql@7.2.13"
+      ],
+      "runtime": {
+        "mb": 5.2,
+        "packages": 22
+      },
+      "coldStart": {
+        "runs": 5,
+        "importMsMedian": 196,
+        "initAndFirstQueryMsMedian": 46,
+        "processStartToFirstQueryMsMedian": 271
+      },
+      "codegen": "non"
+    },
+    "sequelize": {
+      "runtimePackages": [
+        "sequelize@6.37.8",
+        "pg@8.23.1",
+        "pg-hstore@2.3.4"
+      ],
+      "runtime": {
+        "mb": 17.4,
+        "packages": 36
+      },
+      "coldStart": {
+        "runs": 5,
+        "importMsMedian": 82,
+        "initAndFirstQueryMsMedian": 39,
+        "processStartToFirstQueryMsMedian": 161
+      },
+      "codegen": "non"
+    }
+  },
+  "tsc": "tsc 7.0.2\nOK : 0 erreur\n"
+}

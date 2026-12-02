@@ -1,0 +1,3 @@
+00:24:01 idle memory (MiB) {"poc-05-postgres":74.7,"poc-05-rabbitmq":154.5,"poc-05-valkey":15.1}
+00:24:01 ===== skiplocked
+00:24:01 skiplocked a {"transactional":true,"rolledBackJobExists":false,"committedJobExists":true,"pass":true}

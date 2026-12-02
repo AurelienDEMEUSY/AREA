@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+**/build
+**/target
+candidates/aspnet/bin
+candidates/aspnet/obj
+**/.venv
+**/__pycache__
+results

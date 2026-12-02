@@ -1,0 +1,162 @@
+[
+  {
+    "package": "openid-client",
+    "installed": "6.9.1",
+    "installedReleaseDate": "2026-11-20T12:26:33.695Z",
+    "latest": "6.9.1",
+    "stableReleasesLast12Months": 10,
+    "weeklyDownloads": 24340256,
+    "deprecated": false,
+    "github": {
+      "repo": "panva/openid-client",
+      "archived": false,
+      "pushedAt": "2026-11-30T18:01:09Z",
+      "openIssues": 0,
+      "stars": 2456
+    }
+  },
+  {
+    "package": "passport",
+    "installed": "0.7.0",
+    "installedReleaseDate": "2023-11-27T22:57:38.830Z",
+    "latest": "0.7.0",
+    "stableReleasesLast12Months": 0,
+    "weeklyDownloads": 9986904,
+    "deprecated": false,
+    "github": {
+      "repo": "jaredhanson/passport",
+      "archived": false,
+      "pushedAt": "2024-08-16T21:56:14Z",
+      "openIssues": 400,
+      "stars": 23514
+    }
+  },
+  {
+    "package": "oidc-provider",
+    "installed": "9.16.0",
+    "installedReleaseDate": "2026-12-01T08:34:34.481Z",
+    "latest": "9.16.0",
+    "stableReleasesLast12Months": 31,
+    "weeklyDownloads": 1721010,
+    "deprecated": false,
+    "github": {
+      "repo": "panva/node-oidc-provider",
+      "archived": false,
+      "pushedAt": "2026-12-01T10:45:04Z",
+      "openIssues": 0,
+      "stars": 3863
+    }
+  },
+  {
+    "package": "better-auth",
+    "installed": "1.7.29",
+    "installedReleaseDate": "2026-11-28T16:30:57.817Z",
+    "latest": "1.7.29",
+    "stableReleasesLast12Months": 91,
+    "weeklyDownloads": 18873330,
+    "deprecated": false,
+    "github": {
+      "repo": "better-auth/better-auth",
+      "archived": false,
+      "pushedAt": "2026-12-01T17:05:04Z",
+      "openIssues": 1008,
+      "stars": 30954
+    }
+  },
+  {
+    "package": "@auth/core",
+    "installed": "0.41.3",
+    "installedReleaseDate": "2026-07-20T21:52:05.342Z",
+    "latest": "0.41.3",
+    "stableReleasesLast12Months": 2,
+    "weeklyDownloads": 6529102,
+    "deprecated": false,
+    "github": {
+      "repo": "nextauthjs/next-auth",
+      "archived": false,
+      "pushedAt": "2026-07-22T19:42:19Z",
+      "openIssues": 612,
+      "stars": 28390
+    }
+  },
+  {
+    "package": "arctic",
+    "installed": "3.7.0",
+    "installedReleaseDate": "2025-05-21T10:52:28.145Z",
+    "latest": "3.7.0",
+    "stableReleasesLast12Months": 0,
+    "weeklyDownloads": 1533907,
+    "deprecated": true,
+    "github": {
+      "repo": "pilcrowonpaper/arctic",
+      "archived": false,
+      "pushedAt": "2026-11-10T11:28:15Z",
+      "openIssues": 0,
+      "stars": 1717
+    }
+  },
+  {
+    "package": "@nestjs/core",
+    "installed": "12.6.3",
+    "installedReleaseDate": "2026-11-26T11:07:06.954Z",
+    "latest": "12.6.3",
+    "stableReleasesLast12Months": 58,
+    "weeklyDownloads": 23357511,
+    "deprecated": false,
+    "github": {
+      "repo": "nestjs/nest",
+      "archived": false,
+      "pushedAt": "2026-12-01T07:46:59Z",
+      "openIssues": 48,
+      "stars": 77237
+    }
+  },
+  {
+    "package": "@nestjs/throttler",
+    "installed": "6.8.0",
+    "installedReleaseDate": "2026-11-16T08:21:07.387Z",
+    "latest": "6.8.0",
+    "stableReleasesLast12Months": 5,
+    "weeklyDownloads": 6426635,
+    "deprecated": false,
+    "github": {
+      "repo": "nestjs/throttler",
+      "archived": false,
+      "pushedAt": "2026-12-01T02:30:26Z",
+      "openIssues": 21,
+      "stars": 714
+    }
+  },
+  {
+    "package": "rate-limiter-flexible",
+    "installed": "11.6.2",
+    "installedReleaseDate": "2026-11-29T13:15:11.680Z",
+    "latest": "11.6.2",
+    "stableReleasesLast12Months": 21,
+    "weeklyDownloads": 4651668,
+    "deprecated": false,
+    "github": {
+      "repo": "animir/node-rate-limiter-flexible",
+      "archived": false,
+      "pushedAt": "2026-11-29T13:08:51Z",
+      "openIssues": 10,
+      "stars": 3605
+    }
+  },
+  {
+    "package": "express-session",
+    "installed": "1.19.0",
+    "installedReleaseDate": "2026-01-22T14:46:26.195Z",
+    "latest": "1.19.0",
+    "stableReleasesLast12Months": 1,
+    "weeklyDownloads": 5799275,
+    "deprecated": false,
+    "github": {
+      "repo": "expressjs/session",
+      "archived": false,
+      "pushedAt": "2026-11-28T14:50:24Z",
+      "openIssues": 105,
+      "stars": 6356
+    }
+  }
+]

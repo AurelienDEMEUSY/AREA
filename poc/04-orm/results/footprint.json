@@ -1,0 +1,132 @@
+{
+  "raw": {
+    "runtimePackages": [
+      "pg@8.23.1"
+    ],
+    "runtime": {
+      "mb": 0.5,
+      "packages": 14
+    },
+    "coldStart": {
+      "runs": 5,
+      "importMsMedian": 18,
+      "initAndFirstQueryMsMedian": 12,
+      "processStartToFirstQueryMsMedian": 64
+    },
+    "codegen": "non"
+  },
+  "drizzle": {
+    "runtimePackages": [
+      "drizzle-orm@0.45.4",
+      "pg@8.23.1"
+    ],
+    "runtime": {
+      "mb": 11,
+      "packages": 15
+    },
+    "withTooling": {
+      "mb": 54.7,
+      "packages": 31
+    },
+    "coldStart": {
+      "runs": 5,
+      "importMsMedian": 1167,
+      "initAndFirstQueryMsMedian": 58,
+      "processStartToFirstQueryMsMedian": 1305
+    },
+    "codegen": "non"
+  },
+  "prisma": {
+    "runtimePackages": [
+      "@prisma/client@7.10.1",
+      "@prisma/adapter-pg@7.10.1",
+      "pg@8.23.1"
+    ],
+    "runtime": {
+      "mb": 78,
+      "packages": 23
+    },
+    "withTooling": {
+      "mb": 285.5,
+      "packages": 156
+    },
+    "coldStart": {
+      "runs": 5,
+      "importMsMedian": 190,
+      "initAndFirstQueryMsMedian": 95,
+      "processStartToFirstQueryMsMedian": 356
+    },
+    "codegen": "oui (prisma generate)",
+    "codegenMsMedian": 1544,
+    "generatedClientKB": 136
+  },
+  "typeorm": {
+    "runtimePackages": [
+      "typeorm@1.1.3",
+      "pg@8.23.1"
+    ],
+    "runtime": {
+      "mb": 24.2,
+      "packages": 42
+    },
+    "coldStart": {
+      "runs": 5,
+      "importMsMedian": 133,
+      "initAndFirstQueryMsMedian": 33,
+      "processStartToFirstQueryMsMedian": 206
+    },
+    "codegen": "non"
+  },
+  "kysely": {
+    "runtimePackages": [
+      "kysely@0.29.9",
+      "pg@8.23.1"
+    ],
+    "runtime": {
+      "mb": 2.2,
+      "packages": 15
+    },
+    "coldStart": {
+      "runs": 5,
+      "importMsMedian": 192,
+      "initAndFirstQueryMsMedian": 20,
+      "processStartToFirstQueryMsMedian": 273
+    },
+    "codegen": "non"
+  },
+  "mikroorm": {
+    "runtimePackages": [
+      "@mikro-orm/core@7.2.13",
+      "@mikro-orm/postgresql@7.2.13"
+    ],
+    "runtime": {
+      "mb": 5.2,
+      "packages": 22
+    },
+    "coldStart": {
+      "runs": 5,
+      "importMsMedian": 196,
+      "initAndFirstQueryMsMedian": 46,
+      "processStartToFirstQueryMsMedian": 271
+    },
+    "codegen": "non"
+  },
+  "sequelize": {
+    "runtimePackages": [
+      "sequelize@6.37.8",
+      "pg@8.23.1",
+      "pg-hstore@2.3.4"
+    ],
+    "runtime": {
+      "mb": 17.4,
+      "packages": 36
+    },
+    "coldStart": {
+      "runs": 5,
+      "importMsMedian": 82,
+      "initAndFirstQueryMsMedian": 39,
+      "processStartToFirstQueryMsMedian": 161
+    },
+    "codegen": "non"
+  }
+}

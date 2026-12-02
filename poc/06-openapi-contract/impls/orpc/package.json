@@ -1,0 +1,1 @@
+{"name":"poc06-orpc","private":true,"type":"module","scripts":{"start":"node src/server.ts"},"dependencies":{"@orpc/openapi":"1.17.3","@orpc/server":"1.17.3","@orpc/zod":"1.17.3","zod":"4.6.7"},"devDependencies":{"@types/node":"24.19.4","typescript":"6.0.3"}}

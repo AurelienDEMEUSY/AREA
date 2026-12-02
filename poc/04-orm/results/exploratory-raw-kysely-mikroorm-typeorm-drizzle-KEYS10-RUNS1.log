@@ -1,0 +1,23 @@
+00:04:40 == raw
+00:04:45    enqueue: {"pass":true,"rolledBack":{"events":0,"jobs":0},"committed":{"events":1,"jobs":1}}
+00:05:09    bench: {"insertRowsPerSec":515,"selectByPkPerSec":6729,"jsonFilterPerSec":4713,"runs":[{"insertRowsPerSec":515,"selectByPkPerSec":6729,"jsonFilterPerSec":4713}]}
+00:05:09    json: {"api":"SQL brut : config @> $1::jsonb","rowsReturned":10,"expectedRows":10,"sql":"SELECT id, workflow_id, kind, config FROM nodes WHERE config @> $1::jsonb","indexUsed":true,"plan":"Bitmap Heap Scan on nodes  (cost=12.8
+00:05:09 == kysely
+00:05:23    enqueue: {"pass":true,"rolledBack":{"events":0,"jobs":0},"committed":{"events":1,"jobs":1}}
+00:05:39    bench: {"insertRowsPerSec":760,"selectByPkPerSec":6075,"jsonFilterPerSec":7651,"runs":[{"insertRowsPerSec":760,"selectByPkPerSec":6075,"jsonFilterPerSec":7651}]}
+00:05:39    json: {"api":"where(sql`config @> ${json}::jsonb`) (pas d'opérateur @> typé)","rowsReturned":10,"expectedRows":10,"sql":"select * from \"nodes\" where config @> $1::jsonb","indexUsed":true,"plan":"Bitmap Heap Scan on nodes  (c
+00:05:39 == mikroorm
+00:06:13    enqueue: {"pass":true,"rolledBack":{"events":0,"jobs":0},"committed":{"events":1,"jobs":1}}
+00:06:28    bench: {"insertRowsPerSec":1131,"selectByPkPerSec":2276,"jsonFilterPerSec":1404,"runs":[{"insertRowsPerSec":1131,"selectByPkPerSec":2276,"jsonFilterPerSec":1404}]}
+00:06:28    json: {"api":"em.find(Node, { config: { trigger: { repo } } })","rowsReturned":10,"expectedRows":10,"sql":"select \"n0\".* from \"nodes\" as \"n0\" where \"n0\".\"config\"->'trigger'->>'repo' = 'org/repo-42'","indexUsed":true,
+00:06:28 == typeorm
+00:06:52    enqueue: {"pass":true,"rolledBack":{"events":0,"jobs":0},"committed":{"events":1,"jobs":1}}
+00:07:03    bench: {"insertRowsPerSec":6822,"selectByPkPerSec":1462,"jsonFilterPerSec":689,"runs":[{"insertRowsPerSec":6822,"selectByPkPerSec":1462,"jsonFilterPerSec":689}]}
+00:07:03    json: {"api":"find({ where: { config: JsonContains({ trigger: { repo } }) } })","rowsReturned":10,"expectedRows":10,"sql":"SELECT \"Node\".\"id\" AS \"Node_id\", \"Node\".\"workflow_id\" AS \"Node_workflow_id\", \"Node\".\"kin
+00:07:03 == drizzle
+00:07:19    enqueue: {"pass":true,"rolledBack":{"events":0,"jobs":0},"committed":{"events":1,"jobs":1}}
+00:08:02    bench: {"insertRowsPerSec":261,"selectByPkPerSec":6045,"jsonFilterPerSec":5433,"runs":[{"insertRowsPerSec":261,"selectByPkPerSec":6045,"jsonFilterPerSec":5433}]}
+00:08:02    json: {"api":"sql`${nodes.config} @> ${json}::jsonb` (pas d'opérateur JSON typé)","rowsReturned":10,"expectedRows":10,"sql":"select \"id\", \"workflow_id\", \"kind\", \"config\" from \"nodes\" where \"nodes\".\"config\" @> $1:
+00:08:02 écrit /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/04-orm/results/main.json
+
+[exited with code 0]

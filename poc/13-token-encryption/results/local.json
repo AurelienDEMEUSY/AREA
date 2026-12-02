@@ -1,0 +1,147 @@
+{
+  "tokenBytes": 256,
+  "benchMs": 1000,
+  "node": "v24.22.3",
+  "openssl": "4.1.1",
+  "results": [
+    {
+      "cipher": "aes-256-gcm (node:crypto)",
+      "roundTrip": true,
+      "envelopeOverheadBytes": 31,
+      "tamper": {
+        "envelopeBytes": 287,
+        "regions": {
+          "en-tête": {
+            "bytes": 3,
+            "detected": 3,
+            "silentlyCorrupted": 0
+          },
+          "nonce/IV": {
+            "bytes": 12,
+            "detected": 12,
+            "silentlyCorrupted": 0
+          },
+          "chiffré": {
+            "bytes": 256,
+            "detected": 256,
+            "silentlyCorrupted": 0
+          },
+          "tag": {
+            "bytes": 16,
+            "detected": 16,
+            "silentlyCorrupted": 0
+          }
+        }
+      },
+      "swapBetweenRows": {
+        "detected": true,
+        "error": "error:1C800064:Provider routines::bad decrypt"
+      },
+      "encryptOpsPerSec": 154484,
+      "decryptOpsPerSec": 258116
+    },
+    {
+      "cipher": "xchacha20-poly1305 (sodium-native)",
+      "roundTrip": true,
+      "envelopeOverheadBytes": 43,
+      "tamper": {
+        "envelopeBytes": 299,
+        "regions": {
+          "en-tête": {
+            "bytes": 3,
+            "detected": 3,
+            "silentlyCorrupted": 0
+          },
+          "nonce/IV": {
+            "bytes": 24,
+            "detected": 24,
+            "silentlyCorrupted": 0
+          },
+          "chiffré": {
+            "bytes": 256,
+            "detected": 256,
+            "silentlyCorrupted": 0
+          },
+          "tag": {
+            "bytes": 16,
+            "detected": 16,
+            "silentlyCorrupted": 0
+          }
+        }
+      },
+      "swapBetweenRows": {
+        "detected": true,
+        "error": "could not verify data"
+      },
+      "encryptOpsPerSec": 282882,
+      "decryptOpsPerSec": 438874
+    },
+    {
+      "cipher": "xchacha20-poly1305 (@noble/ciphers)",
+      "roundTrip": true,
+      "envelopeOverheadBytes": 43,
+      "tamper": {
+        "envelopeBytes": 299,
+        "regions": {
+          "en-tête": {
+            "bytes": 3,
+            "detected": 3,
+            "silentlyCorrupted": 0
+          },
+          "nonce/IV": {
+            "bytes": 24,
+            "detected": 24,
+            "silentlyCorrupted": 0
+          },
+          "chiffré": {
+            "bytes": 256,
+            "detected": 256,
+            "silentlyCorrupted": 0
+          },
+          "tag": {
+            "bytes": 16,
+            "detected": 16,
+            "silentlyCorrupted": 0
+          }
+        }
+      },
+      "swapBetweenRows": {
+        "detected": true,
+        "error": "invalid tag"
+      },
+      "encryptOpsPerSec": 62867,
+      "decryptOpsPerSec": 71931
+    },
+    {
+      "cipher": "aes-256-cbc sans MAC (contrôle négatif)",
+      "roundTrip": true,
+      "envelopeOverheadBytes": 35,
+      "tamper": {
+        "envelopeBytes": 291,
+        "regions": {
+          "en-tête": {
+            "bytes": 3,
+            "detected": 3,
+            "silentlyCorrupted": 0
+          },
+          "nonce/IV": {
+            "bytes": 16,
+            "detected": 0,
+            "silentlyCorrupted": 16
+          },
+          "chiffré": {
+            "bytes": 272,
+            "detected": 32,
+            "silentlyCorrupted": 240
+          }
+        }
+      },
+      "swapBetweenRows": {
+        "detected": false,
+        "decryptedAs": "token-of-alice"
+      },
+      "encryptOpsPerSec": 143975,
+      "decryptOpsPerSec": 292869
+    }
+  ]
+}

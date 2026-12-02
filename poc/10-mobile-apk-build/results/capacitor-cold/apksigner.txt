@@ -1,0 +1,18 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V3.0 Signer: certificate DN: CN=AREA PoC capacitor, O=Epitech, C=FR
+V3.0 Signer: certificate SHA-256 digest: b5811e21d23c5f2391307772c9ac3e5a585c3c4fad64897afe1f3d463076f301
+V3.0 Signer: certificate SHA-1 digest: 8bbfd1e7e5e8775de52ec26c77e3e2388c71adda
+V3.0 Signer: certificate MD5 digest: 8b05f28739af30b4ef23f6c6469ee828
+V3.0 Signer: key algorithm: RSA
+V3.0 Signer: key size (bits): 2048
+V3.0 Signer: public key SHA-256 digest: 48d2c50b7403ddc03af6ab8c6afb4fb03325b721d297c5a32dc1a00cfc940ace
+V3.0 Signer: public key SHA-1 digest: 91bc275e46b9555ff0aaed3ab4b2aa396b82ab65
+V3.0 Signer: public key MD5 digest: fb02a5d7346e151a95f664c558ba4af7

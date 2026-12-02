@@ -1,0 +1,4 @@
+total_s=33
+exit_code=0
+peak_mem_mib=861
+oom_killed=false

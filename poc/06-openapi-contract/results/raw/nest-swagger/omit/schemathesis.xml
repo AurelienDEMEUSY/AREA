@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites errors="0" failures="3" skipped="0" tests="4" time="4.168961">
+  <testsuite name="schemathesis" hostname="cachyos-x8664" errors="0" failures="3" skipped="0" tests="4" time="4.168961">
+    <testcase name="POST /workflows" time="2.778207">
+      <failure type="failure" message="ST108">1. Test Case ID: xADVtB
+
+- ST108 Response violates schema
+
+    "createdAt" is a required property
+
+    Validated against the response schema for status code 201.
+
+    Schema:
+
+        {
+            "required": [
+                "id",
+                "name",
+                "enabled",
+                "createdAt"
+            ],
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                },
+                "enabled": {
+                    "type": "boolean"
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "id": "wf_4",
+            "name": "0",
+            "enabled": false
+        }
+
+[201] Created:
+
+    `{"id":"wf_4","name":"0","enabled":false}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "0", "enabled": false}' http://127.0.0.1:44011/workflows</failure>
+      <failure type="failure" message="ST202">1. Test Case ID: Xw1S8s
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+    Hint: The request body contains 1 additional property not defined in the schema (``). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields.
+
+[400] Bad Request:
+
+    `{"message":["property  should not exist"],"error":"Bad Request","statusCode":400}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"": null, "enabled": false, "name": "0"}' http://127.0.0.1:44011/workflows</failure>
+    </testcase>
+    <testcase name="GET /me" time="0.051638">
+      <failure type="failure" message="ST204">1. Test Case ID: cnf5Mj
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method TRACE returned 404, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[404] Not Found:
+
+    `{"message":"Cannot TRACE /me","error":"Not Found","statusCode":404}`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Authorization: [Filtered]' http://127.0.0.1:44011/me</failure>
+    </testcase>
+    <testcase name="GET /workflows/{id}" time="0.121962">
+      <failure type="failure" message="ST108">1. Test Case ID: 54f17q
+
+- ST108 Response violates schema
+
+    "createdAt" is a required property
+
+    Validated against the response schema for status code 200.
+
+    Schema:
+
+        {
+            "required": [
+                "id",
+                "name",
+                "enabled",
+                "createdAt"
+            ],
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                },
+                "enabled": {
+                    "type": "boolean"
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "id": "wf_4",
+            "name": "0",
+            "enabled": false
+        }
+
+[200] OK:
+
+    `{"id":"wf_4","name":"0","enabled":false}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://127.0.0.1:44011/workflows/wf_4</failure>
+    </testcase>
+    <testcase name="Stateful tests" time="1.217154" />
+  </testsuite>
+</testsuites>

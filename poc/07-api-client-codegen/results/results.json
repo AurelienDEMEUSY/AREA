@@ -1,0 +1,178 @@
+{
+  "generatedAt": "2026-12-02T00:22:04.973Z",
+  "load": "15.95 20.45 19.62 5/2687 459810",
+  "node": "v24.22.3",
+  "versions": {
+    "@hey-api/openapi-ts": "0.99.0",
+    "@kubb/adapter-oas": "5.29.3",
+    "@kubb/plugin-fetch": "6.7.5",
+    "@kubb/plugin-react-query": "5.14.4",
+    "@kubb/plugin-ts": "6.0.5",
+    "@tanstack/react-query": "5.108.4",
+    "@types/node": "24.19.4",
+    "esbuild": "0.28.2",
+    "kubb": "5.29.3",
+    "openapi-fetch": "0.17.0",
+    "openapi-typescript": "7.13.0",
+    "orval": "8.51.0",
+    "swagger-typescript-api": "13.15.0",
+    "typescript": "6.0.3"
+  },
+  "openapiGenerator": "openapitools/openapi-generator-cli:v7.28.0",
+  "results": {
+    "hey-api": {
+      "command": "npx openapi-ts -i openapi.json -o gen/hey-api -p @hey-api/client-fetch @tanstack/react-query --no-log-file -s",
+      "generationMs": 611,
+      "generationOk": true,
+      "files": 17,
+      "tsFiles": 17,
+      "loc": 1883,
+      "bytes": 61169,
+      "runtimeDependencies": [
+        "@tanstack/react-query"
+      ],
+      "domGlobals": [],
+      "tanstackHooks": true,
+      "errorsTyped": "oui (error: ErrorOutput)",
+      "tscStrict": true,
+      "tscStrictNoDom": false,
+      "tscStrictNoDomErrors": "gen/hey-api/client/client.gen.ts(232,26): error TS2304: Cannot find name 'BodyInit'.\ngen/hey-api/client/client.gen.ts(243,52): error TS2304: Cannot find name 'BodyInit'.\nnpm notice run npx\nnpm notice run 'tsc' -p build/tsconfig.hey-api.nodom.json",
+      "bundleOk": true,
+      "bundleBytes": 9703,
+      "bundleGzipBytes": 4014,
+      "sampleOutput": {
+        "name": "Daily digest",
+        "status404": 404,
+        "message": "Workflow missing not found"
+      },
+      "sampleCallWorks": true
+    },
+    "orval": {
+      "command": "npx orval --config orval.config.ts",
+      "generationMs": 647,
+      "generationOk": true,
+      "files": 1,
+      "tsFiles": 1,
+      "loc": 299,
+      "bytes": 13718,
+      "runtimeDependencies": [
+        "@tanstack/react-query"
+      ],
+      "domGlobals": [],
+      "tanstackHooks": true,
+      "errorsTyped": "oui (union discriminée par status)",
+      "tscStrict": true,
+      "tscStrictNoDom": true,
+      "bundleOk": true,
+      "bundleBytes": 408,
+      "bundleGzipBytes": 300,
+      "sampleOutput": {
+        "name": "Daily digest",
+        "status404": 404,
+        "message": "Workflow missing not found"
+      },
+      "sampleCallWorks": true
+    },
+    "openapi-typescript": {
+      "command": "npx openapi-typescript openapi.json -o gen/openapi-typescript/schema.d.ts",
+      "generationMs": 821,
+      "generationOk": true,
+      "files": 1,
+      "tsFiles": 1,
+      "loc": 174,
+      "bytes": 4363,
+      "runtimeDependencies": [
+        "openapi-fetch"
+      ],
+      "domGlobals": [],
+      "tanstackHooks": false,
+      "errorsTyped": "oui (error: ErrorOutput)",
+      "tscStrict": true,
+      "tscStrictNoDom": true,
+      "bundleOk": true,
+      "bundleBytes": 6822,
+      "bundleGzipBytes": 2729,
+      "sampleOutput": {
+        "name": "Daily digest",
+        "status404": 404,
+        "message": "Workflow missing not found"
+      },
+      "sampleCallWorks": true
+    },
+    "openapi-generator": {
+      "command": "docker run --rm --name poc-07-openapi-generator --user 1000:1000 -v \"/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/07-api-client-codegen/:/local\" openapitools/openapi-generator-cli:v7.28.0 generate -i /local/openapi.json -g typescript-fetch -o /local/gen/openapi-generator --additional-properties=supportsES6=true",
+      "generationMs": 33396,
+      "generationOk": true,
+      "files": 17,
+      "tsFiles": 9,
+      "loc": 925,
+      "bytes": 33729,
+      "runtimeDependencies": [],
+      "domGlobals": [],
+      "tanstackHooks": false,
+      "errorsTyped": "non (ResponseError + Response brute)",
+      "tscStrict": true,
+      "tscStrictNoDom": false,
+      "tscStrictNoDomErrors": "S2304: Cannot find name 'RequestCredentials'.\ngen/openapi-generator/runtime.ts(81,24): error TS2304: Cannot find name 'RequestCredentials'.\ngen/openapi-generator/runtime.ts(139,33): error TS2345: Argument of type 'Response | undefined' is not assignable to parameter of type 'Response'.\n  Type 'undefined' is not assignable to type 'Response'.\ngen/openapi-generator/runtime.ts(232,31): error TS18048: 'response' is possibly 'undefined'.\ngen/openapi-generator/runtime.ts(305,24): error TS2304: Cannot find name 'WindowOrWorkerGlobalScope'.\ngen/openapi-generator/runtime.ts(312,90): error TS2304: Cannot find name 'RequestCredentials'.\nsamples/openapi-generator.ts(11,78): error TS2571: Object is of type 'unknown'.\nnpm notice run npx\nnpm notice run 'tsc' -p build/tsconfig.openapi-generator.nodom.json",
+      "bundleOk": true,
+      "bundleBytes": 6241,
+      "bundleGzipBytes": 2149,
+      "sampleOutput": {
+        "name": "Daily digest",
+        "status404": 404,
+        "message": "Workflow missing not found"
+      },
+      "sampleCallWorks": true
+    },
+    "kubb": {
+      "command": "npx kubb generate --config kubb.config.ts",
+      "generationMs": 905,
+      "generationOk": true,
+      "files": 24,
+      "tsFiles": 24,
+      "loc": 2076,
+      "bytes": 91961,
+      "runtimeDependencies": [
+        "@tanstack/react-query"
+      ],
+      "domGlobals": [],
+      "tanstackHooks": true,
+      "errorsTyped": "oui (ErrorOutput | EmptyErrorBody, throwOnError:false)",
+      "tscStrict": true,
+      "tscStrictNoDom": true,
+      "bundleOk": true,
+      "bundleBytes": 16718,
+      "bundleGzipBytes": 6612,
+      "sampleOutput": {
+        "name": "Daily digest",
+        "status404": 404,
+        "message": "Workflow missing not found"
+      },
+      "sampleCallWorks": true
+    },
+    "swagger-typescript-api": {
+      "command": "npx swagger-typescript-api generate --path openapi.json --output gen/swagger-typescript-api --name api.ts",
+      "generationMs": 1621,
+      "generationOk": true,
+      "files": 1,
+      "tsFiles": 1,
+      "loc": 332,
+      "bytes": 10146,
+      "runtimeDependencies": [],
+      "domGlobals": [],
+      "tanstackHooks": false,
+      "errorsTyped": "partiel (type généré, mais exception `unknown` : cast requis)",
+      "tscStrict": true,
+      "tscStrictNoDom": true,
+      "bundleOk": true,
+      "bundleBytes": 3145,
+      "bundleGzipBytes": 1355,
+      "sampleOutput": {
+        "name": "Daily digest",
+        "status404": 404,
+        "message": "Workflow missing not found"
+      },
+      "sampleCallWorks": true
+    }
+  }
+}

@@ -1,0 +1,37 @@
+[12:16:28 AM] › [CLI] …  awaiting  Starting Prism…
+[12:16:29 AM] › [CLI] ℹ  info      GET        http://127.0.0.1:44022/workflows/carpo
+[12:16:29 AM] › [CLI] ℹ  info      POST       http://127.0.0.1:44022/workflows
+[12:16:29 AM] › [CLI] ℹ  info      GET        http://127.0.0.1:44022/me
+[12:16:29 AM] › [CLI] ▶  start     Prism is listening on http://127.0.0.1:44022
+[12:16:29 AM] › [HTTP SERVER] get /me ℹ  info      Request received
+[12:16:29 AM] ›     [PROXY] ℹ  info      > Forwarding "get" request to http://127.0.0.1:44012/me...
+[12:16:29 AM] ›     [PROXY] ℹ  info      The upstream call to /me has returned 401
+[12:16:29 AM] ›     [PROXY] ℹ  info      < Received forward response
+[12:16:29 AM] ›     [VALIDATOR] ✖  error     Violation: request Invalid security scheme used
+[12:16:33 AM] › [HTTP SERVER] get /workflows/wf_1 ℹ  info      Request received
+[12:16:33 AM] ›     [PROXY] ℹ  info      > Forwarding "get" request to http://127.0.0.1:44012/workflows/wf_1...
+[12:16:33 AM] ›     [PROXY] ℹ  info      The upstream call to /workflows/wf_1 has returned 200
+[12:16:33 AM] ›     [PROXY] ℹ  info      < Received forward response
+[12:16:33 AM] › [HTTP SERVER] get /workflows/does-not-exist ℹ  info      Request received
+[12:16:33 AM] ›     [PROXY] ℹ  info      > Forwarding "get" request to http://127.0.0.1:44012/workflows/does-not-exist...
+[12:16:33 AM] ›     [PROXY] ℹ  info      The upstream call to /workflows/does-not-exist has returned 404
+[12:16:33 AM] ›     [PROXY] ℹ  info      < Received forward response
+[12:16:33 AM] › [HTTP SERVER] post /workflows ℹ  info      Request received
+[12:16:33 AM] ›     [PROXY] ℹ  info      > Forwarding "post" request to http://127.0.0.1:44012/workflows...
+[12:16:33 AM] ›     [PROXY] ℹ  info      The upstream call to /workflows has returned 201
+[12:16:33 AM] ›     [PROXY] ℹ  info      < Received forward response
+[12:16:33 AM] › [HTTP SERVER] post /workflows ℹ  info      Request received
+[12:16:33 AM] ›     [PROXY] ℹ  info      > Forwarding "post" request to http://127.0.0.1:44012/workflows...
+[12:16:33 AM] ›     [PROXY] ℹ  info      The upstream call to /workflows has returned 400
+[12:16:33 AM] ›     [PROXY] ℹ  info      < Received forward response
+[12:16:33 AM] ›     [VALIDATOR] ✖  error     Violation: request.body Request body must have required property 'enabled'
+[12:16:33 AM] ›     [VALIDATOR] ✖  error     Violation: request.body.name Request body property name must NOT have fewer than 1 characters
+[12:16:33 AM] › [HTTP SERVER] get /me ℹ  info      Request received
+[12:16:33 AM] ›     [PROXY] ℹ  info      > Forwarding "get" request to http://127.0.0.1:44012/me...
+[12:16:33 AM] ›     [PROXY] ℹ  info      The upstream call to /me has returned 401
+[12:16:33 AM] ›     [PROXY] ℹ  info      < Received forward response
+[12:16:33 AM] ›     [VALIDATOR] ✖  error     Violation: request Invalid security scheme used
+[12:16:33 AM] › [HTTP SERVER] get /me ℹ  info      Request received
+[12:16:33 AM] ›     [PROXY] ℹ  info      > Forwarding "get" request to http://127.0.0.1:44012/me...
+[12:16:33 AM] ›     [PROXY] ℹ  info      The upstream call to /me has returned 200
+[12:16:33 AM] ›     [PROXY] ℹ  info      < Received forward response

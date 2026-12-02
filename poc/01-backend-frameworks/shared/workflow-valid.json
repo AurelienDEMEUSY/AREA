@@ -1,0 +1,1 @@
+{"name":"Gmail to Discord","nodes":[{"id":"n1","type":"trigger","params":{"service":"gmail","event":"new_mail"}},{"id":"n2","type":"condition","params":{"field":"subject","contains":"invoice"}},{"id":"n3","type":"reaction","params":{"service":"discord","channel":"alerts"}}]}

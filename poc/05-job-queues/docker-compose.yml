@@ -1,0 +1,28 @@
+name: poc-05-jobqueues
+services:
+  postgres:
+    image: postgres:18.7
+    container_name: poc-05-postgres
+    environment: { POSTGRES_USER: poc, POSTGRES_PASSWORD: poc, POSTGRES_DB: app }
+    command: ["postgres", "-c", "max_connections=300"]
+    # data on tmpfs: other PoCs saturate the shared disk (IO pressure ~30 %), which made fsync-bound timings vary 50x
+    tmpfs: ["/var/lib/postgresql:size=2g"]
+    ports: ["127.0.0.1:43050:5432"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U poc -d app"], interval: 1s, timeout: 3s, retries: 60 }
+  valkey:
+    image: valkey/valkey:9.2.1
+    container_name: poc-05-valkey
+    # AOF on: a job queue on Valkey must survive a restart (same durability class as the others)
+    command: ["valkey-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    ports: ["127.0.0.1:43051:6379"]
+    tmpfs: ["/data:size=1g"]
+    healthcheck: { test: ["CMD", "valkey-cli", "ping"], interval: 1s, timeout: 3s, retries: 60 }
+  rabbitmq:
+    image: rabbitmq:4.4.1-alpine
+    container_name: poc-05-rabbitmq
+    ports: ["127.0.0.1:43052:5672"]
+    tmpfs: ["/var/lib/rabbitmq:size=1g,uid=100,gid=101"]
+    healthcheck: { test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"], interval: 2s, timeout: 10s, retries: 60 }
+networks:
+  default:
+    name: poc-05-net

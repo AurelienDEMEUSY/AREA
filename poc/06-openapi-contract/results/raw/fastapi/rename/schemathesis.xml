@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites errors="0" failures="1" skipped="0" tests="4" time="4.287553">
+  <testsuite name="schemathesis" hostname="cachyos-x8664" errors="0" failures="1" skipped="0" tests="4" time="4.287553">
+    <testcase name="POST /workflows" time="2.193721">
+      <failure type="failure" message="ST101, ST103">1. Test Case ID: qAVycf
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 201, 400, 422
+
+[500] Internal Server Error:
+
+    `Internal Server Error`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "0", "enabled": false}' http://127.0.0.1:44015/workflows</failure>
+    </testcase>
+    <testcase name="GET /me" time="0.079441" />
+    <testcase name="GET /workflows/{id}" time="0.412586" />
+    <testcase name="Stateful tests" time="1.601805" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,11 @@
+{
+  "@@locale": "en",
+  "workflows": "Workflows",
+  "settings": "Settings",
+  "serverUrl": "Server URL",
+  "save": "Save",
+  "saved": "Saved",
+  "saveA11y": "Save the server address",
+  "toggleA11y": "Enable workflow {name}",
+  "@toggleA11y": { "placeholders": { "name": { "type": "String" } } }
+}

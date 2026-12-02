@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+.venv/
+__pycache__/
+*.apk
+.gradle/
+.expo/
+android/
+ios/

@@ -1,0 +1,18 @@
+npm notice run npx
+npm notice run 'dredd' /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/nest-swagger.json http://127.0.0.1:44011 --reporter=xunit --output=/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/raw/nest-swagger/omit/dredd.xml
+(node:400445) Warning: Accessing non-existent property 'padLevels' of module exports inside circular dependency
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:400445) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+[33mwarn[39m: API description parser warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/nest-swagger.json:39 (from line 39 column 9 to column 15): 'Operation Object' contains unsupported key 'tags' (3 occurances)
+[33mwarn[39m: API description parser warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/nest-swagger.json:49 (from line 49 column 11 to column 21): 'Request Body Object' contains unsupported key 'required'
+[33mwarn[39m: API description parser warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/nest-swagger.json:128 (from line 128 column 3 to column 9): 'OpenAPI Object' contains unsupported key 'tags'
+[33mwarn[39m: API description parser warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/nest-swagger.json:134 (from line 134 column 9 to column 23): 'Security Scheme Object' contains unsupported key 'bearerFormat'
+[33mwarn[39m: API description parser warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/nest-swagger.json:147 (from line 147 column 13 to column 24): 'Schema Object' contains unsupported key 'minLength' (2 occurances)
+[33mwarn[39m: API description parser warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/nest-swagger.json:148 (from line 148 column 13 to column 24): 'Schema Object' contains unsupported key 'maxLength' (2 occurances)
+[31merror[39m: API description URI parameters validation error in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/nest-swagger.json (AREA PoC > /workflows/{id} > GET > 200 > application/json): Required URI parameter 'id' has no example or default value.
+[33mwarn[39m: API description URI template expansion warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/nest-swagger.json (AREA PoC > /workflows/{id} > GET > 200 > application/json): Ambiguous URI parameter in template: /workflows/{id}
+No example value for required parameter in API description document: id
+[31merror[39m: API description URI parameters validation error in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/nest-swagger.json (AREA PoC > /workflows/{id} > GET > 404 > application/json): Required URI parameter 'id' has no example or default value.
+[33mwarn[39m: API description URI template expansion warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/nest-swagger.json (AREA PoC > /workflows/{id} > GET > 404 > application/json): Ambiguous URI parameter in template: /workflows/{id}
+No example value for required parameter in API description document: id
+[31merror[39m: API description processing error

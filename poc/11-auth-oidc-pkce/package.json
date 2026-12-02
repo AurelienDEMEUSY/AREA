@@ -1,0 +1,26 @@
+{
+  "name": "poc-11-auth-oidc-pkce",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.mjs"
+  },
+  "dependencies": {
+    "@auth/core": "0.41.3",
+    "@nestjs/common": "12.6.3",
+    "@nestjs/core": "12.6.3",
+    "@nestjs/platform-express": "12.6.3",
+    "@nestjs/throttler": "6.8.0",
+    "arctic": "3.7.0",
+    "better-auth": "1.7.29",
+    "express": "5.3.0",
+    "express-session": "1.19.0",
+    "oidc-provider": "9.16.0",
+    "openid-client": "6.9.1",
+    "passport": "0.7.0",
+    "pg": "8.23.1",
+    "rate-limiter-flexible": "11.6.2",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2"
+  }
+}

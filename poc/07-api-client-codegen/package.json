@@ -1,0 +1,28 @@
+{
+  "name": "poc07-api-client-codegen",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@tanstack/react-query": "5.108.4",
+    "openapi-fetch": "0.17.0"
+  },
+  "devDependencies": {
+    "@hey-api/openapi-ts": "0.99.0",
+    "@kubb/adapter-oas": "5.29.3",
+    "@kubb/plugin-fetch": "6.7.5",
+    "@kubb/plugin-react-query": "5.14.4",
+    "@kubb/plugin-ts": "6.0.5",
+    "@types/node": "24.19.4",
+    "esbuild": "0.28.2",
+    "kubb": "5.29.3",
+    "openapi-typescript": "7.13.0",
+    "orval": "8.51.0",
+    "swagger-typescript-api": "13.15.0",
+    "typescript": "6.0.3"
+  },
+  "overrides": {
+    "openapi-typescript": {
+      "typescript": "$typescript"
+    }
+  }
+}

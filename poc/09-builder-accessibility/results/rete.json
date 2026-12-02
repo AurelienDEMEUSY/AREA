@@ -1,0 +1,109 @@
+{
+  "name": "rete",
+  "axe": {
+    "nodes": 0,
+    "rules": [],
+    "byImpact": {},
+    "details": [],
+    "incompleteNodes": 9,
+    "incompleteRules": [
+      "color-contrast"
+    ]
+  },
+  "keyboard": {
+    "addButtonReached": true,
+    "addNode": true,
+    "focusStops": [
+      {
+        "kind": "other",
+        "d": "button . \"Add reaction\""
+      },
+      {
+        "kind": "other",
+        "d": "body"
+      }
+    ],
+    "focusableNodes": 0,
+    "focusableHandles": 0,
+    "focusableEdges": 0,
+    "connectAttempts": [
+      {
+        "how": "Tab to source handle, Enter, Tab to target handle, Enter",
+        "sourceHandleReachable": false,
+        "targetHandleReachable": false,
+        "edgeCreated": false
+      },
+      {
+        "how": "Tab to source handle, Space, Tab to target handle, Space",
+        "sourceHandleReachable": false,
+        "targetHandleReachable": false,
+        "edgeCreated": false
+      },
+      {
+        "how": "Tab to previous node, Enter, ArrowRight x3 (node selection / keyboard move)",
+        "nodeReachable": false,
+        "nodeMovedWithArrows": null,
+        "edgeCreated": false
+      }
+    ],
+    "connect": false
+  },
+  "pointer": {
+    "clickToConnect": true,
+    "dragToConnect": true,
+    "clickAdd": true,
+    "dragRequired": false
+  },
+  "names": {
+    "previousNode": {
+      "selector": "[data-testid=\"node\"]:has([data-testid=\"title\"]:text-is(\"Reaction 2 (if true)\"))",
+      "found": true,
+      "axRole": "generic",
+      "axName": "",
+      "text": "Reaction 2 (if true)",
+      "tabindex": null,
+      "role": null,
+      "ariaLabel": null,
+      "describedby": null
+    },
+    "sourceHandle": {
+      "selector": "[data-testid=\"node\"]:has([data-testid=\"title\"]:text-is(\"Reaction 2 (if true)\")) [data-testid=\"output-socket\"]",
+      "found": true,
+      "axRole": "generic",
+      "axName": "",
+      "text": "",
+      "tabindex": null,
+      "role": null,
+      "ariaLabel": null,
+      "describedby": null
+    },
+    "targetHandle": {
+      "selector": "[data-testid=\"node\"]:has([data-testid=\"title\"]:text-is(\"Reaction 4\")) [data-testid=\"input-socket\"]",
+      "found": true,
+      "axRole": "generic",
+      "axName": "",
+      "text": "",
+      "tabindex": null,
+      "role": null,
+      "ariaLabel": null,
+      "describedby": null
+    },
+    "edge": {
+      "selector": "[data-testid=\"connection\"]",
+      "found": true,
+      "axRole": "image",
+      "axName": "",
+      "text": "",
+      "tabindex": null,
+      "role": null,
+      "ariaLabel": null,
+      "describedby": null
+    }
+  },
+  "live": {
+    "afterKeyboard": [],
+    "regions": [],
+    "describedByTexts": [],
+    "afterPointer": []
+  }
+}

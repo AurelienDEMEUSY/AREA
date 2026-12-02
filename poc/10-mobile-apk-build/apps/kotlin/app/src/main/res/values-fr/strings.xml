@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">AREA PoC Kotlin</string>
+    <string name="workflows">Workflows</string>
+    <string name="settings">Réglages</string>
+    <string name="server_url">Adresse du serveur</string>
+    <string name="save">Enregistrer</string>
+    <string name="saved">Enregistré</string>
+    <string name="save_a11y">Enregistrer l\'adresse du serveur</string>
+    <string name="toggle_a11y">Activer le workflow %1$s</string>
+</resources>

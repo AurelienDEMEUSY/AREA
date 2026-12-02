@@ -1,0 +1,2 @@
+tsc 7.0.2
+OK : 0 erreur

@@ -1,0 +1,352 @@
+{
+  "date": "2026-12-02 01:13",
+  "host": "16 CPU, Docker 29.10.1",
+  "runtimes": {
+    "node22": {
+      "version": "v22.23.5",
+      "support_end": "2027-04-30 (maintenance LTS)",
+      "compat": {
+        "pg": {
+          "ok": true,
+          "detail": "PostgreSQL 18.7",
+          "ms": 45
+        },
+        "pg_boss": {
+          "ok": true,
+          "detail": "job processed",
+          "ms": 709
+        },
+        "drizzle": {
+          "ok": true,
+          "detail": "1 row",
+          "ms": 14
+        }
+      },
+      "apps": {
+        "hono": {
+          "boots": true,
+          "cold_start_s": 0.666,
+          "cold_start_runs": [
+            0.584,
+            0.673,
+            0.666
+          ],
+          "idle_rss_mb": 67.3,
+          "rps": 12122.24,
+          "p50_ms": 3.589,
+          "p99_ms": 11.293,
+          "ok_ratio": 1.0,
+          "runs": [
+            {
+              "rps": 12122.239670457824,
+              "p50_ms": 3.5892760000000004,
+              "p99_ms": 11.293217,
+              "ok_ratio": 1.0
+            }
+          ],
+          "peak_rss_mb": 101.8
+        },
+        "nest": {
+          "boots": true,
+          "cold_start_s": 4.864,
+          "cold_start_runs": [
+            3.579,
+            4.864,
+            6.155
+          ],
+          "idle_rss_mb": 102.5,
+          "rps": 1261.331,
+          "p50_ms": 29.268,
+          "p99_ms": 129.654,
+          "ok_ratio": 1.0,
+          "runs": [
+            {
+              "rps": 1261.3306714051728,
+              "p50_ms": 29.267546,
+              "p99_ms": 129.65358799999998,
+              "ok_ratio": 1.0
+            }
+          ],
+          "peak_rss_mb": 141.1
+        }
+      }
+    },
+    "node24": {
+      "version": "v24.23.0",
+      "support_end": "2028-04-30 (maintenance LTS depuis 2026-10-20)",
+      "compat": {
+        "pg": {
+          "ok": true,
+          "detail": "PostgreSQL 18.7",
+          "ms": 39
+        },
+        "pg_boss": {
+          "ok": true,
+          "detail": "job processed",
+          "ms": 1480
+        },
+        "drizzle": {
+          "ok": true,
+          "detail": "1 row",
+          "ms": 132
+        }
+      },
+      "apps": {
+        "hono": {
+          "boots": true,
+          "cold_start_s": 1.009,
+          "cold_start_runs": [
+            4.001,
+            1.009,
+            0.795
+          ],
+          "idle_rss_mb": 67.0,
+          "rps": 19532.068,
+          "p50_ms": 2.415,
+          "p99_ms": 5.105,
+          "ok_ratio": 1.0,
+          "runs": [
+            {
+              "rps": 19532.06793324861,
+              "p50_ms": 2.4151200000000004,
+              "p99_ms": 5.105339000000001,
+              "ok_ratio": 1.0
+            }
+          ],
+          "peak_rss_mb": 117.6
+        },
+        "nest": {
+          "boots": true,
+          "cold_start_s": 1.265,
+          "cold_start_runs": [
+            3.923,
+            0.842,
+            1.265
+          ],
+          "idle_rss_mb": 98.7,
+          "rps": 8790.987,
+          "p50_ms": 5.069,
+          "p99_ms": 13.193,
+          "ok_ratio": 1.0,
+          "runs": [
+            {
+              "rps": 8790.986728424808,
+              "p50_ms": 5.068584,
+              "p99_ms": 13.193219000000001,
+              "ok_ratio": 1.0
+            }
+          ],
+          "peak_rss_mb": 142.5
+        }
+      }
+    },
+    "node26": {
+      "version": "v26.14.0",
+      "support_end": "2029-04-30 (Active LTS depuis 2026-10-28)",
+      "compat": {
+        "pg": {
+          "ok": true,
+          "detail": "PostgreSQL 18.7",
+          "ms": 16
+        },
+        "pg_boss": {
+          "ok": true,
+          "detail": "job processed",
+          "ms": 1510
+        },
+        "drizzle": {
+          "ok": true,
+          "detail": "1 row",
+          "ms": 55
+        }
+      },
+      "apps": {
+        "hono": {
+          "boots": true,
+          "cold_start_s": 0.447,
+          "cold_start_runs": [
+            0.447,
+            0.401,
+            0.482
+          ],
+          "idle_rss_mb": 68.6,
+          "rps": 27987.401,
+          "p50_ms": 1.435,
+          "p99_ms": 5.14,
+          "ok_ratio": 1.0,
+          "runs": [
+            {
+              "rps": 27987.40149162724,
+              "p50_ms": 1.4352449999999999,
+              "p99_ms": 5.139793999999999,
+              "ok_ratio": 1.0
+            }
+          ],
+          "peak_rss_mb": 118.6
+        },
+        "nest": {
+          "boots": true,
+          "cold_start_s": 2.704,
+          "cold_start_runs": [
+            0.506,
+            26.87,
+            2.704
+          ],
+          "idle_rss_mb": 99.8,
+          "rps": 10159.139,
+          "p50_ms": 4.199,
+          "p99_ms": 13.742,
+          "ok_ratio": 1.0,
+          "runs": [
+            {
+              "rps": 10159.139050158088,
+              "p50_ms": 4.198964999999999,
+              "p99_ms": 13.742195,
+              "ok_ratio": 1.0
+            }
+          ],
+          "peak_rss_mb": 127.5
+        }
+      }
+    },
+    "bun": {
+      "version": "1.4.5",
+      "support_end": "pas de LTS : seule la dernière version est maintenue",
+      "compat": {
+        "pg": {
+          "ok": true,
+          "detail": "PostgreSQL 18.7",
+          "ms": 31
+        },
+        "pg_boss": {
+          "ok": true,
+          "detail": "job processed",
+          "ms": 700
+        },
+        "drizzle": {
+          "ok": true,
+          "detail": "1 row",
+          "ms": 411
+        }
+      },
+      "apps": {
+        "hono": {
+          "boots": true,
+          "cold_start_s": 1.199,
+          "cold_start_runs": [
+            2.065,
+            0.821,
+            1.199
+          ],
+          "idle_rss_mb": 34.3,
+          "rps": 12925.375,
+          "p50_ms": 3.249,
+          "p99_ms": 11.497,
+          "ok_ratio": 1.0,
+          "runs": [
+            {
+              "rps": 12925.374532142225,
+              "p50_ms": 3.248927,
+              "p99_ms": 11.497218,
+              "ok_ratio": 1.0
+            }
+          ],
+          "peak_rss_mb": 51.6
+        },
+        "nest": {
+          "boots": true,
+          "cold_start_s": 1.687,
+          "cold_start_runs": [
+            2.172,
+            1.687,
+            1.566
+          ],
+          "idle_rss_mb": 68.3,
+          "rps": 9567.178,
+          "p50_ms": 4.673,
+          "p99_ms": 14.418,
+          "ok_ratio": 1.0,
+          "runs": [
+            {
+              "rps": 9567.177703300584,
+              "p50_ms": 4.673124,
+              "p99_ms": 14.418329,
+              "ok_ratio": 1.0
+            }
+          ],
+          "peak_rss_mb": 105.0
+        }
+      }
+    },
+    "deno": {
+      "version": "deno 2.9.8 (stable, release, x86_64-unknown-linux-gnu)",
+      "support_end": "pas de LTS : seule la dernière mineure 2.x est maintenue",
+      "compat": {
+        "pg": {
+          "ok": true,
+          "detail": "PostgreSQL 18.7",
+          "ms": 106
+        },
+        "pg_boss": {
+          "ok": true,
+          "detail": "job processed",
+          "ms": 1971
+        },
+        "drizzle": {
+          "ok": true,
+          "detail": "1 row",
+          "ms": 104
+        }
+      },
+      "apps": {
+        "hono": {
+          "boots": true,
+          "cold_start_s": 0.488,
+          "cold_start_runs": [
+            1.107,
+            0.437,
+            0.488
+          ],
+          "idle_rss_mb": 51.2,
+          "rps": 31768.694,
+          "p50_ms": 1.491,
+          "p99_ms": 2.6,
+          "ok_ratio": 1.0,
+          "runs": [
+            {
+              "rps": 31768.69401016704,
+              "p50_ms": 1.491032,
+              "p99_ms": 2.599639,
+              "ok_ratio": 1.0
+            }
+          ],
+          "peak_rss_mb": 62.4
+        },
+        "nest": {
+          "boots": true,
+          "cold_start_s": 4.072,
+          "cold_start_runs": [
+            4.072,
+            3.28,
+            4.683
+          ],
+          "idle_rss_mb": 80.3,
+          "rps": 13407.182,
+          "p50_ms": 3.096,
+          "p99_ms": 12.283,
+          "ok_ratio": 1.0,
+          "runs": [
+            {
+              "rps": 13407.18190275667,
+              "p50_ms": 3.095719,
+              "p99_ms": 12.28294,
+              "ok_ratio": 1.0
+            }
+          ],
+          "peak_rss_mb": 189.7
+        }
+      }
+    }
+  },
+  "total_s": 568
+}

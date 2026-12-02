@@ -1,0 +1,22 @@
+00:25:27 == raw
+00:25:27    dedup on_conflict_do_nothing_returning: correct=true winners=10 errors=0 
+00:25:27    enqueue: {"pass":true,"rolledBack":{"events":0,"jobs":0},"committed":{"events":1,"jobs":1}}
+00:25:29    bench: {"insertRowsPerSec":10458,"selectByPkPerSec":16060,"jsonFilterPerSec":9050,"runs":[{"insertRowsPerSec":10458,"selectByPkPerSec":16060,"jsonFilterPerSec":9050}]}
+00:25:29    json: {"api":"SQL brut : config @> $1::jsonb","rowsReturned":10,"expectedRows":10,"sql":"SELECT id, workflow_id, kind, config FROM nodes WHERE config @> $1::jsonb","indexUsed":true,"plan":"Bitmap Heap Scan on nodes  (cost=12.8
+00:25:29 == drizzle
+00:25:29    dedup onConflictDoNothing_returning: correct=true winners=10 errors=0 
+00:25:29    enqueue: {"pass":true,"rolledBack":{"events":0,"jobs":0},"committed":{"events":1,"jobs":1}}
+00:25:32    bench: {"insertRowsPerSec":14336,"selectByPkPerSec":8511,"jsonFilterPerSec":6034,"runs":[{"insertRowsPerSec":14336,"selectByPkPerSec":8511,"jsonFilterPerSec":6034}]}
+00:25:32    json: {"api":"sql`${nodes.config} @> ${json}::jsonb` (pas d'opérateur JSON typé)","rowsReturned":10,"expectedRows":10,"sql":"select \"id\", \"workflow_id\", \"kind\", \"config\" from \"nodes\" where \"nodes\".\"config\" @> $1:
+00:25:32 == prisma
+00:25:32    dedup upsert: correct=false winners=0 errors=461 P2002 Invalid `prisma.hookEvent.upsert()` invocation: | Unique constraint failed on the constraint: `hook_events_dedup_key_key`
+00:25:34    dedup upsert_nonEmptyUpdate: correct=true winners=0 errors=0 
+00:25:34    dedup create_catch_P2002: correct=true winners=10 errors=0 
+00:25:34    dedup createManyAndReturn_skipDuplicates: correct=true winners=10 errors=0 
+00:25:34    dedup queryRaw_on_conflict: correct=true winners=10 errors=0 
+00:25:34    enqueue: {"pass":true,"rolledBack":{"events":0,"jobs":0},"committed":{"events":1,"jobs":1}}
+00:25:43    bench: {"error":"P2039 Invalid `prisma.node.createMany()` invocation: | Database error. Code: `57P01`. Message: `terminating connection due to administrator command`"}
+00:25:43    json: {"error":"P2039 Invalid `prisma.node.findMany()` invocation: | Database error. Code: `57P01`. Message: `terminating connection due to administrator command`"}
+00:25:43 == typeorm
+00:25:43 pg-boss error 57P01 terminating connection due to administrator command
+node:events:505

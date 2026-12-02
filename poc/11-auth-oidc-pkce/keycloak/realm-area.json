@@ -1,0 +1,105 @@
+{
+  "realm": "area",
+  "enabled": true,
+  "users": [
+    {
+      "username": "alice",
+      "enabled": true,
+      "email": "alice@example.com",
+      "emailVerified": true,
+      "firstName": "Alice",
+      "lastName": "Test",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "alice-password",
+          "temporary": false
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "area-web",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "poc-only-client-secret-0123456789abcdef",
+      "clientAuthenticatorType": "client-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "redirectUris": [
+        "http://127.0.0.1:46020/cb",
+        "http://127.0.0.1:46021/auth/panva/callback",
+        "http://127.0.0.1:46022/api/auth/callback/panva",
+        "http://127.0.0.1:46023/auth/callback/panva",
+        "http://127.0.0.1:46021/auth/keycloak/callback",
+        "http://127.0.0.1:46022/api/auth/callback/keycloak",
+        "http://127.0.0.1:46023/auth/callback/keycloak",
+        "https://app.example.com/auth/callback"
+      ],
+      "webOrigins": [],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "area-web-post",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "poc-only-client-secret-0123456789abcdef",
+      "clientAuthenticatorType": "client-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "redirectUris": [
+        "http://127.0.0.1:46020/cb",
+        "http://127.0.0.1:46021/auth/panva/callback",
+        "http://127.0.0.1:46022/api/auth/callback/panva",
+        "http://127.0.0.1:46023/auth/callback/panva",
+        "http://127.0.0.1:46021/auth/keycloak/callback",
+        "http://127.0.0.1:46022/api/auth/callback/keycloak",
+        "http://127.0.0.1:46023/auth/callback/keycloak",
+        "https://app.example.com/auth/callback"
+      ],
+      "webOrigins": [],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "area-web-wildcard",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "poc-only-client-secret-0123456789abcdef",
+      "clientAuthenticatorType": "client-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "redirectUris": [
+        "https://app.example.com/*"
+      ],
+      "webOrigins": [],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "area-mobile",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "com.example.area:/oauth2redirect"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    }
+  ]
+}

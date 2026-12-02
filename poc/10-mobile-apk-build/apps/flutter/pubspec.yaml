@@ -1,0 +1,19 @@
+name: area_poc_flutter
+description: AREA mobile PoC (Flutter)
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  shared_preferences: ^2.5.6
+
+flutter:
+  uses-material-design: true
+  generate: true

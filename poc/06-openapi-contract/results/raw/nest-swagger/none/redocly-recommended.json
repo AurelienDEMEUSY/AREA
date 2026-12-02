@@ -1,0 +1,178 @@
+{
+  "totals": {
+    "errors": 6,
+    "warnings": 1,
+    "ignored": 0
+  },
+  "version": "2.86.0",
+  "problems": [
+    {
+      "ruleId": "no-empty-servers",
+      "severity": "error",
+      "message": "Servers must be a non-empty array.",
+      "location": [
+        {
+          "source": {
+            "ref": "../results/specs/nest-swagger.json"
+          },
+          "pointer": "#/servers",
+          "reportOnKey": true,
+          "start": {
+            "line": 129,
+            "col": 3
+          },
+          "end": {
+            "line": 129,
+            "col": 12
+          }
+        }
+      ],
+      "reference": "https://redocly.com/docs/cli/rules/oas/no-empty-servers",
+      "suggest": []
+    },
+    {
+      "ruleId": "operation-summary",
+      "severity": "error",
+      "message": "Operation object should contain `summary` field.",
+      "location": [
+        {
+          "source": {
+            "ref": "../results/specs/nest-swagger.json"
+          },
+          "pointer": "#/paths/~1workflows~1{id}/get/summary",
+          "reportOnKey": true,
+          "start": {
+            "line": 5,
+            "col": 7
+          },
+          "end": {
+            "line": 5,
+            "col": 12
+          }
+        }
+      ],
+      "reference": "https://redocly.com/docs/cli/rules/oas/operation-summary",
+      "suggest": []
+    },
+    {
+      "ruleId": "operation-summary",
+      "severity": "error",
+      "message": "Operation object should contain `summary` field.",
+      "location": [
+        {
+          "source": {
+            "ref": "../results/specs/nest-swagger.json"
+          },
+          "pointer": "#/paths/~1workflows/post/summary",
+          "reportOnKey": true,
+          "start": {
+            "line": 45,
+            "col": 7
+          },
+          "end": {
+            "line": 45,
+            "col": 13
+          }
+        }
+      ],
+      "reference": "https://redocly.com/docs/cli/rules/oas/operation-summary",
+      "suggest": []
+    },
+    {
+      "ruleId": "operation-summary",
+      "severity": "error",
+      "message": "Operation object should contain `summary` field.",
+      "location": [
+        {
+          "source": {
+            "ref": "../results/specs/nest-swagger.json"
+          },
+          "pointer": "#/paths/~1me/get/summary",
+          "reportOnKey": true,
+          "start": {
+            "line": 86,
+            "col": 7
+          },
+          "end": {
+            "line": 86,
+            "col": 12
+          }
+        }
+      ],
+      "reference": "https://redocly.com/docs/cli/rules/oas/operation-summary",
+      "suggest": []
+    },
+    {
+      "ruleId": "security-defined",
+      "severity": "error",
+      "message": "Every operation should have security defined on it or on the root level.",
+      "location": [
+        {
+          "source": {
+            "ref": "../results/specs/nest-swagger.json"
+          },
+          "pointer": "#/paths/~1workflows~1{id}/get",
+          "reportOnKey": true,
+          "start": {
+            "line": 5,
+            "col": 7
+          },
+          "end": {
+            "line": 5,
+            "col": 12
+          }
+        }
+      ],
+      "reference": "https://redocly.com/docs/cli/rules/oas/security-defined",
+      "suggest": []
+    },
+    {
+      "ruleId": "security-defined",
+      "severity": "error",
+      "message": "Every operation should have security defined on it or on the root level.",
+      "location": [
+        {
+          "source": {
+            "ref": "../results/specs/nest-swagger.json"
+          },
+          "pointer": "#/paths/~1workflows/post",
+          "reportOnKey": true,
+          "start": {
+            "line": 45,
+            "col": 7
+          },
+          "end": {
+            "line": 45,
+            "col": 13
+          }
+        }
+      ],
+      "reference": "https://redocly.com/docs/cli/rules/oas/security-defined",
+      "suggest": []
+    },
+    {
+      "ruleId": "info-license",
+      "severity": "warn",
+      "message": "Info object should contain `license` field.",
+      "location": [
+        {
+          "source": {
+            "ref": "../results/specs/nest-swagger.json"
+          },
+          "pointer": "#/info",
+          "reportOnKey": true,
+          "start": {
+            "line": 122,
+            "col": 3
+          },
+          "end": {
+            "line": 122,
+            "col": 9
+          }
+        }
+      ],
+      "reference": "https://redocly.com/docs/cli/rules/oas/info-license",
+      "suggest": []
+    }
+  ]
+}

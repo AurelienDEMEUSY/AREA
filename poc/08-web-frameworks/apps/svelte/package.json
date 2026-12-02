@@ -1,0 +1,16 @@
+{
+  "name": "wf-svelte",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "vite build" },
+  "dependencies": {
+    "@internationalized/date": "3.12.4",
+    "bits-ui": "2.22.0",
+    "svelte": "5.59.2",
+    "svelte-i18n": "4.0.1"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "7.3.2",
+    "vite": "8.4.0"
+  }
+}

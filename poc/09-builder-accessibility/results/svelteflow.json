@@ -1,0 +1,181 @@
+{
+  "name": "svelteflow",
+  "axe": {
+    "nodes": 1,
+    "rules": [
+      "color-contrast"
+    ],
+    "byImpact": {
+      "serious": 1
+    },
+    "details": [
+      {
+        "rule": "color-contrast",
+        "impact": "serious",
+        "target": "a",
+        "state": "after-click-connect",
+        "help": "Elements must meet minimum color contrast ratio thresholds"
+      }
+    ],
+    "incompleteNodes": 10,
+    "incompleteRules": [
+      "color-contrast",
+      "target-size"
+    ]
+  },
+  "keyboard": {
+    "addButtonReached": true,
+    "addNode": true,
+    "focusStops": [
+      {
+        "kind": "other",
+        "d": "button . \"Add reaction\""
+      },
+      {
+        "kind": "edge",
+        "d": "g[role=group][aria-label=\"Edge from t to r1\"] .svelte-flow__edge.selectable \"\""
+      },
+      {
+        "kind": "edge",
+        "d": "g[role=group][aria-label=\"Edge from r1 to c\"] .svelte-flow__edge.selectable \"\""
+      },
+      {
+        "kind": "edge",
+        "d": "g[role=group][aria-label=\"Edge from c to r2\"] .svelte-flow__edge.selectable \"\""
+      },
+      {
+        "kind": "edge",
+        "d": "g[role=group][aria-label=\"Edge from c to r3\"] .svelte-flow__edge.selectable \"\""
+      },
+      {
+        "kind": "node",
+        "d": "div[role=group] .svelte-flow__node.svelte-flow__node-trigger.draggable \"Trigger: new email\""
+      },
+      {
+        "kind": "node",
+        "d": "div[role=group] .svelte-flow__node.svelte-flow__node-reaction.draggable \"Reaction 1\""
+      },
+      {
+        "kind": "node",
+        "d": "div[role=group] .svelte-flow__node.svelte-flow__node-condition.draggable \"Condition: subject contains invoice\""
+      },
+      {
+        "kind": "node",
+        "d": "div[role=group] .svelte-flow__node.svelte-flow__node-reaction.draggable \"Reaction 2 (if true)\""
+      },
+      {
+        "kind": "node",
+        "d": "div[role=group] .svelte-flow__node.svelte-flow__node-reaction.draggable \"Reaction 3 (if false)\""
+      },
+      {
+        "kind": "node",
+        "d": "div[role=group] .svelte-flow__node.svelte-flow__node-reaction.draggable \"Reaction 4\""
+      },
+      {
+        "kind": "other",
+        "d": "a[aria-label=\"Svelte Flow attribution\"] . \"Svelte Flow\""
+      },
+      {
+        "kind": "other",
+        "d": "body"
+      }
+    ],
+    "focusableNodes": 6,
+    "focusableHandles": 0,
+    "focusableEdges": 4,
+    "connectAttempts": [
+      {
+        "how": "Tab to source handle, Enter, Tab to target handle, Enter",
+        "sourceHandleReachable": false,
+        "targetHandleReachable": false,
+        "edgeCreated": false
+      },
+      {
+        "how": "Tab to source handle, Space, Tab to target handle, Space",
+        "sourceHandleReachable": false,
+        "targetHandleReachable": false,
+        "edgeCreated": false
+      },
+      {
+        "how": "Tab to previous node, Enter, ArrowRight x3 (node selection / keyboard move)",
+        "nodeReachable": true,
+        "nodeMovedWithArrows": true,
+        "edgeCreated": false
+      }
+    ],
+    "connect": false
+  },
+  "pointer": {
+    "clickToConnect": true,
+    "dragToConnect": true,
+    "clickAdd": true,
+    "dragRequired": false
+  },
+  "names": {
+    "previousNode": {
+      "selector": ".svelte-flow__node[data-id=\"r2\"]",
+      "found": true,
+      "axRole": "group",
+      "axName": "",
+      "text": "Reaction 2 (if true)",
+      "tabindex": "0",
+      "role": "group",
+      "ariaLabel": null,
+      "describedby": "Press enter or space to select a node. You can then use the arrow keys to move the node around. Press delete to remove it and escape to cancel."
+    },
+    "sourceHandle": {
+      "selector": ".svelte-flow__handle.source[data-nodeid=\"r2\"]",
+      "found": true,
+      "axRole": "button",
+      "axName": "Handle",
+      "text": "",
+      "tabindex": "-1",
+      "role": "button",
+      "ariaLabel": "Handle",
+      "describedby": null
+    },
+    "targetHandle": {
+      "selector": ".svelte-flow__handle.target[data-nodeid=\"r4\"]",
+      "found": true,
+      "axRole": "button",
+      "axName": "Handle",
+      "text": "",
+      "tabindex": "-1",
+      "role": "button",
+      "ariaLabel": "Handle",
+      "describedby": null
+    },
+    "edge": {
+      "selector": ".svelte-flow__edge",
+      "found": true,
+      "axRole": "group",
+      "axName": "Edge from t to r1",
+      "text": "",
+      "tabindex": "0",
+      "role": "group",
+      "ariaLabel": "Edge from t to r1",
+      "describedby": "Press enter or space to select an edge. You can then press delete to remove it or escape to cancel."
+    }
+  },
+  "live": {
+    "afterKeyboard": [
+      "Moved selected node right. New position, x: 655, y: 50",
+      "Moved selected node right. New position, x: 660, y: 50",
+      "Moved selected node right. New position, x: 665, y: 50"
+    ],
+    "regions": [
+      {
+        "tag": "div",
+        "id": "svelte-flow__aria-live-1",
+        "ariaLive": "assertive",
+        "role": null,
+        "text": "Moved selected node right. New position, x: 665, y: 50"
+      }
+    ],
+    "describedByTexts": [
+      "Press enter or space to select an edge. You can then press delete to remove it or escape to cancel.",
+      "Press enter or space to select a node. You can then use the arrow keys to move the node around. Press delete to remove it and escape to cancel."
+    ],
+    "afterPointer": []
+  }
+}

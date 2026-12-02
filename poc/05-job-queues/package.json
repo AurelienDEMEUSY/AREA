@@ -1,0 +1,14 @@
+{
+  "name": "poc-05-job-queues",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "amqplib": "2.4.3",
+    "bullmq": "6.7.10",
+    "graphile-worker": "0.18.0",
+    "ioredis": "6.1.0",
+    "node-cron": "4.6.0",
+    "pg": "8.23.1",
+    "pg-boss": "12.40.1"
+  }
+}

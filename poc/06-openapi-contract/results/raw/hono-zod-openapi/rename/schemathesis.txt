@@ -1,0 +1,214 @@
+Schemathesis v4.34.4
+━━━━━━━━━━━━━━━━━━━━
+
+ ✅  Loaded specification from http://127.0.0.1:44014/openapi.json (in 1.24s)
+
+     Base URL:         http://127.0.0.1:44014/
+     Specification:    Open API 3.0.3
+     Operations:       3 selected / 3 total
+
+ ✅  API capabilities:
+
+     Supports NULL byte in headers:                            ✘
+     Accepts backslash and control characters in URL paths:    ✓
+
+ ⏭   Examples (in 0.01s)
+
+     ⏭  3 skipped
+
+ ❌  Coverage (in 2.21s)
+
+     ❌ 3 failed
+
+ ❌  Fuzzing (in 0.54s)
+
+     ✅ 1 passed  ❌ 2 failed
+
+ ❌  Stateful (in 1.32s)
+
+     Scenarios:    26
+     API Links:    1 covered / 1 selected / 1 total (1 inferred)
+
+     ✅ 23 passed  ❌ 3 failed
+
+=================================== FAILURES ===================================
+_____________________________ GET /workflows/{id} ______________________________
+1. Test Case ID: hFRnmQ
+
+- ST108 Response violates schema
+
+    "name" is a required property
+
+    Validated against the response schema for status code 200.
+
+    Schema:
+
+        {
+            "required": [
+                "id",
+                "name",
+                "enabled",
+                "createdAt"
+            ],
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                },
+                "enabled": {
+                    "type": "boolean"
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "id": "wf_4",
+            "enabled": false,
+            "createdAt": "2026-12-02T00:17:43.746Z",
+            "title": "0"
+        }
+
+[200] OK:
+
+    `{"id":"wf_4","enabled":false,"createdAt":"2026-12-02T00:17:43.746Z","title":"0"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://127.0.0.1:44014/workflows/wf_4
+
+    st replay hFRnmQ
+
+_______________________________ POST /workflows ________________________________
+1. Test Case ID: perZDc
+
+- ST108 Response violates schema
+
+    "name" is a required property
+
+    Validated against the response schema for status code 201.
+
+    Schema:
+
+        {
+            "required": [
+                "id",
+                "name",
+                "enabled",
+                "createdAt"
+            ],
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                },
+                "enabled": {
+                    "type": "boolean"
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "id": "wf_4",
+            "enabled": false,
+            "createdAt": "2026-12-02T00:17:43.746Z",
+            "title": "0"
+        }
+
+[201] Created:
+
+    `{"id":"wf_4","enabled":false,"createdAt":"2026-12-02T00:17:43.746Z","title":"0"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "0", "enabled": false}' http://127.0.0.1:44014/workflows
+
+    st replay perZDc
+
+2. Test Case ID: n7ohg4
+
+- ST105 Undocumented Content-Type
+
+    Received: text/plain;charset=UTF-8
+    Documented: application/json
+
+[400] Bad Request:
+
+    `Malformed JSON in request body`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'\x00' http://127.0.0.1:44014/workflows
+
+    ⚠️  Request body contains non-printable characters. Actual value: b'\x00'
+
+    st replay n7ohg4
+
+__________________________________ TRACE /me ___________________________________
+1. Test Case ID: 6oRKZC
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method TRACE returned 404, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[404] Not Found:
+
+    `404 Not Found`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Authorization: [Filtered]' http://127.0.0.1:44014/me
+
+    st replay 6oRKZC
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 3/3
+  Tested: 3
+
+Test Phases:
+  ⏭  Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ❌ Stateful
+
+Failures:
+  ❌ ST108 Response violates schema: 2
+  ❌ ST105 Undocumented Content-Type: 1
+  ❌ ST204 Wrong response to undeclared method: 1
+
+For more information, run `st explain <code>` for ST105, ST108, ST204.
+
+_______________________________ Schema Coverage ________________________________
+
+Operations           3/3   100.0%
+Parameters           2/2   100.0%
+Keywords             8/8   100.0%
+Responses            6/6   100.0%
+Response Keywords   33/39   84.6%
+
+HTML report         ./schema-coverage.html
+
+Test cases:
+  178 generated, 4 found 4 unique failures
+
+Reports:
+  - JUnit: /out/schemathesis.xml
+
+Seed: 42
+
+============================= 4 failures in 4.26s ==============================

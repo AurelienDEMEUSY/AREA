@@ -1,0 +1,18 @@
+npm notice run npx
+npm notice run 'dredd' /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/orpc.json http://127.0.0.1:44016 --reporter=xunit --output=/home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/raw/orpc/rename/dredd.xml
+(node:392400) Warning: Accessing non-existent property 'padLevels' of module exports inside circular dependency
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:392400) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+[33mwarn[39m: API description parser warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/orpc.json:27 (from line 27 column 13 to column 24): 'Schema Object' contains unsupported key 'minLength' (2 occurances)
+[33mwarn[39m: API description parser warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/orpc.json:28 (from line 28 column 13 to column 24): 'Schema Object' contains unsupported key 'maxLength' (2 occurances)
+[33mwarn[39m: API description parser warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/orpc.json:35 (from line 35 column 13 to column 21): 'Schema Object' contains unsupported key 'format'
+[33mwarn[39m: API description parser warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/orpc.json:75 (from line 75 column 14 to column 21): Version '3.1.1' is not fully supported
+[33mwarn[39m: API description parser warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/orpc.json:168 (from line 168 column 11 to column 21): 'Request Body Object' contains unsupported key 'required'
+[33mwarn[39m: API description parser warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/orpc.json:216 (from line 216 column 33 to column 40): 'Schema Object' contains unsupported key 'anyOf'
+[31merror[39m: API description URI parameters validation error in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/orpc.json (AREA PoC > /workflows/{id} > GET > 200 > application/json): Required URI parameter 'id' has no example or default value.
+[33mwarn[39m: API description URI template expansion warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/orpc.json (AREA PoC > /workflows/{id} > GET > 200 > application/json): Ambiguous URI parameter in template: /workflows/{id}
+No example value for required parameter in API description document: id
+[31merror[39m: API description URI parameters validation error in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/orpc.json (AREA PoC > /workflows/{id} > GET > 404 > application/json): Required URI parameter 'id' has no example or default value.
+[33mwarn[39m: API description URI template expansion warning in /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/06-openapi-contract/results/specs/orpc.json (AREA PoC > /workflows/{id} > GET > 404 > application/json): Ambiguous URI parameter in template: /workflows/{id}
+No example value for required parameter in API description document: id
+[31merror[39m: API description processing error

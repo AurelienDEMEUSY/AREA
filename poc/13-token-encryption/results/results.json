@@ -1,0 +1,313 @@
+{
+  "date": "2026-12-02T00:02:01.621Z",
+  "node": "v24.22.3",
+  "openssl": "4.1.1",
+  "versions": {
+    "sodium-native": "5.2.2",
+    "@noble/ciphers": "2.4.0",
+    "pg": "8.23.1"
+  },
+  "tests": {
+    "pass": 8,
+    "fail": 0
+  },
+  "local": {
+    "tokenBytes": 256,
+    "benchMs": 1000,
+    "node": "v24.22.3",
+    "openssl": "4.1.1",
+    "results": [
+      {
+        "cipher": "aes-256-gcm (node:crypto)",
+        "roundTrip": true,
+        "envelopeOverheadBytes": 31,
+        "tamper": {
+          "envelopeBytes": 287,
+          "regions": {
+            "en-tête": {
+              "bytes": 3,
+              "detected": 3,
+              "silentlyCorrupted": 0
+            },
+            "nonce/IV": {
+              "bytes": 12,
+              "detected": 12,
+              "silentlyCorrupted": 0
+            },
+            "chiffré": {
+              "bytes": 256,
+              "detected": 256,
+              "silentlyCorrupted": 0
+            },
+            "tag": {
+              "bytes": 16,
+              "detected": 16,
+              "silentlyCorrupted": 0
+            }
+          }
+        },
+        "swapBetweenRows": {
+          "detected": true,
+          "error": "error:1C800064:Provider routines::bad decrypt"
+        },
+        "encryptOpsPerSec": 154484,
+        "decryptOpsPerSec": 258116
+      },
+      {
+        "cipher": "xchacha20-poly1305 (sodium-native)",
+        "roundTrip": true,
+        "envelopeOverheadBytes": 43,
+        "tamper": {
+          "envelopeBytes": 299,
+          "regions": {
+            "en-tête": {
+              "bytes": 3,
+              "detected": 3,
+              "silentlyCorrupted": 0
+            },
+            "nonce/IV": {
+              "bytes": 24,
+              "detected": 24,
+              "silentlyCorrupted": 0
+            },
+            "chiffré": {
+              "bytes": 256,
+              "detected": 256,
+              "silentlyCorrupted": 0
+            },
+            "tag": {
+              "bytes": 16,
+              "detected": 16,
+              "silentlyCorrupted": 0
+            }
+          }
+        },
+        "swapBetweenRows": {
+          "detected": true,
+          "error": "could not verify data"
+        },
+        "encryptOpsPerSec": 282882,
+        "decryptOpsPerSec": 438874
+      },
+      {
+        "cipher": "xchacha20-poly1305 (@noble/ciphers)",
+        "roundTrip": true,
+        "envelopeOverheadBytes": 43,
+        "tamper": {
+          "envelopeBytes": 299,
+          "regions": {
+            "en-tête": {
+              "bytes": 3,
+              "detected": 3,
+              "silentlyCorrupted": 0
+            },
+            "nonce/IV": {
+              "bytes": 24,
+              "detected": 24,
+              "silentlyCorrupted": 0
+            },
+            "chiffré": {
+              "bytes": 256,
+              "detected": 256,
+              "silentlyCorrupted": 0
+            },
+            "tag": {
+              "bytes": 16,
+              "detected": 16,
+              "silentlyCorrupted": 0
+            }
+          }
+        },
+        "swapBetweenRows": {
+          "detected": true,
+          "error": "invalid tag"
+        },
+        "encryptOpsPerSec": 62867,
+        "decryptOpsPerSec": 71931
+      },
+      {
+        "cipher": "aes-256-cbc sans MAC (contrôle négatif)",
+        "roundTrip": true,
+        "envelopeOverheadBytes": 35,
+        "tamper": {
+          "envelopeBytes": 291,
+          "regions": {
+            "en-tête": {
+              "bytes": 3,
+              "detected": 3,
+              "silentlyCorrupted": 0
+            },
+            "nonce/IV": {
+              "bytes": 16,
+              "detected": 0,
+              "silentlyCorrupted": 16
+            },
+            "chiffré": {
+              "bytes": 272,
+              "detected": 32,
+              "silentlyCorrupted": 240
+            }
+          }
+        },
+        "swapBetweenRows": {
+          "detected": false,
+          "decryptedAs": "token-of-alice"
+        },
+        "encryptOpsPerSec": 143975,
+        "decryptOpsPerSec": 292869
+      }
+    ]
+  },
+  "pg": {
+    "postgres": "PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "log_statement": "all",
+    "log_parameter_max_length_default": "-1",
+    "pgcrypto": {
+      "roundTrip": true,
+      "tamper": {
+        "bytes": 135,
+        "detected": 134,
+        "silentlyCorrupted": 0,
+        "acceptedUnchanged": 1
+      },
+      "swapBetweenRows": {
+        "detected": false,
+        "row2DecryptsTo": "jeton de la ligne 1"
+      },
+      "keyInServerLog": {
+        "parameterizedKeyLines": 206,
+        "literalKeyLines": 1,
+        "tokenPlaintextLines": 2,
+        "examples": [
+          "2026-12-02 00:01:49.271 UTC [298] DETAIL:  Parameters: $1 = 'ya29.Ih9kH…[69 car.]', $2 = 'PGKEY-PARA…[28 car.]', $3 = 'token-of-bob'",
+          "2026-12-02 00:01:49.287 UTC [298] LOG:  statement: SELECT pgp_sym_decrypt(pgp_sym_encrypt('x', 'PGKEY-LITE…[30 car.]'), 'PGKEY-LITE…[30 car.]')"
+        ]
+      },
+      "keyInPgStatStatements": {
+        "parameterized": false,
+        "literal": false,
+        "sample": [
+          "SELECT count(pgp_sym_decrypt(CASE WHEN g > $4 THEN $1::bytea END, $2)) FROM generate_series($5, $3) g",
+          "SELECT pgp_sym_decrypt($1::bytea, $2) AS t",
+          "SELECT pgp_sym_decrypt(token_enc, $1) AS t FROM pgc_tokens WHERE id = $2"
+        ]
+      },
+      "throughput": {
+        "serverEncryptOpsPerSec": 4265,
+        "serverDecryptOpsPerSec": 5509,
+        "clientRoundTripDecryptOpsPerSec": 2833
+      }
+    },
+    "rotation": {
+      "rows": 5000,
+      "before": [
+        {
+          "key_version": 1,
+          "n": 5000
+        }
+      ],
+      "after": [
+        {
+          "key_version": 2,
+          "n": 5032
+        }
+      ],
+      "rotated": 5000,
+      "batches": 20,
+      "rotationMs": 538,
+      "duringMigration": {
+        "reads": 2782,
+        "readFailures": 0,
+        "concurrentInsertsV2": 32
+      },
+      "v1RowWithKeyringV2Only_beforeRotation": "illisible : unknown key version 1",
+      "afterRotation_keyringV2Only": {
+        "rowsChecked": 5032,
+        "failures": 0
+      },
+      "headerVersionOfRow1After": 2
+    },
+    "dump": {
+      "plaintextTable": {
+        "tokensFoundInDump": 3,
+        "of": 3
+      },
+      "encryptedTable": {
+        "tokensFoundInDump": 0,
+        "of": 3,
+        "rowExcerpt": "0\t\\\\x010001fbb77d8f3c6725407bc52061699511ee420e0ab5916ce2238c2868080d4980e56a3ac1dfa8c11c7…"
+      }
+    },
+    "fullRun": [
+      {
+        "mode": "naive",
+        "tokensIssued": 5,
+        "apiCallsOk": 5,
+        "appLog": {
+          "lines": 20,
+          "hits": {
+            "clair": 20,
+            "chiffré (hex bytea)": 0,
+            "chiffré (base64)": 5
+          },
+          "example": "{\"t\":\"2026-12-02T00:01:52.740Z\",\"msg\":\"provider issued token\",\"path\":\"/token\",\"access_token\":\"ya29.ZJjsfuj…\"}"
+        },
+        "postgresLog": {
+          "lines": 23,
+          "hits": {
+            "clair": 0,
+            "chiffré (hex bytea)": 5,
+            "chiffré (base64)": 0
+          },
+          "example": "2026-12-02 00:01:52.759 UTC [316] DETAIL:  Parameters: $1 = '\\x010002134b32…', $2 = '1'"
+        }
+      },
+      {
+        "mode": "default",
+        "tokensIssued": 5,
+        "apiCallsOk": 5,
+        "appLog": {
+          "lines": 20,
+          "hits": {
+            "clair": 0,
+            "chiffré (hex bytea)": 0,
+            "chiffré (base64)": 0
+          },
+          "example": null
+        },
+        "postgresLog": {
+          "lines": 23,
+          "hits": {
+            "clair": 0,
+            "chiffré (hex bytea)": 5,
+            "chiffré (base64)": 0
+          },
+          "example": "2026-12-02 00:01:53.344 UTC [318] DETAIL:  Parameters: $1 = '\\x0100029cce6d…', $2 = '1'"
+        }
+      },
+      {
+        "mode": "hardened",
+        "tokensIssued": 5,
+        "apiCallsOk": 5,
+        "appLog": {
+          "lines": 20,
+          "hits": {
+            "clair": 0,
+            "chiffré (hex bytea)": 0,
+            "chiffré (base64)": 0
+          },
+          "example": null
+        },
+        "postgresLog": {
+          "lines": 13,
+          "hits": {
+            "clair": 0,
+            "chiffré (hex bytea)": 0,
+            "chiffré (base64)": 0
+          },
+          "example": null
+        }
+      }
+    ]
+  }
+}

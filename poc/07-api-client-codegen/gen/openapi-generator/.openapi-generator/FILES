@@ -1,0 +1,15 @@
+.openapi-generator-ignore
+apis/AppApi.ts
+apis/index.ts
+docs/AppApi.md
+docs/CreateWorkflow.md
+docs/ErrorOutput.md
+docs/MeOutput.md
+docs/WorkflowOutput.md
+index.ts
+models/CreateWorkflow.ts
+models/ErrorOutput.ts
+models/MeOutput.ts
+models/WorkflowOutput.ts
+models/index.ts
+runtime.ts

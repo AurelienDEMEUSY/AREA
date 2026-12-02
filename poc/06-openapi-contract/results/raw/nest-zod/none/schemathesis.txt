@@ -1,0 +1,108 @@
+Schemathesis v4.34.4
+━━━━━━━━━━━━━━━━━━━━
+
+ ✅  Loaded specification from http://127.0.0.1:44012/openapi.json (in 2.20s)
+
+     Base URL:         http://127.0.0.1:44012/
+     Specification:    Open API 3.0.0
+     Operations:       3 selected / 3 total
+
+ ✅  API capabilities:
+
+     Supports NULL byte in headers:                            ✘
+     Accepts backslash and control characters in URL paths:    ✓
+
+ ⏭   Examples (in 0.04s)
+
+     ⏭  3 skipped
+
+ ❌  Coverage (in 5.96s)
+
+     ✅ 1 passed  ❌ 2 failed
+
+ ✅  Fuzzing (in 3.19s)
+
+     ✅ 3 passed
+
+ ✅  Stateful (in 4.03s)
+
+     Scenarios:    29
+     API Links:    1 covered / 1 selected / 1 total (1 inferred)
+
+     ✅ 29 passed
+
+=================================== FAILURES ===================================
+__________________________________ TRACE /me ___________________________________
+1. Test Case ID: uUmVOq
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method TRACE returned 404, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[404] Not Found:
+
+    `{"message":"Cannot TRACE /me","error":"Not Found","statusCode":404}`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Authorization: [Filtered]' http://127.0.0.1:44012/me
+
+    st replay uUmVOq
+
+_______________________________ TRACE /workflows _______________________________
+1. Test Case ID: zQQpry
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method TRACE returned 404, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[404] Not Found:
+
+    `{"message":"Cannot TRACE /workflows","error":"Not Found","statusCode":404}`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "0", "enabled": false}' http://127.0.0.1:44012/workflows
+
+    st replay zQQpry
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 3/3
+  Tested: 3
+
+Test Phases:
+  ⏭  Examples
+  ❌ Coverage
+  ✅ Fuzzing
+  ✅ Stateful
+
+Failures:
+  ❌ ST204 Wrong response to undeclared method: 2
+
+For more information, run `st explain ST204`.
+
+_______________________________ Schema Coverage ________________________________
+
+Operations           3/3   100.0%
+Parameters           1/2    50.0%  (1 partial)
+Keywords             6/8    75.0%  (2 partial)
+Responses            6/6   100.0%
+Response Keywords   50/53   94.3%
+
+HTML report         ./schema-coverage.html
+
+Test cases:
+  239 generated, 2 found 2 unique failures
+
+Reports:
+  - JUnit: /out/schemathesis.xml
+
+Seed: 42
+
+============================= 2 failures in 13.61s =============================

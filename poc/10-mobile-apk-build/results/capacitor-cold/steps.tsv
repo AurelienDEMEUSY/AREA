@@ -1,0 +1,7 @@
+npm_ci	3.1	ok
+vite_build	0.7	ok
+cap_add	0.6	ok
+cap_sync	0.5	ok
+gradle_assembleRelease	103.9	ok
+keystore	1.1	ok
+apksigner_sign	0.8	ok

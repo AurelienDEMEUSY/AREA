@@ -1,0 +1,13 @@
+{
+  "name": "poc-13-token-encryption",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@noble/ciphers": "2.4.0",
+    "pg": "8.23.1",
+    "sodium-native": "5.2.2"
+  }
+}

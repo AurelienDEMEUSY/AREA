@@ -1,0 +1,831 @@
+{
+  "meta": {
+    "date": "2026-12-02T00:06:51.492Z",
+    "node": "v24.22.3",
+    "playwright": "1.65.2",
+    "axe": "4.14.1"
+  },
+  "builders": [
+    {
+      "name": "reactflow",
+      "label": "React Flow",
+      "version": "13.0.3",
+      "versions": {
+        "@xyflow/react": "13.0.3",
+        "react": "19.3.1",
+        "react-dom": "19.3.1"
+      },
+      "jsGzipKB": 148.3,
+      "axe": {
+        "nodes": 1,
+        "rules": [
+          "color-contrast"
+        ],
+        "byImpact": {
+          "serious": 1
+        },
+        "details": [
+          {
+            "rule": "color-contrast",
+            "impact": "serious",
+            "target": "a",
+            "state": "after-click-connect",
+            "help": "Elements must meet minimum color contrast ratio thresholds"
+          }
+        ],
+        "incompleteNodes": 8,
+        "incompleteRules": [
+          "color-contrast"
+        ]
+      },
+      "keyboard": {
+        "addButtonReached": true,
+        "addNode": true,
+        "focusStops": [
+          {
+            "kind": "other",
+            "d": "button . \"Add reaction\""
+          },
+          {
+            "kind": "edge",
+            "d": "g[role=group][aria-label=\"Edge from t to r1\"] .react-flow__edge.react-flow__edge-default.nopan \"\""
+          },
+          {
+            "kind": "edge",
+            "d": "g[role=group][aria-label=\"Edge from r1 to c\"] .react-flow__edge.react-flow__edge-default.nopan \"\""
+          },
+          {
+            "kind": "edge",
+            "d": "g[role=group][aria-label=\"Edge from c to r2\"] .react-flow__edge.react-flow__edge-default.nopan \"true\""
+          },
+          {
+            "kind": "edge",
+            "d": "g[role=group][aria-label=\"Edge from c to r3\"] .react-flow__edge.react-flow__edge-default.nopan \"false\""
+          },
+          {
+            "kind": "node",
+            "d": "div[role=group] .react-flow__node.react-flow__node-trigger.nopan \"Trigger: new email\""
+          },
+          {
+            "kind": "node",
+            "d": "div[role=group] .react-flow__node.react-flow__node-reaction.nopan \"Reaction 1\""
+          },
+          {
+            "kind": "node",
+            "d": "div[role=group] .react-flow__node.react-flow__node-condition.nopan \"Condition: subject contains invoice\""
+          },
+          {
+            "kind": "node",
+            "d": "div[role=group] .react-flow__node.react-flow__node-reaction.nopan \"Reaction 2 (if true)\""
+          },
+          {
+            "kind": "node",
+            "d": "div[role=group] .react-flow__node.react-flow__node-reaction.nopan \"Reaction 3 (if false)\""
+          },
+          {
+            "kind": "node",
+            "d": "div[role=group] .react-flow__node.react-flow__node-reaction.nopan \"Reaction 4\""
+          },
+          {
+            "kind": "other",
+            "d": "a[aria-label=\"React Flow attribution\"] . \"React Flow\""
+          },
+          {
+            "kind": "other",
+            "d": "body"
+          }
+        ],
+        "focusableNodes": 6,
+        "focusableHandles": 0,
+        "focusableEdges": 4,
+        "connectAttempts": [
+          {
+            "how": "Tab to source handle, Enter, Tab to target handle, Enter",
+            "sourceHandleReachable": false,
+            "targetHandleReachable": false,
+            "edgeCreated": false
+          },
+          {
+            "how": "Tab to source handle, Space, Tab to target handle, Space",
+            "sourceHandleReachable": false,
+            "targetHandleReachable": false,
+            "edgeCreated": false
+          },
+          {
+            "how": "Tab to previous node, Enter, ArrowRight x3 (node selection / keyboard move)",
+            "nodeReachable": true,
+            "nodeMovedWithArrows": true,
+            "edgeCreated": false
+          }
+        ],
+        "connect": false
+      },
+      "pointer": {
+        "clickToConnect": true,
+        "dragToConnect": true,
+        "clickAdd": true,
+        "dragRequired": false
+      },
+      "names": {
+        "previousNode": {
+          "selector": ".react-flow__node[data-id=\"r2\"]",
+          "found": true,
+          "axRole": "group",
+          "axName": "",
+          "text": "Reaction 2 (if true)",
+          "tabindex": "0",
+          "role": "group",
+          "ariaLabel": null,
+          "describedby": "Press enter or space to select a node. You can then use the arrow keys to move the node around. Press delete to remove it and escape to cancel."
+        },
+        "sourceHandle": {
+          "selector": ".react-flow__handle.source[data-nodeid=\"r2\"]",
+          "found": true,
+          "axRole": "generic",
+          "axName": "",
+          "text": "",
+          "tabindex": null,
+          "role": null,
+          "ariaLabel": null,
+          "describedby": null
+        },
+        "targetHandle": {
+          "selector": ".react-flow__handle.target[data-nodeid=\"r4\"]",
+          "found": true,
+          "axRole": "generic",
+          "axName": "",
+          "text": "",
+          "tabindex": null,
+          "role": null,
+          "ariaLabel": null,
+          "describedby": null
+        },
+        "edge": {
+          "selector": ".react-flow__edge",
+          "found": true,
+          "axRole": "group",
+          "axName": "Edge from t to r1",
+          "text": "",
+          "tabindex": "0",
+          "role": "group",
+          "ariaLabel": "Edge from t to r1",
+          "describedby": "Press enter or space to select an edge. You can then press delete to remove it or escape to cancel."
+        }
+      },
+      "live": {
+        "afterKeyboard": [
+          "Moved selected node right. New position, x: 655, y: 50",
+          "Moved selected node right. New position, x: 660, y: 50",
+          "Moved selected node right. New position, x: 665, y: 50"
+        ],
+        "regions": [
+          {
+            "tag": "div",
+            "id": "react-flow__aria-live-1",
+            "ariaLive": "assertive",
+            "role": null,
+            "text": "Moved selected node right. New position, x: 665, y: 50"
+          }
+        ],
+        "describedByTexts": [
+          "Press enter or space to select an edge. You can then press delete to remove it or escape to cancel.",
+          "Press enter or space to select a node. You can then use the arrow keys to move the node around. Press delete to remove it and escape to cancel."
+        ],
+        "afterPointer": []
+      }
+    },
+    {
+      "name": "svelteflow",
+      "label": "Svelte Flow",
+      "version": "2.0.3",
+      "versions": {
+        "@xyflow/svelte": "2.0.3",
+        "svelte": "5.59.2"
+      },
+      "jsGzipKB": 74.8,
+      "axe": {
+        "nodes": 1,
+        "rules": [
+          "color-contrast"
+        ],
+        "byImpact": {
+          "serious": 1
+        },
+        "details": [
+          {
+            "rule": "color-contrast",
+            "impact": "serious",
+            "target": "a",
+            "state": "after-click-connect",
+            "help": "Elements must meet minimum color contrast ratio thresholds"
+          }
+        ],
+        "incompleteNodes": 10,
+        "incompleteRules": [
+          "color-contrast",
+          "target-size"
+        ]
+      },
+      "keyboard": {
+        "addButtonReached": true,
+        "addNode": true,
+        "focusStops": [
+          {
+            "kind": "other",
+            "d": "button . \"Add reaction\""
+          },
+          {
+            "kind": "edge",
+            "d": "g[role=group][aria-label=\"Edge from t to r1\"] .svelte-flow__edge.selectable \"\""
+          },
+          {
+            "kind": "edge",
+            "d": "g[role=group][aria-label=\"Edge from r1 to c\"] .svelte-flow__edge.selectable \"\""
+          },
+          {
+            "kind": "edge",
+            "d": "g[role=group][aria-label=\"Edge from c to r2\"] .svelte-flow__edge.selectable \"\""
+          },
+          {
+            "kind": "edge",
+            "d": "g[role=group][aria-label=\"Edge from c to r3\"] .svelte-flow__edge.selectable \"\""
+          },
+          {
+            "kind": "node",
+            "d": "div[role=group] .svelte-flow__node.svelte-flow__node-trigger.draggable \"Trigger: new email\""
+          },
+          {
+            "kind": "node",
+            "d": "div[role=group] .svelte-flow__node.svelte-flow__node-reaction.draggable \"Reaction 1\""
+          },
+          {
+            "kind": "node",
+            "d": "div[role=group] .svelte-flow__node.svelte-flow__node-condition.draggable \"Condition: subject contains invoice\""
+          },
+          {
+            "kind": "node",
+            "d": "div[role=group] .svelte-flow__node.svelte-flow__node-reaction.draggable \"Reaction 2 (if true)\""
+          },
+          {
+            "kind": "node",
+            "d": "div[role=group] .svelte-flow__node.svelte-flow__node-reaction.draggable \"Reaction 3 (if false)\""
+          },
+          {
+            "kind": "node",
+            "d": "div[role=group] .svelte-flow__node.svelte-flow__node-reaction.draggable \"Reaction 4\""
+          },
+          {
+            "kind": "other",
+            "d": "a[aria-label=\"Svelte Flow attribution\"] . \"Svelte Flow\""
+          },
+          {
+            "kind": "other",
+            "d": "body"
+          }
+        ],
+        "focusableNodes": 6,
+        "focusableHandles": 0,
+        "focusableEdges": 4,
+        "connectAttempts": [
+          {
+            "how": "Tab to source handle, Enter, Tab to target handle, Enter",
+            "sourceHandleReachable": false,
+            "targetHandleReachable": false,
+            "edgeCreated": false
+          },
+          {
+            "how": "Tab to source handle, Space, Tab to target handle, Space",
+            "sourceHandleReachable": false,
+            "targetHandleReachable": false,
+            "edgeCreated": false
+          },
+          {
+            "how": "Tab to previous node, Enter, ArrowRight x3 (node selection / keyboard move)",
+            "nodeReachable": true,
+            "nodeMovedWithArrows": true,
+            "edgeCreated": false
+          }
+        ],
+        "connect": false
+      },
+      "pointer": {
+        "clickToConnect": true,
+        "dragToConnect": true,
+        "clickAdd": true,
+        "dragRequired": false
+      },
+      "names": {
+        "previousNode": {
+          "selector": ".svelte-flow__node[data-id=\"r2\"]",
+          "found": true,
+          "axRole": "group",
+          "axName": "",
+          "text": "Reaction 2 (if true)",
+          "tabindex": "0",
+          "role": "group",
+          "ariaLabel": null,
+          "describedby": "Press enter or space to select a node. You can then use the arrow keys to move the node around. Press delete to remove it and escape to cancel."
+        },
+        "sourceHandle": {
+          "selector": ".svelte-flow__handle.source[data-nodeid=\"r2\"]",
+          "found": true,
+          "axRole": "button",
+          "axName": "Handle",
+          "text": "",
+          "tabindex": "-1",
+          "role": "button",
+          "ariaLabel": "Handle",
+          "describedby": null
+        },
+        "targetHandle": {
+          "selector": ".svelte-flow__handle.target[data-nodeid=\"r4\"]",
+          "found": true,
+          "axRole": "button",
+          "axName": "Handle",
+          "text": "",
+          "tabindex": "-1",
+          "role": "button",
+          "ariaLabel": "Handle",
+          "describedby": null
+        },
+        "edge": {
+          "selector": ".svelte-flow__edge",
+          "found": true,
+          "axRole": "group",
+          "axName": "Edge from t to r1",
+          "text": "",
+          "tabindex": "0",
+          "role": "group",
+          "ariaLabel": "Edge from t to r1",
+          "describedby": "Press enter or space to select an edge. You can then press delete to remove it or escape to cancel."
+        }
+      },
+      "live": {
+        "afterKeyboard": [
+          "Moved selected node right. New position, x: 655, y: 50",
+          "Moved selected node right. New position, x: 660, y: 50",
+          "Moved selected node right. New position, x: 665, y: 50"
+        ],
+        "regions": [
+          {
+            "tag": "div",
+            "id": "svelte-flow__aria-live-1",
+            "ariaLive": "assertive",
+            "role": null,
+            "text": "Moved selected node right. New position, x: 665, y: 50"
+          }
+        ],
+        "describedByTexts": [
+          "Press enter or space to select an edge. You can then press delete to remove it or escape to cancel.",
+          "Press enter or space to select a node. You can then use the arrow keys to move the node around. Press delete to remove it and escape to cancel."
+        ],
+        "afterPointer": []
+      }
+    },
+    {
+      "name": "vueflow",
+      "label": "Vue Flow",
+      "version": "1.48.2",
+      "versions": {
+        "@vue-flow/core": "1.48.2",
+        "vue": "3.5.46"
+      },
+      "jsGzipKB": 72.3,
+      "axe": {
+        "nodes": 0,
+        "rules": [],
+        "byImpact": {},
+        "details": [],
+        "incompleteNodes": 2,
+        "incompleteRules": [
+          "color-contrast"
+        ]
+      },
+      "keyboard": {
+        "addButtonReached": true,
+        "addNode": true,
+        "focusStops": [
+          {
+            "kind": "other",
+            "d": "button . \"Add reaction\""
+          },
+          {
+            "kind": "node",
+            "d": "div[role=group] .vue-flow__node.vue-flow__node-trigger.nopan \"Trigger: new email\""
+          },
+          {
+            "kind": "node",
+            "d": "div[role=group] .vue-flow__node.vue-flow__node-reaction.nopan \"Reaction 1\""
+          },
+          {
+            "kind": "node",
+            "d": "div[role=group] .vue-flow__node.vue-flow__node-condition.nopan \"Condition: subject contains invoice\""
+          },
+          {
+            "kind": "node",
+            "d": "div[role=group] .vue-flow__node.vue-flow__node-reaction.nopan \"Reaction 2 (if true)\""
+          },
+          {
+            "kind": "node",
+            "d": "div[role=group] .vue-flow__node.vue-flow__node-reaction.nopan \"Reaction 3 (if false)\""
+          },
+          {
+            "kind": "node",
+            "d": "div[role=group] .vue-flow__node.vue-flow__node-reaction.nopan \"Reaction 4\""
+          },
+          {
+            "kind": "other",
+            "d": "body"
+          }
+        ],
+        "focusableNodes": 6,
+        "focusableHandles": 0,
+        "focusableEdges": 0,
+        "connectAttempts": [
+          {
+            "how": "Tab to source handle, Enter, Tab to target handle, Enter",
+            "sourceHandleReachable": false,
+            "targetHandleReachable": false,
+            "edgeCreated": false
+          },
+          {
+            "how": "Tab to source handle, Space, Tab to target handle, Space",
+            "sourceHandleReachable": false,
+            "targetHandleReachable": false,
+            "edgeCreated": false
+          },
+          {
+            "how": "Tab to previous node, Enter, ArrowRight x3 (node selection / keyboard move)",
+            "nodeReachable": true,
+            "nodeMovedWithArrows": true,
+            "edgeCreated": false
+          }
+        ],
+        "connect": false
+      },
+      "pointer": {
+        "clickToConnect": true,
+        "dragToConnect": true,
+        "clickAdd": true,
+        "dragRequired": false
+      },
+      "names": {
+        "previousNode": {
+          "selector": ".vue-flow__node[data-id=\"r2\"]",
+          "found": true,
+          "axRole": "group",
+          "axName": "",
+          "text": "Reaction 2 (if true)",
+          "tabindex": "0",
+          "role": "group",
+          "ariaLabel": null,
+          "describedby": " Press enter or space to select a node. You can then use the arrow keys to move the node around. You can then use the arrow keys to move the node around, press delete to remove it and press escape to cancel. "
+        },
+        "sourceHandle": {
+          "selector": ".vue-flow__handle.source[data-nodeid=\"r2\"]",
+          "found": true,
+          "axRole": "generic",
+          "axName": "",
+          "text": "",
+          "tabindex": null,
+          "role": null,
+          "ariaLabel": null,
+          "describedby": null
+        },
+        "targetHandle": {
+          "selector": ".vue-flow__handle.target[data-nodeid=\"r4\"]",
+          "found": true,
+          "axRole": "generic",
+          "axName": "",
+          "text": "",
+          "tabindex": null,
+          "role": null,
+          "ariaLabel": null,
+          "describedby": null
+        },
+        "edge": {
+          "selector": ".vue-flow__edge",
+          "found": true,
+          "axRole": "group",
+          "axName": "Edge from t to r1",
+          "text": "",
+          "tabindex": null,
+          "role": "group",
+          "ariaLabel": "Edge from t to r1",
+          "describedby": " Press enter or space to select an edge. You can then press delete to remove it or press escape to cancel. "
+        }
+      },
+      "live": {
+        "afterKeyboard": [
+          "Moved selected node right. New position, x: 650, y: 50",
+          "Moved selected node right. New position, x: 655, y: 50",
+          "Moved selected node right. New position, x: 660, y: 50"
+        ],
+        "regions": [
+          {
+            "tag": "div",
+            "id": "vue-flow__aria-live-vue-flow-0",
+            "ariaLive": "assertive",
+            "role": null,
+            "text": "Moved selected node right. New position, x: 660, y: 50"
+          }
+        ],
+        "describedByTexts": [
+          "Press enter or space to select an edge. You can then press delete to remove it or press escape to cancel.",
+          "Press enter or space to select a node. You can then use the arrow keys to move the node around. You can then use the arrow keys to move the node around, press delete to remove it and press escape to cancel."
+        ],
+        "afterPointer": []
+      }
+    },
+    {
+      "name": "rete",
+      "label": "Rete.js v2 (React render)",
+      "version": "2.0.6",
+      "versions": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "rete": "2.0.6",
+        "rete-area-plugin": "2.3.2",
+        "rete-connection-plugin": "2.0.5",
+        "rete-react-plugin": "2.1.2",
+        "rete-render-utils": "2.0.3",
+        "styled-components": "6.7.0"
+      },
+      "jsGzipKB": 98.4,
+      "axe": {
+        "nodes": 0,
+        "rules": [],
+        "byImpact": {},
+        "details": [],
+        "incompleteNodes": 9,
+        "incompleteRules": [
+          "color-contrast"
+        ]
+      },
+      "keyboard": {
+        "addButtonReached": true,
+        "addNode": true,
+        "focusStops": [
+          {
+            "kind": "other",
+            "d": "button . \"Add reaction\""
+          },
+          {
+            "kind": "other",
+            "d": "body"
+          }
+        ],
+        "focusableNodes": 0,
+        "focusableHandles": 0,
+        "focusableEdges": 0,
+        "connectAttempts": [
+          {
+            "how": "Tab to source handle, Enter, Tab to target handle, Enter",
+            "sourceHandleReachable": false,
+            "targetHandleReachable": false,
+            "edgeCreated": false
+          },
+          {
+            "how": "Tab to source handle, Space, Tab to target handle, Space",
+            "sourceHandleReachable": false,
+            "targetHandleReachable": false,
+            "edgeCreated": false
+          },
+          {
+            "how": "Tab to previous node, Enter, ArrowRight x3 (node selection / keyboard move)",
+            "nodeReachable": false,
+            "nodeMovedWithArrows": null,
+            "edgeCreated": false
+          }
+        ],
+        "connect": false
+      },
+      "pointer": {
+        "clickToConnect": true,
+        "dragToConnect": true,
+        "clickAdd": true,
+        "dragRequired": false
+      },
+      "names": {
+        "previousNode": {
+          "selector": "[data-testid=\"node\"]:has([data-testid=\"title\"]:text-is(\"Reaction 2 (if true)\"))",
+          "found": true,
+          "axRole": "generic",
+          "axName": "",
+          "text": "Reaction 2 (if true)",
+          "tabindex": null,
+          "role": null,
+          "ariaLabel": null,
+          "describedby": null
+        },
+        "sourceHandle": {
+          "selector": "[data-testid=\"node\"]:has([data-testid=\"title\"]:text-is(\"Reaction 2 (if true)\")) [data-testid=\"output-socket\"]",
+          "found": true,
+          "axRole": "generic",
+          "axName": "",
+          "text": "",
+          "tabindex": null,
+          "role": null,
+          "ariaLabel": null,
+          "describedby": null
+        },
+        "targetHandle": {
+          "selector": "[data-testid=\"node\"]:has([data-testid=\"title\"]:text-is(\"Reaction 4\")) [data-testid=\"input-socket\"]",
+          "found": true,
+          "axRole": "generic",
+          "axName": "",
+          "text": "",
+          "tabindex": null,
+          "role": null,
+          "ariaLabel": null,
+          "describedby": null
+        },
+        "edge": {
+          "selector": "[data-testid=\"connection\"]",
+          "found": true,
+          "axRole": "image",
+          "axName": "",
+          "text": "",
+          "tabindex": null,
+          "role": null,
+          "ariaLabel": null,
+          "describedby": null
+        }
+      },
+      "live": {
+        "afterKeyboard": [],
+        "regions": [],
+        "describedByTexts": [],
+        "afterPointer": []
+      }
+    },
+    {
+      "name": "list",
+      "label": "Liste d’étapes React + React Aria",
+      "version": "1.22.1",
+      "versions": {
+        "i18next": "27.2.10",
+        "react": "19.3.1",
+        "react-aria-components": "1.22.1",
+        "react-dom": "19.3.1",
+        "react-i18next": "18.0.3"
+      },
+      "jsGzipKB": 138.8,
+      "axe": {
+        "nodes": 0,
+        "rules": [],
+        "byImpact": {},
+        "details": [],
+        "incompleteNodes": 4,
+        "incompleteRules": [
+          "color-contrast"
+        ]
+      },
+      "keyboard": {
+        "addButtonReached": true,
+        "addNode": true,
+        "connect": true,
+        "connectHow": "Implicit: \"Add reaction (if true)\" appends the step after the last step of the branch (Enter on a button).",
+        "focusStops": [
+          {
+            "kind": "other",
+            "d": "button . \"Français\""
+          },
+          {
+            "kind": "other",
+            "d": "input . \"\""
+          },
+          {
+            "kind": "other",
+            "d": "button . \"Save\""
+          },
+          {
+            "kind": "other",
+            "d": "button .react-aria-Button \"Choose a value ▾\""
+          },
+          {
+            "kind": "other",
+            "d": "button . \"Remove reaction 1\""
+          },
+          {
+            "kind": "other",
+            "d": "button . \"Add reaction\""
+          },
+          {
+            "kind": "other",
+            "d": "button .react-aria-Button \"Choose a value ▾\""
+          },
+          {
+            "kind": "other",
+            "d": "button . \"Remove reaction 1\""
+          },
+          {
+            "kind": "other",
+            "d": "button .react-aria-Button \"Choose a value ▾\""
+          },
+          {
+            "kind": "other",
+            "d": "button . \"Remove reaction 2\""
+          },
+          {
+            "kind": "other",
+            "d": "button . \"Add reaction (if true)\""
+          },
+          {
+            "kind": "other",
+            "d": "button .react-aria-Button \"Choose a value ▾\""
+          },
+          {
+            "kind": "other",
+            "d": "button . \"Remove reaction 1\""
+          },
+          {
+            "kind": "other",
+            "d": "button . \"Add reaction (if false)\""
+          },
+          {
+            "kind": "other",
+            "d": "button . \"Remove condition\""
+          },
+          {
+            "kind": "other",
+            "d": "body"
+          }
+        ],
+        "focusableNodes": 0,
+        "focusableHandles": 0,
+        "focusableEdges": 0
+      },
+      "pointer": {
+        "clickAdd": true,
+        "clickToConnect": true,
+        "dragRequired": false,
+        "note": "No canvas: every operation is a button/select click."
+      },
+      "names": {
+        "step": {
+          "selector": "[data-testid=reaction] h3",
+          "found": true,
+          "axRole": "heading",
+          "axName": "Reaction 1 — Send a Discord message",
+          "text": "Reaction 1 — Send a Discord message",
+          "tabindex": null,
+          "role": null,
+          "ariaLabel": null,
+          "describedby": null
+        },
+        "mappingSelect": {
+          "selector": "[data-testid=reaction] button",
+          "found": true,
+          "axRole": "button",
+          "axName": "Choose a value Message content",
+          "text": "Choose a value ▾",
+          "tabindex": "0",
+          "role": null,
+          "ariaLabel": null,
+          "describedby": null
+        },
+        "removeButton": {
+          "selector": "[data-testid=reaction] button:has-text(\"Remove\")",
+          "found": true,
+          "axRole": "button",
+          "axName": "Remove reaction 1",
+          "text": "Remove reaction 1",
+          "tabindex": null,
+          "role": null,
+          "ariaLabel": null,
+          "describedby": null
+        },
+        "branch": {
+          "selector": "[role=group]",
+          "found": true,
+          "axRole": "group",
+          "axName": "If true",
+          "text": "If trueReaction 1 — Send a Discord messageMessage contentCho",
+          "tabindex": null,
+          "role": "group",
+          "ariaLabel": null,
+          "describedby": null
+        }
+      },
+      "live": {
+        "afterKeyboard": [
+          "Reaction 2 added."
+        ],
+        "regions": [
+          {
+            "tag": "p",
+            "id": "",
+            "ariaLive": null,
+            "role": "status",
+            "text": "Reaction 2 added."
+          }
+        ],
+        "describedByTexts": [],
+        "afterPointer": [
+          "Reaction 2 added."
+        ]
+      }
+    }
+  ]
+}

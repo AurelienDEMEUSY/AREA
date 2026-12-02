@@ -1,0 +1,13 @@
+name: poc-04
+services:
+  postgres:
+    image: postgres:18.7
+    container_name: poc-04-postgres
+    init: true # tini en PID 1 : sinon un healthcheck orphelin est réapé par postmaster, qui croit à un crash et redémarre
+    command: ["postgres", "-c", "max_connections=300"]
+    environment: { POSTGRES_PASSWORD: poc, POSTGRES_DB: poc }
+    ports: ["42010:5432"]
+    volumes: ["poc-04-pg:/var/lib/postgresql"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres -d poc -h 127.0.0.1"], interval: 1s, timeout: 3s, retries: 120 }
+volumes:
+  poc-04-pg: { name: poc-04-pg }

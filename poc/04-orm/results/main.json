@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "date": "2026-12-02T00:25:27.299Z",
+    "node": "v24.22.3",
+    "postgres": "18.7 (Debian 18.7-1.pgdg13+5)",
+    "params": {
+      "KEYS": 10,
+      "PAR": 50,
+      "RUNS": 1,
+      "N_INSERT": 10000,
+      "BATCH": 100,
+      "N_SELECT": 10000,
+      "N_JSON": 1000
+    }
+  },
+  "orms": {
+    "raw": {
+      "dedup": {
+        "on_conflict_do_nothing_returning": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 219,
+              "winners": 10,
+              "losers": 490,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 10,
+              "errors": {}
+            }
+          ]
+        }
+      },
+      "enqueue": {
+        "pass": true,
+        "rolledBack": {
+          "events": 0,
+          "jobs": 0
+        },
+        "committed": {
+          "events": 1,
+          "jobs": 1
+        }
+      },
+      "bench": {
+        "insertRowsPerSec": 10458,
+        "selectByPkPerSec": 16060,
+        "jsonFilterPerSec": 9050,
+        "runs": [
+          {
+            "insertRowsPerSec": 10458,
+            "selectByPkPerSec": 16060,
+            "jsonFilterPerSec": 9050
+          }
+        ]
+      },
+      "json": {
+        "api": "SQL brut : config @> $1::jsonb",
+        "rowsReturned": 10,
+        "expectedRows": 10,
+        "sql": "SELECT id, workflow_id, kind, config FROM nodes WHERE config @> $1::jsonb",
+        "indexUsed": true,
+        "plan": "Bitmap Heap Scan on nodes  (cost=12.81..16.82 rows=1 width=138)\n  Recheck Cond: (config @> '{\"trigger\": {\"repo\": \"org/repo-42\"}}'::jsonb)\n  ->  Bitmap Index Scan on nodes_cfg_gin  (cost=0.00..12.81 rows=1 width=0)\n        Index Cond: (config @> '{\"trigger\": {\"repo\": \"org/repo-42\"}}'::jsonb)"
+      }
+    },
+    "drizzle": {
+      "dedup": {
+        "onConflictDoNothing_returning": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 199,
+              "winners": 10,
+              "losers": 490,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 10,
+              "errors": {}
+            }
+          ]
+        }
+      },
+      "enqueue": {
+        "pass": true,
+        "rolledBack": {
+          "events": 0,
+          "jobs": 0
+        },
+        "committed": {
+          "events": 1,
+          "jobs": 1
+        }
+      },
+      "bench": {
+        "insertRowsPerSec": 14336,
+        "selectByPkPerSec": 8511,
+        "jsonFilterPerSec": 6034,
+        "runs": [
+          {
+            "insertRowsPerSec": 14336,
+            "selectByPkPerSec": 8511,
+            "jsonFilterPerSec": 6034
+          }
+        ]
+      },
+      "json": {
+        "api": "sql`${nodes.config} @> ${json}::jsonb` (pas d'opérateur JSON typé)",
+        "rowsReturned": 10,
+        "expectedRows": 10,
+        "sql": "select \"id\", \"workflow_id\", \"kind\", \"config\" from \"nodes\" where \"nodes\".\"config\" @> $1::jsonb",
+        "indexUsed": true,
+        "plan": "Bitmap Heap Scan on nodes  (cost=12.81..16.82 rows=1 width=138)\n  Recheck Cond: (config @> '{\"trigger\": {\"repo\": \"org/repo-42\"}}'::jsonb)\n  ->  Bitmap Index Scan on nodes_cfg_gin  (cost=0.00..12.81 rows=1 width=0)\n        Index Cond: (config @> '{\"trigger\": {\"repo\": \"org/repo-42\"}}'::jsonb)"
+      }
+    },
+    "prisma": {
+      "dedup": {
+        "upsert": {
+          "correct": false,
+          "canTellWinner": false,
+          "totalErrors": 461,
+          "runs": [
+            {
+              "ms": 210,
+              "winners": 0,
+              "losers": 0,
+              "unknownOutcome": 39,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 10,
+              "errors": {
+                "P2002 Invalid `prisma.hookEvent.upsert()` invocation: | Unique constraint failed on the constraint: `hook_events_dedup_key_key`": 461
+              }
+            }
+          ]
+        },
+        "upsert_nonEmptyUpdate": {
+          "correct": true,
+          "canTellWinner": false,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 1668,
+              "winners": 0,
+              "losers": 0,
+              "unknownOutcome": 500,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 10,
+              "errors": {}
+            }
+          ]
+        },
+        "create_catch_P2002": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 379,
+              "winners": 10,
+              "losers": 490,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 10,
+              "errors": {}
+            }
+          ]
+        },
+        "createManyAndReturn_skipDuplicates": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 180,
+              "winners": 10,
+              "losers": 490,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 10,
+              "errors": {}
+            }
+          ]
+        },
+        "queryRaw_on_conflict": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 105,
+              "winners": 10,
+              "losers": 490,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 10,
+              "errors": {}
+            }
+          ]
+        }
+      },
+      "enqueue": {
+        "pass": true,
+        "rolledBack": {
+          "events": 0,
+          "jobs": 0
+        },
+        "committed": {
+          "events": 1,
+          "jobs": 1
+        }
+      },
+      "bench": {
+        "error": "P2039 Invalid `prisma.node.createMany()` invocation: | Database error. Code: `57P01`. Message: `terminating connection due to administrator command`"
+      },
+      "json": {
+        "error": "P2039 Invalid `prisma.node.findMany()` invocation: | Database error. Code: `57P01`. Message: `terminating connection due to administrator command`"
+      }
+    }
+  }
+}

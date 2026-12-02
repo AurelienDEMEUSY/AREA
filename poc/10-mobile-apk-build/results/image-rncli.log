@@ -1,0 +1,40 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from rncli.Dockerfile
+#1 transferring dockerfile: 1.42kB done
+#1 DONE 0.6s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.1s
+
+#4 [1/4] FROM docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble@sha256:8d221db369c64062a041ae21724057fcd59ddfecb74acf0d15302521816412cb
+#4 resolve docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble@sha256:8d221db369c64062a041ae21724057fcd59ddfecb74acf0d15302521816412cb
+#4 resolve docker.io/library/eclipse-temurin:17.0.21.1_2-jdk-noble@sha256:8d221db369c64062a041ae21724057fcd59ddfecb74acf0d15302521816412cb 0.1s done
+#4 DONE 0.2s
+
+#5 [2/4] RUN apt-get update && apt-get install -y --no-install-recommends unzip xz-utils git && rm -rf /var/lib/apt/lists/*
+#5 CACHED
+
+#6 [3/4] RUN curl -fsSLo /tmp/clt.zip https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip  && echo "e025545c62a8e64c7559119566a569fb1dec5f60  /tmp/clt.zip" | sha1sum -c -  && mkdir -p /opt/android-sdk/cmdline-tools && unzip -q /tmp/clt.zip -d /opt/android-sdk/cmdline-tools  && mv /opt/android-sdk/cmdline-tools/cmdline-tools /opt/android-sdk/cmdline-tools/latest && rm /tmp/clt.zip  && yes | sdkmanager --licenses > /dev/null  && sdkmanager --install "platform-tools" "platforms;android-37.0" "build-tools;37.0.0" "build-tools;36.0.0" "ndk;27.1.12297006" "cmake;3.22.1" > /dev/null
+#6 CACHED
+
+#7 [4/4] RUN curl -fsSLo /tmp/node.tar.xz https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.xz  && echo "2fc22187ff0f84142061112bb34fa8e1f5161172f0735b8aa98ba45917fa2369  /tmp/node.tar.xz" | sha256sum -c -  && mkdir /opt/node && tar -xJf /tmp/node.tar.xz -C /opt/node --strip-components=1 && rm /tmp/node.tar.xz
+#7 CACHED
+
+#8 exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:c8da202edb9f4f8af7f638b2db73ea09cfb1bd9d2110a9c98dd7dd62a6f56f2f 0.0s done
+#8 exporting config sha256:18d62ff038ec8685f14170559caee48cad6ba00d4b68b2c1fc830ad5cfbe3825
+#8 exporting config sha256:18d62ff038ec8685f14170559caee48cad6ba00d4b68b2c1fc830ad5cfbe3825 0.1s done
+#8 exporting attestation manifest sha256:958e3fabd7b92320ce206a59ef0638d7d27a38f2ab8fa433e7b9d9647704a499
+#8 exporting attestation manifest sha256:958e3fabd7b92320ce206a59ef0638d7d27a38f2ab8fa433e7b9d9647704a499 1.0s done
+#8 exporting manifest list sha256:69720b359a6e473b8b36c3c5f85372165cbbb4450aa45132c847007d901b5a31
+#8 exporting manifest list sha256:69720b359a6e473b8b36c3c5f85372165cbbb4450aa45132c847007d901b5a31 0.4s done
+#8 naming to docker.io/library/poc-10-rncli:latest
+#8 naming to docker.io/library/poc-10-rncli:latest 0.0s done
+#8 unpacking to docker.io/library/poc-10-rncli:latest 0.1s done
+#8 DONE 1.8s

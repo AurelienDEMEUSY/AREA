@@ -1,7 +1,8 @@
 {
   "meta": {
-    "date": "2026-12-02T05:11:59.848Z",
+    "date": "2026-12-03T07:14:35.375Z",
     "node": "v24.22.3",
+    "powerAtStart": "performance / Full",
     "postgres": "18.7 (Debian 18.7-1.pgdg13+5)",
     "params": {
       "KEYS": 100,
@@ -12,12 +13,15 @@
       "N_SELECT": 10000,
       "N_JSON": 1000
     },
+    "powerAtEnd": "performance / Full",
+    "endDate": "2026-12-03T07:18:07.640Z",
     "versions": {
       "@mikro-orm/core": "7.2.13",
       "@mikro-orm/postgresql": "7.2.13",
       "@prisma/adapter-pg": "7.10.1",
       "@prisma/client": "7.10.1",
       "drizzle-orm": "0.45.4",
+      "drizzle-orm-rc": "npm:drizzle-orm@1.0.0-rc.6",
       "kysely": "0.29.9",
       "pg": "8.23.1",
       "pg-boss": "12.40.1",
@@ -28,6 +32,18 @@
       "@types/pg": "8.23.1",
       "drizzle-kit": "0.31.11",
       "prisma": "7.10.1",
+      "typescript": "7.0.2"
+    },
+    "versionsDrizzleKitRc": {
+      "drizzle-kit": "1.0.0-rc.6",
+      "drizzle-orm": "1.0.0-rc.6"
+    },
+    "versionsPrisma8": {
+      "@prisma/orm-postgres": "8.0.0-rc.25",
+      "pg": "8.23.1",
+      "temporal-polyfill": "1.0.9",
+      "@types/pg": "8.23.1",
+      "prisma": "8.0.0-rc.36",
       "typescript": "7.0.2"
     }
   },
@@ -40,7 +56,7 @@
           "totalErrors": 0,
           "runs": [
             {
-              "ms": 388,
+              "ms": 254,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -49,7 +65,7 @@
               "errors": {}
             },
             {
-              "ms": 335,
+              "ms": 212,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -58,7 +74,7 @@
               "errors": {}
             },
             {
-              "ms": 306,
+              "ms": 176,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -81,24 +97,24 @@
         }
       },
       "bench": {
-        "insertRowsPerSec": 37553,
-        "selectByPkPerSec": 25855,
-        "jsonFilterPerSec": 13032,
+        "insertRowsPerSec": 42700,
+        "selectByPkPerSec": 25220,
+        "jsonFilterPerSec": 11699,
         "runs": [
           {
-            "insertRowsPerSec": 37553,
-            "selectByPkPerSec": 21537,
-            "jsonFilterPerSec": 12103
+            "insertRowsPerSec": 41140,
+            "selectByPkPerSec": 21182,
+            "jsonFilterPerSec": 12301
           },
           {
-            "insertRowsPerSec": 34062,
-            "selectByPkPerSec": 25855,
-            "jsonFilterPerSec": 13032
+            "insertRowsPerSec": 43371,
+            "selectByPkPerSec": 26463,
+            "jsonFilterPerSec": 11699
           },
           {
-            "insertRowsPerSec": 43445,
-            "selectByPkPerSec": 26211,
-            "jsonFilterPerSec": 13318
+            "insertRowsPerSec": 42700,
+            "selectByPkPerSec": 25220,
+            "jsonFilterPerSec": 11581
           }
         ]
       },
@@ -119,7 +135,7 @@
           "totalErrors": 0,
           "runs": [
             {
-              "ms": 320,
+              "ms": 339,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -128,7 +144,7 @@
               "errors": {}
             },
             {
-              "ms": 298,
+              "ms": 311,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -137,7 +153,7 @@
               "errors": {}
             },
             {
-              "ms": 297,
+              "ms": 315,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -160,24 +176,103 @@
         }
       },
       "bench": {
-        "insertRowsPerSec": 31326,
-        "selectByPkPerSec": 15460,
-        "jsonFilterPerSec": 9584,
+        "insertRowsPerSec": 31694,
+        "selectByPkPerSec": 13769,
+        "jsonFilterPerSec": 10153,
         "runs": [
           {
-            "insertRowsPerSec": 31326,
-            "selectByPkPerSec": 13064,
-            "jsonFilterPerSec": 9828
+            "insertRowsPerSec": 30335,
+            "selectByPkPerSec": 11685,
+            "jsonFilterPerSec": 9242
           },
           {
-            "insertRowsPerSec": 31020,
-            "selectByPkPerSec": 15460,
-            "jsonFilterPerSec": 9584
+            "insertRowsPerSec": 32011,
+            "selectByPkPerSec": 13769,
+            "jsonFilterPerSec": 10192
           },
           {
-            "insertRowsPerSec": 31707,
-            "selectByPkPerSec": 16298,
-            "jsonFilterPerSec": 9416
+            "insertRowsPerSec": 31694,
+            "selectByPkPerSec": 16344,
+            "jsonFilterPerSec": 10153
+          }
+        ]
+      },
+      "json": {
+        "api": "sql`${nodes.config} @> ${json}::jsonb` (pas d'opérateur JSON typé)",
+        "rowsReturned": 10,
+        "expectedRows": 10,
+        "sql": "select \"id\", \"workflow_id\", \"kind\", \"config\" from \"nodes\" where \"nodes\".\"config\" @> $1::jsonb",
+        "indexUsed": true,
+        "plan": "Bitmap Heap Scan on nodes  (cost=12.81..16.82 rows=1 width=138)\n  Recheck Cond: (config @> '{\"trigger\": {\"repo\": \"org/repo-42\"}}'::jsonb)\n  ->  Bitmap Index Scan on nodes_cfg_gin  (cost=0.00..12.81 rows=1 width=0)\n        Index Cond: (config @> '{\"trigger\": {\"repo\": \"org/repo-42\"}}'::jsonb)"
+      }
+    },
+    "drizzle-rc": {
+      "dedup": {
+        "onConflictDoNothing_returning": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 247,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 220,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 215,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            }
+          ]
+        }
+      },
+      "enqueue": {
+        "pass": true,
+        "rolledBack": {
+          "events": 0,
+          "jobs": 0
+        },
+        "committed": {
+          "events": 1,
+          "jobs": 1
+        }
+      },
+      "bench": {
+        "insertRowsPerSec": 23238,
+        "selectByPkPerSec": 21485,
+        "jsonFilterPerSec": 9817,
+        "runs": [
+          {
+            "insertRowsPerSec": 39691,
+            "selectByPkPerSec": 16101,
+            "jsonFilterPerSec": 8863
+          },
+          {
+            "insertRowsPerSec": 22880,
+            "selectByPkPerSec": 21485,
+            "jsonFilterPerSec": 9817
+          },
+          {
+            "insertRowsPerSec": 23238,
+            "selectByPkPerSec": 22613,
+            "jsonFilterPerSec": 11931
           }
         ]
       },
@@ -195,21 +290,10 @@
         "upsert": {
           "correct": false,
           "canTellWinner": false,
-          "totalErrors": 14660,
+          "totalErrors": 14700,
           "runs": [
             {
-              "ms": 1121,
-              "winners": 0,
-              "losers": 0,
-              "unknownOutcome": 140,
-              "keysWithSeveralWinners": 0,
-              "rowsInTable": 100,
-              "errors": {
-                "P2002 Invalid `prisma.hookEvent.upsert()` invocation: | Unique constraint failed on the constraint: `hook_events_dedup_key_key`": 4860
-              }
-            },
-            {
-              "ms": 1052,
+              "ms": 1495,
               "winners": 0,
               "losers": 0,
               "unknownOutcome": 100,
@@ -220,7 +304,18 @@
               }
             },
             {
-              "ms": 1022,
+              "ms": 1188,
+              "winners": 0,
+              "losers": 0,
+              "unknownOutcome": 100,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {
+                "P2002 Invalid `prisma.hookEvent.upsert()` invocation: | Unique constraint failed on the constraint: `hook_events_dedup_key_key`": 4900
+              }
+            },
+            {
+              "ms": 1189,
               "winners": 0,
               "losers": 0,
               "unknownOutcome": 100,
@@ -238,7 +333,7 @@
           "totalErrors": 0,
           "runs": [
             {
-              "ms": 2875,
+              "ms": 10659,
               "winners": 0,
               "losers": 0,
               "unknownOutcome": 5000,
@@ -247,7 +342,7 @@
               "errors": {}
             },
             {
-              "ms": 2812,
+              "ms": 6486,
               "winners": 0,
               "losers": 0,
               "unknownOutcome": 5000,
@@ -256,7 +351,7 @@
               "errors": {}
             },
             {
-              "ms": 8077,
+              "ms": 14902,
               "winners": 0,
               "losers": 0,
               "unknownOutcome": 5000,
@@ -272,7 +367,7 @@
           "totalErrors": 0,
           "runs": [
             {
-              "ms": 3224,
+              "ms": 3058,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -281,7 +376,7 @@
               "errors": {}
             },
             {
-              "ms": 3068,
+              "ms": 3031,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -290,7 +385,7 @@
               "errors": {}
             },
             {
-              "ms": 3020,
+              "ms": 3058,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -306,7 +401,7 @@
           "totalErrors": 0,
           "runs": [
             {
-              "ms": 1193,
+              "ms": 724,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -315,7 +410,7 @@
               "errors": {}
             },
             {
-              "ms": 1825,
+              "ms": 608,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -324,7 +419,7 @@
               "errors": {}
             },
             {
-              "ms": 2704,
+              "ms": 1151,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -340,7 +435,7 @@
           "totalErrors": 0,
           "runs": [
             {
-              "ms": 2513,
+              "ms": 1078,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -349,7 +444,7 @@
               "errors": {}
             },
             {
-              "ms": 2525,
+              "ms": 1526,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -358,7 +453,7 @@
               "errors": {}
             },
             {
-              "ms": 2774,
+              "ms": 1447,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -381,24 +476,24 @@
         }
       },
       "bench": {
-        "insertRowsPerSec": 16093,
-        "selectByPkPerSec": 8505,
-        "jsonFilterPerSec": 317,
+        "insertRowsPerSec": 14952,
+        "selectByPkPerSec": 8053,
+        "jsonFilterPerSec": 318,
         "runs": [
           {
-            "insertRowsPerSec": 7553,
-            "selectByPkPerSec": 8505,
+            "insertRowsPerSec": 11188,
+            "selectByPkPerSec": 8012,
             "jsonFilterPerSec": 321
           },
           {
-            "insertRowsPerSec": 17085,
-            "selectByPkPerSec": 8738,
-            "jsonFilterPerSec": 317
+            "insertRowsPerSec": 14952,
+            "selectByPkPerSec": 8889,
+            "jsonFilterPerSec": 318
           },
           {
-            "insertRowsPerSec": 16093,
-            "selectByPkPerSec": 7719,
-            "jsonFilterPerSec": 315
+            "insertRowsPerSec": 15061,
+            "selectByPkPerSec": 8053,
+            "jsonFilterPerSec": 318
           }
         ]
       },
@@ -411,6 +506,187 @@
         "plan": "Seq Scan on nodes  (cost=0.00..363.00 rows=50 width=138)\n  Filter: ((config #> '{trigger,repo}'::text[]) = '\"org/repo-42\"'::jsonb)"
       }
     },
+    "prisma8": {
+      "dedup": {
+        "upsert_emptyUpdate": {
+          "correct": true,
+          "canTellWinner": false,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 7735,
+              "winners": 0,
+              "losers": 0,
+              "unknownOutcome": 5000,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 12263,
+              "winners": 0,
+              "losers": 0,
+              "unknownOutcome": 5000,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 10239,
+              "winners": 0,
+              "losers": 0,
+              "unknownOutcome": 5000,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            }
+          ]
+        },
+        "create_catch_23505": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 1094,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 1218,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 1162,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            }
+          ]
+        },
+        "createAll_onConflictSkip": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 4309,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 2886,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 2973,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            }
+          ]
+        },
+        "rawSql_on_conflict": {
+          "correct": true,
+          "canTellWinner": true,
+          "totalErrors": 0,
+          "runs": [
+            {
+              "ms": 1677,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 394,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            },
+            {
+              "ms": 373,
+              "winners": 100,
+              "losers": 4900,
+              "unknownOutcome": 0,
+              "keysWithSeveralWinners": 0,
+              "rowsInTable": 100,
+              "errors": {}
+            }
+          ]
+        }
+      },
+      "enqueue": {
+        "pass": true,
+        "rolledBack": {
+          "events": 0,
+          "jobs": 0
+        },
+        "committed": {
+          "events": 1,
+          "jobs": 1
+        }
+      },
+      "bench": {
+        "insertRowsPerSec": 21809,
+        "selectByPkPerSec": 8432,
+        "jsonFilterPerSec": 6202,
+        "runs": [
+          {
+            "insertRowsPerSec": 29327,
+            "selectByPkPerSec": 7349,
+            "jsonFilterPerSec": 6390
+          },
+          {
+            "insertRowsPerSec": 21809,
+            "selectByPkPerSec": 8432,
+            "jsonFilterPerSec": 6158
+          },
+          {
+            "insertRowsPerSec": 20324,
+            "selectByPkPerSec": 8590,
+            "jsonFilterPerSec": 6202
+          }
+        ]
+      },
+      "json": {
+        "api": "db.raw.sql`… WHERE config @> ${json}::jsonb`.returnsRow({…}) (pas d'opérateur JSON dans l'ORM)",
+        "rowsReturned": 10,
+        "expectedRows": 10,
+        "sql": "SELECT id, workflow_id, kind, config FROM nodes WHERE config @> $1::jsonb",
+        "indexUsed": true,
+        "plan": "Bitmap Heap Scan on nodes  (cost=12.81..16.82 rows=1 width=138)\n  Recheck Cond: (config @> '{\"trigger\": {\"repo\": \"org/repo-42\"}}'::jsonb)\n  ->  Bitmap Index Scan on nodes_cfg_gin  (cost=0.00..12.81 rows=1 width=0)\n        Index Cond: (config @> '{\"trigger\": {\"repo\": \"org/repo-42\"}}'::jsonb)"
+      }
+    },
     "typeorm": {
       "dedup": {
         "insert_catch_23505": {
@@ -419,7 +695,7 @@
           "totalErrors": 0,
           "runs": [
             {
-              "ms": 333,
+              "ms": 485,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -428,7 +704,7 @@
               "errors": {}
             },
             {
-              "ms": 287,
+              "ms": 462,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -437,7 +713,7 @@
               "errors": {}
             },
             {
-              "ms": 290,
+              "ms": 472,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -453,7 +729,7 @@
           "totalErrors": 0,
           "runs": [
             {
-              "ms": 7391,
+              "ms": 14188,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -462,7 +738,7 @@
               "errors": {}
             },
             {
-              "ms": 9506,
+              "ms": 11812,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -471,7 +747,7 @@
               "errors": {}
             },
             {
-              "ms": 14145,
+              "ms": 10584,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -487,7 +763,7 @@
           "totalErrors": 0,
           "runs": [
             {
-              "ms": 792,
+              "ms": 1347,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -496,7 +772,7 @@
               "errors": {}
             },
             {
-              "ms": 787,
+              "ms": 296,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -505,7 +781,7 @@
               "errors": {}
             },
             {
-              "ms": 779,
+              "ms": 274,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -528,24 +804,24 @@
         }
       },
       "bench": {
-        "insertRowsPerSec": 11313,
-        "selectByPkPerSec": 11932,
-        "jsonFilterPerSec": 6917,
+        "insertRowsPerSec": 23711,
+        "selectByPkPerSec": 12171,
+        "jsonFilterPerSec": 9088,
         "runs": [
           {
-            "insertRowsPerSec": 17720,
-            "selectByPkPerSec": 10333,
-            "jsonFilterPerSec": 6280
+            "insertRowsPerSec": 27455,
+            "selectByPkPerSec": 10559,
+            "jsonFilterPerSec": 9088
           },
           {
-            "insertRowsPerSec": 11313,
-            "selectByPkPerSec": 11932,
-            "jsonFilterPerSec": 8110
+            "insertRowsPerSec": 22256,
+            "selectByPkPerSec": 14378,
+            "jsonFilterPerSec": 9315
           },
           {
-            "insertRowsPerSec": 8736,
-            "selectByPkPerSec": 15001,
-            "jsonFilterPerSec": 6917
+            "insertRowsPerSec": 23711,
+            "selectByPkPerSec": 12171,
+            "jsonFilterPerSec": 7098
           }
         ]
       },
@@ -566,7 +842,7 @@
           "totalErrors": 0,
           "runs": [
             {
-              "ms": 2108,
+              "ms": 775,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -575,7 +851,7 @@
               "errors": {}
             },
             {
-              "ms": 2232,
+              "ms": 667,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -584,7 +860,7 @@
               "errors": {}
             },
             {
-              "ms": 320,
+              "ms": 669,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -607,24 +883,24 @@
         }
       },
       "bench": {
-        "insertRowsPerSec": 34979,
-        "selectByPkPerSec": 20488,
-        "jsonFilterPerSec": 10353,
+        "insertRowsPerSec": 25657,
+        "selectByPkPerSec": 19983,
+        "jsonFilterPerSec": 9460,
         "runs": [
           {
-            "insertRowsPerSec": 34979,
-            "selectByPkPerSec": 19482,
-            "jsonFilterPerSec": 10797
+            "insertRowsPerSec": 25657,
+            "selectByPkPerSec": 19983,
+            "jsonFilterPerSec": 9404
           },
           {
-            "insertRowsPerSec": 27558,
-            "selectByPkPerSec": 20488,
-            "jsonFilterPerSec": 10353
+            "insertRowsPerSec": 24935,
+            "selectByPkPerSec": 19419,
+            "jsonFilterPerSec": 9460
           },
           {
-            "insertRowsPerSec": 35665,
-            "selectByPkPerSec": 27035,
-            "jsonFilterPerSec": 10162
+            "insertRowsPerSec": 26020,
+            "selectByPkPerSec": 21700,
+            "jsonFilterPerSec": 10030
           }
         ]
       },
@@ -645,7 +921,7 @@
           "totalErrors": 0,
           "runs": [
             {
-              "ms": 866,
+              "ms": 1005,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -654,7 +930,7 @@
               "errors": {}
             },
             {
-              "ms": 814,
+              "ms": 1351,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -663,7 +939,7 @@
               "errors": {}
             },
             {
-              "ms": 761,
+              "ms": 810,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -679,7 +955,7 @@
           "totalErrors": 0,
           "runs": [
             {
-              "ms": 744,
+              "ms": 626,
               "winners": 0,
               "losers": 0,
               "unknownOutcome": 5000,
@@ -688,7 +964,7 @@
               "errors": {}
             },
             {
-              "ms": 554,
+              "ms": 577,
               "winners": 0,
               "losers": 0,
               "unknownOutcome": 5000,
@@ -697,7 +973,7 @@
               "errors": {}
             },
             {
-              "ms": 601,
+              "ms": 481,
               "winners": 0,
               "losers": 0,
               "unknownOutcome": 5000,
@@ -713,7 +989,7 @@
           "totalErrors": 0,
           "runs": [
             {
-              "ms": 347,
+              "ms": 234,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -722,7 +998,7 @@
               "errors": {}
             },
             {
-              "ms": 442,
+              "ms": 264,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -731,7 +1007,7 @@
               "errors": {}
             },
             {
-              "ms": 529,
+              "ms": 243,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -754,24 +1030,24 @@
         }
       },
       "bench": {
-        "insertRowsPerSec": 22912,
-        "selectByPkPerSec": 7570,
-        "jsonFilterPerSec": 4311,
+        "insertRowsPerSec": 23380,
+        "selectByPkPerSec": 8269,
+        "jsonFilterPerSec": 4187,
         "runs": [
           {
-            "insertRowsPerSec": 22912,
-            "selectByPkPerSec": 6740,
-            "jsonFilterPerSec": 3576
+            "insertRowsPerSec": 23380,
+            "selectByPkPerSec": 7000,
+            "jsonFilterPerSec": 3904
           },
           {
-            "insertRowsPerSec": 19717,
-            "selectByPkPerSec": 7570,
-            "jsonFilterPerSec": 4478
+            "insertRowsPerSec": 21793,
+            "selectByPkPerSec": 8269,
+            "jsonFilterPerSec": 4187
           },
           {
-            "insertRowsPerSec": 23866,
-            "selectByPkPerSec": 8369,
-            "jsonFilterPerSec": 4311
+            "insertRowsPerSec": 24431,
+            "selectByPkPerSec": 8427,
+            "jsonFilterPerSec": 4267
           }
         ]
       },
@@ -792,7 +1068,7 @@
           "totalErrors": 0,
           "runs": [
             {
-              "ms": 2755,
+              "ms": 3447,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -801,7 +1077,7 @@
               "errors": {}
             },
             {
-              "ms": 1731,
+              "ms": 1877,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -810,7 +1086,7 @@
               "errors": {}
             },
             {
-              "ms": 1616,
+              "ms": 1822,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -826,7 +1102,7 @@
           "totalErrors": 0,
           "runs": [
             {
-              "ms": 440,
+              "ms": 478,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -835,7 +1111,7 @@
               "errors": {}
             },
             {
-              "ms": 441,
+              "ms": 460,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -844,7 +1120,7 @@
               "errors": {}
             },
             {
-              "ms": 440,
+              "ms": 470,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -860,7 +1136,7 @@
           "totalErrors": 0,
           "runs": [
             {
-              "ms": 285,
+              "ms": 286,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -869,7 +1145,7 @@
               "errors": {}
             },
             {
-              "ms": 466,
+              "ms": 260,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -878,7 +1154,7 @@
               "errors": {}
             },
             {
-              "ms": 790,
+              "ms": 287,
               "winners": 100,
               "losers": 4900,
               "unknownOutcome": 0,
@@ -901,24 +1177,24 @@
         }
       },
       "bench": {
-        "insertRowsPerSec": 20538,
-        "selectByPkPerSec": 9146,
-        "jsonFilterPerSec": 741,
+        "insertRowsPerSec": 22706,
+        "selectByPkPerSec": 12929,
+        "jsonFilterPerSec": 784,
         "runs": [
           {
-            "insertRowsPerSec": 19654,
-            "selectByPkPerSec": 9012,
-            "jsonFilterPerSec": 736
+            "insertRowsPerSec": 23352,
+            "selectByPkPerSec": 11130,
+            "jsonFilterPerSec": 748
           },
           {
-            "insertRowsPerSec": 21048,
-            "selectByPkPerSec": 9146,
-            "jsonFilterPerSec": 778
+            "insertRowsPerSec": 22187,
+            "selectByPkPerSec": 12929,
+            "jsonFilterPerSec": 784
           },
           {
-            "insertRowsPerSec": 20538,
-            "selectByPkPerSec": 13738,
-            "jsonFilterPerSec": 741
+            "insertRowsPerSec": 22706,
+            "selectByPkPerSec": 14069,
+            "jsonFilterPerSec": 788
           }
         ]
       },
@@ -945,6 +1221,20 @@
       "needsDb": false,
       "generatesSql": true,
       "file": "results/migrations/prisma.sql",
+      "statements": 2
+    },
+    "drizzle-rc": {
+      "tool": "drizzle-kit 1.0 RC generate",
+      "needsDb": false,
+      "generatesSql": true,
+      "file": "results/migrations/drizzle-rc.sql",
+      "statements": 2
+    },
+    "prisma8": {
+      "tool": "prisma contract emit + migration plan (migration.ts ; SQL via migration show)",
+      "needsDb": false,
+      "generatesSql": true,
+      "file": "results/migrations/prisma8.sql",
       "statements": 2
     },
     "typeorm": {
@@ -990,7 +1280,7 @@
         "runs": 5,
         "importMsMedian": 1,
         "initAndFirstQueryMsMedian": 10,
-        "processStartToFirstQueryMsMedian": 90
+        "processStartToFirstQueryMsMedian": 88
       },
       "codegen": "non"
     },
@@ -1009,9 +1299,30 @@
       },
       "coldStart": {
         "runs": 5,
-        "importMsMedian": 206,
+        "importMsMedian": 208,
         "initAndFirstQueryMsMedian": 12,
-        "processStartToFirstQueryMsMedian": 295
+        "processStartToFirstQueryMsMedian": 297
+      },
+      "codegen": "non"
+    },
+    "drizzle-rc": {
+      "runtimePackages": [
+        "drizzle-orm@1.0.0-rc.6",
+        "pg@8.23.1"
+      ],
+      "runtime": {
+        "mb": 5.5,
+        "packages": 15
+      },
+      "withTooling": {
+        "mb": 13,
+        "packages": 16
+      },
+      "coldStart": {
+        "runs": 5,
+        "importMsMedian": 44,
+        "initAndFirstQueryMsMedian": 11,
+        "processStartToFirstQueryMsMedian": 136
       },
       "codegen": "non"
     },
@@ -1032,12 +1343,36 @@
       "coldStart": {
         "runs": 5,
         "importMsMedian": 17,
-        "initAndFirstQueryMsMedian": 58,
-        "processStartToFirstQueryMsMedian": 155
+        "initAndFirstQueryMsMedian": 56,
+        "processStartToFirstQueryMsMedian": 153
       },
       "codegen": "oui (prisma generate)",
-      "codegenMsMedian": 584,
+      "codegenMsMedian": 583,
       "generatedClientKB": 136
+    },
+    "prisma8": {
+      "runtimePackages": [
+        "@prisma/orm-postgres@8.0.0-rc.25",
+        "pg@8.23.1",
+        "temporal-polyfill@1.0.9"
+      ],
+      "runtime": {
+        "mb": 58,
+        "packages": 90
+      },
+      "withTooling": {
+        "mb": 186.3,
+        "packages": 206
+      },
+      "coldStart": {
+        "runs": 5,
+        "importMsMedian": 314,
+        "initAndFirstQueryMsMedian": 21,
+        "processStartToFirstQueryMsMedian": 415
+      },
+      "codegen": "oui (prisma contract emit)",
+      "codegenMsMedian": 691,
+      "generatedClientKB": 29
     },
     "typeorm": {
       "runtimePackages": [
@@ -1050,9 +1385,9 @@
       },
       "coldStart": {
         "runs": 5,
-        "importMsMedian": 56,
-        "initAndFirstQueryMsMedian": 20,
-        "processStartToFirstQueryMsMedian": 155
+        "importMsMedian": 54,
+        "initAndFirstQueryMsMedian": 19,
+        "processStartToFirstQueryMsMedian": 152
       },
       "codegen": "non"
     },
@@ -1067,9 +1402,9 @@
       },
       "coldStart": {
         "runs": 5,
-        "importMsMedian": 45,
+        "importMsMedian": 44,
         "initAndFirstQueryMsMedian": 13,
-        "processStartToFirstQueryMsMedian": 135
+        "processStartToFirstQueryMsMedian": 136
       },
       "codegen": "non"
     },
@@ -1084,9 +1419,9 @@
       },
       "coldStart": {
         "runs": 5,
-        "importMsMedian": 92,
+        "importMsMedian": 91,
         "initAndFirstQueryMsMedian": 34,
-        "processStartToFirstQueryMsMedian": 205
+        "processStartToFirstQueryMsMedian": 206
       },
       "codegen": "non"
     },
@@ -1103,8 +1438,8 @@
       "coldStart": {
         "runs": 5,
         "importMsMedian": 50,
-        "initAndFirstQueryMsMedian": 35,
-        "processStartToFirstQueryMsMedian": 166
+        "initAndFirstQueryMsMedian": 38,
+        "processStartToFirstQueryMsMedian": 165
       },
       "codegen": "non"
     }

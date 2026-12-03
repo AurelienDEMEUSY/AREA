@@ -6,13 +6,14 @@ const rd = (f: string) => (existsSync(R + f) ? JSON.parse(readFileSync(R + f, 'u
 const main = rd('main.json'), mig = rd('migrations.json'), fp = rd('footprint.json');
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const tsc = existsSync(R + 'tsc.txt') ? readFileSync(R + 'tsc.txt', 'utf8') : 'non exécuté';
-const all = { meta: { ...main.meta, versions: { ...pkg.dependencies, ...pkg.devDependencies } }, orms: main.orms, migrations: mig, footprint: fp, tsc };
+const sub = (d: string) => { const p = JSON.parse(readFileSync(new URL(`../${d}/package.json`, import.meta.url), 'utf8')); return { ...p.dependencies, ...p.devDependencies }; };
+const all = { meta: { ...main.meta, versions: { ...pkg.dependencies, ...pkg.devDependencies }, versionsDrizzleKitRc: sub('drizzle-rc'), versionsPrisma8: sub('prisma8') }, orms: main.orms, migrations: mig, footprint: fp, tsc };
 writeFileSync(R + 'results.json', JSON.stringify(all, null, 2));
 
 const yn = (b: unknown) => (b === true ? 'oui' : b === false ? 'non' : '—');
 const ORMS = [...new Set([...Object.keys(main.orms ?? {}), ...Object.keys(mig), ...Object.keys(fp)])];
 main.orms ??= {}; for (const o of ORMS) main.orms[o] ??= { fatal: 'non mesuré, interrompu' };
-const L: string[] = ['# Résultats PoC 04 — ORM TypeScript sur PostgreSQL', '', `Généré le ${main.meta?.date} — Node ${main.meta?.node}, PostgreSQL ${main.meta?.postgres}. Paramètres : ${JSON.stringify(main.meta?.params)}.`, ''];
+const L: string[] = ['# Résultats PoC 04 — ORM TypeScript sur PostgreSQL', '', `Généré le ${main.meta?.date} — Node ${main.meta?.node}, PostgreSQL ${main.meta?.postgres}. Paramètres : ${JSON.stringify(main.meta?.params)}. Énergie (profil / batterie) au début : ${main.meta?.powerAtStart ?? '—'}, à la fin : ${main.meta?.powerAtEnd ?? '—'}.`, ''];
 
 L.push('## (a) Insert de dédoublonnage (50 appels parallèles × 100 clés, 3 runs)', '', '| ORM | Variante | Correct | Sait qui a gagné | Gagnants par run | Erreurs (total) | Exemple d\'erreur |', '|---|---|---|---|---|---|---|');
 for (const o of ORMS) {
@@ -25,7 +26,7 @@ for (const o of ORMS) {
 }
 
 L.push('', '## (b) Transaction ORM + `pg-boss.send()` puis rollback forcé', '', '| ORM | Adaptateur pg-boss | Rollback : événement / job | Commit : événement / job | Correct |', '|---|---|---|---|---|');
-const adapter: Record<string, string> = { raw: 'executeSql sur le PoolClient', drizzle: 'fromDrizzle(tx, sql)', prisma: 'fromPrisma(tx)', kysely: 'fromKysely(trx)', typeorm: 'maison : queryRunner.query', mikroorm: 'fromKysely(em.getTransactionContext())', sequelize: 'maison : sequelize.query(bind, transaction)' };
+const adapter: Record<string, string> = { raw: 'executeSql sur le PoolClient', drizzle: 'fromDrizzle(tx, sql)', 'drizzle-rc': 'fromDrizzle(tx, sql) (sql de drizzle-orm 1.0 RC)', prisma: 'fromPrisma(tx)', prisma8: 'maison : tx.raw.sql + returnsRow (fromPrisma(tx) impossible : pas de $queryRawUnsafe)', kysely: 'fromKysely(trx)', typeorm: 'maison : queryRunner.query', mikroorm: 'fromKysely(em.getTransactionContext())', sequelize: 'maison : sequelize.query(bind, transaction)' };
 for (const o of ORMS) {
   const e = main.orms[o].enqueue ?? {};
   L.push(`| ${o} | ${adapter[o] ?? '?'} | ${e.rolledBack ? `${e.rolledBack.events} / ${e.rolledBack.jobs}` : '—'} | ${e.committed ? `${e.committed.events} / ${e.committed.jobs}` : '—'} | ${yn(e.pass)}${e.failError || e.okError || e.error ? ` (${(e.failError ?? e.okError ?? e.error).slice(0, 90)})` : ''} |`);

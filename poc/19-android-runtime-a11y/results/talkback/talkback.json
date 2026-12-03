@@ -1,0 +1,2117 @@
+{
+ "date": "2026-12-03T07:28:06",
+ "apps": {
+  "expo": {
+   "pkg": "com.area.poc.expo",
+   "activity": "com.area.poc.expo.MainActivity",
+   "install": true
+  },
+  "rncli": {
+   "pkg": "com.area.poc.rncli",
+   "activity": "com.area.poc.rncli.MainActivity",
+   "install": true
+  },
+  "flutter": {
+   "pkg": "com.area.poc.area_poc_flutter",
+   "activity": "com.area.poc.area_poc_flutter.MainActivity",
+   "install": true
+  },
+  "kotlin": {
+   "pkg": "com.area.poc.kotlin",
+   "activity": "com.area.poc.kotlin.MainActivity",
+   "install": true
+  },
+  "capacitor": {
+   "pkg": "com.area.poc.capacitor",
+   "activity": "com.area.poc.capacitor.MainActivity",
+   "install": true
+  }
+ },
+ "runs": {
+  "expo/en-US": {
+   "launch_said": [
+    "AREA PoC Expo",
+    "WORKFLOWS",
+    "Button",
+    "Double-tap to activate"
+   ],
+   "main": [
+    {
+     "action": "Alt+Right",
+     "said": [
+      "SETTINGS",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "GitHub → Discord"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "OFF",
+      "Enable workflow GitHub → Discord",
+      "Switch",
+      "Press Alt + ENTER to toggle"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Gmail → Slack"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "OFF",
+      "Enable workflow Gmail → Slack",
+      "Switch",
+      "Press Alt + ENTER to toggle"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Timer → Webhook"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "OFF",
+      "Enable workflow Timer → Webhook",
+      "Switch",
+      "Press Alt + ENTER to toggle"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "WORKFLOWS",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "SETTINGS",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    }
+   ],
+   "toggle": {
+    "checked_before": [
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ]
+    ],
+    "focus1_said": [
+     "OFF",
+     "Enable workflow GitHub → Discord",
+     "Switch",
+     "Press Alt + ENTER to toggle"
+    ],
+    "click1_said": [
+     "ON"
+    ],
+    "checked_after_click1": [
+     [
+      "Switch",
+      "true",
+      "true"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ]
+    ],
+    "focus2_said": [
+     "ON",
+     "Enable workflow GitHub → Discord",
+     "Switch",
+     "Press Alt + ENTER to toggle"
+    ],
+    "click2_said": [
+     "OFF"
+    ],
+    "checked_after_click2": [
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ]
+    ]
+   },
+   "open_settings": {
+    "focused_said": [
+     "SETTINGS",
+     "Button",
+     "Press Alt + ENTER to activate"
+    ],
+    "click_said": []
+   },
+   "settings_screen_ok": true,
+   "settings": [
+    {
+     "action": "Alt+Right",
+     "said": [
+      "SETTINGS",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Server URL"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "http://10.0.2.2:8080. Edit box for Server URL",
+      "Press Alt + ENTER to edit text. Press Alt + Shift + ENTER to long press"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Save the server address",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "WORKFLOWS",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "SETTINGS",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    }
+   ]
+  },
+  "rncli/en-US": {
+   "launch_said": [
+    "Home",
+    "AreaPocRn",
+    "WORKFLOWS",
+    "Button",
+    "Press Alt + ENTER to activate"
+   ],
+   "main": [
+    {
+     "action": "Alt+Right",
+     "said": [
+      "SETTINGS",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "GitHub → Discord"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "OFF",
+      "Enable workflow GitHub → Discord",
+      "Switch",
+      "Press Alt + ENTER to toggle"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Gmail → Slack"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "OFF",
+      "Enable workflow Gmail → Slack",
+      "Switch",
+      "Press Alt + ENTER to toggle"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Timer → Webhook"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "OFF",
+      "Enable workflow Timer → Webhook",
+      "Switch",
+      "Press Alt + ENTER to toggle"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "WORKFLOWS",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "SETTINGS",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    }
+   ],
+   "toggle": {
+    "checked_before": [
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ]
+    ],
+    "focus1_said": [
+     "OFF",
+     "Enable workflow GitHub → Discord",
+     "Switch",
+     "Press Alt + ENTER to toggle"
+    ],
+    "click1_said": [
+     "ON"
+    ],
+    "checked_after_click1": [
+     [
+      "Switch",
+      "true",
+      "true"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ]
+    ],
+    "focus2_said": [
+     "ON",
+     "Enable workflow GitHub → Discord",
+     "Switch",
+     "Press Alt + ENTER to toggle"
+    ],
+    "click2_said": [
+     "OFF"
+    ],
+    "checked_after_click2": [
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ]
+    ]
+   },
+   "open_settings": {
+    "focused_said": [
+     "SETTINGS",
+     "Button",
+     "Press Alt + ENTER to activate"
+    ],
+    "click_said": []
+   },
+   "settings_screen_ok": true,
+   "settings": [
+    {
+     "action": "Alt+Right",
+     "said": [
+      "SETTINGS",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Server URL"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "http://10.0.2.2:8080. Edit box for Server URL",
+      "Press Alt + ENTER to edit text. Press Alt + Shift + ENTER to long press"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Save the server address",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "WORKFLOWS",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "SETTINGS",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    }
+   ]
+  },
+  "flutter/en-US": {
+   "launch_said": [
+    "Home",
+    "area_poc_flutter",
+    "Workflows",
+    "Button",
+    "Press Alt + ENTER to activate"
+   ],
+   "main": [
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Settings",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Enable workflow GitHub → Discord"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "off. ",
+      "GitHub → Discord",
+      "Switch",
+      "Press Alt + ENTER to toggle"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Enable workflow Gmail → Slack"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "off. ",
+      "Gmail → Slack",
+      "Switch",
+      "Press Alt + ENTER to toggle"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Enable workflow Timer → Webhook"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "off. ",
+      "Timer → Webhook",
+      "Switch",
+      "Press Alt + ENTER to toggle"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Workflows",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Settings",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    }
+   ],
+   "toggle": {
+    "checked_before": [
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ]
+    ],
+    "focus1_said": [
+     "off. ",
+     "GitHub → Discord",
+     "Switch",
+     "Press Alt + ENTER to toggle"
+    ],
+    "click1_said": [
+     "on"
+    ],
+    "checked_after_click1": [
+     [
+      "Switch",
+      "true",
+      "true"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ]
+    ],
+    "focus2_said": [
+     "on. ",
+     "GitHub → Discord",
+     "Switch",
+     "Press Alt + ENTER to toggle"
+    ],
+    "click2_said": [
+     "off"
+    ],
+    "checked_after_click2": [
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ]
+    ]
+   },
+   "open_settings": {
+    "focused_said": [
+     "Settings",
+     "Button",
+     "Press Alt + ENTER to activate"
+    ],
+    "click_said": []
+   },
+   "settings_screen_ok": true,
+   "settings": [
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Settings",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "http://10.0.2.2:8080",
+      "Edit box. ",
+      "Server URL",
+      "Press Alt + ENTER to edit text"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Save the server address",
+      "Button"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Workflows",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Settings",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    }
+   ]
+  },
+  "kotlin/en-US": {
+   "launch_said": [
+    "Home",
+    "AREA PoC Kotlin",
+    "Workflows",
+    "Button",
+    "Press Alt + ENTER to activate"
+   ],
+   "main": [
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Settings",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "GitHub → Discord"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Off",
+      "Enable workflow GitHub → Discord",
+      "Switch",
+      "Press Alt + ENTER to toggle"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Gmail → Slack"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Off",
+      "Enable workflow Gmail → Slack",
+      "Switch",
+      "Press Alt + ENTER to toggle"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Timer → Webhook"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Off",
+      "Enable workflow Timer → Webhook",
+      "Switch",
+      "Press Alt + ENTER to toggle"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Workflows",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Settings",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    }
+   ],
+   "toggle": {
+    "checked_before": [
+     [
+      "View",
+      "true",
+      "false"
+     ],
+     [
+      "View",
+      "true",
+      "false"
+     ],
+     [
+      "View",
+      "true",
+      "false"
+     ]
+    ],
+    "focus1_said": [
+     "Off",
+     "Enable workflow GitHub → Discord",
+     "Switch",
+     "Press Alt + ENTER to toggle"
+    ],
+    "click1_said": [],
+    "checked_after_click1": [
+     [
+      "View",
+      "true",
+      "true"
+     ],
+     [
+      "View",
+      "true",
+      "false"
+     ],
+     [
+      "View",
+      "true",
+      "false"
+     ]
+    ],
+    "focus2_said": [
+     "On",
+     "Enable workflow GitHub → Discord",
+     "Switch",
+     "Press Alt + ENTER to toggle"
+    ],
+    "click2_said": [],
+    "checked_after_click2": [
+     [
+      "View",
+      "true",
+      "false"
+     ],
+     [
+      "View",
+      "true",
+      "false"
+     ],
+     [
+      "View",
+      "true",
+      "false"
+     ]
+    ]
+   },
+   "open_settings": {
+    "focused_said": [
+     "Settings",
+     "Button",
+     "Press Alt + ENTER to activate"
+    ],
+    "click_said": []
+   },
+   "settings_screen_ok": true,
+   "settings": [
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Settings",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "http://10.0.2.2:8080",
+      "Edit box. ",
+      "Server URL",
+      "Press Alt + ENTER to edit text. Press Alt + Shift + ENTER to long press"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Save the server address",
+      "Save",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Workflows",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Settings",
+      "Button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    }
+   ]
+  },
+  "capacitor/en-US": {
+   "launch_said": [
+    "Home",
+    "AREA PoC Capacitor"
+   ],
+   "main": [
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Workflows",
+      "button",
+      "Window AREA PoC Capacitor",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Settings",
+      "button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "GitHub → Discord",
+      "1 of 3. 3 items"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Off",
+      "Enable workflow GitHub → Discord",
+      "switch",
+      "Press Alt + ENTER to toggle"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Gmail → Slack",
+      "2 of 3"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Off",
+      "Enable workflow Gmail → Slack",
+      "switch",
+      "Press Alt + ENTER to toggle"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Timer → Webhook",
+      "3 of 3"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Off",
+      "Enable workflow Timer → Webhook",
+      "switch",
+      "Press Alt + ENTER to toggle"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "No next Default"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "No next Default",
+      "AREA PoC Capacitor",
+      "Webview"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Workflows",
+      "button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Settings",
+      "button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    }
+   ],
+   "toggle": {
+    "checked_before": [
+     [
+      "ToggleButton",
+      "true",
+      "false"
+     ],
+     [
+      "ToggleButton",
+      "true",
+      "false"
+     ],
+     [
+      "ToggleButton",
+      "true",
+      "false"
+     ]
+    ],
+    "focus1_said": [
+     "Off",
+     "Enable workflow GitHub → Discord",
+     "switch",
+     "Press Alt + ENTER to toggle"
+    ],
+    "click1_said": [
+     "On",
+     "On",
+     "Enable workflow GitHub → Discord",
+     "switch",
+     "1 of 3",
+     "Press Alt + ENTER to toggle"
+    ],
+    "checked_after_click1": [
+     [
+      "ToggleButton",
+      "true",
+      "true"
+     ],
+     [
+      "ToggleButton",
+      "true",
+      "false"
+     ],
+     [
+      "ToggleButton",
+      "true",
+      "false"
+     ]
+    ],
+    "focus2_said": [
+     "On",
+     "Enable workflow GitHub → Discord",
+     "switch",
+     "Press Alt + ENTER to toggle"
+    ],
+    "click2_said": [
+     "Off",
+     "Off",
+     "Enable workflow GitHub → Discord",
+     "switch",
+     "1 of 3",
+     "Press Alt + ENTER to toggle"
+    ],
+    "checked_after_click2": [
+     [
+      "ToggleButton",
+      "true",
+      "false"
+     ],
+     [
+      "ToggleButton",
+      "true",
+      "false"
+     ],
+     [
+      "ToggleButton",
+      "true",
+      "false"
+     ]
+    ]
+   },
+   "open_settings": {
+    "focused_said": [
+     "Settings",
+     "button",
+     "Press Alt + ENTER to activate"
+    ],
+    "click_said": [
+     "Settings",
+     "button",
+     "Press Alt + ENTER to activate"
+    ]
+   },
+   "settings_screen_ok": true,
+   "settings": [
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Server URL",
+      "Window AREA PoC Capacitor"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "http://10.0.2.2:8080",
+      "Edit box. Server URL",
+      "Press Alt + ENTER to edit text"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Save the server address",
+      "button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "No next Default"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "No next Default",
+      "AREA PoC Capacitor",
+      "Webview"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Workflows",
+      "button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Settings",
+      "button",
+      "Press Alt + ENTER to activate"
+     ],
+     "not_ready": false
+    }
+   ]
+  },
+  "expo/fr-FR": {
+   "launch_said": [
+    "AREA PoC Expo",
+    "WORKFLOWS",
+    "Bouton",
+    "Appuyer deux fois pour activer"
+   ],
+   "main": [
+    {
+     "action": "Alt+Right",
+     "said": [
+      "RÉGLAGES",
+      "Bouton",
+      "Appuyer sur Alt + ENTER pour activer."
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "GitHub → Discord"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "NON",
+      "Activer le workflow GitHub → Discord",
+      "Bouton",
+      "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Gmail → Slack"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "NON",
+      "Activer le workflow Gmail → Slack",
+      "Bouton",
+      "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Timer → Webhook"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "NON",
+      "Activer le workflow Timer → Webhook",
+      "Bouton",
+      "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "WORKFLOWS",
+      "Bouton",
+      "Appuyer sur Alt + ENTER pour activer."
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "RÉGLAGES",
+      "Bouton",
+      "Appuyer sur Alt + ENTER pour activer."
+     ],
+     "not_ready": false
+    }
+   ],
+   "toggle": {
+    "checked_before": [
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ]
+    ],
+    "focus1_said": [
+     "NON",
+     "Activer le workflow GitHub → Discord",
+     "Bouton",
+     "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+    ],
+    "click1_said": [
+     "OUI"
+    ],
+    "checked_after_click1": [
+     [
+      "Switch",
+      "true",
+      "true"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ]
+    ],
+    "focus2_said": [
+     "OUI",
+     "Activer le workflow GitHub → Discord",
+     "Bouton",
+     "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+    ],
+    "click2_said": [
+     "NON"
+    ],
+    "checked_after_click2": [
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ]
+    ]
+   }
+  },
+  "rncli/fr-FR": {
+   "launch_said": [
+    "AREA PoC Expo",
+    "WORKFLOWS",
+    "Bouton",
+    "Accueil",
+    "AreaPocRn",
+    "WORKFLOWS",
+    "Bouton",
+    "Appuyer deux fois pour activer"
+   ],
+   "main": [
+    {
+     "action": "Alt+Right",
+     "said": [
+      "RÉGLAGES",
+      "Bouton",
+      "Appuyer sur Alt + ENTER pour activer."
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "GitHub → Discord"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "NON",
+      "Activer le workflow GitHub → Discord",
+      "Bouton",
+      "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Gmail → Slack"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "NON",
+      "Activer le workflow Gmail → Slack",
+      "Bouton",
+      "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Timer → Webhook"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "NON",
+      "Activer le workflow Timer → Webhook",
+      "Bouton",
+      "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "WORKFLOWS",
+      "Bouton",
+      "Appuyer sur Alt + ENTER pour activer."
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "RÉGLAGES",
+      "Bouton",
+      "Appuyer sur Alt + ENTER pour activer."
+     ],
+     "not_ready": false
+    }
+   ],
+   "toggle": {
+    "checked_before": [
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ]
+    ],
+    "focus1_said": [
+     "NON",
+     "Activer le workflow GitHub → Discord",
+     "Bouton",
+     "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+    ],
+    "click1_said": [
+     "OUI"
+    ],
+    "checked_after_click1": [
+     [
+      "Switch",
+      "true",
+      "true"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ]
+    ],
+    "focus2_said": [
+     "OUI",
+     "Activer le workflow GitHub → Discord",
+     "Bouton",
+     "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+    ],
+    "click2_said": [
+     "NON"
+    ],
+    "checked_after_click2": [
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ]
+    ]
+   }
+  },
+  "flutter/fr-FR": {
+   "launch_said": [
+    "AreaPocRn",
+    "WORKFLOWS",
+    "Bouton",
+    "Accueil",
+    "area_poc_flutter",
+    "Workflows",
+    "Bouton",
+    "Appuyer deux fois pour activer"
+   ],
+   "main": [
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Réglages",
+      "Bouton",
+      "Appuyer sur Alt + ENTER pour activer."
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Activer le workflow GitHub → Discord"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "désactivé. ",
+      "GitHub → Discord",
+      "Bouton",
+      "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Activer le workflow Gmail → Slack"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "désactivé. ",
+      "Gmail → Slack",
+      "Bouton",
+      "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Activer le workflow Timer → Webhook"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "désactivé. ",
+      "Timer → Webhook",
+      "Bouton",
+      "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Workflows",
+      "Bouton",
+      "Appuyer sur Alt + ENTER pour activer."
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Réglages",
+      "Bouton",
+      "Appuyer sur Alt + ENTER pour activer."
+     ],
+     "not_ready": false
+    }
+   ],
+   "toggle": {
+    "checked_before": [
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ]
+    ],
+    "focus1_said": [
+     "désactivé. ",
+     "GitHub → Discord",
+     "Bouton",
+     "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+    ],
+    "click1_said": [
+     "activé"
+    ],
+    "checked_after_click1": [
+     [
+      "Switch",
+      "true",
+      "true"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ]
+    ],
+    "focus2_said": [
+     "activé. ",
+     "GitHub → Discord",
+     "Bouton",
+     "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+    ],
+    "click2_said": [
+     "désactivé"
+    ],
+    "checked_after_click2": [
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ],
+     [
+      "Switch",
+      "true",
+      "false"
+     ]
+    ]
+   }
+  },
+  "kotlin/fr-FR": {
+   "launch_said": [
+    "area_poc_flutter",
+    "Workflows",
+    "Bouton",
+    "Accueil",
+    "AREA PoC Kotlin",
+    "Workflows",
+    "Bouton",
+    "Appuyer deux fois pour activer"
+   ],
+   "main": [
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Réglages",
+      "Bouton",
+      "Appuyer sur Alt + ENTER pour activer."
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "GitHub → Discord"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Désactivé",
+      "Activer le workflow GitHub → Discord",
+      "Changer",
+      "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Gmail → Slack"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Désactivé",
+      "Activer le workflow Gmail → Slack",
+      "Changer",
+      "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Timer → Webhook"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Désactivé",
+      "Activer le workflow Timer → Webhook",
+      "Changer",
+      "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Workflows",
+      "Bouton",
+      "Appuyer sur Alt + ENTER pour activer."
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Réglages",
+      "Bouton",
+      "Appuyer sur Alt + ENTER pour activer."
+     ],
+     "not_ready": false
+    }
+   ],
+   "toggle": {
+    "checked_before": [
+     [
+      "View",
+      "true",
+      "false"
+     ],
+     [
+      "View",
+      "true",
+      "false"
+     ],
+     [
+      "View",
+      "true",
+      "false"
+     ]
+    ],
+    "focus1_said": [
+     "Désactivé",
+     "Activer le workflow GitHub → Discord",
+     "Changer",
+     "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+    ],
+    "click1_said": [],
+    "checked_after_click1": [
+     [
+      "View",
+      "true",
+      "true"
+     ],
+     [
+      "View",
+      "true",
+      "false"
+     ],
+     [
+      "View",
+      "true",
+      "false"
+     ]
+    ],
+    "focus2_said": [
+     "Activé",
+     "Activer le workflow GitHub → Discord",
+     "Changer",
+     "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+    ],
+    "click2_said": [],
+    "checked_after_click2": [
+     [
+      "View",
+      "true",
+      "false"
+     ],
+     [
+      "View",
+      "true",
+      "false"
+     ],
+     [
+      "View",
+      "true",
+      "false"
+     ]
+    ]
+   }
+  },
+  "capacitor/fr-FR": {
+   "launch_said": [
+    "AREA PoC Kotlin",
+    "Workflows",
+    "Bouton",
+    "Accueil",
+    "AREA PoC Capacitor"
+   ],
+   "main": [
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Workflows",
+      "bouton",
+      "Fenêtre AREA PoC Capacitor",
+      "Appuyer sur Alt + ENTER pour activer."
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Réglages",
+      "bouton",
+      "Appuyer sur Alt + ENTER pour activer."
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "GitHub → Discord",
+      "1 sur 3. 3 éléments"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Désactivé",
+      "Activer le workflow GitHub → Discord",
+      "interrupteur",
+      "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Gmail → Slack",
+      "2 sur 3"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Désactivé",
+      "Activer le workflow Gmail → Slack",
+      "interrupteur",
+      "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Timer → Webhook",
+      "3 sur 3"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Désactivé",
+      "Activer le workflow Timer → Webhook",
+      "interrupteur",
+      "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Aucun élément de type \"Par défaut\" suivant"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Aucun élément de type \"Par défaut\" suivant",
+      "AREA PoC Capacitor",
+      "Vue Web"
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Workflows",
+      "bouton",
+      "Appuyer sur Alt + ENTER pour activer."
+     ],
+     "not_ready": false
+    },
+    {
+     "action": "Alt+Right",
+     "said": [
+      "Réglages",
+      "bouton",
+      "Appuyer sur Alt + ENTER pour activer."
+     ],
+     "not_ready": false
+    }
+   ],
+   "toggle": {
+    "checked_before": [
+     [
+      "ToggleButton",
+      "true",
+      "false"
+     ],
+     [
+      "ToggleButton",
+      "true",
+      "false"
+     ],
+     [
+      "ToggleButton",
+      "true",
+      "false"
+     ]
+    ],
+    "focus1_said": [
+     "Désactivé",
+     "Activer le workflow GitHub → Discord",
+     "interrupteur",
+     "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+    ],
+    "click1_said": [
+     "Activé",
+     "Activé",
+     "Activer le workflow GitHub → Discord",
+     "interrupteur",
+     "1 sur 3",
+     "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+    ],
+    "checked_after_click1": [
+     [
+      "ToggleButton",
+      "true",
+      "true"
+     ],
+     [
+      "ToggleButton",
+      "true",
+      "false"
+     ],
+     [
+      "ToggleButton",
+      "true",
+      "false"
+     ]
+    ],
+    "focus2_said": [
+     "Activé",
+     "Activer le workflow GitHub → Discord",
+     "interrupteur",
+     "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+    ],
+    "click2_said": [
+     "Désactivé",
+     "Désactivé",
+     "Activer le workflow GitHub → Discord",
+     "interrupteur",
+     "1 sur 3",
+     "Appuyer sur Alt + ENTER pour cocher ou désélectionner"
+    ],
+    "checked_after_click2": [
+     [
+      "ToggleButton",
+      "true",
+      "false"
+     ],
+     [
+      "ToggleButton",
+      "true",
+      "false"
+     ],
+     [
+      "ToggleButton",
+      "true",
+      "false"
+     ]
+    ]
+   }
+  }
+ },
+ "talkback_version": [
+  "versionName=16.0.0.738667889"
+ ],
+ "setup": {
+  "keyboard_device": "/dev/input/event1",
+  "install": "Performing Streamed Install\nSuccess",
+  "espeak_package": [
+   "targetSdk=33",
+   "versionName=1.52.0"
+  ],
+  "espeak_data_size": "20M",
+  "espeak_voices": 141,
+  "tts_default_synth_before": "null",
+  "tts_default_synth": "com.reecedunn.espeak",
+  "pref_log_level": [
+   "2"
+  ],
+  "verify": {
+   "said": [
+    "TalkBack on",
+    "Home",
+    "At a glance",
+    "View",
+    "Double-tap and hold to long press"
+   ],
+   "not_ready_seen": true,
+   "espeak_synthesize_calls": 5,
+   "utterances_completed": 5
+  },
+  "speech_ok": true
+ },
+ "locale_fr-FR": {
+  "locale": "fr-FR",
+  "ok": true,
+  "seconds": 28.2,
+  "persist.sys.locale": "fr-FR"
+ },
+ "end": "2026-12-03T08:00:41"
+}

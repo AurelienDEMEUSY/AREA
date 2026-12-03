@@ -1,0 +1,10 @@
+{
+  "name": "poc-04-drizzle-kit-rc",
+  "private": true,
+  "type": "module",
+  "description": "drizzle-kit 1.0 RC importe `drizzle-orm` par son nom : il lui faut drizzle-orm 1.0 RC à côté, donc un dossier séparé du 0.45.4 de la racine.",
+  "devDependencies": {
+    "drizzle-kit": "1.0.0-rc.6",
+    "drizzle-orm": "1.0.0-rc.6"
+  }
+}

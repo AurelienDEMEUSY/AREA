@@ -13,6 +13,20 @@
     "file": "results/migrations/prisma.sql",
     "statements": 2
   },
+  "drizzle-rc": {
+    "tool": "drizzle-kit 1.0 RC generate",
+    "needsDb": false,
+    "generatesSql": true,
+    "file": "results/migrations/drizzle-rc.sql",
+    "statements": 2
+  },
+  "prisma8": {
+    "tool": "prisma contract emit + migration plan (migration.ts ; SQL via migration show)",
+    "needsDb": false,
+    "generatesSql": true,
+    "file": "results/migrations/prisma8.sql",
+    "statements": 2
+  },
   "typeorm": {
     "tool": "typeorm migration:generate (SchemaBuilder.log)",
     "needsDb": true,

@@ -60,3 +60,34 @@ Service activé : `com.google.android.marvin.talkback/com.google.android.marvin.
 - **kotlin TAB** : (aucun) → Workflows → Settings → Enable workflow GitHub → Discord → Enable workflow Gmail → Slack → Enable workflow Timer → Webhook → Workflows → Settings → Enable workflow GitHub → Discord → Enable workflow Gmail → Slack → Enable workflow Timer → Webhook
 - **capacitor DPAD_DOWN** : [initial] AREA PoC Capacitor → Workflows → Enable workflow GitHub → Discord → Enable workflow Gmail → Slack → Enable workflow Timer → Webhook → Enable workflow Timer → Webhook → Enable workflow Timer → Webhook → Enable workflow Timer → Webhook → Enable workflow Timer → Webhook → Enable workflow Timer → Webhook → Enable workflow Timer → Webhook
 - **capacitor TAB** : [initial] AREA PoC Capacitor → Workflows → Settings → Enable workflow GitHub → Discord → Enable workflow Gmail → Slack → Enable workflow Timer → Webhook → None → Workflows → Settings → Enable workflow GitHub → Discord → Enable workflow Gmail → Slack
+
+## Parole TalkBack (ajout du 2026-12-03, `scripts/talkback.sh`)
+
+Section écrite à partir de `results/talkback/TALKBACK.md` et `results/talkback/talkback.json`, générés par `scripts/talkback.py`. `analyze.py` ne régénère pas cette section. Run : 2026-12-03, 1 994 s, hôte en profil `performance` (CPU moyen 1 789 MHz au début, 2 232 MHz à la fin, `results/talkback/host.txt`). TalkBack 16.0.0.738667889, TTS eSpeak NG 1.52.0 (141 voix). Vérification sur une chaîne connue : « TalkBack on » envoyé au TTS, 5 synthèses eSpeak, 5 énoncés terminés.
+
+Énoncés en-US (fragments séparés par « · », indications « Press Alt + ENTER… » omises sauf mention) :
+
+| Élément | Expo | RN CLI | Flutter | Kotlin/Compose | Capacitor |
+|---|---|---|---|---|---|
+| Onglet Réglages | SETTINGS · Button | SETTINGS · Button | Settings · Button | Settings · Button | Settings · button |
+| Texte de la ligne GitHub | GitHub → Discord | GitHub → Discord | Enable workflow GitHub → Discord (**arrêt sans rôle ni état**) | GitHub → Discord | GitHub → Discord · 1 of 3. 3 items |
+| Interrupteur GitHub (focus) | OFF · Enable workflow GitHub → Discord · Switch | idem Expo | off. · GitHub → Discord · Switch | Off · Enable workflow GitHub → Discord · Switch | Off · Enable workflow GitHub → Discord · switch |
+| Après Alt+Entrée (activation) | ON | ON | on | **(silence)** | On · On · Enable workflow GitHub → Discord · switch · 1 of 3 |
+| Nouveau focus après activation | ON · Enable workflow… · Switch | idem | on. · GitHub → Discord · Switch | On · Enable workflow… · Switch | On · Enable workflow… · switch |
+| État coché (dump) avant → après 1er → après 2e clic | false → true → false | idem | idem | idem | idem (`checkable=true` avec TalkBack actif) |
+| Libellé « Server URL » (arrêt séparé) | Server URL | Server URL | - | - | Server URL · Window AREA PoC Capacitor |
+| Champ URL | http://10.0.2.2:8080. Edit box for Server URL | idem | http://10.0.2.2:8080 · Edit box. · Server URL | idem Flutter | http://10.0.2.2:8080 · Edit box. Server URL |
+| Bouton « Save the server address » | Save the server address · Button · (indication d'activation) | idem | Save the server address · Button · **(aucune indication d'activation)** | Save the server address · **Save** · Button | Save the server address · button |
+| Conteneur WebView | - | - | - | - | arrêt « AREA PoC Capacitor · Webview », précédé de 2 arrêts « No next Default » |
+| Ouverture de Réglages (Alt+Entrée sur l'onglet) | (silence) | (silence) | (silence) | (silence) | Settings · button (focus annoncé à nouveau) |
+
+Énoncés fr-FR (écran d'accueil) :
+
+| Élément | Expo | RN CLI | Flutter | Kotlin/Compose | Capacitor |
+|---|---|---|---|---|---|
+| Onglet Réglages | RÉGLAGES · Bouton | RÉGLAGES · Bouton | Réglages · Bouton | Réglages · Bouton | Réglages · bouton |
+| Interrupteur GitHub (focus) | NON · Activer le workflow GitHub → Discord · Bouton | idem | désactivé. · GitHub → Discord · Bouton (précédé de l'arrêt « Activer le workflow GitHub → Discord ») | Désactivé · Activer le workflow GitHub → Discord · Changer | Désactivé · Activer le workflow GitHub → Discord · interrupteur |
+| Après Alt+Entrée | OUI | OUI | activé | (silence) | Activé · Activé · Activer le workflow… · interrupteur · 1 sur 3 |
+| Fin de l'écran | (silence) | (silence) | (silence) | (silence) | Aucun élément de type "Par défaut" suivant · AREA PoC Capacitor · Vue Web |
+
+Méthode et chaînes brutes : `results/talkback/TALKBACK.md` (toutes les étapes), `results/talkback/logs/*.txt` (lignes TalkBack par étape), `results/talkback/dumps/` (état coché avant et après chaque clic).

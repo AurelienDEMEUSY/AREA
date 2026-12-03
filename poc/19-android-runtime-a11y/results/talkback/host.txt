@@ -1,0 +1,3 @@
+start 2026-12-03T08:27:27 profile=performance cpu_avg_mhz=1789
+end 2026-12-03T09:00:41 profile=performance cpu_avg_mhz=2232
+total_s=1994

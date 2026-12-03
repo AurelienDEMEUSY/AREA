@@ -1,0 +1,17 @@
+// use prisma-8
+model HookEvent {
+  id        Int      @id @default(autoincrement())
+  dedupKey  String   @unique @map("dedup_key")
+  createdAt DateTime(precision: 6) @default(now()) @map("created_at")
+
+  @@map("hook_events")
+}
+
+model Node {
+  id         Int                 @id @default(autoincrement())
+  workflowId Int                 @map("workflow_id")
+  kind       String
+  config     Json(storage: jsonb)
+
+  @@map("nodes")
+}

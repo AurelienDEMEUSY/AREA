@@ -11,7 +11,7 @@
       "runs": 5,
       "importMsMedian": 1,
       "initAndFirstQueryMsMedian": 10,
-      "processStartToFirstQueryMsMedian": 90
+      "processStartToFirstQueryMsMedian": 88
     },
     "codegen": "non"
   },
@@ -30,9 +30,30 @@
     },
     "coldStart": {
       "runs": 5,
-      "importMsMedian": 206,
+      "importMsMedian": 208,
       "initAndFirstQueryMsMedian": 12,
-      "processStartToFirstQueryMsMedian": 295
+      "processStartToFirstQueryMsMedian": 297
+    },
+    "codegen": "non"
+  },
+  "drizzle-rc": {
+    "runtimePackages": [
+      "drizzle-orm@1.0.0-rc.6",
+      "pg@8.23.1"
+    ],
+    "runtime": {
+      "mb": 5.5,
+      "packages": 15
+    },
+    "withTooling": {
+      "mb": 13,
+      "packages": 16
+    },
+    "coldStart": {
+      "runs": 5,
+      "importMsMedian": 44,
+      "initAndFirstQueryMsMedian": 11,
+      "processStartToFirstQueryMsMedian": 136
     },
     "codegen": "non"
   },
@@ -53,12 +74,36 @@
     "coldStart": {
       "runs": 5,
       "importMsMedian": 17,
-      "initAndFirstQueryMsMedian": 58,
-      "processStartToFirstQueryMsMedian": 155
+      "initAndFirstQueryMsMedian": 56,
+      "processStartToFirstQueryMsMedian": 153
     },
     "codegen": "oui (prisma generate)",
-    "codegenMsMedian": 584,
+    "codegenMsMedian": 583,
     "generatedClientKB": 136
+  },
+  "prisma8": {
+    "runtimePackages": [
+      "@prisma/orm-postgres@8.0.0-rc.25",
+      "pg@8.23.1",
+      "temporal-polyfill@1.0.9"
+    ],
+    "runtime": {
+      "mb": 58,
+      "packages": 90
+    },
+    "withTooling": {
+      "mb": 186.3,
+      "packages": 206
+    },
+    "coldStart": {
+      "runs": 5,
+      "importMsMedian": 314,
+      "initAndFirstQueryMsMedian": 21,
+      "processStartToFirstQueryMsMedian": 415
+    },
+    "codegen": "oui (prisma contract emit)",
+    "codegenMsMedian": 691,
+    "generatedClientKB": 29
   },
   "typeorm": {
     "runtimePackages": [
@@ -71,9 +116,9 @@
     },
     "coldStart": {
       "runs": 5,
-      "importMsMedian": 56,
-      "initAndFirstQueryMsMedian": 20,
-      "processStartToFirstQueryMsMedian": 155
+      "importMsMedian": 54,
+      "initAndFirstQueryMsMedian": 19,
+      "processStartToFirstQueryMsMedian": 152
     },
     "codegen": "non"
   },
@@ -88,9 +133,9 @@
     },
     "coldStart": {
       "runs": 5,
-      "importMsMedian": 45,
+      "importMsMedian": 44,
       "initAndFirstQueryMsMedian": 13,
-      "processStartToFirstQueryMsMedian": 135
+      "processStartToFirstQueryMsMedian": 136
     },
     "codegen": "non"
   },
@@ -105,9 +150,9 @@
     },
     "coldStart": {
       "runs": 5,
-      "importMsMedian": 92,
+      "importMsMedian": 91,
       "initAndFirstQueryMsMedian": 34,
-      "processStartToFirstQueryMsMedian": 205
+      "processStartToFirstQueryMsMedian": 206
     },
     "codegen": "non"
   },
@@ -124,8 +169,8 @@
     "coldStart": {
       "runs": 5,
       "importMsMedian": 50,
-      "initAndFirstQueryMsMedian": 35,
-      "processStartToFirstQueryMsMedian": 166
+      "initAndFirstQueryMsMedian": 38,
+      "processStartToFirstQueryMsMedian": 165
     },
     "codegen": "non"
   }

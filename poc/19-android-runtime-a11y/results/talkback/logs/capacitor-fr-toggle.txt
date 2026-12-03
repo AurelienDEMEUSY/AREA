@@ -1,0 +1,98 @@
+### step 1: Alt+Enter -> ['Activé', 'Activé', 'Activer le workflow GitHub → Discord', 'interrupteur', '1 sur\xa03', 'Appuyer sur Alt + ENTER pour cocher ou désélectionner']
+12-03 07:59:03.188 18071 18071 D talkback: Pipeline: execute() feedback=Feedback{eventId=type:EVENT_TYPE_KEY_COMBO subtype:KEY_COMBO_12 displayId:0 time:1894276, failovers=[Part= focus= action=CLICK_CURRENT  start= null  target= null  stealNextWindowTarget= null    ]}
+12-03 07:59:03.188 18071 18071 D talkback: Actors: act() eventId=type:EVENT_TYPE_KEY_COMBO subtype:KEY_COMBO_12 displayId:0 time:1894276 part=Part= focus= action=CLICK_CURRENT  start= null  target= null  stealNextWindowTarget= null    
+12-03 07:59:03.188 18071 18071 D talkback: Pipeline: execute() feedback=Feedback{eventId=type:EVENT_TYPE_KEY_COMBO subtype:KEY_COMBO_12 displayId:0 time:1894276, failovers=[Part= nodeAction= target= AccessibilityNodeInfoCompat  id=37104  class="android.widget.ToggleButton"  package="com.area.poc.capacitor"  text="Activer le workflow GitHub → Discord"  state="Désactivé"  hint=""  enabled  checkable  accessibilityFocused  focusable  clickable  visible    actionId=ACTION_CLICK    ]}
+12-03 07:59:03.188 18071 18071 D talkback: Actors: act() eventId=type:EVENT_TYPE_KEY_COMBO subtype:KEY_COMBO_12 displayId:0 time:1894276 part=Part= nodeAction= target= AccessibilityNodeInfoCompat  id=37104  class="android.widget.ToggleButton"  package="com.area.poc.capacitor"  text="Activer le workflow GitHub → Discord"  state="Désactivé"  hint=""  enabled  checkable  accessibilityFocused  focusable  clickable  visible    actionId=ACTION_CLICK    
+12-03 07:59:03.189 18071 18071 D talkback: PerformActionUtils: perform action=16=ACTION_CLICK returns true with args=null on node=AccessibilityNodeInfoCompat  id=37104  class="android.widget.ToggleButton"  package="com.area.poc.capacitor"  text="Activer le workflow GitHub → Discord"  state="Désactivé"  hint=""  enabled  checkable  accessibilityFocused  focusable  clickable  visible       for event=type:EVENT_TYPE_KEY_COMBO subtype:KEY_COMBO_12 displayId:0 time:1894276
+12-03 07:59:03.205 18071 18071 D talkback: PerformActionUtils: perform action=128=ACTION_CLEAR_ACCESSIBILITY_FOCUS returns true with args=null on node=AccessibilityNodeInfoCompat  id=37104  class="android.widget.ToggleButton"  package="com.area.poc.capacitor"  text="Activer le workflow GitHub → Discord"  state="Activé"  hint=""  enabled  checkable  checked  accessibilityFocused  focusable  focused  clickable  visible       for event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_FOCUSED displayId:0 time:1894290
+12-03 07:59:03.218 18071 18071 D talkback: PerformActionUtils: perform action=64=ACTION_ACCESSIBILITY_FOCUS returns true with args=null on node=AccessibilityNodeInfoCompat  id=37104  class="android.widget.ToggleButton"  package="com.area.poc.capacitor"  text="Activer le workflow GitHub → Discord"  state="Activé"  hint=""  enabled  checkable  checked  accessibilityFocused  focusable  focused  clickable  visible       for event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_FOCUSED displayId:0 time:1894290
+12-03 07:59:03.380 18071 18071 V talkback: SpeechControllerImpl: Request Audio Focus.
+12-03 07:59:03.380 15829 15908 I MediaFocusControl: requestAudioFocus() from uid/pid 10161/18071 AA=USAGE_ASSISTANCE_ACCESSIBILITY/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@92f9adacom.google.android.accessibility.utils.output.SpeechControllerImpl$5@90f8b0b callingPack=com.google.android.marvin.talkback req=3 flags=0x0 sdk=36
+12-03 07:59:03.381 18071 18071 V talkback: SpeechControllerImpl: Bundle contains the following sub application identifier: TALKBACK
+12-03 07:59:03.381 18071 18071 V talkback: SpeechControllerImpl: Speaking fragment text="Activé", utteranceId=talkback_11, TtsSpan=null, locale=fr_FR, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_WINDOW_CONTENT_CHANGED displayId:0 time:1894291
+12-03 07:59:03.381 18071 18071 D talkback: FailoverTextToSpeech: set ttsLocale: cachedlocale=fr_FR with locale fr_FR
+12-03 07:59:03.381 18071 18071 V talkback: FailoverTextToSpeech: attemptSetLanguage- Set locale to fr_FR
+12-03 07:59:03.381 18071 18071 D talkback: FailoverTextToSpeech: Speak call for talkback_11 returned 0
+12-03 07:59:03.387 18071 18071 V talkback: SpeechControllerImpl: Bundle contains the following sub application identifier: TALKBACK
+12-03 07:59:03.387 18071 18071 V talkback: SpeechControllerImpl: Speaking fragment text="Activé", utteranceId=talkback_12, TtsSpan=null, locale=fr_FR, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_ACCESSIBILITY_FOCUSED displayId:0 time:1894307
+12-03 07:59:03.389 18071 18071 D talkback: FailoverTextToSpeech: Speak call for talkback_12 returned 0
+12-03 07:59:03.390 18071 21437 D talkback: FailoverTextToSpeech: Received utterance completed for "talkback_11", returned false
+12-03 07:59:03.391 18071 18071 V talkback: SpeechControllerImpl: Interrupted 11 with talkback_12
+12-03 07:59:03.890 18071 18127 D talkback: FailoverTextToSpeech: Received utterance completed for "talkback_12", returned true
+12-03 07:59:03.891 18071 18071 V talkback: SpeechControllerImpl: Bundle contains the following sub application identifier: TALKBACK
+12-03 07:59:03.891 18071 18071 V talkback: SpeechControllerImpl: Speaking fragment text=null, utteranceId=talkback_12, TtsSpan=null, locale=null, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_ACCESSIBILITY_FOCUSED displayId:0 time:1894307
+12-03 07:59:03.891 18071 18071 V talkback: SpeechControllerImpl: Bundle contains the following sub application identifier: TALKBACK
+12-03 07:59:03.891 18071 18071 V talkback: SpeechControllerImpl: Speaking fragment text="Activer le workflow GitHub → Discord", utteranceId=talkback_12, TtsSpan=null, locale=fr_FR, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_ACCESSIBILITY_FOCUSED displayId:0 time:1894307
+12-03 07:59:03.891 18071 18071 D talkback: FailoverTextToSpeech: Speak call for talkback_12 returned 0
+12-03 07:59:05.741 18071 18443 D talkback: FailoverTextToSpeech: Received utterance completed for "talkback_12", returned true
+12-03 07:59:05.741 18071 18071 V talkback: SpeechControllerImpl: Bundle contains the following sub application identifier: TALKBACK
+12-03 07:59:05.741 18071 18071 V talkback: SpeechControllerImpl: Speaking fragment text=null, utteranceId=talkback_12, TtsSpan=null, locale=null, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_ACCESSIBILITY_FOCUSED displayId:0 time:1894307
+12-03 07:59:05.741 18071 18071 V talkback: SpeechControllerImpl: Bundle contains the following sub application identifier: TALKBACK
+12-03 07:59:05.741 18071 18071 V talkback: SpeechControllerImpl: Speaking fragment text="interrupteur", utteranceId=talkback_12, TtsSpan=null, locale=fr_FR, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_ACCESSIBILITY_FOCUSED displayId:0 time:1894307
+12-03 07:59:05.742 18071 18071 D talkback: FailoverTextToSpeech: Speak call for talkback_12 returned 0
+12-03 07:59:06.568 18071 18443 D talkback: FailoverTextToSpeech: Received utterance completed for "talkback_12", returned true
+12-03 07:59:06.568 18071 18071 V talkback: SpeechControllerImpl: Bundle contains the following sub application identifier: TALKBACK
+12-03 07:59:06.568 18071 18071 V talkback: SpeechControllerImpl: Speaking fragment text="1 sur 3", utteranceId=talkback_12, TtsSpan=null, locale=null, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_ACCESSIBILITY_FOCUSED displayId:0 time:1894307
+12-03 07:59:06.568 18071 18071 D talkback: FailoverTextToSpeech: set ttsLocale: cachedlocale=fr_FR with locale fr_FR
+12-03 07:59:06.568 18071 18071 I talkback: FailoverTextToSpeech: Restored TTS locale to fr_FR
+12-03 07:59:06.568 18071 18071 D talkback: FailoverTextToSpeech: Speak call for talkback_12 returned 0
+12-03 07:59:07.256 18071 18127 D talkback: FailoverTextToSpeech: Received utterance completed for "talkback_12", returned true
+12-03 07:59:07.257 18071 18071 V talkback: SpeechControllerImpl: No next item, stopping speech queue
+12-03 07:59:07.257 15829 16965 I MediaFocusControl: abandonAudioFocus() from uid/pid 10161/18071 clientId=android.media.AudioManager@92f9adacom.google.android.accessibility.utils.output.SpeechControllerImpl$5@90f8b0b callingPack=com.google.android.marvin.talkback
+12-03 07:59:07.658 18071 18071 V talkback: SpeechControllerImpl: Request Audio Focus.
+12-03 07:59:07.658 15829 16965 I MediaFocusControl: requestAudioFocus() from uid/pid 10161/18071 AA=USAGE_ASSISTANCE_ACCESSIBILITY/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@92f9adacom.google.android.accessibility.utils.output.SpeechControllerImpl$5@90f8b0b callingPack=com.google.android.marvin.talkback req=3 flags=0x0 sdk=36
+12-03 07:59:07.658 18071 18071 V talkback: SpeechControllerImpl: Bundle contains the following sub application identifier: TALKBACK
+12-03 07:59:07.658 18071 18071 V talkback: SpeechControllerImpl: Speaking fragment text="Appuyer sur Alt + ENTER pour cocher ou désélectionner", utteranceId=talkback_13, TtsSpan=null, locale=null, event=null
+12-03 07:59:07.659 18071 18071 D talkback: FailoverTextToSpeech: Speak call for talkback_13 returned 0
+12-03 07:59:10.726 18071 18443 D talkback: FailoverTextToSpeech: Received utterance completed for "talkback_13", returned true
+12-03 07:59:10.726 18071 18071 V talkback: SpeechControllerImpl: No next item, stopping speech queue
+12-03 07:59:10.726 15829 16965 I MediaFocusControl: abandonAudioFocus() from uid/pid 10161/18071 clientId=android.media.AudioManager@92f9adacom.google.android.accessibility.utils.output.SpeechControllerImpl$5@90f8b0b callingPack=com.google.android.marvin.talkback
+### step 2: Alt+Enter -> ['Désactivé', 'Désactivé', 'Activer le workflow GitHub → Discord', 'interrupteur', '1 sur\xa03', 'Appuyer sur Alt + ENTER pour cocher ou désélectionner']
+12-03 08:00:25.868 18071 18071 D talkback: Pipeline: execute() feedback=Feedback{eventId=type:EVENT_TYPE_KEY_COMBO subtype:KEY_COMBO_12 displayId:0 time:1976956, failovers=[Part= focus= action=CLICK_CURRENT  start= null  target= null  stealNextWindowTarget= null    ]}
+12-03 08:00:25.868 18071 18071 D talkback: Actors: act() eventId=type:EVENT_TYPE_KEY_COMBO subtype:KEY_COMBO_12 displayId:0 time:1976956 part=Part= focus= action=CLICK_CURRENT  start= null  target= null  stealNextWindowTarget= null    
+12-03 08:00:25.868 18071 18071 D talkback: Pipeline: execute() feedback=Feedback{eventId=type:EVENT_TYPE_KEY_COMBO subtype:KEY_COMBO_12 displayId:0 time:1976956, failovers=[Part= nodeAction= target= AccessibilityNodeInfoCompat  id=37104  class="android.widget.ToggleButton"  package="com.area.poc.capacitor"  text="Activer le workflow GitHub → Discord"  state="Activé"  hint=""  enabled  checkable  checked  accessibilityFocused  focusable  clickable  visible    actionId=ACTION_CLICK    ]}
+12-03 08:00:25.868 18071 18071 D talkback: Actors: act() eventId=type:EVENT_TYPE_KEY_COMBO subtype:KEY_COMBO_12 displayId:0 time:1976956 part=Part= nodeAction= target= AccessibilityNodeInfoCompat  id=37104  class="android.widget.ToggleButton"  package="com.area.poc.capacitor"  text="Activer le workflow GitHub → Discord"  state="Activé"  hint=""  enabled  checkable  checked  accessibilityFocused  focusable  clickable  visible    actionId=ACTION_CLICK    
+12-03 08:00:25.872 18071 18071 D talkback: PerformActionUtils: perform action=16=ACTION_CLICK returns true with args=null on node=AccessibilityNodeInfoCompat  id=37104  class="android.widget.ToggleButton"  package="com.area.poc.capacitor"  text="Activer le workflow GitHub → Discord"  state="Activé"  hint=""  enabled  checkable  checked  accessibilityFocused  focusable  clickable  visible       for event=type:EVENT_TYPE_KEY_COMBO subtype:KEY_COMBO_12 displayId:0 time:1976956
+12-03 08:00:25.888 18071 18071 D talkback: PerformActionUtils: perform action=128=ACTION_CLEAR_ACCESSIBILITY_FOCUS returns true with args=null on node=AccessibilityNodeInfoCompat  id=37104  class="android.widget.ToggleButton"  package="com.area.poc.capacitor"  text="Activer le workflow GitHub → Discord"  state="Désactivé"  hint=""  enabled  checkable  accessibilityFocused  focusable  focused  clickable  visible       for event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_FOCUSED displayId:0 time:1976974
+12-03 08:00:25.902 18071 18071 D talkback: PerformActionUtils: perform action=64=ACTION_ACCESSIBILITY_FOCUS returns true with args=null on node=AccessibilityNodeInfoCompat  id=37104  class="android.widget.ToggleButton"  package="com.area.poc.capacitor"  text="Activer le workflow GitHub → Discord"  state="Désactivé"  hint=""  enabled  checkable  accessibilityFocused  focusable  focused  clickable  visible       for event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_FOCUSED displayId:0 time:1976974
+12-03 08:00:25.940 18071 18071 V talkback: SpeechControllerImpl: Request Audio Focus.
+12-03 08:00:25.940 15829 16054 I MediaFocusControl: requestAudioFocus() from uid/pid 10161/18071 AA=USAGE_ASSISTANCE_ACCESSIBILITY/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@a1e166fcom.google.android.accessibility.utils.output.SpeechControllerImpl$5@27f8f7c callingPack=com.google.android.marvin.talkback req=3 flags=0x0 sdk=36
+12-03 08:00:25.940 18071 18071 V talkback: SpeechControllerImpl: Bundle contains the following sub application identifier: TALKBACK
+12-03 08:00:25.940 18071 18071 V talkback: SpeechControllerImpl: Speaking fragment text="Désactivé", utteranceId=talkback_17, TtsSpan=null, locale=fr_FR, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_WINDOW_CONTENT_CHANGED displayId:0 time:1976974
+12-03 08:00:25.940 18071 18071 D talkback: FailoverTextToSpeech: set ttsLocale: cachedlocale=fr_FR with locale fr_FR
+12-03 08:00:25.940 18071 18071 V talkback: FailoverTextToSpeech: attemptSetLanguage- Set locale to fr_FR
+12-03 08:00:25.941 18071 18071 D talkback: FailoverTextToSpeech: Speak call for talkback_17 returned 0
+12-03 08:00:25.945 18071 18071 V talkback: SpeechControllerImpl: Bundle contains the following sub application identifier: TALKBACK
+12-03 08:00:25.946 18071 18071 V talkback: SpeechControllerImpl: Speaking fragment text="Désactivé", utteranceId=talkback_18, TtsSpan=null, locale=fr_FR, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_ACCESSIBILITY_FOCUSED displayId:0 time:1976990
+12-03 08:00:25.946 18071 18071 D talkback: FailoverTextToSpeech: Speak call for talkback_18 returned 0
+12-03 08:00:25.947 18071 18087 D talkback: FailoverTextToSpeech: Received utterance completed for "talkback_17", returned false
+12-03 08:00:25.947 18071 18071 V talkback: SpeechControllerImpl: Interrupted 17 with talkback_18
+12-03 08:00:26.639 18071 21437 D talkback: FailoverTextToSpeech: Received utterance completed for "talkback_18", returned true
+12-03 08:00:26.640 18071 18071 V talkback: SpeechControllerImpl: Bundle contains the following sub application identifier: TALKBACK
+12-03 08:00:26.640 18071 18071 V talkback: SpeechControllerImpl: Speaking fragment text=null, utteranceId=talkback_18, TtsSpan=null, locale=null, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_ACCESSIBILITY_FOCUSED displayId:0 time:1976990
+12-03 08:00:26.640 18071 18071 V talkback: SpeechControllerImpl: Bundle contains the following sub application identifier: TALKBACK
+12-03 08:00:26.640 18071 18071 V talkback: SpeechControllerImpl: Speaking fragment text="Activer le workflow GitHub → Discord", utteranceId=talkback_18, TtsSpan=null, locale=fr_FR, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_ACCESSIBILITY_FOCUSED displayId:0 time:1976990
+12-03 08:00:26.640 18071 18071 D talkback: FailoverTextToSpeech: Speak call for talkback_18 returned 0
+12-03 08:00:28.488 18071 21437 D talkback: FailoverTextToSpeech: Received utterance completed for "talkback_18", returned true
+12-03 08:00:28.488 18071 18071 V talkback: SpeechControllerImpl: Bundle contains the following sub application identifier: TALKBACK
+12-03 08:00:28.488 18071 18071 V talkback: SpeechControllerImpl: Speaking fragment text=null, utteranceId=talkback_18, TtsSpan=null, locale=null, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_ACCESSIBILITY_FOCUSED displayId:0 time:1976990
+12-03 08:00:28.488 18071 18071 V talkback: SpeechControllerImpl: Bundle contains the following sub application identifier: TALKBACK
+12-03 08:00:28.488 18071 18071 V talkback: SpeechControllerImpl: Speaking fragment text="interrupteur", utteranceId=talkback_18, TtsSpan=null, locale=fr_FR, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_ACCESSIBILITY_FOCUSED displayId:0 time:1976990
+12-03 08:00:28.489 18071 18071 D talkback: FailoverTextToSpeech: Speak call for talkback_18 returned 0
+12-03 08:00:29.292 18071 21437 D talkback: FailoverTextToSpeech: Received utterance completed for "talkback_18", returned true
+12-03 08:00:29.293 18071 18071 V talkback: SpeechControllerImpl: Bundle contains the following sub application identifier: TALKBACK
+12-03 08:00:29.293 18071 18071 V talkback: SpeechControllerImpl: Speaking fragment text="1 sur 3", utteranceId=talkback_18, TtsSpan=null, locale=null, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_ACCESSIBILITY_FOCUSED displayId:0 time:1976990
+12-03 08:00:29.293 18071 18071 D talkback: FailoverTextToSpeech: set ttsLocale: cachedlocale=fr_FR with locale fr_FR
+12-03 08:00:29.293 18071 18071 I talkback: FailoverTextToSpeech: Restored TTS locale to fr_FR
+12-03 08:00:29.293 18071 18071 D talkback: FailoverTextToSpeech: Speak call for talkback_18 returned 0
+12-03 08:00:29.981 18071 21437 D talkback: FailoverTextToSpeech: Received utterance completed for "talkback_18", returned true
+12-03 08:00:29.981 18071 18071 V talkback: SpeechControllerImpl: No next item, stopping speech queue
+12-03 08:00:29.981 15829 16843 I MediaFocusControl: abandonAudioFocus() from uid/pid 10161/18071 clientId=android.media.AudioManager@a1e166fcom.google.android.accessibility.utils.output.SpeechControllerImpl$5@27f8f7c callingPack=com.google.android.marvin.talkback
+12-03 08:00:30.382 18071 18071 V talkback: SpeechControllerImpl: Request Audio Focus.
+12-03 08:00:30.383 15829 16966 I MediaFocusControl: requestAudioFocus() from uid/pid 10161/18071 AA=USAGE_ASSISTANCE_ACCESSIBILITY/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@a1e166fcom.google.android.accessibility.utils.output.SpeechControllerImpl$5@27f8f7c callingPack=com.google.android.marvin.talkback req=3 flags=0x0 sdk=36
+12-03 08:00:30.383 18071 18071 V talkback: SpeechControllerImpl: Bundle contains the following sub application identifier: TALKBACK
+12-03 08:00:30.383 18071 18071 V talkback: SpeechControllerImpl: Speaking fragment text="Appuyer sur Alt + ENTER pour cocher ou désélectionner", utteranceId=talkback_19, TtsSpan=null, locale=null, event=null
+12-03 08:00:30.383 18071 18071 D talkback: FailoverTextToSpeech: Speak call for talkback_19 returned 0
+12-03 08:00:33.452 18071 18087 D talkback: FailoverTextToSpeech: Received utterance completed for "talkback_19", returned true
+12-03 08:00:33.452 18071 18071 V talkback: SpeechControllerImpl: No next item, stopping speech queue
+12-03 08:00:33.452 15829 15864 I MediaFocusControl: abandonAudioFocus() from uid/pid 10161/18071 clientId=android.media.AudioManager@a1e166fcom.google.android.accessibility.utils.output.SpeechControllerImpl$5@27f8f7c callingPack=com.google.android.marvin.talkback

@@ -1,5 +1,6 @@
 // Driver: for each candidate, start its containers only, run tests (a)..(h) against separate worker processes,
 // write results/results.json + results/RESULTS.md. Env: CANDIDATES=pgboss,dbos,... TESTS=abcdeh N_G=2000
+// G_RUNS=3 G_CAP_S=600 (runs of (g) and cap per run), MERGE=1 (merge into the existing results.json instead of replacing it)
 import { execFileSync, fork } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -15,6 +16,9 @@ const N_G = Number(process.env.N_G ?? 2000);
 const N_C = 200;
 const CONC = 20;
 const REVIEW_S = Number(process.env.REVIEW_S ?? 60);
+const G_RUNS = Number(process.env.G_RUNS ?? 3);
+const G_CAP_S = Number(process.env.G_CAP_S ?? 600);
+const MERGE = process.env.MERGE === '1';
 const TAG = Date.now().toString(36); // run ids unique per execution
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const sh = (cmd, args) => execFileSync(cmd, args, { encoding: 'utf8', cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] }).trim();
@@ -220,12 +224,13 @@ async function testH(cand, C, info) {
   return r;
 }
 
-async function testG(cand, C, info, cur) {
-  const warm = Array.from({ length: 20 }, (_, i) => ({ run: `${TAG}-gw-${i}`, input: { ms: 0 } }));
+async function testG(cand, C, info, cur, k) {
+  const G = `${TAG}-g${k}-`; // per-run prefix, distinct from the warm-up one
+  const warm = Array.from({ length: 20 }, (_, i) => ({ run: `${TAG}-gw${k}-${i}`, input: { ms: 0 } }));
   await pmap(warm, 10, ({ run, input }) => C.start('two', run, input));
-  await waitFor(async () => (await q(`select count(*)::int n from execlog where candidate=$1 and run like $2 and step='step2-done'`, [cand, `${TAG}-gw-%`]))[0].n >= 20, 60000);
+  await waitFor(async () => (await q(`select count(*)::int n from execlog where candidate=$1 and run like $2 and step='step2-done'`, [cand, `${TAG}-gw${k}-%`]))[0].n >= 20, 60000);
   const stop = sampler(info.services, () => cur.w.p.pid);
-  const items = Array.from({ length: N_G }, (_, i) => ({ run: `${TAG}-g-${i}`, input: { ms: 0 } }));
+  const items = Array.from({ length: N_G }, (_, i) => ({ run: `${G}${i}`, input: { ms: 0 } }));
   const startedAt = new Map();
   const t0 = now();
   if (C.startMany) {
@@ -236,15 +241,40 @@ async function testG(cand, C, info, cur) {
   }
   const enqueueMs = now() - t0;
   const doneQ = `select run, (extract(epoch from at)*1000)::float8 as t from execlog where candidate=$1 and run like $2 and step='step2-done'`;
-  // 150 s cap: a slower engine gets its partial rate measured instead of blowing the 20 min budget
-  await waitFor(async () => (await q(`select count(*)::int n from execlog where candidate=$1 and run like $2 and step='step2-done'`, [cand, `${TAG}-g-%`]))[0].n >= N_G, 150000, 500);
+  // cap (G_CAP_S): a slower engine gets its partial rate measured instead of blocking the run
+  await waitFor(async () => (await q(`select count(*)::int n from execlog where candidate=$1 and run like $2 and step='step2-done'`, [cand, `${G}%`]))[0].n >= N_G, G_CAP_S * 1000, 500);
   const peak = await stop();
-  const rows = await q(doneQ, [cand, `${TAG}-g-%`]);
+  const rows = await q(doneQ, [cand, `${G}%`]);
   const lat = rows.map((r) => r.t - startedAt.get(r.run)).sort((a, b) => a - b);
   const last = rows.length < N_G ? now() : Math.max(...rows.map((r) => r.t));
   return { workflows: N_G, completed: new Set(rows.map((r) => r.run)).size, startMode: C.startMany ? 'lots de 100 (API batch)' : '1 appel par workflow, 50 en parallèle',
     enqueuePerS: Math.round(N_G / (enqueueMs / 1000)), workflowsPerS: Math.round(rows.length / ((last - t0) / 1000)),
     p50Ms: Math.round(percentile(lat, 50)), p99Ms: Math.round(percentile(lat, 99)), latencyOfCompletedOnly: rows.length < N_G, peakMemMiB: peak, pass: rows.length >= N_G };
+}
+
+// machine conditions (shared laptop: load, power profile and CPU clock change throughput)
+function machine() {
+  let power = null; try { power = execFileSync('powerprofilesctl', ['get'], { encoding: 'utf8' }).trim(); } catch {}
+  const mhz = readFileSync('/proc/cpuinfo', 'utf8').match(/^cpu MHz\s*:\s*[\d.]+/gm).map((l) => Number(l.split(':')[1]));
+  return { loadavg: readFileSync('/proc/loadavg', 'utf8').split(' ').slice(0, 3).join(' '), power, cpuMHzAvg: Math.round(mhz.reduce((a, b) => a + b, 0) / mhz.length) };
+}
+
+// (g) G_RUNS times on the same containers; median and min-max, machine conditions noted at start and end of each run
+async function testGRuns(cand, C, info, cur) {
+  const runs = [];
+  for (let k = 1; k <= G_RUNS; k++) {
+    const start = machine();
+    log(cand, `(g) run ${k}/${G_RUNS}`, JSON.stringify(start));
+    const res = await testG(cand, C, info, cur, k);
+    runs.push({ loadavg: start.loadavg, machineStart: start, machineEnd: machine(), ...res });
+  }
+  const stat = (key) => { const v = runs.map((r) => r[key]).sort((a, b) => a - b); return { median: v[Math.floor(v.length / 2)], min: v[0], max: v.at(-1) }; };
+  const peakMemMiB = {};
+  for (const r of runs) for (const [m, v] of Object.entries(r.peakMemMiB)) if (typeof v === 'number') peakMemMiB[m] = Math.max(peakMemMiB[m] ?? 0, v);
+  const wps = stat('workflowsPerS');
+  return { workflows: N_G, runs: runs.length, capS: G_CAP_S, startMode: runs[0].startMode, completed: Math.min(...runs.map((r) => r.completed)),
+    workflowsPerS: wps.median, workflowsPerSMin: wps.min, workflowsPerSMax: wps.max, p50Ms: stat('p50Ms').median, p99Ms: stat('p99Ms').median,
+    enqueuePerS: stat('enqueuePerS').median, peakMemMiB, detail: runs, pass: runs.every((r) => r.pass) };
 }
 
 // ---------- main ----------
@@ -285,7 +315,7 @@ async function runCandidate(cand) {
       const t = now();
       try {
         if (![...workers].some((w) => w.p.exitCode == null)) { cur.w = spawnWorker(cand, `w-${k}`); await cur.w.ready; }
-        r.tests[k] = await withTimeout(fn(), k === 'g' ? 300000 : 240000, `test ${k}`);
+        r.tests[k] = await withTimeout(fn(), k === 'g' ? G_RUNS * (G_CAP_S + 150) * 1000 : 240000, `test ${k}`);
       } catch (e) { r.tests[k] = { error: e.message.slice(0, 400), pass: false }; }
       r.tests[k].seconds = Math.round((now() - t) / 1000);
       log(cand, k, JSON.stringify(r.tests[k]));
@@ -296,7 +326,7 @@ async function runCandidate(cand) {
     await T('d', () => testD(cand, C));
     await T('h', () => testH(cand, C, info));
     await T('e', async () => { const [res, c2] = await testE(cand, C, info, cur, reconnect); C = c2; return res; });
-    await T('g', () => testG(cand, C, info, cur));
+    await T('g', () => testGRuns(cand, C, info, cur));
     const b = r.tests.b;
     if (b && !b.error && !b.resumedByOtherWorker && !b.recoveredBySameIdentityMs) {
       // late resume: did the killed step come back later, while (c)..(g) were running with other workers?
@@ -319,13 +349,22 @@ const T0 = now();
 compose(['up', '-d', '--wait', 'postgres']);
 pool = makePool(10);
 await initAppSchema(pool);
-const out = { date: new Date().toISOString(), node: process.version, nG: N_G, nC: N_C, workerConcurrency: CONC, reviewTimeoutS: REVIEW_S, candidates: {} };
+const RES = join(ROOT, 'results/results.json');
+const run = { date: new Date().toISOString(), candidates: CANDS, tests: TESTS, gRuns: G_RUNS, gCapS: G_CAP_S, machineStart: machine() };
+const out = MERGE ? JSON.parse(readFileSync(RES, 'utf8'))
+  : { date: run.date, node: process.version, nG: N_G, nC: N_C, workerConcurrency: CONC, reviewTimeoutS: REVIEW_S, candidates: {} };
+if (MERGE) (out.reruns ??= []).push(run);
 const save = () => {
-  out.totalSeconds = Math.round((now() - T0) / 1000);
-  writeFileSync(join(ROOT, 'results/results.json'), JSON.stringify(out, null, 2));
+  if (MERGE) Object.assign(run, { totalSeconds: Math.round((now() - T0) / 1000), machineEnd: machine() }); else out.totalSeconds = Math.round((now() - T0) / 1000);
+  writeFileSync(RES, JSON.stringify(out, null, 2));
   writeFileSync(join(ROOT, 'results/RESULTS.md'), toMarkdown(out));
 };
-for (const cand of CANDS) { out.candidates[cand] = await runCandidate(cand); save(); }
+for (const cand of CANDS) {
+  const r = await runCandidate(cand); const old = out.candidates[cand];
+  // merge: tests re-run replace the old ones, the others are kept; footprint and info are the fresh ones
+  out.candidates[cand] = MERGE && old ? { ...old, ...r, error: r.error, tests: { ...old.tests, ...r.tests } } : r;
+  save();
+}
 await pool.end();
-log(`done in ${out.totalSeconds} s`);
+log(`done in ${Math.round((now() - T0) / 1000)} s`);
 process.exit(0);

@@ -27,6 +27,31 @@ try {
   res.prisma = { tool: 'prisma migrate diff --from-schema --to-schema --script', needsDb: false, ...save('prisma', sh('npx prisma migrate diff --from-schema prisma/mig/v1.prisma --to-schema prisma/mig/v2.prisma --script')) };
 } catch (e) { res.prisma = { error: errMsg(e) }; }
 
+// drizzle-kit 1.0 RC : importe `drizzle-orm` par son nom, donc lancé depuis drizzle-rc/ (drizzle-orm 1.0 RC à côté).
+// Nouveau format de dossier : <horodatage>_<nom>/migration.sql + snapshot.json (plus de meta/_journal.json).
+try {
+  rmSync(`${ROOT}.mig/drizzle-rc`, { recursive: true, force: true });
+  for (const v of ['v1', 'v2']) sh(`cd drizzle-rc && npx drizzle-kit generate --dialect postgresql --schema mig/${v}.ts --out ../.mig/drizzle-rc --name ${v}`);
+  const d = readdirSync(`${ROOT}.mig/drizzle-rc`).filter((x) => x.endsWith('_v2')).at(-1)!;
+  res['drizzle-rc'] = { tool: 'drizzle-kit 1.0 RC generate', needsDb: false, ...save('drizzle-rc', readFileSync(`${ROOT}.mig/drizzle-rc/${d}/migration.sql`, 'utf8')) };
+} catch (e) { res['drizzle-rc'] = { error: errMsg(e) }; }
+
+// Prisma 8 RC : contract emit + migration plan (hors ligne). L'artefact est un migration.ts (opérations TS) ; le SQL n'est qu'un aperçu (migration show).
+try {
+  const dir = `${ROOT}prisma8/.mig`, P = 'DO_NOT_TRACK=1 ../node_modules/.bin/prisma';
+  rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
+  writeFileSync(`${dir}/prisma.config.ts`, `import { definePrismaConfig } from '@prisma/cli-engine';\nimport { defineConfig as ormConfig } from '@prisma/orm-postgres/config';\nexport default definePrismaConfig({ parent: false, orm: ormConfig({ contract: './contract.prisma', migrations: { dir: './migrations' } }) });\n`);
+  const run = (c: string) => execSync(c, { cwd: dir, stdio: ['ignore', 'pipe', 'pipe'] }).toString();
+  run(`cp ../mig/v1.prisma contract.prisma && ${P} contract emit && ${P} migration plan --from @empty --name v1`);
+  const v1 = readdirSync(`${dir}/migrations/app`).find((x) => x.endsWith('_v1'))!;
+  run(`cp ../mig/v2.prisma contract.prisma && ${P} contract emit && ${P} migration plan --from ${v1} --name v2`); // sans --from : MIGRATION.PLAN_ORIGIN_UNKNOWN
+  const v2 = readdirSync(`${dir}/migrations/app`).find((x) => x.endsWith('_v2'))!;
+  const show = JSON.parse(run(`${P} migration show ${v2} --json`));
+  const sql = show.envelope.result.migration.preview.statements.map((s: { text: string }) => `${s.text};`).join('\n');
+  res.prisma8 = { tool: 'prisma contract emit + migration plan (migration.ts ; SQL via migration show)', needsDb: false, ...save('prisma8', sql) };
+  rmSync(dir, { recursive: true, force: true });
+} catch (e) { res.prisma8 = { error: errMsg(e) }; }
+
 // TypeORM et MikroORM : diff contre une base réelle au schéma v1.
 const admin = new pg.Client({ connectionString: URL_ }); await admin.connect();
 const fresh = async (db: string) => { await admin.query(`DROP DATABASE IF EXISTS ${db}`); await admin.query(`CREATE DATABASE ${db}`); return URL_.replace(/\/[^/]+$/, `/${db}`); };

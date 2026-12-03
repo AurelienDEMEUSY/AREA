@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { ADDRESS, BUNDLE } from './worker.js';
 
 export const info = {
-  name: 'temporal', label: 'Temporal', versions: '@temporalio/* 1.27.0, temporalio/temporal:1.10.1 (CLI, `server start-dev`, SQLite)',
-  license: 'MIT (SDK et serveur)', profile: 'temporal', services: ['poc-18-temporal'], restartContainer: 'poc-18-temporal',
+  name: 'temporal', label: 'Temporal (serveur + PostgreSQL)', versions: '@temporalio/* 1.27.0, temporalio/server:1.32.2 (frontend, history, matching, worker dans un processus) sur PostgreSQL 18.7 (plugin postgres12), schéma par temporalio/admin-tools:1.32.2',
+  license: 'MIT (SDK et serveur)', profile: 'temporal', services: ['poc-18-temporal', 'poc-18-postgres'], restartContainer: 'poc-18-temporal',
   engineFiles: [],
 };
 
@@ -21,7 +21,16 @@ export async function connect() {
   const client = new Client({ connection });
   const start = (kind, run, input) => client.workflow.start(kind, { taskQueue: 'area', workflowId: run, args: [{ run, ...input }] });
   return {
-    ready: async () => { await client.workflowService.getSystemInfo({}); return true; },
+    async ready() {
+      // the server image (unlike start-dev) creates no namespace: register 'default' on first boot
+      try { await client.workflowService.describeNamespace({ namespace: 'default' }); } catch (e) {
+        if (e.code !== 5) throw e; // 5 = NOT_FOUND
+        await client.workflowService.registerNamespace({ namespace: 'default', workflowExecutionRetentionPeriod: { seconds: 86400 } });
+        throw new Error('namespace default just registered');
+      }
+      await client.workflowService.countWorkflowExecutions({ namespace: 'default' }); // goes through the namespace cache
+      return true;
+    },
     start,
     // gRPC call, outside the app's PostgreSQL transaction: dual write
     startInTx: async (_c, kind, run, input) => { await start(kind, run, input); return { transactional: false }; },

@@ -13,14 +13,47 @@ services:
     ports: ["127.0.0.1:50010:5432"]
     healthcheck: { test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U poc -d app"], interval: 1s, timeout: 3s, retries: 60 }
 
+  # Temporal on a durable PostgreSQL store (the app's PostgreSQL 18.7, databases temporal + temporal_visibility),
+  # as in temporalio/samples-server compose/docker-compose-postgres.yml: one-shot schema job, then the server.
+  temporal-setup:
+    profiles: [temporal]
+    image: temporalio/admin-tools:1.32.2
+    container_name: poc-18-temporal-setup
+    environment: { PGPASSWORD: poc, SQL_PASSWORD: poc }
+    entrypoint: ["/bin/sh", "-c"]
+    # create fails when the database already exists: then only the (idempotent) update-schema runs
+    command:
+      - |
+        set -e
+        T="temporal-sql-tool --plugin postgres12 --ep postgres -p 5432 -u poc --pw poc"
+        S=/etc/temporal/schema/postgresql/v12
+        for db in temporal temporal_visibility; do
+          dir=temporal; [ "$$db" = temporal_visibility ] && dir=visibility
+          if $$T --db $$db create; then $$T --db $$db setup-schema -v 0.0; fi
+          $$T --db $$db update-schema -d $$S/$$dir/versioned
+        done
+    depends_on:
+      postgres: { condition: service_healthy }
+
   temporal:
     profiles: [temporal]
-    image: temporalio/temporal:1.10.1
+    image: temporalio/server:1.32.2
     container_name: poc-18-temporal
-    user: root # writes the SQLite file in the named volume
-    command: ["server", "start-dev", "--ip", "0.0.0.0", "--port", "7233", "--ui-port", "8233", "--db-filename", "/data/temporal.db", "--log-level", "warn"]
-    volumes: [poc-18-temporal:/data]
-    ports: ["127.0.0.1:50020:7233", "127.0.0.1:50021:8233"]
+    environment:
+      DB: postgres12
+      DB_PORT: "5432"
+      POSTGRES_SEEDS: postgres
+      POSTGRES_USER: poc
+      POSTGRES_PWD: poc
+      BIND_ON_IP: 0.0.0.0
+      DYNAMIC_CONFIG_FILE_PATH: config/dynamicconfig/development-sql.yaml
+      LOG_LEVEL: warn
+      NUM_HISTORY_SHARDS: ${TEMPORAL_SHARDS:-4} # template default 4; fixed at cluster creation (fresh volume to change it)
+    volumes:
+      - ./temporal-dynamicconfig.yaml:/etc/temporal/config/dynamicconfig/development-sql.yaml:ro
+    depends_on:
+      temporal-setup: { condition: service_completed_successfully }
+    ports: ["127.0.0.1:50020:7233"]
 
   valkey:
     profiles: [inngest]
@@ -69,7 +102,6 @@ services:
 
 volumes:
   poc-18-pgdata: { name: poc-18-pgdata }
-  poc-18-temporal: { name: poc-18-temporal }
   poc-18-valkey: { name: poc-18-valkey }
   poc-18-hatchet: { name: poc-18-hatchet }
 networks:

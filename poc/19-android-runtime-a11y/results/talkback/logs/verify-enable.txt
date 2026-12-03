@@ -1,0 +1,39 @@
+12-03 07:28:34.841  4543  4543 E talkback: SpeechControllerImpl: TTS is not ready. Attempted to speak before TTS was initialized. Item: {utteranceId:"", fragments:[{text:TalkBack on, earcons:[], haptics:[], speechParams:Bundle[{pitch=1.0}]nonSpeechParams:Bundle[{}]fragmentStartIndex:0}], uninterruptible:true, isGloballyUninterruptible:false, mCanIgnoreInterrupts:false, flushGlobalTtsQueue:false, flags:62, creationTime:1796282914841}
+12-03 07:28:34.854  4543  4543 D talkback: FailoverTextToSpeech: set ttsLocale: cachedlocale=null with locale en_US
+12-03 07:28:34.858  4543  4543 D talkback: FailoverTextToSpeech: set ttsLocale: en_US with status 2
+12-03 07:28:34.858  4543  4543 I talkback: FailoverTextToSpeech: Restored TTS locale to en_US
+12-03 07:28:34.858  4543  4543 I talkback: FailoverTextToSpeech: Switched to TTS engine: com.reecedunn.espeak
+12-03 07:28:34.868  4543  4543 V talkback: SpeechControllerImpl: Request Audio Focus.
+12-03 07:28:34.869   702   786 I MediaFocusControl: requestAudioFocus() from uid/pid 10161/4543 AA=USAGE_ASSISTANCE_ACCESSIBILITY/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@ee860fcom.google.android.accessibility.utils.output.SpeechControllerImpl$5@101d69c callingPack=com.google.android.marvin.talkback req=3 flags=0x0 sdk=36
+12-03 07:28:34.869  4543  4543 V talkback: SpeechControllerImpl: Bundle contains the following sub application identifier: TALKBACK
+12-03 07:28:34.869  4543  4543 V talkback: SpeechControllerImpl: Speaking fragment text="TalkBack on", utteranceId=talkback_0, TtsSpan=null, locale=null, event=null
+12-03 07:28:34.870  4543  4543 D talkback: FailoverTextToSpeech: Speak call for talkback_0 returned 0
+12-03 07:28:35.072  4543  4543 V talkback: SpeechControllerImpl: Queued speech item, waiting for "talkback_0"
+12-03 07:28:35.318  4543  4543 D talkback: PerformActionUtils: perform action=64=ACTION_ACCESSIBILITY_FOCUS returns true with args=null on node=AccessibilityNodeInfoCompat  id=157596  class="androidx.viewpager.widget.ViewPager"  package="com.google.android.apps.nexuslauncher"  content="At a glance"  viewIdResName="com.google.android.apps.nexuslauncher:id/smartspace_card_pager"  enabled  focusable  longClickable  visible       for event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_WINDOWS_CHANGED displayId:0 time:65848
+12-03 07:28:35.338  4543  4543 V talkback: SpeechControllerImpl: Queued speech item, waiting for "talkback_0"
+12-03 07:28:35.820  4543  4556 D talkback: FailoverTextToSpeech: Received utterance completed for "talkback_0", returned true
+12-03 07:28:35.820  4543  4543 V talkback: SpeechControllerImpl: Bundle contains the following sub application identifier: TALKBACK
+12-03 07:28:35.820  4543  4543 V talkback: SpeechControllerImpl: Speaking fragment text="Home", utteranceId=talkback_1, TtsSpan=null, locale=null, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_WINDOWS_CHANGED displayId:0 time:65848
+12-03 07:28:35.820  4543  4543 D talkback: FailoverTextToSpeech: Speak call for talkback_1 returned 0
+12-03 07:28:36.273  4543  4555 D talkback: FailoverTextToSpeech: Received utterance completed for "talkback_1", returned true
+12-03 07:28:36.273  4543  4543 V talkback: SpeechControllerImpl: Bundle contains the following sub application identifier: TALKBACK
+12-03 07:28:36.273  4543  4543 V talkback: SpeechControllerImpl: Speaking fragment text="At a glance", utteranceId=talkback_2, TtsSpan=null, locale=en_US, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_ACCESSIBILITY_FOCUSED displayId:0 time:66406
+12-03 07:28:36.274  4543  4543 D talkback: FailoverTextToSpeech: set ttsLocale: cachedlocale=en_US with locale en_US
+12-03 07:28:36.274  4543  4543 V talkback: FailoverTextToSpeech: attemptSetLanguage- Set locale to en_US
+12-03 07:28:36.274  4543  4543 D talkback: FailoverTextToSpeech: Speak call for talkback_2 returned 0
+12-03 07:28:36.676  4543  4543 V talkback: SpeechControllerImpl: Queued speech item, waiting for "talkback_2"
+12-03 07:28:36.963  4543  4556 D talkback: FailoverTextToSpeech: Received utterance completed for "talkback_2", returned true
+12-03 07:28:36.963  4543  4543 V talkback: SpeechControllerImpl: Bundle contains the following sub application identifier: TALKBACK
+12-03 07:28:36.963  4543  4543 V talkback: SpeechControllerImpl: Speaking fragment text=null, utteranceId=talkback_2, TtsSpan=null, locale=null, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_ACCESSIBILITY_FOCUSED displayId:0 time:66406
+12-03 07:28:36.963  4543  4543 V talkback: SpeechControllerImpl: Bundle contains the following sub application identifier: TALKBACK
+12-03 07:28:36.963  4543  4543 V talkback: SpeechControllerImpl: Speaking fragment text="View", utteranceId=talkback_2, TtsSpan=null, locale=en_US, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_ACCESSIBILITY_FOCUSED displayId:0 time:66406
+12-03 07:28:36.963  4543  4543 D talkback: FailoverTextToSpeech: Speak call for talkback_2 returned 0
+12-03 07:28:37.362  4543  4556 D talkback: FailoverTextToSpeech: Received utterance completed for "talkback_2", returned true
+12-03 07:28:37.362  4543  4543 V talkback: SpeechControllerImpl: Bundle contains the following sub application identifier: TALKBACK
+12-03 07:28:37.362  4543  4543 V talkback: SpeechControllerImpl: Speaking fragment text="Double-tap and hold to long press", utteranceId=talkback_3, TtsSpan=null, locale=null, event=null
+12-03 07:28:37.362  4543  4543 D talkback: FailoverTextToSpeech: set ttsLocale: cachedlocale=en_US with locale en_US
+12-03 07:28:37.362  4543  4543 I talkback: FailoverTextToSpeech: Restored TTS locale to en_US
+12-03 07:28:37.363  4543  4543 D talkback: FailoverTextToSpeech: Speak call for talkback_3 returned 0
+12-03 07:28:39.506  4543  4581 D talkback: FailoverTextToSpeech: Received utterance completed for "talkback_3", returned true
+12-03 07:28:39.506  4543  4543 V talkback: SpeechControllerImpl: No next item, stopping speech queue
+12-03 07:28:39.506   702  1200 I MediaFocusControl: abandonAudioFocus() from uid/pid 10161/4543 clientId=android.media.AudioManager@ee860fcom.google.android.accessibility.utils.output.SpeechControllerImpl$5@101d69c callingPack=com.google.android.marvin.talkback

@@ -1,3 +1,6 @@
 src/generated/
 .mig/
 .footprint/
+prisma8/src/prisma/contract.json
+prisma8/src/prisma/contract.d.ts
+.prisma/

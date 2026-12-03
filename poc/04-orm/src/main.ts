@@ -2,9 +2,10 @@
 import pg from 'pg';
 import { PgBoss } from 'pg-boss';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { execSync } from 'node:child_process';
 import { URL_, QUEUE, captured, type OrmCase, type NodeRow } from './common.ts';
 
-const ORMS = (process.env.ORMS ?? 'raw,drizzle,prisma,typeorm,kysely,mikroorm,sequelize').split(',');
+const ORMS = (process.env.ORMS ?? 'raw,drizzle,drizzle-rc,prisma,prisma8,typeorm,kysely,mikroorm,sequelize').split(',');
 const KEYS = Number(process.env.KEYS ?? 100), PAR = Number(process.env.PAR ?? 50), RUNS = Number(process.env.RUNS ?? 3);
 const N_INSERT = 10000, BATCH = 100, N_SELECT = 10000, N_JSON = 1000, DISTINCT = 1000;
 const log = (...a: unknown[]) => console.log(new Date().toISOString().slice(11, 19), ...a);
@@ -105,7 +106,9 @@ const outFile = new URL('../results/main.json', import.meta.url);
 mkdirSync(new URL('../results/', import.meta.url), { recursive: true });
 let results: Record<string, any> = {};
 if (process.env.MERGE) { try { results = JSON.parse(readFileSync(outFile, 'utf8')); } catch {} }
-results.meta = { date: new Date().toISOString(), node: process.version, postgres: (await q('SHOW server_version'))[0].server_version, params: { KEYS, PAR, RUNS, N_INSERT, BATCH, N_SELECT, N_JSON } };
+// Le profil d'énergie change les débits d'un ordre de grandeur (portable sur batterie) : noté au début et à la fin.
+const power = () => { try { return execSync('(powerprofilesctl get; cat /sys/class/power_supply/BAT*/status) 2>/dev/null; true').toString().trim().split('\n').join(' / '); } catch { return 'inconnu'; } };
+results.meta = { date: new Date().toISOString(), node: process.version, powerAtStart: power(), postgres: (await q('SHOW server_version'))[0].server_version, params: { KEYS, PAR, RUNS, N_INSERT, BATCH, N_SELECT, N_JSON } };
 results.orms ??= {};
 for (const name of ORMS) {
   log(`== ${name}`);
@@ -124,6 +127,8 @@ for (const name of ORMS) {
   results.orms[name] = r;
   writeFileSync(outFile, JSON.stringify(results, null, 2));
 }
+results.meta.powerAtEnd = power(); results.meta.endDate = new Date().toISOString();
+writeFileSync(outFile, JSON.stringify(results, null, 2));
 await boss.stop({ graceful: false }).catch(() => {});
 await admin.end();
 log('écrit', outFile.pathname);

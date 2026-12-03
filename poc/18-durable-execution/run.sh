@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # PoC 18 — durable execution engines vs pg-boss. Non-interactive: install, pull, run all tests, write results/, cleanup.
-# Env overrides: CANDIDATES=pgboss,dbos,temporal,inngest,hatchet TESTS=abcdheg N_G=2000 REVIEW_S=60
+# Env overrides: CANDIDATES=pgboss,dbos,temporal,inngest,hatchet TESTS=abcdheg N_G=2000 REVIEW_S=60 G_RUNS=3 G_CAP_S=600 MERGE=1
 set -euo pipefail
 cd "$(dirname "$0")"
 

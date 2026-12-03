@@ -1,0 +1,16 @@
+{
+  "name": "poc-04-prisma8",
+  "private": true,
+  "type": "module",
+  "description": "Prisma 8 RC : nouveaux paquets (@prisma/orm-postgres) et CLI 8 qui lit son propre prisma.config.ts ; isolé du Prisma 7.10.1 de la racine.",
+  "dependencies": {
+    "@prisma/orm-postgres": "8.0.0-rc.25",
+    "pg": "8.23.1",
+    "temporal-polyfill": "1.0.9"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1",
+    "prisma": "8.0.0-rc.36",
+    "typescript": "7.0.2"
+  }
+}

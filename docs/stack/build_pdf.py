@@ -139,9 +139,9 @@ T([["Couche", "Retenu (version au 02/12/2026)", "Preuve décisive", "Concurrents
    ["Base de données", "PostgreSQL 18.7", "PoC 03 : seule base à passer tous les tests avec les réglages par défaut", "MySQL 8.4/9.7, MariaDB 11.8, MongoDB 8, SQLite, CockroachDB"],
    ["ORM", "Drizzle 0.45.4 (épinglé)", "PoC 04 : dédoublonnage exact, enfilement transactionnel pg-boss, SQL relisible", "Prisma 7, TypeORM, Kysely, MikroORM, Sequelize"],
    ["File de jobs", "pg-boss 12.40.1", "PoC 05 : seul outil prêt à l'emploi qui passe transaction + crash + DLQ sans conteneur", "BullMQ (Valkey / PG), Graphile Worker, RabbitMQ, SQL maison, Temporal"],
-   ["Cache / verrous", "Aucun Redis : PostgreSQL", "PoC 11 : limite partagée entre 2 instances via PostgreSQL", "Redis, Valkey, mémoire du processus"],
+   ["Cache / verrous", "Aucun Redis : PostgreSQL", "PoC 11 : limite partagée entre 2 instances via PostgreSQL", "Redis, Valkey, mémoire du processus, tables unlogged pour les sessions"],
    ["Authentification", "openid-client 6.9.1 (sans Passport)", "PoC 11 : 8 attaques rejetées ; seule lib Node certifiée OpenID", "Passport, better-auth, Auth.js, Arctic, Keycloak"],
-   ["Rate limiting", "@nestjs/throttler 6.8 + rate-limiter-flexible 11.6 (PG)", "PoC 11 : 5/5 tentatives exactes sur 2 instances, Retry-After standard", "Stockage mémoire, express-rate-limit, limiteur better-auth"],
+   ["Rate limiting", "@nestjs/throttler 6.8 + rate-limiter-flexible 11.6 (PG)", "PoC 11 : 5/5 tentatives exactes sur 2 instances, Retry-After standard", "Stockage mémoire, express-rate-limit, limiteur better-auth, limitation en périphérie (nginx, Traefik)"],
    ["Substitution {{ }}", "Résolveur lexical maison (~85 lignes)", "PoC 12 : 0 exécution, 0 fuite sur 32 attaques", "lodash.template, Nunjucks, Eta, Handlebars, Liquid, JSONata"],
    ["Chiffrement", "AES-256-GCM (node:crypto), AAD par ligne", "PoC 13 : 100 % des altérations détectées ; pgcrypto fuit la clé dans les logs", "pgcrypto, AES-CBC, libsodium, @noble/ciphers"],
    ["SSRF", "safeFetch maison sur undici 8.14 + ipaddr.js", "PoC 14 : 0 attaque sur 25, rebinding bloqué, lenteur et taille bornées", "request-filtering-agent, ssrf-req-filter, contrôle DNS, fetch nu"],
@@ -214,11 +214,11 @@ REJ([["Vue 3.5", "Meilleur second : 2× plus léger, accessible (PoC 08). Mais s
 H2("Couches web secondaires")
 T([["Couche", "Retenu", "Écartés et raison"],
    ["Build", "Vite 8.4.0 (Rolldown)", "Rsbuild/Rspack (intérêt = compat webpack, inutile ici) ; Webpack (héritage) ; Parcel (aucune version depuis 02/2026) ; Turbopack (lié à Next.js)"],
-   ["Routage", "React Router 8.5 mode data", "TanStack Router (bon, mais non partagé avec le mobile) ; wouter (pas de chargement de données) ; mode SPA du framework mode (rendu serveur au build)"],
-   ["Données serveur", "TanStack Query 5.108", "SWR (moins de fonctions, rien depuis 08/2026) ; RTK Query (impose Redux) ; Apollo (GraphQL seulement)"],
-   ["État client", "Zustand 5.1", "Jotai (9× moins utilisé pour le même besoin) ; Redux Toolkit (lourd pour quelques écrans) ; Context seul (re-rendus)"],
+   ["Routage", "React Router 8.5 mode data", "TanStack Router (bon, mais non partagé avec le mobile) ; wouter (pas de chargement de données) ; mode SPA du framework mode (rendu serveur au build) ; routeur maison sur l'History API (focus, chargements et erreurs à réécrire)"],
+   ["Données serveur", "TanStack Query 5.108", "SWR (moins de fonctions, rien depuis 08/2026) ; RTK Query (impose Redux) ; Apollo (GraphQL seulement) ; fetch dans useEffect (ni cache, ni déduplication, ni réessai)"],
+   ["État client", "Zustand 5.1", "Jotai (9× moins utilisé pour le même besoin) ; Redux Toolkit (lourd pour quelques écrans) ; Context seul (re-rendus) ; MobX (modèle observable différent des hooks partagés avec le mobile)"],
    ["i18n", "i18next 27 + react-i18next 18", "Paraglide (plus léger seulement au-delà de ~1 250 messages) ; react-intl ; Lingui (étape de compilation) ; vue/svelte-i18n (frameworks écartés)"],
-   ["Tests front", "Vitest + Playwright + axe", "Jest (config séparée pour Vite ESM) ; Cypress (second exécuteur) ; pa11y et Lighthouse (compléments, pas des assertions par parcours)"]],
+   ["Tests front", "Vitest + Playwright + axe", "Jest (config séparée pour Vite ESM) ; Cypress (second exécuteur) ; pa11y et Lighthouse (compléments, pas des assertions par parcours) ; IBM accessibility-checker (moteur de règles redondant avec axe)"]],
   [0.14, 0.22, 0.64])
 P("L'automatisation ne détecte au mieux que 57 % des problèmes (chiffre de Deque, éditeur d'axe) : l'audit WCAG commité "
   "ajoutera un passage clavier, NVDA, TalkBack, zoom 200/400 % et reflow à 320 px.", small)
@@ -276,19 +276,23 @@ P("<b>PoC 19.</b> Les cinq APK installés et lancés sur un émulateur Android 1
 T([["", "Expo", "RN CLI", "Flutter", "Kotlin", "Capacitor"],
    ["Démarrage à froid", "290 ms", "169 ms", "402 ms", "251 ms", "236 ms"],
    ["Mémoire (PSS)", "48,7 Mo", "51,1 Mo", "57,2 Mo", "18,5 Mo", "63,0 Mo"],
-   ["Interrupteurs exposés cochables, état mis à jour", "oui", "oui", "partiel (2 arrêts de focus par ligne)", "oui", "<b>non</b> (ToggleButton sans état)"],
+   ["Interrupteur : état prononcé par TalkBack", "oui (« OFF / ON », en capitales)", "oui (idem)", "partiel : 2 arrêts par ligne, le 1er sans rôle ni état", "oui, mais nouvel état non annoncé après bascule", "oui (« Off » puis « On »)"],
+   ["Libellé du champ URL prononcé", "oui (« Edit box for Server URL »)", "oui", "oui", "oui", "oui"],
+   ["Bouton Enregistrer", "lu en capitales", "lu en capitales", "<b>lu « Button » mais non activable</b>", "lu deux fois", "arrêts parasites (conteneur WebView)"],
    ["Libellé explicite du bouton exposé", "oui", "oui", "oui", "oui", "oui"],
    ["Cibles &lt; 48 dp (règle Android)", "8", "8", "0", "0", "9 (21,7 dp, sous les 24 px de WCAG 2.5.8)"],
    ["Tab parcourt 5/5 éléments dans l'ordre", "oui", "oui", "oui", "oui", "oui"],
    ["Bascule FR / EN visible", "oui", "oui", "oui", "oui", "oui"]],
   [0.3, 0.12, 0.12, 0.16, 0.12, 0.18], hl=[])
-P("Expo et React Native CLI ont des arbres d'accessibilité identiques : Expo ne coûte rien en accessibilité. Ses trois "
-  "défauts mesurés se corrigent dans le code de l'app (cibles de 48 dp minimum, " + c("accessibilityLabel") + " sur "
-  "chaque champ, pas de " + c("&lt;Button&gt;") + " natif qui met les libellés en capitales). Limite : TalkBack était "
-  "actif mais sa synthèse vocale ne s'est pas initialisée ; on a mesuré l'arbre et le focus, pas la parole.", tiny)
+P("Parole TalkBack capturée pour les cinq applis, en anglais et en français : synthèse eSpeak NG 1.52 (141 voix), TalkBack "
+  "en journal verbeux, navigation par raccourcis clavier TalkBack. Expo et React Native CLI disent exactement la même "
+  "chose : Expo ne coûte rien en accessibilité. Leurs défauts viennent des composants par défaut et se corrigent dans le "
+  "code de l'app : " + c("&lt;Button&gt;") + " natif et état du Switch lus en capitales (« SETTINGS », « OUI / NON »), "
+  "cibles sous 48 dp. Aucune appli n'annonce le changement d'écran vers les réglages. Le premier relevé par arbre seul "
+  "jugeait l'interrupteur Capacitor muet : avec TalkBack actif, Chromium expose l'état, et ce point est corrigé.", tiny)
 VERDICT("Expo SDK 58 (React Native 0.88.1), expo-auth-session 58.0.20, image de build épinglée par digest, keystore de "
         "démonstration injecté par secret Compose, redirection OAuth par App Link HTTPS ou schéma en DNS inversé.")
-REJ([["Capacitor 9", "Build le plus rapide et APK le plus léger (PoC 10), mais sur Android 16 l'interrupteur n'expose ni son rôle cochable ni son état, les boutons font 21,7 dp, et la mémoire est la plus haute (63 Mo, PoC 19) ; aucun plugin OIDC officiel ; exige JDK 21."],
+REJ([["Capacitor 9", "Build le plus rapide et APK le plus léger (PoC 10), TalkBack lit bien l'état de l'interrupteur, mais le conteneur WebView ajoute des arrêts parasites, les boutons font 21,7 dp (sous WCAG 2.5.8), la mémoire est la plus haute (63 Mo, PoC 19), aucun code natif partagé, aucun plugin OIDC officiel ; exige JDK 21."],
      ["Flutter 3.50", "Image la plus lourde (9,86 Go, PoC 10) ; Dart, donc rien de partagé avec le web ; la 3.50 déprécie flutter_localizations ; l'image Docker de référence s'arrête à 3.44 ; APK sans permission INTERNET par défaut."],
      ["Kotlin + Compose", "Meilleur résultat brut : APK de 1,6 Mo, 18,5 Mo de mémoire, 0 défaut d'accessibilité (PoC 10 et 19). Mais nouveau langage, aucun code partagé avec le web, et AppAuth-Android n'a rien publié depuis 12/2021."],
      ["React Native CLI nu", "Build un peu plus rapide (194 s, PoC 10), mais perd expo-auth-session, les config plugins et prebuild ; son OIDC dépend d'AppAuth-Android, sans version depuis 12/2021."],
@@ -427,22 +431,27 @@ REJ([["MySQL 9.7 / 8.4", "DDL non transactionnel ; dédoublonnage idiomatique en
 H1("ORM : Drizzle 0.45.4")
 P("<b>PoC 04</b> sur PostgreSQL 18.7 : 50 appels parallèles × 100 clés pour le dédoublonnage, transaction + "
   + c("pg-boss.send()") + " puis rollback forcé, banc de 10 000 inserts (lots de 100), 10 000 lectures par clé et 1 000 "
-  "filtres JSONB ; 3 runs, médiane, machine au repos.")
+  "filtres JSONB ; 3 runs, médiane, machine au repos, profil d'énergie « performance » (run du 03/12, 255 s), avec les "
+  "versions candidates Drizzle 1.0 RC et Prisma 8 RC.")
 T([["ORM", "Dédoublonnage idiomatique", "Job pg-boss annulé avec le rollback", "Migrations SQL relisibles", "Insert l/s", "Select req/s", "JSONB req/s", "Runtime Mo / paquets"],
-   ["<b>Drizzle 0.45.4</b>", "<b>exact, 0 erreur</b>, sait qui a gagné", "<b>oui</b> (fromDrizzle)", "oui, sans base", "31 326", "15 460", "9 584", "11 / 15"],
-   ["Prisma 7.10.1", "<b>14 660 erreurs P2002</b> (upsert) ; contournements à 0 erreur", "oui (fromPrisma)", "oui", "16 093", "8 505", "<b>317</b> (index ignoré)", "78 / 23 (+ outils 285 / 156)"],
-   ["TypeORM 1.1.3", "exact (3 variantes)", "oui (adaptateur maison)", "oui (base requise)", "11 313", "11 932", "6 917", "24 / 42"],
-   ["Kysely 0.29.9", "exact", "oui (fromKysely)", "<b>non</b> (à la main)", "34 979", "20 488", "10 353", "2,2 / 15"],
-   ["MikroORM 7.2.13", "exact (em.upsert ne dit pas qui a gagné)", "oui via internals (42P02 sinon)", "oui (base requise)", "22 912", "7 570", "4 311", "5,2 / 22"],
-   ["Sequelize 6.37.8", "exact", "oui (adaptateur maison)", "<b>non</b> (squelettes vides)", "20 538", "9 146", "<b>741</b> (index ignoré)", "17,4 / 36"],
-   ["pg brut (référence)", "exact, 0 erreur", "oui", "non", "37 553", "25 855", "13 032", "0,5 / 14"]],
+   ["<b>Drizzle 0.45.4</b>", "<b>exact, 0 erreur</b>, sait qui a gagné", "<b>oui</b> (fromDrizzle)", "oui, sans base", "31 694", "13 769", "10 153", "11 / 15"],
+   ["Drizzle 1.0.0-rc.6", "exact, même code", "oui (fromDrizzle inchangé)", "oui, nouveau format de dossier", "23 238", "21 485", "9 817", "5,5 / 15"],
+   ["Prisma 7.10.1", "<b>14 700 erreurs P2002</b> (upsert) ; contournements à 0 erreur", "oui (fromPrisma)", "oui", "14 952", "8 053", "<b>318</b> (index ignoré)", "78 / 23 (+ outils 285 / 156)"],
+   ["Prisma 8.0.0-rc.36", "upsert sans erreur mais ne dit pas qui a gagné", "<b>fromPrisma cassé</b> (adaptateur maison)", "migrations en TypeScript", "21 809", "8 432", "6 202", "58 / <b>90</b>"],
+   ["TypeORM 1.1.3", "exact (3 variantes)", "oui (adaptateur maison)", "oui (base requise)", "23 711", "12 171", "9 088", "24 / 42"],
+   ["Kysely 0.29.9", "exact", "oui (fromKysely)", "<b>non</b> (à la main)", "25 657", "19 983", "9 460", "2,2 / 15"],
+   ["MikroORM 7.2.13", "exact (em.upsert ne dit pas qui a gagné)", "oui via internals (42P02 sinon)", "oui (base requise)", "23 380", "8 269", "4 187", "5,2 / 22"],
+   ["Sequelize 6.37.8", "exact", "oui (adaptateur maison)", "<b>non</b> (squelettes vides)", "22 706", "12 929", "<b>784</b> (index ignoré)", "17,4 / 36"],
+   ["pg brut (référence)", "exact, 0 erreur", "oui", "non", "42 700", "25 220", "11 699", "0,5 / 14"]],
   [0.12, 0.2, 0.15, 0.12, 0.08, 0.08, 0.1, 0.15], hl=[1])
 VERDICT("Drizzle ORM 0.45.4, version exacte épinglée (la 1.0 en RC casse encore l'API), avec drizzle-kit 0.31.11. Seul "
         "point faible : pas d'opérateur JSONB typé, le filtre passe par un template " + c("sql") + " (qui utilise bien "
         "l'index GIN).")
-REJ([["Prisma 7", "L'upsert naturel casse le dédoublonnage en concurrence (14 660 P2002 sur 3 runs, PoC 04) ; filtre JSON 30× plus lent que Drizzle faute d'index ; étape de codegen ; " + c("npm i prisma") + " installe aujourd'hui une 8.0 RC."],
+REJ([["Prisma 7", "L'upsert naturel casse le dédoublonnage en concurrence (14 700 P2002 sur 3 runs, PoC 04) ; filtre JSON 32× plus lent que Drizzle faute d'index ; étape de codegen ; " + c("npm i prisma") + " installe aujourd'hui une 8.0 RC."],
+     ["Prisma 8 RC", "Corrige l'upsert et le filtre JSON de Prisma 7, mais réécrit toute l'API, casse l'adaptateur pg-boss fromPrisma, écrit ses migrations en TypeScript et tire 90 paquets à l'exécution (PoC 04)."],
+     ["Drizzle 1.0 RC", "Même code et mêmes résultats que la 0.45 (PoC 04), outillage plus léger, mais RC qui casse encore l'API entre versions : migration triviale plus tard (imports et drizzle-kit up)."],
      ["Kysely", "Rival le plus proche (exact, adaptateur pg-boss, un peu plus rapide), mais aucune migration générée depuis un schéma : tout le schéma s'écrit à la main."],
-     ["TypeORM 1.1", "Fonctionne, mais le plus lent en insertion (11 300 l/s), aucun adaptateur pg-boss (à écrire) et 18 issues ouvertes sur upsert."],
+     ["TypeORM 1.1", "Fonctionne et indexe bien le JSON, mais aucun adaptateur pg-boss (à écrire) et 18 issues ouvertes sur upsert."],
      ["MikroORM 7", "L'enfilement pg-boss ne passe que par ses internals (42P02 sinon) ; select par clé 2× plus lent que Drizzle."],
      ["Sequelize 6", "Filtre JSON non indexé (741 req/s), migrations non générées, v7 toujours en alpha."]])
 
@@ -475,18 +484,21 @@ H2("Moteurs d'exécution durable contre pg-boss (PoC 18)")
 P("Même harnais pour les cinq : (a) déduplication puis démarrage du workflow dans une transaction annulée, (b) worker "
   "tué au milieu d'une étape, (c) arrêt, 200 workflows, redémarrage, (d) relances et rejeu, (e) revue humaine qui "
   "attend un signal 60 s, survit à un redémarrage puis reprend ou expire, (g) 2 000 workflows à 2 étapes. Machine seule, "
-  "dernier run complet (les débits varient d'un run à l'autre : pg-boss 48 à 81, DBOS 79 à 189 workflows/s).", small)
-T([["Candidat", "(a) rien de lancé si rollback", "(b) reprise par un autre worker", "(e) revue : signal / expiration à 60 s", "(g) workflows/s, p99", "Conteneurs en plus", "Licence"],
-   ["<b>pg-boss 12.40 + moteur maison (~80 lignes)</b>", "<b>oui</b>", "14,1 s", "21 ms / 60,1 s", "48, 2,5 s", "0", "MIT"],
-   ["DBOS Transact 5.7", "oui", "<b>jamais en 60 s</b> (même worker seulement)", "17 ms / 60 s", "79, 18,2 s", "0", "MIT"],
-   ["Temporal (serveur de dev + SDK TS)", "<b>non</b> (orphelin)", "10,4 s", "767 ms / 60,4 s", "≈ 4 durable (116 en mémoire)", "1", "MIT"],
-   ["Inngest (auto-hébergé)", "<b>non</b> (orphelin)", "<b>167 s</b>", "631 ms / 60,1 s", "31, 64,4 s", "2 (dont Valkey)", "SSPL (serveur)"],
-   ["Hatchet (hatchet-lite)", "<b>non</b> (orphelin)", "46,3 s", "<b>50,9 s / 70,8 s</b>", "10 (1 754/2 000 en 150 s)", "1", "MIT"]],
-  [0.24, 0.13, 0.17, 0.15, 0.15, 0.08, 0.08], hl=[1])
+  "Temporal sur PostgreSQL 18 (serveur 1.32.2), profil d'alimentation « balanced », (g) en 3 runs avec médiane (min-max), "
+  "même concurrence de 20 pour tous.", small)
+T([["Candidat", "(a) rien de lancé si rollback", "(b) reprise par un autre worker", "(e) revue : signal / expiration à 60 s", "(g) workflows/s, médiane (min-max), p99", "Conteneurs en plus", "Licence"],
+   ["<b>pg-boss 12.40 + moteur maison (~80 lignes)</b>", "<b>oui</b>", "13,7 s", "194 ms / 60,2 s", "44 (42-45), <b>3,3 s</b>", "0", "MIT"],
+   ["DBOS Transact 5.7", "oui", "<b>jamais en 60 s</b> (même worker seulement)", "133 ms / 60,1 s", "90 (79-97), 17,7 s", "0", "MIT"],
+   ["Temporal 1.32 sur PostgreSQL", "<b>non</b> (orphelin)", "10,4 s", "198 ms / 60,2 s", "15 (14-15), 100,6 s ; 35 avec 512 shards", "1 (+1 pour le schéma)", "MIT"],
+   ["Inngest (auto-hébergé)", "<b>non</b> (orphelin)", "<b>167 s</b>", "631 ms / 60,1 s", "58 (54-58), 34,2 s", "2 (dont Valkey)", "SSPL (serveur)"],
+   ["Hatchet (hatchet-lite)", "<b>non</b> (orphelin)", "46,3 s", "<b>50,9 s / 70,8 s</b>", "12 (9-13), 149,6 s ; 1 Gio de RAM", "1", "MIT"]],
+  [0.22, 0.12, 0.16, 0.14, 0.2, 0.09, 0.07], hl=[1])
 P("pg-boss est confirmé : seul candidat avec DBOS à refuser de lancer un workflow quand la transaction de l'application "
   "échoue, sans conteneur en plus, et la logique de workflow reste le code de l'équipe (ce que le sujet évalue). DBOS est "
   "le seul rival sérieux, mais après un crash il ne reprend le travail que sur le même identifiant de worker, ce qui "
-  "pose problème avec plusieurs réplicas (SYS-K8S), et il prendrait en charge le moteur lui-même.", tiny)
+  "pose problème avec plusieurs réplicas (SYS-K8S), et il prendrait en charge le moteur lui-même. DBOS et Inngest ont un "
+  "débit supérieur, mais pg-boss a la latence de loin la plus basse (p99 de 3,3 s contre 17 à 150 s) et le débit n'est "
+  "pas le critère d'AREA, dont la charge est de quelques workflows par minute.", tiny)
 P("<b>Redis : non.</b> Sessions, state OAuth, vérificateurs PKCE, compteurs de rate limiting et verrous tiennent dans "
   "PostgreSQL (PoC 11 : limite partagée exacte entre deux instances). Valkey n'aurait d'usage qu'avec BullMQ.")
 
@@ -559,7 +571,7 @@ VERDICT("un " + c("safeFetch") + " d'environ 110 lignes sur le " + c("fetch") + 
 H2("Autres couches de sécurité (recherche)")
 T([["Couche", "Retenu", "Écartés et raison"],
    ["Scans", "pnpm audit + OSV-Scanner 2.7 + Trivy 0.77 + gitleaks 8.30 + Renovate, actions épinglées par SHA", "Snyk (compte, quotas) ; Grype (doublon) ; Dependabot seul ; TruffleHog seul. Trivy-action a été compromis en 03/2026 (CVE-2026-33634)"],
-   ["Hachage", "argon2 0.45.2, Argon2id", "bcrypt (héritage, 72 octets) ; scrypt et PBKDF2 (replis OWASP) ; @node-rs/argon2 (équivalent)"]],
+   ["Hachage", "argon2 0.45.2, Argon2id", "bcrypt (héritage, 72 octets) ; scrypt (repli OWASP si Argon2id indisponible) ; PBKDF2 (seulement si FIPS exigé, 600 000 itérations) ; @node-rs/argon2 (équivalent)"]],
   [0.12, 0.34, 0.54])
 
 # ---------------------------------------------------------------- 13 exploitation
@@ -615,14 +627,14 @@ T([["Mode", "Total rapporté", "Après redémarrage", "Une seule source", "Laten
 VERDICT("métriques calculées au moment du scrape depuis la table " + c("executions") + " avec @prometheus-io/client "
         "(agrégation " + c("max by") + " sur deux réplicas, sinon " + c("sum") + " double le total), trigger et droits "
         "par colonne qui interdisent de réécrire une exécution terminée (10 tests sur 10). Les compteurs en mémoire "
-        "divergent entre réplicas et repartent de zéro : ils violent l'exigence « une seule source ».")
+        "divergent entre réplicas et repartent de zéro : ils violent l'exigence « une seule source ». Écartés aussi sur recherche : VictoriaMetrics (gain de RAM inutile ici) et SigNoz (ClickHouse, licence mixte).")
 T([["Couche", "Retenu", "Écartés et raison"],
-   ["CI/CD + registre", "GitHub Actions + GHCR (images taguées par SHA)", "GitLab CI (équivalent, autre forge) ; Woodpecker et Jenkins (auto-hébergés) ; Docker Hub (compte séparé)"],
+   ["CI/CD + registre", "GitHub Actions + GHCR (images taguées par SHA)", "GitLab CI (équivalent, autre forge) ; Woodpecker (auto-hébergé) ; Jenkins (auto-hébergé, plugins à maintenir) ; Docker Hub (compte séparé)"],
    ["Release", "Workflow sur tag + git-cliff 2.14", "release-please (c'est la PR qui crée le tag, l'inverse du sujet) ; semantic-release (sans relecture) ; changesets (pour paquets npm) ; manuelle"],
    ["Orchestration", "Docker Compose + kind 0.33 (SYS-K8S)", "k3d (rien depuis 6 mois) ; minikube (plus lourd) ; Nomad (licence non OSI) ; Swarm (ne satisfait pas SYS-K8S)"],
    ["Observabilité", "Prometheus 3.16 + Grafana 13.3 provisionné, @prometheus-io/client 0.16, pino 10 / nestjs-pino 5", "prom-client (déprécié) ; VictoriaMetrics (gain inutile ici) ; SigNoz (ClickHouse, licence mixte) ; winston (rien depuis un an)"],
    ["Monorepo", "pnpm 12.25 workspaces + Turborepo 2.11", "npm et Yarn node-modules (laissent passer les imports non déclarés, PoC 15) ; Yarn PnP (Metro échoue) ; Bun (2× plus lent sur réseau) ; Nx (équivalent, 7× plus lent en cache)"],
-   ["Lint / format", "ESLint 10 + typescript-eslint + Prettier 3.10, oxlint en pré-commit", "Biome (bruit, parsing des décorateurs NestJS) ; oxlint --type-aware seul (jeune) ; oxfmt"]],
+   ["Lint / format", "ESLint 10 + typescript-eslint + Prettier 3.10, oxlint en pré-commit", "Biome (bruit, parsing des décorateurs NestJS) ; oxlint --type-aware seul (jeune) ; oxfmt ; formateur Biome à la place de Prettier (97 % compatible, diffs parasites)"]],
   [0.14, 0.33, 0.53])
 P("SYS-OBS impose une seule source pour l'historique, les métriques et les vues : les métriques sont calculées au moment "
   "du scrape depuis la table des exécutions PostgreSQL (inférence de conception).", small)
@@ -679,9 +691,9 @@ T([["Sujet", "v1 (23/11) / v2 (24/11)", "Version finale (02/12)", "Preuve"],
 H1("Limites et points non vérifiés")
 B("Toutes les mesures viennent d'une seule machine (16 CPU, 16 Go). Les PoC 01 à 13 ont été remesurés un par un, "
   "machine au repos ; chaque " + c("run.sh") + " permet de les rejouer ailleurs.",
-  "PoC 19 : émulateur Android 16, pas un téléphone physique ; TalkBack activé mais sans synthèse vocale, donc l'arbre "
-  "d'accessibilité et le focus sont mesurés, pas ce qui est prononcé.",
-  "Non testés : Drizzle 1.0 RC, Prisma 8 RC, compatibilité Metro/Expo réelle du client Orval (vérifiée par "
+  "PoC 19 : émulateur Android 16, pas un téléphone physique ; la parole TalkBack est capturée depuis ses journaux, sans "
+  "enregistrer l'audio ; navigation au clavier, pas aux gestes tactiles ; un seul run.",
+  "Non testé : compatibilité Metro/Expo réelle du client Orval (vérifiée par "
   "compilation sans DOM seulement).",
   "Les benchmarks publics cités sont soit archivés (TechEmpower R23), soit publiés par les éditeurs (Drizzle, Prisma, "
   "Graphile, pnpm, Biome) ; les téléchargements npm ont été multipliés par 2 à 35 en un an et ne servent qu'à comparer "

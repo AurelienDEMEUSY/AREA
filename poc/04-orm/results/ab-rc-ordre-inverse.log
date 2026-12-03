@@ -1,0 +1,28 @@
+21:34:15 == drizzle-rc
+21:34:16    dedup onConflictDoNothing_returning: correct=true winners=10/10/10 errors=0 
+21:34:16    enqueue: {"pass":true,"rolledBack":{"events":0,"jobs":0},"committed":{"events":1,"jobs":1}}
+21:34:57    bench: {"insertRowsPerSec":7801,"selectByPkPerSec":1113,"jsonFilterPerSec":733,"runs":[{"insertRowsPerSec":8884,"selectByPkPerSec":807,"jsonFilterPerSec":733},{"insertRowsPerSec":7329,"selectByPkPerSec":1144,"jsonFilterPerSec":
+21:34:57    json: {"api":"sql`${nodes.config} @> ${json}::jsonb` (pas d'opérateur JSON typé)","rowsReturned":10,"expectedRows":10,"sql":"select \"id\", \"workflow_id\", \"kind\", \"config\" from \"nodes\" where \"nodes\".\"config\" @> $1:
+21:34:57 == drizzle
+21:34:59    dedup onConflictDoNothing_returning: correct=true winners=10/10/10 errors=0 
+21:34:59    enqueue: {"pass":true,"rolledBack":{"events":0,"jobs":0},"committed":{"events":1,"jobs":1}}
+21:36:10    bench: {"insertRowsPerSec":3789,"selectByPkPerSec":588,"jsonFilterPerSec":394,"runs":[{"insertRowsPerSec":3703,"selectByPkPerSec":505,"jsonFilterPerSec":394},{"insertRowsPerSec":3789,"selectByPkPerSec":603,"jsonFilterPerSec":49
+21:36:10    json: {"api":"sql`${nodes.config} @> ${json}::jsonb` (pas d'opérateur JSON typé)","rowsReturned":10,"expectedRows":10,"sql":"select \"id\", \"workflow_id\", \"kind\", \"config\" from \"nodes\" where \"nodes\".\"config\" @> $1:
+21:36:10 == prisma8
+21:36:17    dedup upsert_emptyUpdate: correct=true winners=0/0/0 errors=0 
+21:36:18    dedup create_catch_23505: correct=true winners=10/10/10 errors=0 
+21:36:20    dedup createAll_onConflictSkip: correct=true winners=10/10/10 errors=0 
+21:36:20    dedup rawSql_on_conflict: correct=true winners=10/10/10 errors=0 
+21:36:20    enqueue: {"pass":true,"rolledBack":{"events":0,"jobs":0},"committed":{"events":1,"jobs":1}}
+21:37:55    bench: {"insertRowsPerSec":3976,"selectByPkPerSec":390,"jsonFilterPerSec":359,"runs":[{"insertRowsPerSec":3745,"selectByPkPerSec":379,"jsonFilterPerSec":359},{"insertRowsPerSec":3976,"selectByPkPerSec":390,"jsonFilterPerSec":33
+21:37:55    json: {"api":"db.raw.sql`… WHERE config @> ${json}::jsonb`.returnsRow({…}) (pas d'opérateur JSON dans l'ORM)","rowsReturned":10,"expectedRows":10,"sql":"SELECT id, workflow_id, kind, config FROM nodes WHERE config @> $1::jsonb
+21:37:55 == prisma
+21:37:59    dedup upsert: correct=false winners=0/0/0 errors=1452 P2002 Invalid `prisma.hookEvent.upsert()` invocation: | Unique constraint failed on the constraint: `hook_events_dedup_key_key`
+21:38:03    dedup upsert_nonEmptyUpdate: correct=true winners=0/0/0 errors=0 
+21:38:10    dedup create_catch_P2002: correct=true winners=10/10/10 errors=0 
+21:38:12    dedup createManyAndReturn_skipDuplicates: correct=true winners=10/10/10 errors=0 
+21:38:12    dedup queryRaw_on_conflict: correct=true winners=10/10/10 errors=0 
+21:38:12    enqueue: {"pass":true,"rolledBack":{"events":0,"jobs":0},"committed":{"events":1,"jobs":1}}
+21:40:32    bench: {"insertRowsPerSec":2273,"selectByPkPerSec":380,"jsonFilterPerSec":64,"runs":[{"insertRowsPerSec":2273,"selectByPkPerSec":376,"jsonFilterPerSec":73},{"insertRowsPerSec":2280,"selectByPkPerSec":380,"jsonFilterPerSec":64},
+21:40:32    json: {"api":"findMany({ where: { config: { path: ['trigger','repo'], equals } } })","rowsReturned":10,"expectedRows":10,"sql":"SELECT \"public\".\"nodes\".\"id\", \"public\".\"nodes\".\"workflow_id\", \"public\".\"nodes\".\"k
+21:40:33 écrit /home/aureliend/Projets/epitech/year3/G-YEP-500-LYN-5-1-area-3/poc/04-orm/results/main.json

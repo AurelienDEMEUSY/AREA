@@ -117,3 +117,5 @@ La leçon de méthode est que, dans un écosystème qui livre une version de Nes
 13. **Préciser le routing web** : React Router en *data mode* (ou TanStack Router), versions de React, React Router et TanStack Query épinglées après vérification sur npm.
 14. **Mentionner le résolveur de clés `{{ node.key }}`** : implémentation lexicale maison, sans moteur de template, avec vérification à la sauvegarde des clés déclarées en amont.
 15. **Vérifier puis dater chaque version citée**, en particulier les points listés dans la section des points non vérifiés, avant de les inscrire dans le document.
+
+.
